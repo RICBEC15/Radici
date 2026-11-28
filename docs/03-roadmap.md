@@ -15,16 +15,25 @@ The **400 authored characters** (`04-characters.md`) are produced in step with t
 - Install the toolchain (architecture doc, Section 1).
 - **Exit criteria**: repo builds an empty Unreal project and runs `sim/` unit tests in CI.
 
-## Phase 1 — Character editors (first feature) · ~4–6 months
+## Phase 1 — Character editors (first feature) · ~6–8 months
 Priority decided by Riccardo: the Immortal and elf editors come first.
-- Parametric body and face (MetaHuman base, or our own Blender base if the base mesh must be original too, plus custom morph sets for full proportion control).
-- Elf feature set (ears, eye luminosity, markings).
-- Hair (Groom), skin layers (freckles, scars, tattoos), voice selection with pitch/timbre.
-- Presets, randomize, save/load/share JSON presets.
+- Original base characters (feminine and masculine, one topology and skeleton) and the elf layers, sculpted in Blender.
+- Slider system: ~120 body and ~180 face sliders (design doc 9.2–9.4), morph targets, proportion bones, correctives, ML Deformer.
+- Direct sculpt (drag on the face or body).
+- Skin, eyes and hair: layered skin material, parametric iris, strand-hair library.
+- Expression set (FACS) and expression preview.
+- Presets, randomize, undo/redo, save/load/share JSON presets, adult-only limits.
 - Editor screens with final-quality lighting (Lumen, path-traced preview).
 - Son inheritance generator (prototype).
 - **Characters delivered**: C001 Saelith (default look), C002 Aren (generator), the Immortal's default presets.
-- **Exit criteria**: a player can build an Immortal and an elf, save them, and see them in a lit scene on a 4090 at 60 fps.
+- **Exit criteria**: a player can build an Immortal and an elf with every slider, save them, and see them in a lit scene on a 4090 at 60 fps.
+
+## Phase 1b — Create from a photo · ~3–4 months (parallel with Phase 3)
+- Synthetic training data rendered from our own sliders; photo-to-slider model; refinement loop.
+- On-device inference through Unreal NNE; age check; consent screen; no storage, no network (design doc 9.6–9.7).
+- Private test set of consented real photos; legal check of the consent text.
+- **Exit criteria**: a front photo gives a recognizable face in under 10 seconds on a 4090, with nothing written to disk.
+- **Ships with**: EA 0.1 if ready, otherwise the first update after it.
 
 ## Phase 2 — Simulation core · ~4–6 months (parallel with Phase 1)
 - `sim/` core: tick scheduler, LOD tiers T0–T3, SoA Lives, genome, personality, needs, relationships, memories.
@@ -109,8 +118,9 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 
 | Milestone | Cumulative (estimate) |
 |---|---|
-| Editors done | ~6 months |
-| EA 0.1 (Era 1) | ~1.5 years |
+| Editors done | ~8 months |
+| Create from a photo | ~1 year |
+| EA 0.1 (Era 1) | ~1.5–2 years |
 | EA 0.4 (Era 4) | ~4.5 years |
 | EA 0.8 (Era 8) | ~9 years |
 | 1.0 | ~9.5 years |

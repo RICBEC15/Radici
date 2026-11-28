@@ -43,7 +43,7 @@ The simulation gives the game its length; the love story gives it its meaning. E
 
 ## 2. Player character: the Immortal
 
-- An **immortal human**, fully customizable before the run (see Section 9.1). Does not age. Can be wounded and "fall"; falling sends them into a long sleep (in-game years) rather than killing them, so mistakes cost *time* and *presence*, not the save.
+- An **immortal human**, fully customizable before the run (see Section 9). Does not age. Can be wounded and "fall"; falling sends them into a long sleep (in-game years) rather than killing them, so mistakes cost *time* and *presence*, not the save.
 - **Why immortal?** Never explained at first. Fragments of the answer appear across the eras (cave paintings of "the one who does not grow old", later scripture, later scientific study of their cells). The final era reveals that the unknown planet where the resurrection happens is connected to the Immortal's origin. This is the backbone of the late-game mystery.
 - **Presence**: the Immortal has a physical location. Influence is strongest where they are and weaker far away (until communication technology spreads their reach). This makes "where do I stand" a strategic choice in every era.
 - **Reputation per culture**: god, prophet, demon, legend, myth, or forgotten. Cultures remember (and distort) what the Immortal did.
@@ -63,7 +63,7 @@ Real time with pause. Speeds: pause, ×1 (personal scale, one in-game day ≈ 20
 
 ### 3.1 Who she is
 - An **elf**: a long-lived, non-human but humanoid being. She is not part of the species you guide, which is the point: she is the other outsider. She has her own small, dying people hidden in the world. Their fate is part of her story.
-- She is **customized by the player before the run starts** (body, face, voice, personality bias; Section 9.2), but the player does **not meet her until roughly hour 10**, late in Era 1. The editor gives anticipation; the meeting pays it off.
+- She is **customized by the player before the run starts** (body, face, voice, temperament; Section 9, including creation from a photo), but the player does **not meet her until roughly hour 10**, late in Era 1. The editor gives anticipation; the meeting pays it off.
 - She has a name the player chooses, and a default name if they don't.
 
 ### 3.2 Relationship structure
@@ -106,7 +106,7 @@ Moments can be **chosen, missed, postponed or answered badly**. Failure is real 
 - After the resurrection the player can keep playing in a **post-story sandbox** with the family alive.
 
 ### 3.6 The son
-- Born mid Era 4. The player names him. His appearance is inherited from both editors (Section 9.3).
+- Born mid Era 4. The player names him. His appearance is inherited from both characters (Section 9.8).
 - Child years are a series of Moments (first word, first fall, first question about death, first time he sees the sea). He is the emotional peak before the loss.
 - Dies with his mother at the start of Era 5; returns with her at the end.
 
@@ -278,27 +278,97 @@ Procedural planet (continents, climate, biomes, fauna), procedural starting spec
 
 ## 9. Character editors
 
-These are the **first feature to build** after the design phase.
+These are the **first feature to build**. The Immortal and the elf use the same editor; the elf adds her own features (9.5).
 
-### 9.1 Immortal editor
-- Sex/body type, age appearance (18–60), height, weight, musculature, fat distribution.
-- Full body proportions: per-segment length and girth (neck, shoulders, chest, waist, hips, arms, forearms, hands, fingers, thighs, calves, feet).
-- Face: skull shape, brow, eyes (shape, spacing, depth, color, heterochromia), nose, cheekbones, jaw, chin, ears, lips, teeth.
-- Skin: tone, undertone, freckles, moles, scars, aging marks, tattoos, body hair density.
-- Hair: style, color, gradient, facial hair; physics-simulated strands (Groom).
-- Voice: 6+ base voices with pitch and timbre adjustment.
-- Personality bias for dialogue tone (warm / stern / playful / quiet).
-- Presets, randomize, symmetry toggle, save and share preset files.
+### 9.1 How the editor works
 
-### 9.2 Elf editor
-Everything in 9.1, plus elf-specific features: ear length and shape, eye luminosity, markings, hair that changes subtly with seasons. Excluded, as decided: blood-vessel size, bone and organ sizes (these are not editable; the skeleton is driven by the visible proportions).
+The player can shape a character in three ways and mix them freely:
 
-**Non-explicit by construction**: the body editor works on a clothed or underwear base mesh; there are no genital meshes and no nudity. This is required for console certification and for a free Steam release without adult gating.
+1. **Sliders** for every feature listed below. Each slider shows a numeric value and has a lock, a reset, a per-region randomize and, where it makes sense, a symmetric / left-right mode.
+2. **Direct sculpt**: click a part of the face or body and drag. The editor moves the underlying sliders, so the result always stays valid, animatable and savable.
+3. **From a photo**: an on-device AI reads a photo and sets the face sliders (9.6). It's a starting point; every slider stays editable.
 
-Her **personality** is lightly editable: temperament sliders (gentle ↔ fierce, shy ↔ bold, serious ↔ playful) that change animations and dialogue variants, never her core devotion and her boundaries.
+Common tools: presets, full or per-region randomize, undo/redo history, before/after compare, lighting presets (daylight, firelight, studio, night), turntable, expression preview (smile, laughter, anger, sadness, fear, surprise) to see how the face moves, and a preview in the clothing of each era.
 
-### 9.3 Inheritance
-The son's appearance is generated by blending both editors' parameters with genetic rules (dominant/recessive for some traits, averaging for proportions), plus elf-human hybrid features. The player can re-roll once and pick.
+**Not editable, as decided**: blood-vessel size, bone sizes, organ sizes. The skeleton follows the visible proportions automatically.
+
+**Adults only**: both characters always have an adult appearance (apparent age 18 or older). The elf is centuries old but always looks like an adult woman; no slider combination or photo can produce a child-like appearance. This is strict because she is a romance character.
+
+**Non-explicit by construction**: the body is edited on an underwear base mesh; there are no genital meshes and no nudity. This is required for console certification and for a free Steam release without adult gating.
+
+### 9.2 Body (~120 sliders)
+
+| Group | Sliders |
+|---|---|
+| **Overall** | Body base for the Immortal (feminine, masculine, or any blend) · height · overall body fat · muscle mass · muscle definition · visible frame (slender ↔ broad) · posture (upright ↔ relaxed) · apparent age (Immortal 18–60, elf 18–40) |
+| **Fat distribution** | Face · neck · upper arms · chest · belly · waist sides · hips · buttocks · thighs · calves (each linked to overall body fat by default, can be unlinked) |
+| **Muscle by group** | Neck · shoulders · chest · upper back · biceps · triceps · forearms · abdomen · glutes · front thighs · back thighs · calves |
+| **Torso** | Shoulder width · shoulder slope · chest width · chest depth · bust size and shape (within the underwear base) · rib cage width · waist width · waist height · belly shape · back curvature · hip width · pelvis tilt · glute size · glute shape |
+| **Arms and hands** | Upper arm length/girth · forearm length/girth · wrist size · hand size · finger length · finger thickness · nail shape and length |
+| **Legs and feet** | Thigh length/girth · knee shape · calf length/girth · ankle size · foot length · foot width · arch |
+| **Neck** | Length · thickness · Adam's apple (Immortal) |
+| **Asymmetry** | Overall asymmetry amount · left/right per region |
+
+### 9.3 Face (~180 sliders)
+
+| Region | Sliders |
+|---|---|
+| **Head** | Size · width · depth · crown height · back of head · temples |
+| **Forehead** | Height · width · slope · brow-ridge prominence |
+| **Eyebrows** | Height · spacing · angle · arch · thickness · length · density · shape · color |
+| **Eyes** | Size · width · vertical position · spacing · depth · tilt · opening · upper-lid shape · lid crease depth · epicanthic fold · lower-lid shape · inner corner · outer corner · under-eye bags / hollows · lash length · lash density · lash curl · lash color |
+| **Nose** | Overall size · length · width · projection · bridge height · bridge width · bridge profile (straight / convex / concave) · bump · tip size · tip shape (round / pointed / bulbous) · tip rotation (up / down) · nostril size · nostril flare · nostril shape · columella height · nose-to-lip angle |
+| **Cheeks** | Cheekbone height · cheekbone width · cheekbone prominence · cheek fullness · hollowness · smile-line depth · dimples |
+| **Mouth** | Width · height · upper-lip thickness · lower-lip thickness · lip protrusion · cupid's bow shape · mouth corners (up / down) · philtrum depth and width · lip color · lip texture |
+| **Jaw** | Width · angle · length · jawline definition · under-jaw fat |
+| **Chin** | Height · width · protrusion · shape (round / square / pointed) · cleft |
+| **Ears** | Size · protrusion · height · lobe size · lobe attachment · rim shape (elf ears: 9.5) |
+| **Teeth** | Size · shape · whiteness · alignment · gaps · canine length |
+| **Face fat and muscle** | Overall facial fat (follows body fat by default, can be unlinked) · cheek fat · chin and under-chin fat · facial muscle definition |
+| **Asymmetry** | Per region, left/right |
+
+### 9.4 Skin, eyes, hair and voice
+
+| Group | Options |
+|---|---|
+| **Skin** | Tone (continuous picker across the full human range) · undertone (cool / neutral / warm / olive) · translucency · pores and roughness · shine · freckles (density, size, areas) · moles and beauty marks (placed by hand) · birthmarks · vitiligo patterns · scars (library, placed, scaled and rotated) · wrinkles and age detail · blemishes · stretch marks · tattoos (original library, placed and recolored) · body hair density and color per area · makeup (eyes, lips, cheeks, any color) |
+| **Eyes** | Iris color (free color picker) · two-tone inner/outer ring and gradient · heterochromia (each eye set separately) · iris pattern · iris size · limbal ring darkness · pupil size · sclera tint · wetness and shine |
+| **Hair** | Style library (strand hair) · length per zone · volume · curl / wave · color with root-to-tip gradient, highlights and gray amount · hairline shape · facial hair for the Immortal (style, density, length, color) |
+| **Voice** | Base voice (6+ recorded actors per character) · pitch and timbre adjustment within natural limits · preview lines |
+| **Personality** | Immortal: dialogue tone (warm / stern / playful / quiet). Elf: temperament sliders (gentle ↔ fierce, shy ↔ bold, serious ↔ playful) that change animations and dialogue variants, never her core devotion and her boundaries (Section 3.3) |
+
+### 9.5 Elf-specific features
+Ear length, tip shape, tip angle and thickness · eye luminosity and glow color (visible in the dark) · facial and body markings (pattern, color, glow) · hair that shifts subtly with the seasons · an extended skin-tone range (pale silver to deep bronze) · an elven proportions preset (taller, slender), with every slider still available.
+
+### 9.6 From a photo (AI)
+
+**For the player**
+1. Choose **Create from photo** in either editor.
+2. Read and accept the consent notice (9.7).
+3. Pick one front-facing photo, and optionally a profile photo for a better nose and jaw.
+4. In a few seconds the AI sets the face sliders (shape, proportions, skin tone, eye color, eyebrows) and suggests the three closest hairstyles and a hair color.
+5. Adjust anything with the normal sliders. The photo is discarded.
+
+**What it does and doesn't do**
+- It recreates the **face**. The body comes from the sliders; a single photo can't measure a body reliably.
+- The result is always built from the game's own sliders, never a texture copied from the photo. It matches the art style, animates correctly, and the game never keeps the person's image.
+- For the elf, the face is fitted first and the elf features (9.5) are added on top.
+- The goal is a recognizable resemblance, not a perfect scan.
+- Platforms: Windows and macOS at launch (runs locally on the graphics card). Consoles later if feasible.
+
+### 9.7 Privacy, consent and safety (photo feature)
+- **On the device only**: the photo is processed on the player's computer and is never uploaded. No server, no account, no network call in this feature.
+- **Nothing stored**: the photo stays in memory only while the AI works and is then deleted. Only the resulting slider values are saved. No face template or other biometric data is kept.
+- **Consent every time**: "Use only a photo of yourself, or of an adult who has agreed to it. Don't use photos of children, or of anyone who hasn't given permission, including celebrities." The player must confirm *This is me* or *I have this adult's permission*.
+- **Adults only**: the feature refuses a photo when the face appears to be under 18, using an on-device age estimate with a safety margin. The fitted result is also held inside the adult ranges of the sliders. If the estimate wrongly refuses an adult, the player can still build the face by hand.
+- **No sharing of photo-based characters**: presets made from a photo are marked as such and can't be uploaded to the Steam Workshop or exported for sharing. Presets made with sliders only can be shared.
+- **No recognition**: the AI doesn't identify people and doesn't compare faces against any database.
+- **Same content rules**: a character made from a photo has the same non-explicit limits as any other.
+- **Law**: face data can count as biometric data under the GDPR in the EU and similar laws elsewhere. Keeping everything on the device and storing no photo or face template means no personal data ever reaches the developer. Before release, have the consent text and the Steam and console rules checked by a lawyer.
+- **Setting**: an option to switch the photo feature off entirely (for shared or family computers).
+
+### 9.8 Inheritance (the son)
+The son's appearance is generated by blending both characters' sliders with genetic rules (dominant/recessive for some traits such as eye color, averaging for proportions), plus half-elf features. The player can re-roll once and choose.
 
 ---
 
@@ -307,8 +377,8 @@ The son's appearance is generated by blending both editors' parameters with gene
 | Screen | Purpose |
 |---|---|
 | **Title** | New run, continue, Fossil Museum, settings |
-| **Immortal editor** | Section 9.1 |
-| **Elf editor** | Section 9.2; shown *after* the Immortal; she is then hidden until the meeting |
+| **Immortal editor** | Section 9: sliders, direct sculpt, create from photo |
+| **Elf editor** | Sections 9 and 9.5; shown *after* the Immortal; she is then hidden until the meeting |
 | **World setup** | Planet seed, difficulty, Chronicle mode |
 | **Personal HUD** (1st/3rd person) | Minimal: health, stamina, context prompts, compass, Bond hint when she is near |
 | **Strategic view** | Map layers (population, beliefs, climate, resources, trade, tension, disease), time controls, influence radial menu |
@@ -390,5 +460,6 @@ These must be said clearly.
 4. **Consoles require platform-holder approval**, dev kits and certification. Start with Windows, then macOS, then consoles.
 5. **The fixed death of a child** is strong material. It needs care in writing and a content warning at the start.
 6. **Running a local LLM inside a shipped game** is heavy (VRAM, disk, console limits). See the architecture doc for the recommended approach.
+7. **Creating a character from a photo** touches privacy and the law (face data). It is designed to run entirely on the player's computer and store nothing but sliders (Section 9.7), and it needs a legal check before release. It also needs its own AI training pipeline, which adds work to the editor phase.
 
 Recommended mitigation: build in **vertical slices**. First the editors (Immortal + elf), then Era 1 with ~200 simulated Lives and the meeting with the elf. Only expand once those feel right.

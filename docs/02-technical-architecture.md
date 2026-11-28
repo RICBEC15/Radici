@@ -12,7 +12,7 @@ Goal: simulate thousands of individuals (and, later, billions of people across t
 
 Why:
 - **Fidelity**: Lumen (dynamic global illumination), Nanite (film-quality geometry), Virtual Shadow Maps, hardware ray tracing, path-traced photo mode. This is the closest to "best graphics possible" on a 4090.
-- **Characters**: the MetaHuman framework and the Groom hair system give a production-grade base for the Immortal / elf editors. One honest caveat on "all original": MetaHuman's base mesh, rig and texture library come from Epic. The faces and bodies you build with it are your own designs, but the underlying base is not. If "all original" must include the base, we build our own parametric body in Blender instead (several extra months in Phase 1). Recommendation: use MetaHuman for the editors and keep everything else (props, environments, creatures, clothing, animation) original.
+- **Characters**: Unreal provides the building blocks for top-quality characters: strand hair (Groom), layered materials (Substrate), film-quality deformation (ML Deformer), Control Rig, and GPU morph targets. **Decision: we build our own original base character instead of using MetaHuman.** Reasons: (1) to our knowledge, MetaHuman Creator is a tool developers use inside the Unreal Editor, not a character creator that ships in the game for players, so the in-game editor with hundreds of sliders has to be built by us in any case; (2) a base designed from day one for editing at runtime lets the sliders, the direct sculpt and the photo-to-character AI all work in one parameter space we control; (3) it keeps "all original" literally true, base mesh included; (4) a player-facing creator doesn't depend on a third-party license. The cost is more art work in Phase 1 (base meshes, morph library, expression set). Details in Section 12.
 - **Crowds**: the **Mass Entity** framework (ECS) renders and moves thousands of agents; combined with animation sharing and Nanite skeletal meshes, it handles large battles.
 - **World scale**: World Partition, Large World Coordinates (double precision) and PCG (procedural content generation) fit a procedural planet.
 - **Platforms**: one codebase for Windows, macOS, PS5 and Xbox.
@@ -34,6 +34,7 @@ Alternatives considered: Unity (good, weaker out-of-the-box photorealism and mor
 | **Material Maker** + **ArmorPaint** (or **Substance 3D Painter**, paid industry standard) | Original materials and texture painting (no Quixel/Megascans, since assets must be original) | Free–paid |
 | **Reaper** or **Audacity** | Sound and voice editing | Free / cheap |
 | **Ollama** (already installed) | Development-time text generation (see Section 9) | Free |
+| **Python 3.11+** with **PyTorch (CUDA)** and **ONNX** | Training the photo-to-character model on the 4090 (Section 12.5); development only | Free |
 | **Node.js** (already installed) | Content-pipeline scripts (character roster, data validation) | Free |
 
 On **macOS** builds: a Mac with Apple Silicon and **Xcode**. On **consoles**: register as a developer with Sony (PlayStation Partners) and Microsoft (ID@Xbox); they provide the SDKs and dev kits under NDA, which cannot be installed without approval.
@@ -176,8 +177,43 @@ Players won't have Ollama installed, and consoles can't run it. For shipping:
 
 ## 12. Character editor (first feature)
 
-- Base: MetaHuman parametric body and face (or our own Blender base, see Section 1), extended with custom morph targets for full proportion control (per-segment length and girth), driven by a corrective-blendshape and bone-scale system so clothing and animation still fit.
-- Elf: same base with elf morph set (ears, eye luminosity, markings).
-- Preset files: JSON of parameters, shareable, validated against ranges.
-- Son: parameter blend with genetic rules (see design doc 9.3).
-- No genital meshes or nudity, by construction (design doc 3.7).
+Design: design doc Section 9. This section is how it's built.
+
+### 12.1 Base characters (original)
+- Two human base bodies (feminine and masculine) that share **one topology and one skeleton**, so any blend between them works. The elf is a set of extra layers on the feminine base, on the same topology, so every slider, expression and garment transfers to her.
+- Sculpted in Blender from anatomy references and from photo or scan sessions the team does itself, with written consent from the people involved. No third-party base meshes.
+- Underwear base mesh, no genital geometry (design doc 3.7).
+- Quality benchmark: the realism of MetaHuman-class characters, achieved with our own assets.
+
+### 12.2 How a slider becomes a shape
+Each slider is a row in a data table (`data/character/params.json`): id, region, range, default, symmetric pair, and its mapping to one or more of:
+- **Morph targets** (blend shapes) for shape (nose bridge, cheek fullness, fat and muscle). About 300 sliders drive roughly 400–600 morph targets.
+- **Proportion bones** (scale and offset on helper bones) for lengths and sizes (height, limb segments, hand size). Animation retargets automatically to the new proportions.
+- **Material parameters** for colors and detail layers (skin tone, freckles, iris color, scars).
+- **Correctives**: extra shapes that fix joints and creases at extreme values, plus Unreal's **ML Deformer** trained on our own muscle and fat simulation for film-quality deformation of shoulders, hips and knees.
+
+Direct sculpt is a solver on top: the drag of a point on the surface is converted into the slider changes that best reproduce it, within the slider ranges.
+
+When the player confirms, the character is **baked**: morphs and proportions are collapsed into a single mesh with its LODs and textures. In game the character costs the same as any other mesh. Evaluate Unreal's **Mutable** (Customizable Object) plugin for this runtime mesh and texture generation before writing our own.
+
+### 12.3 Face animation, skin, eyes, hair
+- **Expressions**: a FACS-based set of about 120–150 expression shapes authored on the base, stored as differences from the neutral face, so they work on every edited face. Lip sync from the voice recordings.
+- **Skin**: layered Substrate material. The color comes from the tone and undertone parameters; freckles, moles, scars, tattoos and makeup are layers composited at runtime into one texture set; pores and wrinkles as detail normal maps; subsurface scattering for realistic light through the skin.
+- **Eyes**: a dedicated eye shader with a parametric iris (two color rings, gradient, pattern, limbal ring, elf luminosity).
+- **Hair**: a library of original strand-hair grooms with length, curl and color parameters; hair cards for consoles and distant LODs.
+- **Clothing fit**: garments are authored on the base and follow the body through the same morphs and proportion bones, with a wrap deformer for extreme shapes.
+
+### 12.4 Presets and the son
+- Preset file: JSON with a schema version, slider values, hair id, colors, and a `fromPhoto` flag. Validated against the slider ranges, including the adult-only limits.
+- The son is generated by blending both parents' sliders with genetic rules (design doc 9.8).
+- The same system makes all named characters and ordinary people, at lower detail, so the 400 authored characters cost no separate character technology.
+
+### 12.5 From a photo: how the AI works
+1. **Training data, all synthetic and original**: generate 1–5 million random characters from our own sliders and render them in Unreal with random lighting, camera angle, expression, hair and background. The labels are the known slider values. No photos of real people are scraped or bought.
+2. **Model**: an image network that predicts the face slider values from a photo, plus a short refinement loop (render the guess, compare facial landmarks and outline with the photo, adjust). Skin tone and eye color are measured from the photo after white-balance correction.
+3. **Testing on real faces**: a small private test set of photos from people who gave written consent, never published.
+4. **Licenses**: many academic face-reconstruction models and 3D face models are licensed for non-commercial research only. Use only models we train ourselves or that have a license that clearly allows use in a distributed game.
+5. **In the game**: the model is exported to ONNX and runs on the player's GPU through Unreal's **Neural Network Engine (NNE)**. Expected size 100–300 MB, a few seconds on an RTX 4090.
+6. **Age check**: a small on-device age-estimation model with a conservative threshold refuses faces that may be under 18.
+7. **Privacy in code**: the photo is read into memory and never written to disk; the buffer is cleared after the fit; this code path makes no network calls (enforced by an automated test); only slider values are saved; the Workshop uploader refuses presets with `fromPhoto` set.
+8. **Training hardware**: a single RTX 4090 trains a model of this kind in days. Tools: Python and PyTorch with CUDA (development only, not shipped).
