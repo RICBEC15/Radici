@@ -2,6 +2,8 @@
 
 An evolutionary civilization game. You are an immortal human who walks beside a species for its whole history, from a hominid band to a galactic civilization, shaping it through influence, not command. Alongside the simulation runs a love story: an elf you design yourself, a son, a loss at the start of the industrial age, and a search across the stars to bring them back.
 
+**Read the documents:** [Design document](docs/01-design-document.md) · [Technical architecture](docs/02-technical-architecture.md) · [Roadmap](docs/03-roadmap.md) · [400 characters](docs/04-characters.md)
+
 - **Engine**: Unreal Engine 5 (C++), with an engine-independent simulation core
 - **Platforms**: Windows, macOS, PlayStation 5, Xbox Series X|S
 - **Business**: free Early Access on Steam, then free full release. Nothing paid, ever.
