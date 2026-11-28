@@ -7,7 +7,7 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 - **Engine**: Unreal Engine 5 (C++), with an engine-independent simulation core
 - **Platforms**: Windows, macOS, PlayStation 5, Xbox Series X|S
 - **Business**: free Early Access on Steam, then free full release. Nothing paid, ever.
-- **Rating target**: PEGI 18 / ESRB M
+- **Rating target**: PEGI 18 / ESRB M (violence, mature themes, intimacy between adults shown with a fade to black)
 - **Language**: English
 
 ## Documents

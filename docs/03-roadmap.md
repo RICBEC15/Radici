@@ -59,6 +59,8 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 ## Phase 5 — EA 0.2: "Tribes & Villages" (Era 2) · ~8–10 months
 - Agriculture, property, rites, villages, first wars and battles with hundreds of visible fighters.
 - Courtship and engagement Moments.
+- First Intimacy Moments (design doc 3.7): consent logic in her AI, Off / Fade to black setting, skip, and the block for characters made from a photo.
+- Content notice at game start (violence, sexual content, death of a child).
 - **Characters**: C051–C100.
 
 ## Phase 6 — EA 0.3: "Kingdoms & Empires" (Era 3) · ~10–12 months
@@ -104,9 +106,11 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 ## Phase 13 — Consoles · ~6–9 months (can start earlier, after developer approval)
 - Apply to PlayStation Partners and ID@Xbox early (Phase 4–6) so approval is ready.
 - Console-specific simulation caps, controller-first UI, certification.
+- Consoles ship only the default intimacy presentation (fade to black, no nudity); expect platform content review.
 - PS5 and Xbox Series X|S releases, free.
 
 ## Phase 14 — Post-launch (optional)
+- Optional free adult add-on for PC on Steam, only if Riccardo chooses it (design doc 3.7 and 12.1): separate art, Adult Only Sexual Content flag, check Steam's current rules first.
 - Online Fossil exchange (opt-in, moderated): other players' civilizations as ruins and aliens.
 - Steam Workshop: editor presets, mods.
 - "Beyond the galaxy" sandbox expansions (free).

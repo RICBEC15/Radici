@@ -16,7 +16,7 @@ Version 0.1 · 2026-11-28 · Owner: Riccardo (RICBEC15)
 | **Engine** | Unreal Engine 5 (see `02-technical-architecture.md`) |
 | **Visual target** | Maximum fidelity on an RTX 4090 (Lumen + Nanite + hardware ray tracing), scalable down to current consoles |
 | **Language** | English only |
-| **Rating target** | PEGI 18 / ESRB M (violence, mature themes, death of a child). No explicit sexual content. |
+| **Rating target** | PEGI 18 / ESRB M (violence, mature themes, death of a child, sex between the two adult main characters shown with a fade to black). No explicit sex and no nudity in the base game (Section 3.7). |
 | **Business** | Free Early Access on Steam → free full release. Nothing is ever sold inside the game. |
 | **Length** | ~1,150 hours of content across 8 eras for a completionist; ~120 hours for a single "story" run |
 | **Multiplayer** | Not in scope. Architecture keeps the door open (Section 13). |
@@ -75,6 +75,7 @@ The relationship is told through **Moments**: authored, voiced, cinematic or pla
 | Trust | Era 1–2 | Learning each other's language, sharing food, protecting her people |
 | Courtship | Era 2 | Gifts, journeys, a festival, a quarrel and a reconciliation |
 | Engagement | Era 2–3 | A proposal scene the player stages (place, words, gift) |
+| Intimacy | from the engagement on | Intimacy Moments that both must want (Section 3.7) |
 | Marriage | Era 3 | A wedding in a culture of the player's species; the culture's rites shape the ceremony |
 | Life together | Era 3–4 | A home that persists across centuries, daily-life moments, travel |
 | Son | mid Era 4 | Pregnancy, birth, the son's childhood (he ages normally for a half-elf: slowly) |
@@ -110,8 +111,38 @@ Moments can be **chosen, missed, postponed or answered badly**. Failure is real 
 - Child years are a series of Moments (first word, first fall, first question about death, first time he sees the sea). He is the emotional peak before the loss.
 - Dies with his mother at the start of Era 5; returns with her at the end.
 
-### 3.7 Content boundaries
-- Romance is **non-explicit**: kisses, embraces, tenderness, implied intimacy with fade-to-black. No sexual content, no nudity. This keeps the PEGI 18 rating about violence and themes, and keeps the game shippable on all consoles and on Steam without adult-content gating.
+### 3.7 Intimacy
+Decided by Riccardo: after the engagement, the Immortal and the elf can have sex. It is part of their relationship and is written with the same care as every other Moment.
+
+**When**
+- Only between the Immortal and the elf, and only after the engagement (Era 2–3 onward), through their married life in Era 3–4. From her death at the start of Era 5 until the resurrection there is none, by story.
+- It happens in **Intimacy Moments** that open in the right context: at home, on a journey, after a festival, after a reconciliation. The player can propose or respond, and she can take the initiative too.
+
+**Consent is built into her AI**
+- Her devotion keeps her in the relationship; it never makes her say yes. Her answer depends on trust, safety, affection, her mood and what just happened (grief, a quarrel, a battle, tiredness).
+- She can say "not tonight". The game accepts it at once: no penalty for her and no repeated prompt.
+- Insisting after a no, pressuring her or threatening her counts as abuse and moves her `safety` axis toward leaving (Section 3.3). There is never any non-consensual content.
+- The player can always decline too, with no penalty.
+
+**Not a reward**
+- Intimacy gives no stats, items or bonuses and is not something to farm. It affects the relationship like any other tender Moment: closeness, shared memories, later dialogue that refers to it.
+
+**Presentation**
+- **Default, on every platform**: a cinematic scene in third person (never first person) with kisses, embraces and undressing down to underwear, then a fade to black and a morning-after scene with dialogue. No explicit sex and no nudity on screen. The whole game is designed and rated around this version.
+- **Optional adult add-on (PC only, to be decided by Riccardo)**: a separate, free Steam add-on with a more explicit version of the same scenes. It needs its own art, its own Steam content flag and its own review (Section 12.1). The base game never contains it.
+
+**Player settings**
+- Intimate scenes: **Off** / **Fade to black** (default). Off replaces each scene with a short time skip; the relationship continues exactly the same way.
+- Every intimate scene can be skipped.
+- The content notice at the start of the game lists sexual content alongside violence and the death of a child.
+
+**Hard rules**
+- **Adults only**: both characters are adults, in appearance and in the story (Section 9.1).
+- **Never with a character made from a photo**: if the Immortal or the elf was created with the photo feature (Section 9.6), intimate scenes are always replaced by the time skip, whatever the settings say. The photo mark stays on the character after any editing and can't be removed.
+
+### 3.8 Content boundaries
+- The only sexual content in the game is the intimacy between the two adult main characters described in 3.7.
+- Sexual violence never appears, in any form.
 - Violence against the companion is possible (because the abuse system needs it to mean something) but never rewarded, never sexualized, and always has consequences.
 
 ---
@@ -294,7 +325,7 @@ Common tools: presets, full or per-region randomize, undo/redo history, before/a
 
 **Adults only**: both characters always have an adult appearance (apparent age 18 or older). The elf is centuries old but always looks like an adult woman; no slider combination or photo can produce a child-like appearance. This is strict because she is a romance character.
 
-**Non-explicit by construction**: the body is edited on an underwear base mesh; there are no genital meshes and no nudity. This is required for console certification and for a free Steam release without adult gating.
+**No nudity in the base game**: the body is edited on an underwear base mesh, and the base game shows no nudity anywhere, including in intimate scenes (Section 3.7). This keeps the game on every console and fully visible on Steam. A more explicit version could only exist as the optional PC add-on, with its own separate art.
 
 ### 9.2 Body (~120 sliders)
 
@@ -359,11 +390,11 @@ Ear length, tip shape, tip angle and thickness · eye luminosity and glow color 
 ### 9.7 Privacy, consent and safety (photo feature)
 - **On the device only**: the photo is processed on the player's computer and is never uploaded. No server, no account, no network call in this feature.
 - **Nothing stored**: the photo stays in memory only while the AI works and is then deleted. Only the resulting slider values are saved. No face template or other biometric data is kept.
-- **Consent every time**: "Use only a photo of yourself, or of an adult who has agreed to it. Don't use photos of children, or of anyone who hasn't given permission, including celebrities." The player must confirm *This is me* or *I have this adult's permission*.
+- **Consent every time**: "Use only a photo of yourself, or of an adult who has agreed to it. Don't use photos of children, or of anyone who hasn't given permission, including celebrities." The notice also says that characters made from a photo can't take part in intimate scenes. The player must confirm *This is me* or *I have this adult's permission*.
 - **Adults only**: the feature refuses a photo when the face appears to be under 18, using an on-device age estimate with a safety margin. The fitted result is also held inside the adult ranges of the sliders. If the estimate wrongly refuses an adult, the player can still build the face by hand.
 - **No sharing of photo-based characters**: presets made from a photo are marked as such and can't be uploaded to the Steam Workshop or exported for sharing. Presets made with sliders only can be shared.
 - **No recognition**: the AI doesn't identify people and doesn't compare faces against any database.
-- **Same content rules**: a character made from a photo has the same non-explicit limits as any other.
+- **Never in intimate scenes**: a character made from a photo never appears in an intimate scene; those Moments are always replaced by a time skip (Section 3.7). The photo mark stays on the character after any editing.
 - **Law**: face data can count as biometric data under the GDPR in the EU and similar laws elsewhere. Keeping everything on the device and storing no photo or face template means no personal data ever reaches the developer. Before release, have the consent text and the Steam and console rules checked by a lawyer.
 - **Setting**: an option to switch the photo feature off entirely (for shared or family computers).
 
@@ -424,11 +455,17 @@ UI principle: **diegetic where possible** (in Era 1 the map is drawn on a hide; 
 Decision: **free Early Access on Steam, then free full release; nothing is ever paid.**
 
 Implications and recommendations:
-- No in-game purchases, no ads, no DLC, no loot boxes. State it on the Steam page; it is a strong selling point.
+- No in-game purchases, no ads, no paid DLC, no loot boxes. State it on the Steam page; it is a strong selling point. (The only possible add-on is the free, optional adult add-on for PC, if Riccardo chooses it; see below.)
 - **Funding options that respect this**: a voluntary **Supporter Pack** on Steam containing *only* out-of-game items (soundtrack, art book, design notes) is the usual way free games cover costs; it does not affect the game. Alternatively Patreon / Ko-fi / GitHub Sponsors for development updates. Riccardo decides; the default in this document is "nothing paid at all".
 - **Consoles**: free-to-play games on PlayStation and Xbox are allowed, but you need a registered developer account with each platform holder, dev kits and certification. That is the main cost and gate for consoles (see roadmap).
 - **Steam costs**: one $100 Steam Direct fee per app (recoupable only if the app earns revenue, so for a free game it is a sunk cost).
 - **Marketing for a free game**: wishlists still matter for visibility (Steam Next Fest, devlogs, short clips of emergent stories and the editor).
+
+### 12.1 Sexual content and the platforms (Section 3.7)
+- **Ratings**: intimacy shown with a fade to black and no nudity fits PEGI 18 and ESRB M. Explicit sex would move the ESRB rating to AO (Adults Only), which PlayStation, Xbox and Nintendo don't accept.
+- **Steam, base game**: declared as mature content in Steam's content survey; stays visible to all adult users, with an age check on the store page.
+- **Steam, optional adult add-on**: would carry the "Adult Only Sexual Content" flag. Content with that flag is hidden from users who haven't turned on adult content in their store preferences, is left out of many store sections and isn't available in some countries. Making it a separate free add-on keeps the base game's visibility, which matters a lot for a free game. Steam tightened its rules on adult content in 2025, so check the current rules before building it.
+- **Consoles**: Sony and Microsoft review sexual content during certification and can ask for changes. Scenes without nudity that fade to black are the safest choice. Console versions ship only the default presentation.
 
 ---
 
@@ -461,5 +498,6 @@ These must be said clearly.
 5. **The fixed death of a child** is strong material. It needs care in writing and a content warning at the start.
 6. **Running a local LLM inside a shipped game** is heavy (VRAM, disk, console limits). See the architecture doc for the recommended approach.
 7. **Creating a character from a photo** touches privacy and the law (face data). It is designed to run entirely on the player's computer and store nothing but sliders (Section 9.7), and it needs a legal check before release. It also needs its own AI training pipeline, which adds work to the editor phase.
+8. **Sexual content** changes the platform picture. The default fade-to-black version keeps every platform and full store visibility; any explicit version is PC-only, less visible and needs its own art and review (Section 12).
 
 Recommended mitigation: build in **vertical slices**. First the editors (Immortal + elf), then Era 1 with ~200 simulated Lives and the meeting with the elf. Only expand once those feel right.
