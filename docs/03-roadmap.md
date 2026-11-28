@@ -17,7 +17,7 @@ The **400 authored characters** (`04-characters.md`) are produced in step with t
 
 ## Phase 1 — Character editors (first feature) · ~6–8 months
 Priority decided by Riccardo: the Immortal and elf editors come first.
-- Original base characters (feminine and masculine, one topology and skeleton) and the elf layers, sculpted in Blender.
+- Original base characters (feminine and masculine, one topology and skeleton) and the elf layers, sculpted in Blender as complete bodies with underwear as a clothing layer (needed later for the explicit intimate scenes).
 - Slider system: ~120 body and ~180 face sliders (design doc 9.2–9.4), morph targets, proportion bones, correctives, ML Deformer.
 - Direct sculpt (drag on the face or body).
 - Skin, eyes and hair: layered skin material, parametric iris, strand-hair library.
@@ -59,16 +59,9 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 ## Phase 5 — EA 0.2: "Tribes & Villages" (Era 2) · ~8–10 months
 - Agriculture, property, rites, villages, first wars and battles with hundreds of visible fighters.
 - Courtship and engagement Moments.
-- First Intimacy Moments (design doc 3.7): consent logic in her AI, Off / Fade to black setting, skip, and the block for characters made from a photo.
+- First Intimacy Moments (design doc 3.7) with the three levels (Explicit / Fade to black / Off): consent logic in her AI, 18+ confirmation and level choice at first launch, skip, and the block for characters made from a photo (automated tests).
+- Steam content survey updated to "Adult Only Sexual Content" with this update; Valve review; check Steam's current adult-content rules first.
 - Content notice at game start (violence, sexual content, death of a child).
-
-## Phase 5b — Adult add-on for Steam · ~3–4 months (after EA 0.2)
-- Explicit versions of the Intimacy Moments (design doc 3.7), shipped as a free Steam add-on in its own depot; the base game never contains it.
-- Nude versions of the base bodies that follow the same sliders (no new sliders).
-- Steam "Adult Only Sexual Content" flag and Steam review; check Steam's current adult-content rules before starting.
-- In-game 18+ confirmation the first time; Explicit setting only when installed.
-- Every hard rule applies: consent in her AI, adults only, never with characters made from a photo (automated tests), skip and Off.
-- **Characters**: C051–C100.
 
 ## Phase 6 — EA 0.3: "Kingdoms & Empires" (Era 3) · ~10–12 months
 - Writing, law, religion, trade, cities, empire-scale strategic view.
@@ -114,7 +107,7 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 Steam only for now (decided 2026-11-28). If consoles are added later:
 - Apply to PlayStation Partners and ID@Xbox.
 - Console-specific simulation caps, controller-first UI, certification.
-- Consoles would ship only the base-game intimacy presentation (fade to black, no nudity), without the add-on; expect platform content review.
+- Consoles would need a separate version without the Explicit level; expect platform content review.
 - PS5 and Xbox Series X|S releases, free.
 
 ## Phase 14 — Post-launch (optional)
@@ -135,7 +128,6 @@ Steam only for now (decided 2026-11-28). If consoles are added later:
 | EA 0.4 (Era 4) | ~4.5 years |
 | EA 0.8 (Era 8) | ~9 years |
 | 1.0 | ~9.5 years |
-| Adult add-on (Steam) | ~3 years |
 | Consoles | deferred (Steam only for now) |
 
 These numbers are long because the scope is very large. Ways to shorten them:
