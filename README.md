@@ -5,9 +5,9 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 **Read the documents:** [Design document](docs/01-design-document.md) · [Technical architecture](docs/02-technical-architecture.md) · [Roadmap](docs/03-roadmap.md) · [400 characters](docs/04-characters.md)
 
 - **Engine**: Unreal Engine 5 (C++), with an engine-independent simulation core
-- **Platforms**: Windows, macOS, PlayStation 5, Xbox Series X|S
+- **Platforms**: Steam (Windows, macOS). Consoles maybe later.
 - **Business**: free Early Access on Steam, then free full release. Nothing paid, ever.
-- **Rating target**: PEGI 18 / ESRB M (violence, mature themes, intimacy between adults shown with a fade to black)
+- **Rating target**: 18+ (violence, mature themes, intimacy between adults shown with a fade to black; an explicit version only in a free adult add-on on Steam)
 - **Language**: English
 
 ## Documents
@@ -16,7 +16,7 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 |---|---|
 | [Design document](docs/01-design-document.md) | Pillars, loops, every system, the companion story, eras, screens, duration and retention, business model, scope risks |
 | [Technical architecture](docs/02-technical-architecture.md) | Engine choice and what to install, simulation LOD tiers, culture and discovery engines, galaxy scale, LLM use, saves |
-| [Roadmap](docs/03-roadmap.md) | Phases from the character editors to 1.0 and consoles |
+| [Roadmap](docs/03-roadmap.md) | Phases from the character editors to 1.0 and the adult add-on |
 | [Characters](docs/04-characters.md) | The 400 authored characters, 50 per era |
 | `docs/eras/` | Detailed per-era specs |
 

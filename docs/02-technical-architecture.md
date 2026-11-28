@@ -15,7 +15,7 @@ Why:
 - **Characters**: Unreal provides the building blocks for top-quality characters: strand hair (Groom), layered materials (Substrate), film-quality deformation (ML Deformer), Control Rig, and GPU morph targets. **Decision: we build our own original base character instead of using MetaHuman.** Reasons: (1) to our knowledge, MetaHuman Creator is a tool developers use inside the Unreal Editor, not a character creator that ships in the game for players, so the in-game editor with hundreds of sliders has to be built by us in any case; (2) a base designed from day one for editing at runtime lets the sliders, the direct sculpt and the photo-to-character AI all work in one parameter space we control; (3) it keeps "all original" literally true, base mesh included; (4) a player-facing creator doesn't depend on a third-party license. The cost is more art work in Phase 1 (base meshes, morph library, expression set). Details in Section 12.
 - **Crowds**: the **Mass Entity** framework (ECS) renders and moves thousands of agents; combined with animation sharing and Nanite skeletal meshes, it handles large battles.
 - **World scale**: World Partition, Large World Coordinates (double precision) and PCG (procedural content generation) fit a procedural planet.
-- **Platforms**: one codebase for Windows, macOS, PS5 and Xbox.
+- **Platforms**: Steam on Windows and macOS for now (decided 2026-11-28). The same codebase can add PS5 and Xbox later if wanted.
 - **Cost**: free to use; 5% royalty applies only to gross revenue above $1M per product. A free game with no revenue owes nothing.
 
 Alternatives considered: Unity (good, weaker out-of-the-box photorealism and more licensing uncertainty), Godot (great for prototypes, not for this fidelity target), web/Three.js (fast to iterate, far from the graphics target). Decision: go straight to Unreal; no web prototype.
@@ -37,7 +37,7 @@ Alternatives considered: Unity (good, weaker out-of-the-box photorealism and mor
 | **Python 3.11+** with **PyTorch (CUDA)** and **ONNX** | Training the photo-to-character model on the 4090 (Section 12.5); development only | Free |
 | **Node.js** (already installed) | Content-pipeline scripts (character roster, data validation) | Free |
 
-On **macOS** builds: a Mac with Apple Silicon and **Xcode**. On **consoles**: register as a developer with Sony (PlayStation Partners) and Microsoft (ID@Xbox); they provide the SDKs and dev kits under NDA, which cannot be installed without approval.
+On **macOS** builds: a Mac with Apple Silicon and **Xcode**. **Consoles** are deferred (Steam only for now). If they are added later: register as a developer with Sony (PlayStation Partners) and Microsoft (ID@Xbox); they provide the SDKs and dev kits under NDA, which cannot be installed without approval.
 
 Hardware note: 64 GB RAM and a fast NVMe SSD (≥2 TB) are strongly recommended for Unreal with Nanite assets.
 
@@ -106,8 +106,8 @@ Each tick, systems run as parallel jobs over the arrays in a fixed order: Needs 
 | Platform | T0 agents | T1 Lives | Sim cost per frame |
 |---|---|---|---|
 | RTX 4090 PC (16+ cores) | 2,000 | 50,000 | ≤ 4 ms on worker threads |
-| PS5 / Xbox Series X | 800 | 15,000 | ≤ 4 ms |
-| Xbox Series S | 400 | 8,000 | ≤ 4 ms |
+| PS5 / Xbox Series X (if consoles are added later) | 800 | 15,000 | ≤ 4 ms |
+| Xbox Series S (if consoles are added later) | 400 | 8,000 | ≤ 4 ms |
 
 ---
 
@@ -165,7 +165,7 @@ Players won't have Ollama installed, and consoles can't run it. For shipping:
 - **Autosave**: rolling 3 slots + era-start saves that are never overwritten (the player can revisit any era start).
 - **Replay**: optionally store the player command log; with determinism, a run can be replayed or debugged exactly.
 - **Size targets**: < 200 MB for a late-game save on PC, < 100 MB on console.
-- **Cloud**: Steam Cloud, PlayStation/Xbox cloud saves.
+- **Cloud**: Steam Cloud (console cloud saves only if consoles are added later).
 - **Cultural Fossils**: exported at run end as a separate small file (< 5 MB): History Book, culture summary, genome averages, architecture/language seeds.
 
 ## 11. Tooling and testing
@@ -182,7 +182,7 @@ Design: design doc Section 9. This section is how it's built.
 ### 12.1 Base characters (original)
 - Two human base bodies (feminine and masculine) that share **one topology and one skeleton**, so any blend between them works. The elf is a set of extra layers on the feminine base, on the same topology, so every slider, expression and garment transfers to her.
 - Sculpted in Blender from anatomy references and from photo or scan sessions the team does itself, with written consent from the people involved. No third-party base meshes.
-- Underwear base mesh; the base game contains no nudity (design doc 3.7, 3.8 and 9.1). An optional explicit PC add-on, if approved, would use a separate asset set that the base game never contains.
+- Underwear base mesh; the base game contains no nudity (design doc 3.7, 3.8 and 9.1). The adult add-on (design doc 3.7) uses a separate asset set (nude versions of the base bodies, driven by the same sliders) shipped in its own Steam depot, so the base game's files never contain it. The Explicit setting appears only when the add-on is installed, and the `fromPhoto` block applies to it too.
 - Quality benchmark: the realism of MetaHuman-class characters, achieved with our own assets.
 
 ### 12.2 How a slider becomes a shape
