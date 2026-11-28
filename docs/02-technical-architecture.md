@@ -71,7 +71,7 @@ radici/
 - Simulation runs on worker threads, decoupled from the render frame. The game thread reads a double-buffered **snapshot** of the state each frame (no locks during rendering).
 - Time speeds map to ticks per real second; at high speeds the scheduler skips nothing: it runs lower tiers less often (see below), which is what makes centuries per minute possible.
 - **Determinism**: the same seed + the same player command log reproduces the same history.
-  - RNG: **PCG32**. Streams are stateless: `rng = PCG32(splitmix64(worldSeed ^ systemId ^ entityId ^ tick))`. Evaluation order does not affect results, which also makes parallelism safe.
+  - RNG: **PCG32**. Streams are stateless and seeded by a **chained** hash: `h = splitmix64(worldSeed); h = splitmix64(h ^ systemId); h = splitmix64(h ^ entityId); h = splitmix64(h ^ tick); rng = PCG32(h)`. Chaining matters: a single XOR of all inputs is symmetric, so swapped values (entity 5 at tick 7 vs. entity 7 at tick 5) would get the same stream. Evaluation order does not affect results, which also makes parallelism safe. Implemented in `sim/include/radici/sim/core.hpp`, with a test for the swap case.
   - Decision-driving state uses integers or fixed-point (**Q16.16**). Floating point is allowed for rendering-only values.
 
 ---
@@ -95,7 +95,7 @@ The player can only look closely at a small part of the world. The simulation sp
 - **Hysteresis**: tiers change only after the player has been away/near for a minimum time, to avoid thrashing at boundaries.
 
 ### Data layout
-- Lives stored in **struct-of-arrays** (SoA) per tier for cache efficiency and SIMD: genome block (64 traits packed as bytes), personality (8 × int8), needs, position/region, belief vector (sparse: top-N memes with conviction), relationship list (sparse, capped ~32 per Life, decaying), memory ring buffer (~16 salient memories, each a small struct referencing event ids).
+- Lives stored in **struct-of-arrays** (SoA) per tier for cache efficiency and SIMD: genome block (64 genes, each a `uint16` in Q0.16), personality (8 × int8), needs, position/region, belief vector (sparse: top-N memes with conviction), relationship list (sparse, capped ~32 per Life, decaying), memory ring buffer (~16 salient memories, each a small struct referencing event ids).
 - Approximate cost: **~1–2 KB per full Life** → 50,000 Lives ≈ 100 MB. Fine on PC, tight but workable on console with lower T1 caps.
 - IDs: `LifeId` 64-bit, never reused. `MemeId`, `DiscoveryId`, `CharacterId` 32-bit content ids from data tables.
 
@@ -157,7 +157,7 @@ Players won't have Ollama installed, and consoles can't run it. For shipping:
 
 - **Format**: versioned binary, magic `RDCS`.
   - Header: format version, world seed, current tick, build id, playtime, thumbnail.
-  - Chunk table: one chunk per (system, region), each with its own version number and **zstd** compression.
+  - Chunk table: one chunk per system (`WRLD` world, `LIFE` lives, `MEME` memes, `EVNT` events and Chronicle), split by region later for lazy loading. Each chunk has its own version number and a compression flag for **zstd** (reserved, off until the Unreal build provides zstd).
   - RNG state is **not stored** (stateless streams derive from seed + tick).
   - Content references by id (memes, discoveries, characters), so saves stay valid when content is added.
 - **Migration**: a function per version step (`v3 → v4`) runs on load; old saves keep working through Early Access.
