@@ -25,3 +25,15 @@ jobs:
         run: cmake --build build --config Release --parallel
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
+
+  web:
+    # The browser demo runs the same core compiled to WebAssembly; it must replay the same golden history.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the WebAssembly toolchain
+        run: sudo apt-get update && sudo apt-get install -y clang-18 lld-18 wasi-libc libc++-18-dev-wasm32 libc++abi-18-dev-wasm32 libclang-rt-18-dev-wasm32
+      - name: Build the demo
+        run: PATH="/usr/lib/llvm-18/bin:$PATH" CXX=clang++ sim/web/build.sh
+      - name: Check it against the native core
+        run: node sim/web/check.mjs

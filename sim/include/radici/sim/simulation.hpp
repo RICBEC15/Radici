@@ -102,6 +102,9 @@ struct Event {
     uint32_t a = 0;   // cause / discovery id / meme id / other band
 };
 
+// History starts at this tick: the founders are born before it, so their ages are spread out.
+constexpr Tick kHistoryStart = 80 * kTicksPerYear;
+
 struct WorldConfig {
     uint64_t seed = 1;
     int bands = 3;
