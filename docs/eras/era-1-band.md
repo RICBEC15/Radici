@@ -243,7 +243,7 @@ in-game years are typical, not fixed.
 | ~10 h | — | **The Meeting.** During a winter hunt the Immortal finds Saelith (C001) wounded. No shared language. Tiv (C044) sees her first and keeps her secret. She is not part of the simulated population: she is an authored character with her own AI and Bond model (design doc §3). Trust Moments begin (§3.2 there). |
 | 10 h → end | → years 100–250 | Language, burial, taboos, neighbours, splits, the origin story, the Transition. |
 
-Content stays non-explicit, as in the design doc §3.7.
+Era 1 covers only the meeting and the first trust Moments; the later stages of the relationship and their content rules are in the design doc §3.
 
 ## 10. Ending the era
 
