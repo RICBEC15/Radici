@@ -1,1 +1,23 @@
 # Radici
+
+An evolutionary civilization game. You are an immortal human who walks beside a species for its whole history, from a hominid band to a galactic civilization, shaping it through influence, not command. Alongside the simulation runs a love story: an elf you design yourself, a son, a loss at the start of the industrial age, and a search across the stars to bring them back.
+
+- **Engine**: Unreal Engine 5 (C++), with an engine-independent simulation core
+- **Platforms**: Windows, macOS, PlayStation 5, Xbox Series X|S
+- **Business**: free Early Access on Steam, then free full release. Nothing paid, ever.
+- **Rating target**: PEGI 18 / ESRB M
+- **Language**: English
+
+## Documents
+
+| Document | Contents |
+|---|---|
+| [Design document](docs/01-design-document.md) | Pillars, loops, every system, the companion story, eras, screens, duration and retention, business model, scope risks |
+| [Technical architecture](docs/02-technical-architecture.md) | Engine choice and what to install, simulation LOD tiers, culture and discovery engines, galaxy scale, LLM use, saves |
+| [Roadmap](docs/03-roadmap.md) | Phases from the character editors to 1.0 and consoles |
+| [Characters](docs/04-characters.md) | The 400 authored characters, 50 per era |
+| `docs/eras/` | Detailed per-era specs |
+
+## Status
+
+Pre-production. First feature to build: the Immortal and elf character editors.
