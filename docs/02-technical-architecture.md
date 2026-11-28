@@ -182,7 +182,7 @@ Design: design doc Section 9. This section is how it's built.
 ### 12.1 Base characters (original)
 - Two human base bodies (feminine and masculine) that share **one topology and one skeleton**, so any blend between them works. The elf is a set of extra layers on the feminine base, on the same topology, so every slider, expression and garment transfers to her.
 - Sculpted in Blender from anatomy references and from photo or scan sessions the team does itself, with written consent from the people involved. No third-party base meshes.
-- Underwear base mesh; the base game contains no nudity (design doc 3.7, 3.8 and 9.1). The adult add-on (design doc 3.7) uses a separate asset set (nude versions of the base bodies, driven by the same sliders) shipped in its own Steam depot, so the base game's files never contain it. The Explicit setting appears only when the add-on is installed, and the `fromPhoto` block applies to it too.
+- Complete base bodies with underwear as a separate clothing layer, so the same sliders drive the body in every scene. Nudity is rendered only in intimate scenes set to Explicit (design doc 3.7 and 9.1); no sliders for intimate anatomy. The `fromPhoto` block applies at every level.
 - Quality benchmark: the realism of MetaHuman-class characters, achieved with our own assets.
 
 ### 12.2 How a slider becomes a shape

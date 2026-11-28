@@ -16,7 +16,7 @@ Version 0.1 · 2026-11-28 · Owner: Riccardo (RICBEC15)
 | **Engine** | Unreal Engine 5 (see `02-technical-architecture.md`) |
 | **Visual target** | Maximum fidelity on an RTX 4090 (Lumen + Nanite + hardware ray tracing), scalable down to mid-range PCs and Apple Silicon Macs |
 | **Language** | English only |
-| **Rating target** | 18+. Base game at PEGI 18 / ESRB M level (violence, mature themes, death of a child, sex between the two adult main characters shown with a fade to black). Explicit scenes only in a free adult add-on on Steam (Section 3.7). |
+| **Rating target** | Adults only (18+). On Steam the game carries the "Adult Only Sexual Content" flag: violence, mature themes, death of a child, and explicit sex between the two adult main characters, with Fade to black and Off options (Sections 3.7 and 12.1). |
 | **Business** | Free Early Access on Steam → free full release. Nothing is ever sold inside the game. |
 | **Length** | ~1,150 hours of content across 8 eras for a completionist; ~120 hours for a single "story" run |
 | **Multiplayer** | Not in scope. Architecture keeps the door open (Section 13). |
@@ -127,19 +127,21 @@ Decided by Riccardo: after the engagement, the Immortal and the elf can have sex
 **Not a reward**
 - Intimacy gives no stats, items or bonuses and is not something to farm. It affects the relationship like any other tender Moment: closeness, shared memories, later dialogue that refers to it.
 
-**Presentation**
-- **Base game**: a cinematic scene in third person (never first person) with kisses, embraces and undressing down to underwear, then a fade to black and a morning-after scene with dialogue. No explicit sex and no nudity on screen. The base game is designed and rated around this version, which keeps it visible to every adult Steam user.
-- **Adult add-on (planned; Steam only, as decided by Riccardo)**: a separate, free Steam add-on with an explicit version of the same scenes, for players who choose to install it. It ships in its own Steam download, so the base game never contains its content. It adds nude versions of the base bodies that follow the same sliders, with no new sliders. It carries Steam's Adult Only Sexual Content flag and goes through Steam's review (Section 12.1). The first time it is used, the game asks the player to confirm they are 18 or older.
+**Presentation** (decided by Riccardo: explicit scenes are part of the base game)
+- **Explicit**: the scene is shown explicitly, as a cinematic scene in third person (never first person). It is directed with the same care as the rest of the story: the focus is on tenderness, on the two of them and on that moment in their life together, followed by a morning-after scene with dialogue. It uses nude versions of the base bodies that follow the editor's sliders.
+- **Fade to black**: kisses, embraces and undressing down to underwear, then a fade to black and the same morning-after scene.
+- **Off**: a short time skip; the relationship continues exactly the same way.
 
 **Player settings**
-- Intimate scenes: **Off** / **Fade to black** (default) / **Explicit** (only with the add-on installed). Off replaces each scene with a short time skip; the relationship continues exactly the same way.
+- At first launch the player confirms they are 18 or older and picks one of the three levels. There is no pre-selected choice, and the level can be changed at any time.
 - Every intimate scene can be skipped.
-- The content notice at the start of the game lists sexual content alongside violence and the death of a child.
+- Fade to black and Off make the game easy to stream and record, which matters for a free game that grows through content creators.
+- The content notice at the start of the game lists explicit sexual content alongside violence and the death of a child.
 
 **Hard rules**
 - **Adults only**: both characters are adults, in appearance and in the story (Section 9.1).
-- **Never with a character made from a photo**: if the Immortal or the elf was created with the photo feature (Section 9.6), intimate scenes are always replaced by the time skip, whatever the settings say and whether or not the add-on is installed. The photo mark stays on the character after any editing and can't be removed.
-- **The add-on follows every rule above**: consent, adults only, the photo block, skip and Off.
+- **Never with a character made from a photo**: if the Immortal or the elf was created with the photo feature (Section 9.6), intimate scenes are always replaced by the time skip, whatever the settings say. The photo mark stays on the character after any editing and can't be removed.
+- **These rules apply at every level**: consent, adults only, the photo block, skip and Off.
 
 ### 3.8 Content boundaries
 - The only sexual content in the game is the intimacy between the two adult main characters described in 3.7.
@@ -326,7 +328,7 @@ Common tools: presets, full or per-region randomize, undo/redo history, before/a
 
 **Adults only**: both characters always have an adult appearance (apparent age 18 or older). The elf is centuries old but always looks like an adult woman; no slider combination or photo can produce a child-like appearance. This is strict because she is a romance character.
 
-**No nudity in the base game**: the body is edited on an underwear base mesh, and the base game shows no nudity anywhere, including in intimate scenes (Section 3.7). This keeps the base game fully visible on Steam, and possible on consoles later. The explicit version exists only in the free adult add-on (Section 3.7), with its own separate art.
+**Nudity only in intimate scenes**: the body is edited with underwear on, and nudity appears only in intimate scenes set to Explicit (Section 3.7). Underwear is a clothing layer over a complete body that follows all the same sliders. There are no sliders for intimate anatomy (organs are excluded from editing, as decided).
 
 ### 9.2 Body (~120 sliders)
 
@@ -456,17 +458,21 @@ UI principle: **diegetic where possible** (in Era 1 the map is drawn on a hide; 
 Decision: **free Early Access on Steam, then free full release; nothing is ever paid.**
 
 Implications and recommendations:
-- No in-game purchases, no ads, no paid DLC, no loot boxes. State it on the Steam page; it is a strong selling point. (The only add-on is the free adult add-on on Steam; see 12.1.)
+- No in-game purchases, no ads, no DLC, no loot boxes. State it on the Steam page; it is a strong selling point.
 - **Funding options that respect this**: a voluntary **Supporter Pack** on Steam containing *only* out-of-game items (soundtrack, art book, design notes) is the usual way free games cover costs; it does not affect the game. Alternatively Patreon / Ko-fi / GitHub Sponsors for development updates. Riccardo decides; the default in this document is "nothing paid at all".
 - **Platforms**: Steam only for now (Windows and macOS), decided 2026-11-28. Consoles are deferred. If they are added later, free-to-play games on PlayStation and Xbox are allowed, but they need a registered developer account with each platform holder, dev kits and certification.
 - **Steam costs**: one $100 Steam Direct fee per app (recoupable only if the app earns revenue, so for a free game it is a sunk cost).
 - **Marketing for a free game**: wishlists still matter for visibility (Steam Next Fest, devlogs, short clips of emergent stories and the editor).
 
 ### 12.1 Sexual content and the platforms (Section 3.7)
-- **Ratings**: intimacy shown with a fade to black and no nudity fits PEGI 18 and ESRB M. Explicit sex would move the ESRB rating to AO (Adults Only), which PlayStation, Xbox and Nintendo don't accept. This is one reason the game is Steam only for now.
-- **Steam, base game**: declared as mature content in Steam's content survey; stays visible to all adult users, with an age check on the store page.
-- **Steam, adult add-on (planned)**: carries the "Adult Only Sexual Content" flag. Content with that flag is hidden from users who haven't turned on adult content in their store preferences, is left out of many store sections and isn't available in some countries. Making it a separate free add-on keeps the base game's visibility, which matters a lot for a free game. Steam tightened its rules on adult content in 2025, so check the current rules before building it.
-- **Consoles (deferred)**: if they are added later, Sony and Microsoft review sexual content during certification and can ask for changes. Console versions would ship only the base-game presentation, without the add-on.
+Decided by Riccardo: the explicit scenes are in the base game, accepting that Steam treats the whole game as adult-only.
+- **Steam flag**: the game declares "Adult Only Sexual Content" in Steam's content survey, plus violence and mature themes. Valve reviews every game before release and looks closely at adult-only content.
+- **Visibility cost**: a game with that flag is hidden from every Steam user who hasn't turned on adult content in their store preferences, is left out of many store sections, and isn't available in some countries. For a free game that depends on being discovered, this is the biggest cost of the decision.
+- **When the flag applies**: the survey must always match what the build contains. EA 0.1 (Era 1) has no sexual content and launches with only the violence and mature-content answers; the Adult Only flag is added with EA 0.2, when the intimate scenes arrive. Expect visibility to drop from that update on.
+- **Store page and marketing**: keep screenshots, trailers and capsule art free of explicit content, and show the game through its story, the simulation and the editor. Check Steam's current rules for adult-only games in events and festivals (such as Next Fest) before planning them.
+- **Rules can change**: Steam tightened its rules on adult content in 2025. Check the current rules before EA 0.2.
+- **Ratings**: an explicit game is rated Adults Only (ESRB AO). Steam doesn't require a rating, but PlayStation, Xbox and Nintendo don't accept AO games.
+- **Consoles (deferred)**: if consoles are added later, they need a separate version without the Explicit level, and Sony and Microsoft still review sexual content during certification.
 
 ---
 
@@ -495,10 +501,10 @@ These must be said clearly.
 1. **1,000+ hours with all-original assets at maximum graphics is the scope of a large AAA studio** (hundreds of people, many years). With one person and an AI assistant, it will take many years and requires heavy use of procedural generation. Plan for Early Access as a long, open-ended process.
 2. **I can write design, code, shaders, tools, text and data, but I cannot run Unreal Engine or produce final 3D art from this environment.** Riccardo (or contributors) will need to run the editor, build, test and import. 3D art, animation, music and voice acting are the largest bottlenecks. Original assets can be produced with procedural tools (Houdini/PCG/Blender geometry nodes), photogrammetry of real objects you scan yourself, and AI-assisted tools whose output you own, but quality "best possible" art still needs skilled artists.
 3. **Thousands of simulated people + photoreal graphics** is technically hard, and consoles (if added later) would be harder still. The architecture (separate doc) is designed for it, but consoles would need lower simulation detail than a 4090 PC.
-4. **Consoles are deferred** (Steam only for now). If they are added later, they require platform-holder approval, dev kits and certification, and they accept only the base-game intimacy presentation.
+4. **Consoles are deferred** (Steam only for now). If they are added later, they require platform-holder approval, dev kits, certification and a separate version without explicit scenes.
 5. **The fixed death of a child** is strong material. It needs care in writing and a content warning at the start.
 6. **Running a local LLM inside a shipped game** is heavy (VRAM, disk, console limits). See the architecture doc for the recommended approach.
 7. **Creating a character from a photo** touches privacy and the law (face data). It is designed to run entirely on the player's computer and store nothing but sliders (Section 9.7), and it needs a legal check before release. It also needs its own AI training pipeline, which adds work to the editor phase.
-8. **Sexual content** changes the platform picture. The base game's fade to black keeps full Steam visibility; the explicit add-on is hidden from users who haven't turned on adult content and needs its own art and review (Section 12.1).
+8. **Explicit sex in the base game** makes the whole game adult-only on Steam: hidden from users who haven't turned on adult content, less present in the store, unavailable in some countries, and not possible on consoles without a separate version (Section 12.1).
 
 Recommended mitigation: build in **vertical slices**. First the editors (Immortal + elf), then Era 1 with ~200 simulated Lives and the meeting with the elf. Only expand once those feel right.

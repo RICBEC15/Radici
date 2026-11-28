@@ -7,7 +7,7 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 - **Engine**: Unreal Engine 5 (C++), with an engine-independent simulation core
 - **Platforms**: Steam (Windows, macOS). Consoles maybe later.
 - **Business**: free Early Access on Steam, then free full release. Nothing paid, ever.
-- **Rating target**: 18+ (violence, mature themes, intimacy between adults shown with a fade to black; an explicit version only in a free adult add-on on Steam)
+- **Rating**: adults only (18+). Violence, mature themes, and explicit sex between the two adult main characters, with Fade to black and Off options
 - **Language**: English
 
 ## Documents
@@ -16,7 +16,7 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 |---|---|
 | [Design document](docs/01-design-document.md) | Pillars, loops, every system, the companion story, eras, screens, duration and retention, business model, scope risks |
 | [Technical architecture](docs/02-technical-architecture.md) | Engine choice and what to install, simulation LOD tiers, culture and discovery engines, galaxy scale, LLM use, saves |
-| [Roadmap](docs/03-roadmap.md) | Phases from the character editors to 1.0 and the adult add-on |
+| [Roadmap](docs/03-roadmap.md) | Phases from the character editors to 1.0 |
 | [Characters](docs/04-characters.md) | The 400 authored characters, 50 per era |
 | `docs/eras/` | Detailed per-era specs |
 
