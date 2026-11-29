@@ -125,7 +125,10 @@ void Simulation::found(const WorldConfig& cfg) {
         std::vector<size_t> adults[2];
         for (int k = 0; k < cfg.foundersPerBand; ++k) {
             Sex sex = (k % 2 == 0) ? Sex::Female : Sex::Male;
-            Tick age = static_cast<Tick>(rng.below(40)) * kTicksPerYear + rng.below(static_cast<uint32_t>(kTicksPerYear));
+            // Two draws in two statements: the order of operands of + is unspecified (MSVC differs).
+            const Tick years = static_cast<Tick>(rng.below(40));
+            const Tick hours = rng.below(static_cast<uint32_t>(kTicksPerYear));
+            Tick age = years * kTicksPerYear + hours;
             Genome g = Genome::random(rng);
             size_t i = spawn(static_cast<uint16_t>(b), sex, world_.tick - age, g, kNoLife, kNoLife);
             if (age >= 16 * kTicksPerYear) adults[static_cast<int>(sex)].push_back(i);
