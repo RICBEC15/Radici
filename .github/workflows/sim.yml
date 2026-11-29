@@ -25,3 +25,8 @@ jobs:
         run: cmake --build build --config Release --parallel
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
+      - name: Trace (temporary)
+        if: always()
+        env:
+          RADICI_TRACE: "1"
+        run: ctest --test-dir build -C Release --output-on-failure -V -R radici_sim_tests
