@@ -559,24 +559,6 @@ TEST(golden_hash_is_platform_independent) {
     const uint64_t h = s.stateHash();
     if (h != kGolden) std::printf("  state hash: 0x%016llxull\n", static_cast<unsigned long long>(h));
     CHECK(h == kGolden);
-    if (std::getenv("RADICI_TRACE")) {  // TEMP diagnostic: per-chunk hashes every 10 days
-        Simulation t(cfg);
-        for (int d = 0; d <= 5 * 365; d += 10) {
-            const auto bytes = t.save(0);
-            auto rd = [&](size_t o, int n) { uint64_t v = 0; for (int k = 0; k < n; ++k) v |= uint64_t(bytes[o + k]) << (8 * k); return v; };
-            const uint32_t count = static_cast<uint32_t>(rd(28, 4));
-            std::printf("T %d pop=%zu ev=%zu", d, t.pop().size(), t.events().size());
-            for (uint32_t c = 0; c < count; ++c) {
-                const size_t row = 32 + c * 36;
-                const uint64_t off = rd(row + 12, 8), sz = rd(row + 20, 8);
-                uint64_t ch = 1469598103934665603ull;
-                for (uint64_t k = 0; k < sz && off + k < bytes.size(); ++k) { ch ^= bytes[off + k]; ch *= 1099511628211ull; }
-                std::printf(" %08llx", static_cast<unsigned long long>(ch & 0xffffffffu));
-            }
-            std::printf("\n");
-            t.runDays(10);
-        }
-    }
 }
 
 }  // namespace
