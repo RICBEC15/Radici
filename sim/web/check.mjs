@@ -1,9 +1,13 @@
 // Smoke test for the browser build (run after build.sh): node sim/web/check.mjs
 // The WebAssembly engine must replay exactly the history of the native core, save and load, and accept the
-// Immortal's actions. The golden hash is the same one sim/tests/tests.cpp checks on Windows, macOS and Linux.
+// Immortal's actions. The golden hash is read from sim/tests/tests.cpp, the value the native core must produce on
+// Windows, macOS and Linux, so a change to the simulation updates both in one place.
 import { readFileSync } from "node:fs";
 
-const kGolden = 0x0789621f58175df3n;  // seed 42, 3 bands of 24, 5 years
+const tests = readFileSync(new URL("../tests/tests.cpp", import.meta.url), "utf8");
+const golden = /TEST\(golden_hash_is_platform_independent\)[\s\S]*?kGolden = (0x[0-9a-fA-F]+)ull/.exec(tests);
+if (!golden) { console.error("FAIL golden hash not found in sim/tests/tests.cpp"); process.exit(1); }
+const kGolden = BigInt(golden[1]);  // the native test's run: seed 42, the default 3 bands of 24, 5 years
 const bytes = readFileSync(new URL("./dist/era1.wasm", import.meta.url));
 const wasi = new Proxy({}, { get: (_, name) => (name === "proc_exit" ? (c) => { throw new Error(`engine exit ${c}`); } : () => 0) });
 const { instance } = await WebAssembly.instantiate(bytes, { wasi_snapshot_preview1: wasi });

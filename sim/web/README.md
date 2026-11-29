@@ -9,7 +9,7 @@ the Immortal's actions. Art and text are deliberately simple; the real game is t
 | `era1_api.cpp` | C interface to the simulation for the page: JSON for state, people, ideas and events; raw `RDCS` bytes for saves |
 | `index.html` | The game page: the valley scene (canvas), the Immortal's panel, chronicle, ideas, people, era goal |
 | `build.sh` | Compiles the core to `dist/era1.wasm` and inlines it into `dist/era1-demo.html`, a single self-contained file |
-| `check.mjs` | Smoke test: golden hash, save/load, actions |
+| `check.mjs` | Smoke test: the golden hash of `sim/tests/tests.cpp`, save/load, actions |
 
 ## Build
 

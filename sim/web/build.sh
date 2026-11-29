@@ -12,13 +12,14 @@ sim="$(cd "$here/.." && pwd)"
 out="$here/dist"
 mkdir -p "$out"
 CXX="${CXX:-clang++}"
+# Every source of the core (the same files as the radici_sim library), so new systems need no change here.
+sources=("$sim"/src/*.cpp)
 
 "$CXX" --target=wasm32-wasi -std=c++20 -O3 -flto -DNDEBUG -fno-exceptions -ffp-contract=off \
   -Wall -Wextra -Wno-unused-parameter \
   -mexec-model=reactor -Wl,--strip-all -Wl,-z,stack-size=1048576 \
   -I "$sim/include" \
-  "$sim/src/genome.cpp" "$sim/src/culture.cpp" "$sim/src/simulation.cpp" "$sim/src/save.cpp" \
-  "$here/era1_api.cpp" -lc++abi \
+  "${sources[@]}" "$here/era1_api.cpp" -lc++abi \
   -o "$out/era1.wasm"
 
 python3 - "$here/index.html" "$out/era1.wasm" "$out/era1-demo.html" <<'PY'
