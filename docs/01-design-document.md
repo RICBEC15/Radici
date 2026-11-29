@@ -74,7 +74,7 @@ The relationship is told through **Moments**: authored, voiced, cinematic or pla
 | Meeting | late Era 1 (~10 h) | She is wounded / lost / hunting; first contact without a shared language |
 | Trust | Era 1–2 | Learning each other's language, sharing food, protecting her people |
 | Courtship | Era 2 | Gifts, journeys, a festival, a quarrel and a reconciliation |
-| Engagement | Era 2–3 | A proposal scene the player stages (place, words, gift) |
+| Engagement | Era 2 | A proposal scene the player stages (place, words, gift). In the current plan the story is free after it until the Era 3 content exists ([era 2 spec §9.4](eras/era-2-tribes-and-villages.md)) |
 | Intimacy | from the engagement on | Intimacy Moments that both must want (Section 3.7) |
 | Marriage | Era 3 | A wedding in a culture of the player's species; the culture's rites shape the ceremony |
 | Life together | Era 3–4 | A home that persists across centuries, daily-life moments, travel |
@@ -83,6 +83,8 @@ The relationship is told through **Moments**: authored, voiced, cinematic or pla
 | Search | Era 5–8 | The resurrection quest (Section 3.5) |
 
 Moments can be **chosen, missed, postponed or answered badly**. Failure is real but rarely final.
+
+A new game can also **start right before a key event** (the Meeting, the settlement, the festival, the engagement): the world's history up to that day is simulated with a gentle stand-in Immortal ([era 2 spec §11](eras/era-2-tribes-and-villages.md)).
 
 ### 3.3 Her AI: devoted, not a doll
 - She has a **Bond model**: affection, trust, respect, safety, and resentment, each 0–100, plus memories of specific events.

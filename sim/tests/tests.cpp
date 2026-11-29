@@ -1,4 +1,5 @@
 // Unit and soak tests for the Radici simulation core. No external test framework needed.
+#include "radici/sim/chapters.hpp"
 #include "radici/sim/simulation.hpp"
 
 #include <cstdio>
@@ -284,6 +285,269 @@ TEST(influence_costs_and_resistance) {
     CHECK(!s.inspire(kNoLife));
 }
 
+TEST(compile_time_ids_match_the_registry) {
+    MemeRegistry memes;
+    for (const auto& d : memes.all()) CHECK(memes.byKey(d.key) == contentId(d.key));
+    CHECK(memeId("tech.cultivation") == memes.byKey("tech.cultivation"));
+    CHECK(memeId("belief.planting_festival") == memes.byKey("belief.planting_festival"));
+}
+
+TEST(era2_content_is_consistent_and_needs_a_village) {
+    MemeRegistry memes;
+    for (const auto& d : era2Discoveries(memes)) {
+        CHECK(d.result != kNoMeme && memes.find(d.result) != nullptr);
+        for (MemeId req : d.prerequisites) CHECK(memes.find(req) != nullptr);
+        CHECK((d.conditions & CondSettled) != 0);  // never fires in era 1
+        CHECK(contentEra(memes, d.result) == 2);
+    }
+    CHECK(contentEra(memes, memes.byKey("tech.fire_keeping")) == 1);
+}
+
+namespace {
+StoryState engagedStory() {
+    StoryState st;
+    st.stage = StoryStage::Engaged;
+    st.bond.affection = Fixed::fromInt(85);
+    st.bond.trust = Fixed::fromInt(80);
+    st.bond.safety = Fixed::fromInt(80);
+    st.bond.resentment = Fixed::zero();
+    return st;
+}
+}  // namespace
+
+TEST(the_meeting_waits_for_play_time_and_winter) {
+    WorldConfig cfg;
+    cfg.seed = 5;
+    Simulation s(cfg);
+    s.runYears(2);
+    CHECK(s.story().pending == MomentId::None);  // no play time yet
+    s.addPlayTime(600);
+    bool offered = false;
+    for (int d = 0; d < 400 && !offered; ++d) {
+        s.runDays(1);
+        offered = s.story().pending == MomentId::TheMeeting;
+        if (offered) CHECK((s.bands()[static_cast<size_t>(s.playerBand())].conditions & CondCold) != 0);
+    }
+    CHECK(offered);
+    CHECK(s.answerMoment(0));
+    CHECK(s.story().stage == StoryStage::Trust);
+    CHECK(s.story().livedMoment(MomentId::TheMeeting));
+    CHECK(!s.answerMoment(0));  // nothing pending any more
+    CHECK(s.propose(ProposalPlace::Sea, ProposalWords::Simple, ProposalGift::None) == ProposalAnswer::Unavailable);
+    CHECK(s.askForIntimacy() == IntimacyAnswer::Unavailable);  // never before the engagement
+}
+
+TEST(the_engagement_needs_courtship_and_her_readiness) {
+    WorldConfig cfg;
+    Simulation s(cfg);
+    StoryState st;
+    st.stage = StoryStage::Courtship;
+    st.bond.affection = Fixed::fromInt(90);
+    st.bond.trust = Fixed::fromInt(90);
+    st.bond.safety = Fixed::fromInt(90);
+    s.setStoryForTesting(st);
+    CHECK(!s.canPropose());  // festival and reconciliation not lived
+    CHECK(s.propose(ProposalPlace::Grove, ProposalWords::Simple, ProposalGift::None) == ProposalAnswer::NotYet);
+    CHECK(s.story().stage == StoryStage::Courtship);
+    st.lived.push_back({MomentId::PlantingFestival, 1, 0});
+    st.lived.push_back({MomentId::TheQuarrel, 1, 0});
+    st.lived.push_back({MomentId::Reconciliation, 1, 0});
+    st.bond.resentment = Fixed::fromInt(50);
+    s.setStoryForTesting(st);
+    CHECK(!s.canPropose());  // still hurt
+    st.bond.resentment = Fixed::fromInt(10);
+    s.setStoryForTesting(st);
+    CHECK(s.canPropose());
+    CHECK(s.propose(ProposalPlace::Grove, ProposalWords::HerLanguage, ProposalGift::CarvedStone) == ProposalAnswer::Yes);
+    CHECK(s.story().free());
+    // After the engagement the story is free: no scripted Moment is ever offered again.
+    s.runYears(3);
+    CHECK(s.story().pending == MomentId::None);
+    for (const auto& e : s.events()) CHECK(e.kind != EventKind::MomentOffered);
+}
+
+TEST(consent_is_built_into_her_ai) {
+    WorldConfig cfg;
+    Simulation s(cfg);
+    s.runDays(1);
+    StoryState st = engagedStory();
+    s.setStoryForTesting(st);
+    s.spendTimeTogether();
+    int yes = 0, no = 0;
+    for (int d = 0; d < 60; ++d) {
+        const IntimacyAnswer a = s.askForIntimacy();
+        yes += a == IntimacyAnswer::Yes;
+        no += a == IntimacyAnswer::NotTonight;
+        s.runDays(1);
+    }
+    CHECK(yes > 0);
+    CHECK(s.story().abuses == 0);  // asking on different days is not pressure
+
+    // Low trust and safety: she says no, and asking again the same day counts as pressure.
+    st.bond.affection = Fixed::fromInt(30);
+    st.bond.trust = Fixed::fromInt(20);
+    st.bond.safety = Fixed::fromInt(30);
+    st.bond.resentment = Fixed::fromInt(40);
+    s.setStoryForTesting(st);
+    CHECK(s.askForIntimacy() == IntimacyAnswer::NotTonight);
+    const Fixed safety = s.story().bond.safety;
+    CHECK(s.askForIntimacy() == IntimacyAnswer::NotTonight);
+    CHECK(s.story().abuses == 1);
+    CHECK(s.story().bond.safety < safety);
+
+    // A character made from a photo never appears in an intimate scene.
+    st = engagedStory();
+    s.setStoryForTesting(st);
+    s.setPhotoCharacters(false, true);
+    for (int d = 0; d < 30; ++d) {
+        CHECK(s.askForIntimacy() != IntimacyAnswer::Yes);
+        s.runDays(1);
+    }
+    s.setPhotoCharacters(false, false);
+    CHECK(s.story().elfFromPhoto);  // the photo mark is never removed
+}
+
+TEST(abuse_makes_her_leave_and_the_way_back_is_long) {
+    WorldConfig cfg;
+    Simulation s(cfg);
+    s.runDays(1);
+    s.setStoryForTesting(engagedStory());
+    s.harm(Harm::Hit);
+    s.harm(Harm::Threaten);
+    CHECK(!s.story().hasLeft());
+    s.harm(Harm::Hit);
+    s.harm(Harm::HarmHerPeople);
+    CHECK(s.story().hasLeft());
+    CHECK(s.askForIntimacy() == IntimacyAnswer::Unavailable);
+    int days = 0;
+    while (s.story().hasLeft() && days < 5 * 365) {
+        s.atone();
+        s.runDays(1);
+        ++days;
+    }
+    CHECK(!s.story().hasLeft());
+    CHECK(days >= 2 * 365);  // at least two years
+    CHECK(s.story().bond.resentment > Fixed::fromInt(20));  // she remembers
+}
+
+TEST(neglect_makes_her_sad_never_gone) {
+    WorldConfig cfg;
+    Simulation s(cfg);
+    s.runDays(1);
+    StoryState st = engagedStory();
+    st.stage = StoryStage::Trust;
+    s.setStoryForTesting(st);
+    s.runYears(3);
+    CHECK(!s.story().hasLeft());
+    CHECK(s.story().bond.affection < Fixed::fromInt(85));
+    CHECK(s.story().bond.affection >= Fixed::fromInt(24));
+}
+
+TEST(chapter_start_before_the_meeting) {
+    ChapterStart start;
+    start.seed = 11;
+    start.chapter = Chapter::TheMeeting;
+    ChapterReport report;
+    auto a = startAtChapter(start, &report);
+    CHECK(a.has_value() && report.reached);
+    if (!a) return;
+    CHECK(atChapter(*a, Chapter::TheMeeting));
+    CHECK(a->story().stage == StoryStage::NotMet);
+    CHECK(a->pop().size() > 20);
+    CHECK(report.yearsSimulated >= 15);
+    // Same seed, same chapter: the same world.
+    auto b = startAtChapter(start);
+    CHECK(b && b->stateHash() == a->stateHash());
+    // It saves and loads like any game.
+    auto c = Simulation::load(a->save());
+    CHECK(c && c->stateHash() == a->stateHash());
+}
+
+TEST(chapter_start_leaves_the_proposal_to_the_player) {
+    ChapterStart start;
+    start.seed = 3;
+    start.chapter = Chapter::TheEngagement;
+    ChapterReport report;
+    auto s = startAtChapter(start, &report);
+    CHECK(s.has_value() && report.reached);
+    if (!s) return;
+    CHECK(s->canPropose());
+    CHECK(s->story().stage == StoryStage::Courtship);  // not engaged: the player asks the question
+    CHECK(s->propose(ProposalPlace::Sea, ProposalWords::HerLanguage, ProposalGift::Flowers) == ProposalAnswer::Yes);
+    CHECK(s->story().free());
+}
+
+TEST(chapter_start_at_the_settlement_then_era2_plays) {
+    ChapterStart start;
+    start.seed = 3;
+    start.chapter = Chapter::TheSettlement;
+    ChapterReport report;
+    auto s = startAtChapter(start, &report);
+    CHECK(s.has_value() && report.reached);
+    if (!s) return;
+    CHECK(s->transitionPending() >= 0);
+    CHECK(s->story().stage == StoryStage::Trust);  // the Meeting and trust are behind
+    CHECK(s->story().livedMoment(MomentId::TheMeeting));
+    CHECK(s->settle(static_cast<uint16_t>(s->transitionPending())));
+    CHECK(s->world().era == 2);
+    s->runYears(25);
+
+    int villages = 0;
+    for (const auto& b : s->bands()) {
+        CHECK(b.store >= Fixed::zero() && b.store <= Fixed::fromInt(2));
+        CHECK(b.tension >= Fixed::zero() && b.tension <= Fixed::one());
+        if (b.settled && s->bandSize(b.index) > 0) ++villages;
+    }
+    CHECK(villages >= 1);
+    for (const auto& e : s->events()) {
+        if (e.kind == EventKind::Raid) CHECK((e.a & 0xFFFF) < s->bands().size() && (e.a & 0xFFFF) != e.band);
+        if (e.kind == EventKind::Discovery)
+            for (const auto& d : s->discoveries())
+                if (d.id == e.a && (d.conditions & CondSettled)) CHECK(s->bands()[e.band].settled);
+    }
+    // Village and story state survive a save.
+    auto loaded = Simulation::load(s->save());
+    CHECK(loaded && loaded->stateHash() == s->stateHash());
+    if (loaded) {
+        loaded->runYears(2);
+        s->runYears(2);
+        CHECK(loaded->stateHash() == s->stateHash());
+    }
+}
+
+TEST(era1_saves_without_village_or_story_chunks_still_load) {
+    WorldConfig cfg;
+    cfg.seed = 8;
+    Simulation a(cfg);
+    a.runYears(3);
+    std::vector<uint8_t> bytes = a.save();
+    // Rebuild the file with only the four era 1 chunks (WRLD, LIFE, MEME, EVNT), as an older build wrote it.
+    auto rd32 = [&](size_t at) { uint32_t v = 0; for (int k = 0; k < 4; ++k) v |= uint32_t(bytes[at + k]) << (8 * k); return v; };
+    auto rd64 = [&](size_t at) { uint64_t v = 0; for (int k = 0; k < 8; ++k) v |= uint64_t(bytes[at + k]) << (8 * k); return v; };
+    const size_t header = 32, entry = 36;
+    CHECK(rd32(28) == 6);
+    std::vector<uint8_t> old(bytes.begin(), bytes.begin() + header);
+    old[28] = 4;
+    const uint64_t shift = 2 * entry;
+    std::vector<uint8_t> payloads;
+    for (size_t k = 0; k < 4; ++k) {
+        const size_t at = header + k * entry;
+        std::vector<uint8_t> e(bytes.begin() + at, bytes.begin() + at + entry);
+        uint64_t off = rd64(at + 12) - shift;
+        for (int b = 0; b < 8; ++b) e[12 + b] = static_cast<uint8_t>(off >> (8 * b));
+        old.insert(old.end(), e.begin(), e.end());
+        const uint64_t o = rd64(at + 12), n = rd64(at + 20);
+        payloads.insert(payloads.end(), bytes.begin() + static_cast<std::ptrdiff_t>(o), bytes.begin() + static_cast<std::ptrdiff_t>(o + n));
+    }
+    old.insert(old.end(), payloads.begin(), payloads.end());
+    std::string error;
+    auto b = Simulation::load(old, &error);
+    CHECK(b.has_value());
+    if (!b) { std::printf("  load error: %s\n", error.c_str()); return; }
+    CHECK(b->world().era == 1 && b->story().stage == StoryStage::NotMet);
+    CHECK(b->playerBand() == a.playerBand());
+}
+
 TEST(golden_hash_is_platform_independent) {
     // If this fails on one OS but passes on another, determinism is broken there.
     // If it fails everywhere after an intended change to the simulation, update kGolden.
@@ -291,7 +555,7 @@ TEST(golden_hash_is_platform_independent) {
     cfg.seed = 42;
     Simulation s(cfg);
     s.runYears(5);
-    const uint64_t kGolden = 0x0789621f58175df3ull;
+    const uint64_t kGolden = 0xf3ffa0ddfb39c6a7ull;
     const uint64_t h = s.stateHash();
     if (h != kGolden) std::printf("  state hash: 0x%016llxull\n", static_cast<unsigned long long>(h));
     CHECK(h == kGolden);

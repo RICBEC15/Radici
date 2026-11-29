@@ -85,7 +85,11 @@ void Population::remember(size_t i, Memory mem) {
 // ---------------------------------------------------------------------------
 // Construction
 // ---------------------------------------------------------------------------
-Simulation::Simulation() { discoveries_ = era1Discoveries(memes_); }
+Simulation::Simulation() {
+    discoveries_ = era1Discoveries(memes_);
+    auto e2 = era2Discoveries(memes_);
+    discoveries_.insert(discoveries_.end(), e2.begin(), e2.end());
+}
 
 Simulation::Simulation(const WorldConfig& cfg) : Simulation() { found(cfg); }
 
@@ -105,12 +109,26 @@ void Simulation::found(const WorldConfig& cfg) {
         if (rng.chance(Fixed::ratio(15, 100))) band.materials |= MatObsidian;
         if (rng.chance(Fixed::ratio(50, 100))) band.materials |= MatOchre;
         if (rng.chance(Fixed::ratio(25, 100))) band.materials |= MatPyrite;
+        {
+            // Era 2 materials come from their own stream so era 1 founding stays the same.
+            Pcg32 r2 = stream(world_.seed, SystemId::Founding, 500 + static_cast<uint64_t>(b), 0);
+            if (r2.chance(Fixed::ratio(85, 100))) band.materials |= MatWildGrain;
+            if (r2.chance(Fixed::ratio(75, 100))) band.materials |= MatClay;
+            if (r2.chance(Fixed::ratio(60, 100))) band.materials |= MatWildGoats;
+            if (r2.chance(Fixed::ratio(60, 100))) band.materials |= MatFibre;
+            if (r2.chance(Fixed::ratio(25, 100))) band.materials |= MatGreenStone;
+            if (r2.chance(Fixed::ratio(30, 100))) band.materials |= MatHorses;
+        }
+        if (b == 0) lineageRoot_ = band.name;
         bands_.push_back(band);
 
         std::vector<size_t> adults[2];
         for (int k = 0; k < cfg.foundersPerBand; ++k) {
             Sex sex = (k % 2 == 0) ? Sex::Female : Sex::Male;
-            Tick age = static_cast<Tick>(rng.below(40)) * kTicksPerYear + rng.below(static_cast<uint32_t>(kTicksPerYear));
+            // Two draws in two statements: the order of operands of + is unspecified (MSVC differs).
+            const Tick years = static_cast<Tick>(rng.below(40));
+            const Tick hours = rng.below(static_cast<uint32_t>(kTicksPerYear));
+            Tick age = years * kTicksPerYear + hours;
             Genome g = Genome::random(rng);
             size_t i = spawn(static_cast<uint16_t>(b), sex, world_.tick - age, g, kNoLife, kNoLife);
             if (age >= 16 * kTicksPerYear) adults[static_cast<int>(sex)].push_back(i);
@@ -151,7 +169,25 @@ void Simulation::rebuildIndex() {
         index_[pop_.id[i]] = i;
         members_[pop_.band[i]].push_back(i);
     }
+    // The Immortal walks with the largest band of their lineage (band 0 and every band that split from it).
+    int best = -1;
+    size_t bestSize = 0;
+    for (const auto& b : bands_)
+        if (inPlayerLineage(b.index) && members_[b.index].size() > bestSize) {
+            best = b.index;
+            bestSize = members_[b.index].size();
+        }
+    playerBand_ = best;
 }
+
+bool Simulation::inPlayerLineage(uint16_t band) const {
+    if (band >= bands_.size() || bands_.empty()) return false;
+    const std::string& root = lineageRoot_;
+    const std::string& name = bands_[band].name;
+    return name == root || name.rfind(root + "-", 0) == 0;
+}
+
+int Simulation::playerBand() const { return playerBand_; }
 
 size_t Simulation::indexOf(LifeId id) const {
     if (id == kNoLife) return SIZE_MAX;
@@ -219,22 +255,31 @@ int Simulation::functionalCarriers(uint16_t band, MemeId rootMeme) const {
 }
 
 Fixed Simulation::bandBonus(uint16_t band, uint32_t needBit) const {
-    struct Effect { const char* key; uint32_t need; int pct; bool needsFire; };
+    struct Effect { MemeId id; uint32_t need; int pct; bool needsFire; };
     static const Effect effects[] = {
-        {"tech.sharp_flake", NeedHunger, 10, false},  {"tech.knapping", NeedHunger, 10, false},
-        {"tech.cooking", NeedHunger, 15, true},       {"tech.spear", NeedHunger, 15, false},
-        {"norm.gift_exchange", NeedHunger, 5, false}, {"tech.fire_keeping", NeedWarmth, 45, true},
-        {"tech.hide_clothing", NeedWarmth, 30, false}, {"tech.fire_keeping", NeedSafety, 20, true},
-        {"tech.knapping", NeedSafety, 5, false},      {"tech.spear", NeedSafety, 25, false},
-        {"lang.mimicry", NeedBelonging, 10, false},   {"lang.proto_words", NeedBelonging, 15, false},
-        {"lang.pointing_grammar", NeedBelonging, 10, false}, {"belief.burial", NeedBelonging, 10, false},
-        {"belief.ochre_symbol", NeedBelonging, 5, false}, {"story.origin", NeedBelonging, 10, false},
+        {memeId("tech.sharp_flake"), NeedHunger, 10, false},  {memeId("tech.knapping"), NeedHunger, 10, false},
+        {memeId("tech.cooking"), NeedHunger, 15, true},       {memeId("tech.spear"), NeedHunger, 15, false},
+        {memeId("norm.gift_exchange"), NeedHunger, 5, false}, {memeId("tech.fire_keeping"), NeedWarmth, 45, true},
+        {memeId("tech.hide_clothing"), NeedWarmth, 30, false}, {memeId("tech.fire_keeping"), NeedSafety, 20, true},
+        {memeId("tech.knapping"), NeedSafety, 5, false},      {memeId("tech.spear"), NeedSafety, 25, false},
+        {memeId("lang.mimicry"), NeedBelonging, 10, false},   {memeId("lang.proto_words"), NeedBelonging, 15, false},
+        {memeId("lang.pointing_grammar"), NeedBelonging, 10, false}, {memeId("belief.burial"), NeedBelonging, 10, false},
+        {memeId("belief.ochre_symbol"), NeedBelonging, 5, false}, {memeId("story.origin"), NeedBelonging, 10, false},
+        // Era 2
+        {memeId("tech.cultivation"), NeedHunger, 20, false},  {memeId("tech.herding"), NeedHunger, 10, false},
+        {memeId("tech.pottery"), NeedHunger, 5, false},       {memeId("norm.property"), NeedHunger, 5, false},
+        {memeId("tech.weaving"), NeedWarmth, 20, false},      {memeId("tech.palisade"), NeedSafety, 20, false},
+        {memeId("tech.copper"), NeedSafety, 10, false},       {memeId("tech.horse_taming"), NeedSafety, 5, false},
+        {memeId("norm.chiefdom"), NeedSafety, 10, false},     {memeId("tech.brewing"), NeedBelonging, 5, false},
+        {memeId("belief.planting_festival"), NeedBelonging, 10, false}, {memeId("belief.sacred_place"), NeedBelonging, 10, false},
+        {memeId("belief.tomb_mound"), NeedBelonging, 5, false}, {memeId("story.lament"), NeedBelonging, 5, false},
+        {memeId("norm.shared_fields"), NeedBelonging, 5, false}, {memeId("norm.council"), NeedBelonging, 5, false},
     };
     Fixed total;
     for (const auto& e : effects) {
         if (e.need != needBit) continue;
         if (e.needsFire && !bands_[band].hasFire) continue;
-        if (bandKnows(band, memes_.byKey(e.key))) total += Fixed::ratio(e.pct, 100);
+        if (bandKnows(band, e.id)) total += Fixed::ratio(e.pct, 100);
     }
     return minF(total, Fixed::ratio(8, 10));
 }
@@ -257,6 +302,8 @@ void Simulation::daily() {
     updateWorld();
     updateBands();
     updateNeeds();
+    villages();
+    raids();
     transmission();
     discovery();
     poisoningAndTaboos();
@@ -265,6 +312,8 @@ void Simulation::daily() {
     mortality();
     fission();
     trackMemes();
+    eraTransitions();
+    updateStory();
 }
 
 void Simulation::updateWorld() {
@@ -303,8 +352,8 @@ void Simulation::updateBands() {
     }
 
     const Season season = seasonAt(world_.tick);
-    const MemeId keeping = memes_.byKey("tech.fire_keeping");
-    const MemeId making = memes_.byKey("tech.fire_making");
+    const MemeId keeping = memeId("tech.fire_keeping");
+    const MemeId making = memeId("tech.fire_making");
 
     for (auto& band : bands_) {
         Pcg32 rng = stream(world_.seed, SystemId::World, 1000 + band.index, world_.tick);
@@ -341,6 +390,19 @@ void Simulation::updateBands() {
             }
         }
         if (band.hasFire) c |= CondBandFire;
+        // Era 2: village conditions.
+        if (band.settled) c |= CondSettled;
+        if (band.store > Fixed::ratio(2, 100)) c |= CondStore;
+        if (band.lastRaided != 0 && band.lastRaided + 2 * kTicksPerYear >= world_.tick) c |= CondRaided;
+        if (band.festivalDaysLeft > 0) { c |= CondFestival; --band.festivalDaysLeft; }
+        if (band.settled && bandKnows(band.index, memeId("tech.herding"))) c |= CondHerds;
+        if (band.index < density_.size() && density_[band.index] > Fixed::one()) c |= CondCrowded;
+        // Famine: the store is empty in winter or early spring (late spring brings the first greens).
+        const bool lean = season == Season::Winter ||
+                          (season == Season::Spring && (world_.tick % kTicksPerYear) < 60 * kTicksPerDay);
+        if (band.settled && lean && !(c & CondStore) &&
+            bandKnows(band.index, memeId("tech.cultivation")))
+            c |= CondFamine;
         band.conditions = c;
 
         // Neighbour contact ("Strangers at the Ford").
@@ -376,14 +438,30 @@ void Simulation::updateNeeds() {
     }
 
     // Carrying capacity: each band's foraging range, and the region as a whole (bands compete for the same herds).
+    // Villages add the land they farm and graze (era 2): fields feed far more people than foraging.
+    std::vector<Fixed> farmland(bands_.size());
+    Fixed regionalFarmland;
+    {
+        const MemeId cult = memeId("tech.cultivation"), herd = memeId("tech.herding"),
+                     gran = memeId("tech.granary");
+        for (const auto& b : bands_) {
+            if (!b.settled) continue;
+            Fixed f;
+            if (bandKnows(b.index, cult)) f += Fixed::fromInt(70);
+            if (bandKnows(b.index, herd)) f += Fixed::fromInt(25);
+            if (bandKnows(b.index, gran)) f += Fixed::fromInt(25);
+            farmland[b.index] = f;
+            regionalFarmland += f;
+        }
+    }
     Fixed regionalBonus;
     for (const auto& b : bands_) regionalBonus = maxF(regionalBonus, bonus[Hunger][b.index]);
-    const Fixed regionalCapacity = Fixed::fromInt(kRegionalCapacity) * (Fixed::one() + regionalBonus);
+    const Fixed regionalCapacity = Fixed::fromInt(kRegionalCapacity) * (Fixed::one() + regionalBonus) + regionalFarmland;
     const Fixed regionalDensity = Fixed::fromInt(static_cast<int32_t>(pop_.size())) / regionalCapacity;
 
     density_.assign(bands_.size(), Fixed::zero());
     for (const auto& band : bands_) {
-        const Fixed capacity = Fixed::fromInt(30) + Fixed::fromInt(40) * bonus[Hunger][band.index];
+        const Fixed capacity = Fixed::fromInt(30) + Fixed::fromInt(40) * bonus[Hunger][band.index] + farmland[band.index];
         density_[band.index] = maxF(Fixed::fromInt(static_cast<int32_t>(members_[band.index].size())) / capacity, regionalDensity);
     }
 
@@ -396,6 +474,13 @@ void Simulation::updateNeeds() {
         Fixed food = Fixed::ratio(foodPct[static_cast<int>(season)], 100) - world_.climateOffset * Fixed::ratio(1, 10);
         Fixed hunger = food * (Fixed::ratio(6, 10) + Fixed::ratio(4, 10) * density) * (Fixed::one() - bonus[Hunger][b]) *
                        (Fixed::ratio(12, 10) - Fixed::ratio(4, 10) * g.get(Endurance));
+        // Era 2: in the lean seasons a village eats from its stores; with empty stores it starves faster than a
+        // band of foragers would, because it has given up the long walks.
+        if (bands_[b].conditions & CondStore) {
+            if (season == Season::Winter || season == Season::Spring) hunger = hunger * Fixed::ratio(55, 100);
+        } else if (bands_[b].conditions & CondFamine) {
+            hunger = hunger * Fixed::ratio(120, 100);
+        }
 
         Fixed cold = Fixed::ratio(coldPct[static_cast<int>(season)], 100) - world_.climateOffset * Fixed::ratio(2, 10);
         Fixed warmth = cold * (Fixed::ratio(125, 100) - Fixed::ratio(5, 10) * g.get(ColdTolerance)) * (Fixed::one() - bonus[Warmth][b]);
@@ -422,8 +507,8 @@ void Simulation::updateNeeds() {
 void Simulation::transmission() {
     struct Learned { size_t learner; MemeId meme; Unit16 fidelity; };
     std::vector<Learned> learned;
-    const MemeId words = memes_.byKey("lang.proto_words");
-    const MemeId grammar = memes_.byKey("lang.pointing_grammar");
+    const MemeId words = memeId("lang.proto_words");
+    const MemeId grammar = memeId("lang.pointing_grammar");
 
     for (size_t i = 0; i < pop_.size(); ++i) {
         const Fixed age = ageYears(i);
@@ -455,11 +540,15 @@ void Simulation::transmission() {
             for (const auto& h : pop_.memes[j]) {
                 const Fixed ft = unitToFixed(h.fidelity);
                 if (ft < Fixed::ratio(25, 100)) continue;
+                // Roll first: most contacts teach nothing, so the costlier checks below rarely run. The roll is
+                // compared with an upper bound before the meme is even looked up (same draw, same result).
+                const Fixed u = rng.unit();
+                const Fixed base = Fixed::ratio(6, 100) * ft * aptitude;
+                if (!(u < base * lang * ageMult)) continue;
                 const MemeDef* def = memes_.find(h.meme);
                 if (!def) continue;
-                // Roll first: most contacts teach nothing, so the costlier checks below rarely run.
-                Fixed p = Fixed::ratio(6, 100) * ft * aptitude * (Fixed::one() - Fixed::ratio(6, 10) * def->complexity) * lang * ageMult;
-                if (!rng.chance(p)) continue;
+                Fixed p = base * (Fixed::one() - Fixed::ratio(6, 10) * def->complexity) * lang * ageMult;
+                if (!(u < p)) continue;
                 const MemeHold* mine = sameRoot(i, h.root);
                 if (mine && mine->fidelity >= h.fidelity) continue;
                 bool prereqs = true;
@@ -487,7 +576,7 @@ void Simulation::transmission() {
     // Practice and forgetting. Everything fades slowly; what is used is reinforced.
     // Techniques are used when their need is felt at all, words and stories when there is
     // someone to talk to, beliefs and norms when enough people share them.
-    const MemeId keeping = memes_.byKey("tech.fire_keeping");
+    const MemeId keeping = memeId("tech.fire_keeping");
     for (size_t i = 0; i < pop_.size(); ++i) {
         const uint16_t b = pop_.band[i];
         uint32_t relevant = NeedHealth;
@@ -495,6 +584,7 @@ void Simulation::transmission() {
         if (need(i, Warmth) > Fixed::ratio(1, 10)) relevant |= NeedWarmth;
         if (need(i, Safety) > Fixed::ratio(1, 10)) relevant |= NeedSafety;
         if (need(i, Belonging) > Fixed::ratio(1, 10)) relevant |= NeedBelonging;
+        if (bands_[b].settled) relevant |= NeedHunger;  // village life: fields, herds and pots are worked every day
         auto& holds = pop_.memes[i];
         for (auto& h : holds) {
             const MemeDef* def = memes_.find(h.meme);
@@ -696,6 +786,10 @@ void Simulation::mortality() {
         const Genome& g = pop_.genome[i];
         int64_t ageing = (Fixed::fromInt(base) * (Fixed::ratio(15, 10) - g.get(Longevity))).toInt();
         int64_t illness = (Fixed::fromInt(25) * (Fixed::ratio(13, 10) - Fixed::ratio(6, 10) * g.get(DiseaseResistance))).toInt();
+        // Era 2: animals bring their sicknesses into the village (Belu, C055); boiled water helps (Wynna, C083).
+        const uint32_t bc = bands_[pop_.band[i]].conditions;
+        if (bc & CondHerds) illness = illness * 135 / 100;
+        if ((bc & CondSettled) && bandKnows(pop_.band[i], memeId("tech.boiled_water"))) illness = illness * 75 / 100;
         // Needs only kill above a threshold, quadratically: a hard winter without fire is deadly, an ordinary day is not.
         auto excess = [](Fixed x, int thresholdPct) {
             Fixed e = x - Fixed::ratio(thresholdPct, 100);
@@ -742,7 +836,9 @@ void Simulation::fission() {
         const uint16_t b = static_cast<uint16_t>(bi);
         const size_t size = members_[b].size();
         Pcg32 rng = stream(world_.seed, SystemId::Founding, 100 + b, world_.tick);
-        Fixed chance = size > 50 ? Fixed::ratio(1, 100) : Fixed::zero();
+        // Bands split at about 50 people; villages hold together until about 150, then found a daughter village.
+        const bool village = bands_[b].settled;
+        Fixed chance = size > (village ? 150u : 50u) ? (village ? Fixed::ratio(1, 200) : Fixed::ratio(1, 100)) : Fixed::zero();
         if (bands_[b].resistance > Fixed::ratio(8, 10) && size > 12) chance += Fixed::ratio(3, 100);  // "The Split"
         if (!rng.chance(chance)) continue;
 
@@ -756,6 +852,11 @@ void Simulation::fission() {
         fresh.index = nb;
         fresh.name = bands_[b].name + "-" + std::to_string(nb);
         fresh.materials = bands_[b].materials;
+        if (village) {
+            fresh.settled = true;
+            fresh.settledAt = world_.tick;
+            fresh.crisisAt = bands_[b].crisisAt;
+        }
         std::vector<LifeId> leaving;
         for (size_t i : members_[b])
             if (rng.chance(Fixed::ratio(4, 10))) leaving.push_back(pop_.id[i]);
@@ -771,10 +872,14 @@ void Simulation::fission() {
             }
         if (leaving.size() < 6 || leaving.size() + 6 > size) continue;
         for (LifeId id : leaving) pop_.band[indexOf(id)] = nb;
+        if (village) {  // the daughter village takes its share of the stores
+            fresh.store = bands_[b].store * Fixed::ratio(static_cast<int64_t>(leaving.size()), static_cast<int64_t>(size));
+            bands_[b].store -= fresh.store;
+        }
         if (slot == bands_.size()) bands_.push_back(fresh);
         else bands_[slot] = fresh;
         rebuildIndex();
-        bands_[nb].hasFire = bands_[b].hasFire && carriers(nb, memes_.byKey("tech.fire_keeping")) > 0;
+        bands_[nb].hasFire = bands_[b].hasFire && carriers(nb, memeId("tech.fire_keeping")) > 0;
         events_.push_back({world_.tick, EventKind::BandSplit, b, kNoLife, nb});
     }
 }
@@ -861,10 +966,10 @@ bool Simulation::giftFire(uint16_t band) {
 Era1Progress Simulation::era1Progress(uint16_t band) const {
     Era1Progress p;
     const Fixed stable = Fixed::ratio(4, 10);
-    p.fireMakingCarriers = carriers(band, memes_.byKey("tech.fire_making"), stable);
-    p.grammarCarriers = carriers(band, memes_.byKey("lang.pointing_grammar"), stable);
-    p.riteOrStoryCarriers = std::max(carriers(band, memes_.byKey("belief.burial"), stable),
-                                     carriers(band, memes_.byKey("story.origin"), stable));
+    p.fireMakingCarriers = carriers(band, memeId("tech.fire_making"), stable);
+    p.grammarCarriers = carriers(band, memeId("lang.pointing_grammar"), stable);
+    p.riteOrStoryCarriers = std::max(carriers(band, memeId("belief.burial"), stable),
+                                     carriers(band, memeId("story.origin"), stable));
     for (const auto& d : memes_.all()) {
         if (d.kind != MemeKind::Norm || root(d.id) != d.id) continue;
         if (carriers(band, d.id, stable) >= 10) ++p.stableNorms;
