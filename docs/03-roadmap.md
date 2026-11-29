@@ -58,7 +58,8 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 
 ## Phase 5 — EA 0.2: "Tribes & Villages" (Era 2) · ~8–10 months
 - Agriculture, property, rites, villages, first wars and battles with hundreds of visible fighters.
-- Courtship and engagement Moments.
+- Courtship and engagement Moments; after the engagement the story is free until Era 3 ([spec](eras/era-2-tribes-and-villages.md)).
+- "Start at…": begin a new game right before a key event (the Meeting, the settlement, the festival, the engagement).
 - First Intimacy Moments (design doc 3.7) with the three levels (Explicit / Fade to black / Off): consent logic in her AI, 18+ confirmation and level choice at first launch, skip, and the block for characters made from a photo (automated tests).
 - Steam content survey updated to "Adult Only Sexual Content" with this update; Valve review; check Steam's current adult-content rules first.
 - Content notice at game start (violence, sexual content, death of a child).

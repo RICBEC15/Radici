@@ -16,6 +16,10 @@ add_library(radici_sim STATIC
   src/culture.cpp
   src/simulation.cpp
   src/save.cpp
+  src/villages.cpp
+  src/story.cpp
+  src/autopilot.cpp
+  src/chapters.cpp
 )
 target_include_directories(radici_sim PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 

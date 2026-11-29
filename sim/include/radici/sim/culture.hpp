@@ -30,6 +30,13 @@ enum MaterialBit : uint32_t {
     MatHide = 1u << 5,
     MatMeat = 1u << 6,
     MatStraightWood = 1u << 7,
+    // Era 2
+    MatWildGrain = 1u << 8,
+    MatClay = 1u << 9,
+    MatWildGoats = 1u << 10,
+    MatGreenStone = 1u << 11,   // copper ore ("green stones")
+    MatHorses = 1u << 12,       // wild horses on the steppe
+    MatFibre = 1u << 13,        // flax, nettle
 };
 
 enum ConditionBit : uint32_t {
@@ -40,6 +47,14 @@ enum ConditionBit : uint32_t {
     CondSurplus = 1u << 4,
     CondCave = 1u << 5,
     CondBandFire = 1u << 6,      // the band holds a living fire
+    // Era 2
+    CondSettled = 1u << 7,       // the band lives in a village
+    CondFamine = 1u << 8,        // winter with empty stores in a village that depends on its fields
+    CondRaided = 1u << 9,        // raided in the last two years
+    CondCrowded = 1u << 10,      // more people than the land feeds
+    CondHerds = 1u << 11,        // the village keeps animals (and their sicknesses)
+    CondStore = 1u << 12,        // food in store
+    CondFestival = 1u << 13,     // the planting festival is being held
 };
 
 struct MemeDef {
@@ -58,7 +73,7 @@ struct MemeDef {
 // Content memes (from data) plus runtime variants and taboos.
 class MemeRegistry {
 public:
-    MemeRegistry();  // loads the era 1 content table
+    MemeRegistry();  // loads the era 1 and era 2 content tables
 
     const MemeDef* find(MemeId id) const;
     MemeId byKey(std::string_view key) const;
@@ -99,5 +114,9 @@ struct DiscoveryDef {
 };
 
 std::vector<DiscoveryDef> era1Discoveries(const MemeRegistry& memes);
+// Era 2 recipes. Every one of them needs a village (CondSettled), so they never fire in era 1.
+std::vector<DiscoveryDef> era2Discoveries(const MemeRegistry& memes);
+// Era of a content meme (1 or 2), from its place in the content tables. Runtime memes return 0.
+int contentEra(const MemeRegistry& memes, MemeId id);
 
 }  // namespace radici::sim
