@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "about": "Character editor sliders (architecture doc section 12.2). A first set of 51; the design doc lists about 300. Ranges per character hold the adult-only limits (design doc 9.1). Colors are sRGB 0-255.",
+  "groups": [
+    {"id": "overall", "label": "Overall"},
+    {"id": "torso", "label": "Torso"},
+    {"id": "limbs", "label": "Arms and legs"},
+    {"id": "head", "label": "Head and neck"},
+    {"id": "face", "label": "Eyes, nose and mouth"},
+    {"id": "colors", "label": "Skin, eyes and hair color"},
+    {"id": "hair", "label": "Hair"},
+    {"id": "elf", "label": "Elf features"}
+  ],
+  "sliders": [
+    {"id": "body_base", "group": "overall", "label": "Body base", "min": 0, "max": 1, "default": 0, "low": "Masculine", "high": "Feminine"},
+    {"id": "height", "group": "overall", "label": "Height", "min": 150, "max": 205, "default": 178, "unit": "cm"},
+    {"id": "body_fat", "group": "overall", "label": "Body fat", "min": 0, "max": 1, "default": 0.3},
+    {"id": "muscle", "group": "overall", "label": "Muscle mass", "min": 0, "max": 1, "default": 0.35},
+    {"id": "frame", "group": "overall", "label": "Frame", "min": -1, "max": 1, "default": 0, "low": "Slender", "high": "Broad"},
+
+    {"id": "shoulder_width", "group": "torso", "label": "Shoulder width", "min": -1, "max": 1, "default": 0},
+    {"id": "chest_width", "group": "torso", "label": "Chest width", "min": -1, "max": 1, "default": 0},
+    {"id": "chest_depth", "group": "torso", "label": "Chest depth", "min": -1, "max": 1, "default": 0},
+    {"id": "bust", "group": "torso", "label": "Bust size", "min": 0, "max": 1, "default": 0.35},
+    {"id": "waist_width", "group": "torso", "label": "Waist width", "min": -1, "max": 1, "default": 0},
+    {"id": "hip_width", "group": "torso", "label": "Hip width", "min": -1, "max": 1, "default": 0},
+    {"id": "glutes", "group": "torso", "label": "Glute size", "min": -1, "max": 1, "default": 0},
+
+    {"id": "arm_length", "group": "limbs", "label": "Arm length", "min": -1, "max": 1, "default": 0},
+    {"id": "arm_girth", "group": "limbs", "label": "Arm thickness", "min": -1, "max": 1, "default": 0},
+    {"id": "hand_size", "group": "limbs", "label": "Hand size", "min": -1, "max": 1, "default": 0},
+    {"id": "leg_length", "group": "limbs", "label": "Leg length", "min": -1, "max": 1, "default": 0},
+    {"id": "thigh_girth", "group": "limbs", "label": "Thigh thickness", "min": -1, "max": 1, "default": 0},
+    {"id": "calf_girth", "group": "limbs", "label": "Calf thickness", "min": -1, "max": 1, "default": 0},
+    {"id": "foot_size", "group": "limbs", "label": "Foot size", "min": -1, "max": 1, "default": 0},
+
+    {"id": "neck_length", "group": "head", "label": "Neck length", "min": -1, "max": 1, "default": 0},
+    {"id": "neck_thickness", "group": "head", "label": "Neck thickness", "min": -1, "max": 1, "default": 0},
+    {"id": "head_size", "group": "head", "label": "Head size", "min": -1, "max": 1, "default": 0},
+    {"id": "head_width", "group": "head", "label": "Head width", "min": -1, "max": 1, "default": 0},
+    {"id": "jaw_width", "group": "head", "label": "Jaw width", "min": -1, "max": 1, "default": 0},
+    {"id": "chin_length", "group": "head", "label": "Chin height", "min": -1, "max": 1, "default": 0},
+    {"id": "chin_projection", "group": "head", "label": "Chin projection", "min": -1, "max": 1, "default": 0},
+    {"id": "cheekbones", "group": "head", "label": "Cheekbones", "min": -1, "max": 1, "default": 0},
+    {"id": "cheek_fullness", "group": "head", "label": "Cheek fullness", "min": -1, "max": 1, "default": 0},
+    {"id": "brow_ridge", "group": "head", "label": "Brow ridge", "min": -1, "max": 1, "default": 0},
+    {"id": "ear_size", "group": "head", "label": "Ear size", "min": -1, "max": 1, "default": 0},
+    {"id": "ear_protrusion", "group": "head", "label": "Ear protrusion", "min": -1, "max": 1, "default": 0},
+
+    {"id": "eye_size", "group": "face", "label": "Eye size", "min": -1, "max": 1, "default": 0},
+    {"id": "eye_spacing", "group": "face", "label": "Eye spacing", "min": -1, "max": 1, "default": 0},
+    {"id": "eye_opening", "group": "face", "label": "Eye opening", "min": -1, "max": 1, "default": 0},
+    {"id": "nose_size", "group": "face", "label": "Nose size", "min": -1, "max": 1, "default": 0},
+    {"id": "nose_width", "group": "face", "label": "Nose width", "min": -1, "max": 1, "default": 0},
+    {"id": "nose_projection", "group": "face", "label": "Nose projection", "min": -1, "max": 1, "default": 0},
+    {"id": "nose_tip", "group": "face", "label": "Nose tip", "min": -1, "max": 1, "default": 0, "low": "Down", "high": "Up"},
+    {"id": "mouth_width", "group": "face", "label": "Mouth width", "min": -1, "max": 1, "default": 0},
+    {"id": "lip_fullness", "group": "face", "label": "Lip fullness", "min": -1, "max": 1, "default": 0},
+
+    {"id": "skin_tone", "group": "colors", "label": "Skin tone", "min": 0, "max": 1, "default": 0.3, "low": "Light", "high": "Dark"},
+    {"id": "skin_undertone", "group": "colors", "label": "Undertone", "min": -1, "max": 1, "default": 0, "low": "Cool", "high": "Warm"},
+    {"id": "eye_color", "group": "colors", "label": "Eye color", "min": 0, "max": 1, "default": 0.15},
+    {"id": "hair_color", "group": "colors", "label": "Hair color", "min": 0, "max": 1, "default": 0.25},
+    {"id": "hair_gray", "group": "colors", "label": "Gray hair", "min": 0, "max": 1, "default": 0},
+
+    {"id": "hair_length", "group": "hair", "label": "Hair length", "min": 0, "max": 1, "default": 0.25},
+    {"id": "hair_volume", "group": "hair", "label": "Hair volume", "min": -1, "max": 1, "default": 0},
+    {"id": "brow_thickness", "group": "hair", "label": "Eyebrow thickness", "min": -1, "max": 1, "default": 0},
+    {"id": "beard", "group": "hair", "label": "Beard", "min": 0, "max": 1, "default": 0},
+
+    {"id": "ear_length", "group": "elf", "label": "Ear length", "min": 0, "max": 1, "default": 0.55},
+    {"id": "ear_tip_angle", "group": "elf", "label": "Ear tip angle", "min": -1, "max": 1, "default": 0, "low": "Back", "high": "Up"}
+  ],
+  "palettes": {
+    "skin": [[255, 226, 210], [246, 208, 182], [234, 190, 158], [215, 165, 128], [190, 138, 100], [160, 110, 76], [124, 80, 54], [90, 58, 40], [62, 42, 32]],
+    "skin_elf": [[232, 230, 236], [240, 222, 212], [232, 204, 184], [214, 180, 150], [190, 150, 112], [160, 118, 80], [128, 90, 58], [100, 70, 46]],
+    "eyes": [[58, 34, 20], [96, 58, 30], [150, 98, 38], [128, 112, 60], [84, 122, 70], [72, 112, 152], [122, 162, 198], [132, 142, 150]],
+    "eyes_elf": [[96, 58, 30], [150, 98, 38], [40, 140, 100], [60, 96, 170], [122, 162, 198], [124, 94, 168], [196, 162, 72], [192, 198, 212]],
+    "hair": [[22, 18, 16], [52, 36, 26], [92, 62, 40], [122, 72, 40], [140, 60, 34], [176, 92, 48], [160, 124, 80], [214, 182, 122], [232, 222, 196], [240, 240, 236]],
+    "hair_elf": [[22, 18, 16], [52, 36, 26], [122, 72, 40], [176, 92, 48], [214, 182, 122], [232, 222, 196], [206, 210, 220], [244, 244, 246]]
+  },
+  "characters": [
+    {
+      "id": "immortal",
+      "label": "The Immortal",
+      "name": "",
+      "palettes": {"skin": "skin", "eyes": "eyes", "hair": "hair"},
+      "exclude": ["ear_length", "ear_tip_angle"],
+      "defaults": {"body_base": 0, "height": 180, "beard": 0.3, "hair_length": 0.25}
+    },
+    {
+      "id": "elf",
+      "label": "Saelith, the elf",
+      "name": "Saelith",
+      "elf": true,
+      "palettes": {"skin": "skin_elf", "eyes": "eyes_elf", "hair": "hair_elf"},
+      "exclude": ["beard"],
+      "ranges": {"body_base": [0.75, 1], "height": [160, 200]},
+      "defaults": {"body_base": 1, "height": 176, "frame": -0.3, "body_fat": 0.28, "muscle": 0.3, "bust": 0.4,
+                   "skin_tone": 0.22, "eye_color": 0.29, "hair_color": 0.57, "hair_length": 0.85, "eye_size": 0.2,
+                   "cheekbones": 0.4, "jaw_width": -0.3, "brow_ridge": -0.5, "nose_size": -0.3, "lip_fullness": 0.1}
+    }
+  ]
+}
