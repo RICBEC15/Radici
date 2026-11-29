@@ -314,6 +314,9 @@ numbers will move again once the region map adds migration and real herds.
   generated taboos, pairing, pregnancy and birth, mortality by cause, grief, regional carrying capacity, band
   fission, neighbour contact and cross-band learning, Teach / Inspire / Calm / gift of fire, era readiness,
   saves, determinism and soak tests, a 3-OS CI with a golden hash.
+- **Browser demo** (`sim/web/`): the same core compiled to WebAssembly behind a simple 2D page (valley, camps,
+  Teach / Inspire / Calm / gift of fire, chronicle, ideas with their discovery routes, people, era goal). It is
+  a preview for playtesting the systems, not the game's presentation, which stays Unreal Engine 5.
 - **Next**: the region map (positions, ranges, migration, herds and predators as creatures), skills, friends
   and rivals, the Chronicle writer, Provoke and Migrate, casting roster characters onto Lives (§14), then the
   Unreal bridge.
