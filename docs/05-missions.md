@@ -220,7 +220,7 @@ are the minimum for rule V9; the era specs can add more.
 | 5 Industry & Network | ~477 | drive a train, send a telegraph, run a factory, fly early aircraft, take photographs, report as a journalist | **The loss** · the funeral · the first clue |
 | 6 Global Era | ~477 | hack, fly drones, edit genes in a lab, run a media campaign, talk with an AI person, prepare a launch | The first AI person · the signal decoded |
 | 7 Planetary Expansion | ~477 | spacewalk, drive a rover, repair a habitat, plan terraforming, mine an asteroid, write a colony charter | The first child born off-world · a colony secedes |
-| 8 Galactic Era | ~537 | navigate jump routes, learn an alien language, board derelicts, wake an ancient node, galactic diplomacy | Arrival at the unknown planet · **the resurrection** |
+| 8 Galactic Era | ~537 | steer an interstellar ship, learn an alien language, board derelicts, wake an ancient node, galactic diplomacy | Arrival at the unknown planet · **the resurrection** |
 
 The detailed Era 1 opening (the first ~9 hours as 29 missions and 4 films) is in
 `docs/eras/era-1-band.md` §9 and `data/missions/era1-opening.json`.
