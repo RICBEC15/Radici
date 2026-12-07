@@ -1,6 +1,7 @@
 // Tests for the character core. Run with the path to data/character/params.json.
 
 #include "radici/character/body.hpp"
+#include "radici/character/intimacy.hpp"
 #include "radici/character/json.hpp"
 #include "radici/character/params.hpp"
 
@@ -83,6 +84,12 @@ void test_table(const ParamTable& table) {
     const int ears = table.slider_index("ear_length");
     EXPECT(beard >= 0 && !elf->enabled[size_t(beard)] && immortal->enabled[size_t(beard)], "beard is for the Immortal only");
     EXPECT(ears >= 0 && elf->enabled[size_t(ears)] && !immortal->enabled[size_t(ears)], "long ears are for the elf only");
+    // The Ctrl+S sliders.
+    const int bust = table.slider_index("bust");
+    const int penis = table.slider_index("penis_size");
+    EXPECT(bust >= 0 && table.sliders[size_t(bust)].hidden && elf->enabled[size_t(bust)], "breast size is a hidden slider");
+    EXPECT(penis >= 0 && table.sliders[size_t(penis)].hidden && table.sliders[size_t(penis)].nude_only, "penis size is hidden and nude only");
+    EXPECT(penis >= 0 && immortal->enabled[size_t(penis)] && !elf->enabled[size_t(penis)], "penis size is for the Immortal only");
     // The elf is a woman and always an adult (design doc 9.1).
     const int base = table.slider_index("body_base");
     const int height = table.slider_index("height");
@@ -249,7 +256,8 @@ void test_every_slider_matters(const ParamTable& table) {
     const size_t base = size_t(table.slider_index("body_base"));
     for (const CharacterDef& who : table.characters) {
         for (size_t s = 0; s < table.sliders.size(); ++s) {
-            if (!who.enabled[s]) continue;
+            // nude_only sliders shape the body of Explicit scenes, which the underwear body doesn't show.
+            if (!who.enabled[s] || table.sliders[s].nude_only) continue;
             bool matters = false;
             for (const float body_base : {who.ranges[base].min, who.ranges[base].max}) {
                 Preset lo = default_preset(table, who);
@@ -276,6 +284,82 @@ void test_every_slider_matters(const ParamTable& table) {
             EXPECT(matters, "%s: slider '%s' changes nothing", who.id.c_str(), table.sliders[s].id.c_str());
         }
     }
+}
+
+void test_intimacy(const ParamTable& table) {
+    const CharacterDef* immortal_def = table.character("immortal");
+    const CharacterDef* elf_def = table.character("elf");
+    if (!immortal_def || !elf_def) return;
+    const Preset immortal = default_preset(table, *immortal_def);
+    const Preset elf = default_preset(table, *elf_def);
+
+    ContentSettings settings;
+    EXPECT(!can_show_hidden_sliders(settings), "Ctrl+S before the 18+ confirmation");
+    settings.level = ContentLevel::Explicit;
+    EXPECT(allowed_level(settings) == ContentLevel::FadeToBlack, "Explicit without the 18+ confirmation");
+    EXPECT(check_intimacy_shortcut(table, settings, true, immortal, elf).block == ShortcutBlock::NotAdultConfirmed, "no 18+");
+    settings.adult_confirmed = true;
+    EXPECT(can_show_hidden_sliders(settings), "Ctrl+S after the 18+ confirmation");
+
+    EXPECT(check_intimacy_shortcut(table, settings, false, immortal, elf).block == ShortcutBlock::CreationNotFinished, "before the story");
+    const ShortcutResult open = check_intimacy_shortcut(table, settings, true, immortal, elf);
+    EXPECT(open.allowed, "Ctrl+D refused: %s", open.reason.c_str());
+    EXPECT(!check_intimacy_shortcut(table, settings, true, elf, immortal).allowed, "characters swapped");
+
+    settings.level = ContentLevel::FadeToBlack;
+    EXPECT(check_intimacy_shortcut(table, settings, true, immortal, elf).block == ShortcutBlock::LevelFadeToBlack, "fade");
+    settings.level = ContentLevel::Off;
+    EXPECT(check_intimacy_shortcut(table, settings, true, immortal, elf).block == ShortcutBlock::LevelOff, "off");
+    settings.level = ContentLevel::Explicit;
+
+    // A photo mark blocks it, on either side and whatever the settings.
+    Preset photo_elf = elf;
+    photo_elf.mark_from_photo();
+    EXPECT(check_intimacy_shortcut(table, settings, true, immortal, photo_elf).block == ShortcutBlock::FromPhoto, "photo elf");
+    Preset photo_immortal = immortal;
+    photo_immortal.mark_from_photo();
+    EXPECT(check_intimacy_shortcut(table, settings, true, photo_immortal, elf).block == ShortcutBlock::FromPhoto, "photo immortal");
+
+    // Every random pair of bodies inside the ranges may open it (they are all adult).
+    for (uint64_t seed = 0; seed < 50; ++seed) {
+        Preset a = immortal;
+        Preset b = elf;
+        randomize(table, *immortal_def, seed, a);
+        randomize(table, *elf_def, seed + 1000, b);
+        EXPECT(check_intimacy_shortcut(table, settings, true, a, b).allowed, "seed %llu refused", static_cast<unsigned long long>(seed));
+    }
+
+    // Consent: nothing plays until she says yes; a no ends it; either can stop; skip always works.
+    EXPECT(her_answer({0.9f, 0.9f}) == HerAnswer::Yes, "yes");
+    EXPECT(her_answer({0.9f, 0.2f}) == HerAnswer::NotNow, "no desire");
+    EXPECT(her_answer({0.2f, 0.9f}) == HerAnswer::NotNow, "not at ease");
+    int declines = 0;
+    for (uint64_t seed = 0; seed < 2000; ++seed) declines += her_answer(shortcut_mood(seed)) == HerAnswer::NotNow ? 1 : 0;
+    EXPECT(declines > 250 && declines < 550, "she declined %d times in 2000", declines);
+
+    IntimateScene declined(ContentLevel::Explicit);
+    declined.finish();
+    EXPECT(declined.phase() == IntimateScene::Phase::Asking, "played before she answered");
+    declined.answer(HerAnswer::NotNow);
+    EXPECT(declined.ending() == IntimateScene::Ending::SheDeclined, "a no must end it");
+    declined.answer(HerAnswer::Yes);
+    EXPECT(declined.phase() == IntimateScene::Phase::Ended, "a no is final for the moment");
+
+    IntimateScene stopped(ContentLevel::Explicit);
+    stopped.answer(HerAnswer::Yes);
+    EXPECT(stopped.phase() == IntimateScene::Phase::Playing, "yes plays");
+    stopped.she_stops();
+    EXPECT(stopped.ending() == IntimateScene::Ending::SheStopped, "she can stop");
+
+    IntimateScene skipped(ContentLevel::Explicit);
+    skipped.skip();
+    EXPECT(skipped.ending() == IntimateScene::Ending::Skipped, "skip while asking");
+
+    // Hidden sliders still keep their values inside the ranges on load.
+    Preset big = immortal;
+    big.values[size_t(table.slider_index("penis_size"))] = 9.0f;
+    const PresetResult reread = read_preset(table, write_preset(table, big));
+    EXPECT(reread.ok && value_of(table, reread.preset, "penis_size") <= 1.0f, "penis size not clamped");
 }
 
 // Skipping blocks far from the surface must not lose any triangle.
@@ -320,6 +404,7 @@ int main(int argc, char** argv) {
     test_mesh(loaded.table);
     test_every_slider_matters(loaded.table);
     test_block_skipping(loaded.table);
+    test_intimacy(loaded.table);
     std::printf("%d checks, %d failures\n", g_checks, g_failures);
     return g_failures == 0 ? 0 : 1;
 }

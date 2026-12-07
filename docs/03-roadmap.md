@@ -59,7 +59,7 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 ## Phase 5 — EA 0.2: "Tribes & Villages" (Era 2) · ~8–10 months
 - Agriculture, property, rites, villages, first wars and battles with hundreds of visible fighters.
 - Courtship and engagement Moments.
-- First Intimacy Moments (design doc 3.7) with the three levels (Explicit / Fade to black / Off): consent logic in her AI, 18+ confirmation and level choice at first launch, skip, and the block for characters made from a photo (automated tests).
+- First Intimacy Moments (design doc 3.7) with the three levels (Explicit / Fade to black / Off): consent logic in her AI, 18+ confirmation and level choice at first launch, skip, and the block for characters made from a photo (automated tests). The editor already has the rules for the hidden Ctrl+S sliders and the Ctrl+D shortcut (design doc 3.7 and 9.1); the scenes themselves and the nude body morphs for breast and penis size arrive here.
 - Steam content survey updated to "Adult Only Sexual Content" with this update; Valve review; check Steam's current adult-content rules first.
 - Content notice at game start (violence, sexual content, death of a child).
 

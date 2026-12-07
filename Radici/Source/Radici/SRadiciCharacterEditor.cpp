@@ -5,12 +5,14 @@
 #include "InputCoreTypes.h"
 #include "Styling/CoreStyle.h"
 #include "Widgets/Input/SButton.h"
+#include "Widgets/Input/SCheckBox.h"
 #include "Widgets/Input/SEditableTextBox.h"
 #include "Widgets/Input/SSlider.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
 #include "Widgets/Layout/SScrollBox.h"
 #include "Widgets/SBoxPanel.h"
+#include "Widgets/SNullWidget.h"
 #include "Widgets/SOverlay.h"
 #include "Widgets/Text/STextBlock.h"
 
@@ -165,6 +167,9 @@ void SRadiciCharacterEditor::Construct(const FArguments& InArgs)
 		}
 	}
 
+	// Once the story has started, creation is over: the sliders stay visible but can't be changed.
+	SliderList->SetEnabled(TAttribute<bool>::CreateLambda([this]() { return State.IsValid() && !State->IsStoryStarted(); }));
+
 	ChildSlot
 	[
 		SNew(SHorizontalBox)
@@ -314,6 +319,25 @@ void SRadiciCharacterEditor::Construct(const FArguments& InArgs)
 
 					+ SVerticalBox::Slot()
 					.AutoHeight()
+					.Padding(FMargin(0.0f, 8.0f, 8.0f, 0.0f))
+					[
+						MakeButton(FText::FromString(TEXT("Start story")), [this]()
+						{
+							FText Outcome;
+							State->StartStory(Outcome);
+							StatusText = Outcome;
+						}, bReady)
+					]
+
+					+ SVerticalBox::Slot()
+					.AutoHeight()
+					.Padding(FMargin(0.0f, 10.0f, 8.0f, 0.0f))
+					[
+						MakeContentRow()
+					]
+
+					+ SVerticalBox::Slot()
+					.AutoHeight()
 					.Padding(FMargin(0.0f, 10.0f, 8.0f, 0.0f))
 					[
 						SNew(STextBlock)
@@ -372,6 +396,12 @@ void SRadiciCharacterEditor::Construct(const FArguments& InArgs)
 				.State(State)
 			]
 			+ SOverlay::Slot()
+			.HAlign(HAlign_Center)
+			.VAlign(VAlign_Center)
+			[
+				MakeStoryCard()
+			]
+			+ SOverlay::Slot()
 			.HAlign(HAlign_Right)
 			.VAlign(VAlign_Bottom)
 			.Padding(FMargin(16.0f))
@@ -420,6 +450,229 @@ void SRadiciCharacterEditor::Tick(const FGeometry& AllottedGeometry, const doubl
 	{
 		State->SetPanelFraction(FMath::Clamp(RadiciEditorLook::PanelWidth / ScreenWidth, 0.0f, 0.6f));
 	}
+}
+
+FReply SRadiciCharacterEditor::OnPreviewKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
+{
+	if (!State.IsValid() || !State->IsLoaded() || !InKeyEvent.IsControlDown() || InKeyEvent.IsRepeat())
+	{
+		return SCompoundWidget::OnPreviewKeyDown(MyGeometry, InKeyEvent);
+	}
+	const FKey Pressed = InKeyEvent.GetKey();
+	if (Pressed == EKeys::S)
+	{
+		FText Outcome;
+		State->ToggleHiddenSliders(Outcome);
+		StatusText = Outcome;
+		return FReply::Handled();
+	}
+	if (Pressed == EKeys::D)
+	{
+		FText Outcome;
+		State->TryIntimacyShortcut(Outcome);
+		StatusText = Outcome;
+		return FReply::Handled();
+	}
+	return SCompoundWidget::OnPreviewKeyDown(MyGeometry, InKeyEvent);
+}
+
+TSharedRef<SWidget> SRadiciCharacterEditor::MakeContentRow()
+{
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot()
+		.AutoHeight()
+		[
+			SNew(STextBlock)
+			.Text(FText::FromString(TEXT("Content")))
+			.Font(RadiciEditorLook::Font(11.0f, true))
+			.ColorAndOpacity(FSlateColor(RadiciEditorLook::AccentColor))
+		]
+		+ SVerticalBox::Slot()
+		.AutoHeight()
+		.Padding(FMargin(0.0f, 4.0f, 0.0f, 0.0f))
+		[
+			SNew(SCheckBox)
+			.IsChecked_Lambda([this]()
+			{
+				return State.IsValid() && State->GetContentSettings().adult_confirmed ? ECheckBoxState::Checked : ECheckBoxState::Unchecked;
+			})
+			.OnCheckStateChanged_Lambda([this](ECheckBoxState NewState)
+			{
+				if (State.IsValid())
+				{
+					State->SetAdultConfirmed(NewState == ECheckBoxState::Checked);
+				}
+			})
+			[
+				SNew(STextBlock)
+				.Text(FText::FromString(TEXT("I am 18 or older")))
+				.Font(RadiciEditorLook::Font(10.0f))
+				.ColorAndOpacity(FSlateColor(RadiciEditorLook::TextColor))
+			]
+		]
+		+ SVerticalBox::Slot()
+		.AutoHeight()
+		.Padding(FMargin(0.0f, 6.0f, 0.0f, 0.0f))
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot()
+			.AutoWidth()
+			.VAlign(VAlign_Center)
+			.Padding(FMargin(0.0f, 0.0f, 8.0f, 0.0f))
+			[
+				SNew(STextBlock)
+				.Text(FText::FromString(TEXT("Intimate scenes")))
+				.Font(RadiciEditorLook::Font(10.0f))
+				.ColorAndOpacity(FSlateColor(RadiciEditorLook::DimColor))
+			]
+			+ SHorizontalBox::Slot()
+			.FillWidth(1.0f)
+			.Padding(FMargin(0.0f, 0.0f, 4.0f, 0.0f))
+			[
+				MakeLevelButton(TEXT("Off"), 0)
+			]
+			+ SHorizontalBox::Slot()
+			.FillWidth(1.0f)
+			.Padding(FMargin(0.0f, 0.0f, 4.0f, 0.0f))
+			[
+				MakeLevelButton(TEXT("Fade"), 1)
+			]
+			+ SHorizontalBox::Slot()
+			.FillWidth(1.0f)
+			[
+				MakeLevelButton(TEXT("Explicit"), 2)
+			]
+		]
+		+ SVerticalBox::Slot()
+		.AutoHeight()
+		.Padding(FMargin(0.0f, 4.0f, 0.0f, 0.0f))
+		[
+			SNew(STextBlock)
+			.Text(FText::FromString(TEXT("Ctrl+S: intimate sliders. After Start story, Ctrl+D: intimate scene with Saelith (Explicit only).")))
+			.AutoWrapText(true)
+			.Font(RadiciEditorLook::Font(8.0f))
+			.ColorAndOpacity(FSlateColor(RadiciEditorLook::DimColor))
+		];
+}
+
+TSharedRef<SWidget> SRadiciCharacterEditor::MakeLevelButton(const TCHAR* Label, int32 Level)
+{
+	const radici::character::ContentLevel Target = static_cast<radici::character::ContentLevel>(Level);
+	return SNew(SButton)
+		.ButtonStyle(&FlatButtonStyle)
+		.ButtonColorAndOpacity_Lambda([this, Target]()
+		{
+			const bool bSelected = State.IsValid() && State->GetContentLevel() == Target;
+			return FSlateColor(bSelected ? RadiciEditorLook::SelectedColor : RadiciEditorLook::ButtonColor);
+		})
+		.IsEnabled_Lambda([this, Target]()
+		{
+			// Explicit waits for the 18+ confirmation.
+			return State.IsValid() && (Target != radici::character::ContentLevel::Explicit || State->GetContentSettings().adult_confirmed);
+		})
+		.ContentPadding(FMargin(6.0f, 5.0f))
+		.HAlign(HAlign_Center)
+		.VAlign(VAlign_Center)
+		.OnClicked_Lambda([this, Target]()
+		{
+			if (State.IsValid())
+			{
+				State->SetContentLevel(Target);
+			}
+			return FReply::Handled();
+		})
+		[
+			SNew(STextBlock)
+			.Text(FText::FromString(Label))
+			.Font(RadiciEditorLook::Font(9.0f))
+			.ColorAndOpacity(FSlateColor(RadiciEditorLook::TextColor))
+		];
+}
+
+TSharedRef<SWidget> SRadiciCharacterEditor::MakeStoryCard()
+{
+	if (!State.IsValid())
+	{
+		return SNullWidget::NullWidget;
+	}
+	return SNew(SBox)
+		.WidthOverride(440.0f)
+		.Visibility_Lambda([this]()
+		{
+			return State.IsValid() && (State->IsStoryStarted() || State->HasSceneCard()) ? EVisibility::Visible : EVisibility::Collapsed;
+		})
+		[
+			SNew(SBorder)
+			.BorderImage(&PanelBrush)
+			.Padding(FMargin(18.0f, 16.0f))
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot()
+				.AutoHeight()
+				[
+					SNew(STextBlock)
+					.Text_Lambda([this]()
+					{
+						return State->HasSceneCard()
+							? State->SceneText()
+							: FText::FromString(TEXT("The story begins here (the world isn't built yet). Ctrl+D opens the intimate scene shortcut with Saelith."));
+					})
+					.AutoWrapText(true)
+					.Font(RadiciEditorLook::Font(11.0f))
+					.ColorAndOpacity(FSlateColor(RadiciEditorLook::TextColor))
+				]
+				+ SVerticalBox::Slot()
+				.AutoHeight()
+				.HAlign(HAlign_Right)
+				.Padding(FMargin(0.0f, 12.0f, 0.0f, 0.0f))
+				[
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot()
+					.AutoWidth()
+					.Padding(FMargin(0.0f, 0.0f, 6.0f, 0.0f))
+					[
+						SNew(SBox)
+						.Visibility_Lambda([this]() { return State->IsSceneOpen() ? EVisibility::Visible : EVisibility::Collapsed; })
+						[
+							MakeButton(FText::FromString(TEXT("Stop")), [this]() { State->StopScene(); })
+						]
+					]
+					+ SHorizontalBox::Slot()
+					.AutoWidth()
+					.Padding(FMargin(0.0f, 0.0f, 6.0f, 0.0f))
+					[
+						SNew(SBox)
+						.Visibility_Lambda([this]() { return State->IsSceneOpen() ? EVisibility::Visible : EVisibility::Collapsed; })
+						[
+							MakeButton(FText::FromString(TEXT("Skip")), [this]() { State->SkipScene(); })
+						]
+					]
+					+ SHorizontalBox::Slot()
+					.AutoWidth()
+					.Padding(FMargin(0.0f, 0.0f, 6.0f, 0.0f))
+					[
+						SNew(SBox)
+						.Visibility_Lambda([this]() { return State->HasSceneCard() && !State->IsSceneOpen() ? EVisibility::Visible : EVisibility::Collapsed; })
+						[
+							MakeButton(FText::FromString(TEXT("Close")), [this]() { State->CloseScene(); })
+						]
+					]
+					+ SHorizontalBox::Slot()
+					.AutoWidth()
+					[
+						SNew(SBox)
+						.Visibility_Lambda([this]() { return State->IsStoryStarted() && !State->IsSceneOpen() ? EVisibility::Visible : EVisibility::Collapsed; })
+						[
+							MakeButton(FText::FromString(TEXT("Back to the editor")), [this]()
+							{
+								State->BackToEditor();
+								StatusText = FText::GetEmpty();
+							})
+						]
+					]
+				]
+			]
+		];
 }
 
 TSharedRef<SWidget> SRadiciCharacterEditor::MakeButton(const FText& Label, TFunction<void()> Action, bool bClickable)

@@ -109,6 +109,10 @@ bool FRadiciCharacterEditorState::IsSliderUsed(int32 Slider) const
 	{
 		return false;
 	}
+	if (Params.sliders[static_cast<size_t>(Slider)].hidden && !bShowHidden)
+	{
+		return false;
+	}
 	return Character().enabled[static_cast<size_t>(Slider)];
 }
 
@@ -236,7 +240,12 @@ void FRadiciCharacterEditorState::ResetToDefaults()
 
 FString FRadiciCharacterEditorState::SavePath() const
 {
-	const FString FileName = Utf8ToString(Character().id) + TEXT(".json");
+	return SavePathFor(CurrentPreset());
+}
+
+FString FRadiciCharacterEditorState::SavePathFor(const radici::character::Preset& Which) const
+{
+	const FString FileName = Utf8ToString(Which.character) + TEXT(".json");
 	return FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("Characters"), FileName));
 }
 
@@ -246,9 +255,14 @@ bool FRadiciCharacterEditorState::Save(FText& OutMessage) const
 	{
 		return false;
 	}
-	const FString TargetPath = SavePath();
+	return SavePreset(CurrentPreset(), OutMessage);
+}
+
+bool FRadiciCharacterEditorState::SavePreset(const radici::character::Preset& Which, FText& OutMessage) const
+{
+	const FString TargetPath = SavePathFor(Which);
 	IFileManager::Get().MakeDirectory(*FPaths::GetPath(TargetPath), true);
-	const FString PresetJson = Utf8ToString(radici::character::write_preset(Params, CurrentPreset()));
+	const FString PresetJson = Utf8ToString(radici::character::write_preset(Params, Which));
 	if (!FFileHelper::SaveStringToFile(PresetJson, *TargetPath, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM))
 	{
 		OutMessage = FText::FromString(FString::Printf(TEXT("Could not save %s"), *TargetPath));
@@ -352,6 +366,158 @@ void FRadiciCharacterEditorState::AddZoom(float Steps)
 void FRadiciCharacterEditorState::SetZoom(float NewZoom)
 {
 	Zoom = FMath::Clamp(NewZoom, 0.0f, 1.0f);
+}
+
+void FRadiciCharacterEditorState::SetAdultConfirmed(bool bConfirmed)
+{
+	Content.adult_confirmed = bConfirmed;
+	if (!bConfirmed)
+	{
+		// Without the confirmation nothing adult stays open.
+		bShowHidden = false;
+		if (Content.level == radici::character::ContentLevel::Explicit)
+		{
+			Content.level = radici::character::ContentLevel::FadeToBlack;
+		}
+		Scene.reset();
+	}
+}
+
+void FRadiciCharacterEditorState::SetContentLevel(radici::character::ContentLevel NewLevel)
+{
+	Content.level = NewLevel;
+	Content.level = radici::character::allowed_level(Content);
+	if (Content.level != radici::character::ContentLevel::Explicit)
+	{
+		Scene.reset();
+	}
+}
+
+bool FRadiciCharacterEditorState::ToggleHiddenSliders(FText& OutMessage)
+{
+	if (!bLoaded)
+	{
+		return false;
+	}
+	if (!bShowHidden && !radici::character::can_show_hidden_sliders(Content))
+	{
+		OutMessage = FText::FromString(TEXT("Confirm that you are 18 or older (Content, below) to use Ctrl+S."));
+		return false;
+	}
+	bShowHidden = !bShowHidden;
+	OutMessage = FText::FromString(bShowHidden
+		? TEXT("Intimate sliders shown at the bottom of the list (Ctrl+S hides them).")
+		: TEXT("Intimate sliders hidden."));
+	return true;
+}
+
+const radici::character::Preset* FRadiciCharacterEditorState::PresetFor(const char* CharacterId) const
+{
+	for (const radici::character::Preset& Candidate : Presets)
+	{
+		if (Candidate.character == CharacterId)
+		{
+			return &Candidate;
+		}
+	}
+	return nullptr;
+}
+
+bool FRadiciCharacterEditorState::StartStory(FText& OutMessage)
+{
+	if (!bLoaded)
+	{
+		return false;
+	}
+	for (const radici::character::Preset& Which : Presets)
+	{
+		if (!SavePreset(Which, OutMessage))
+		{
+			return false;
+		}
+	}
+	bStoryStarted = true;
+	OutMessage = FText::FromString(TEXT("Both characters saved. The story would begin here."));
+	return true;
+}
+
+void FRadiciCharacterEditorState::BackToEditor()
+{
+	bStoryStarted = false;
+	Scene.reset();
+}
+
+bool FRadiciCharacterEditorState::TryIntimacyShortcut(FText& OutMessage)
+{
+	const radici::character::Preset* Immortal = PresetFor("immortal");
+	const radici::character::Preset* Elf = PresetFor("elf");
+	if (!bLoaded || !Immortal || !Elf)
+	{
+		return false;
+	}
+	if (IsSceneOpen())
+	{
+		return false;
+	}
+	const radici::character::ShortcutResult Result =
+		radici::character::check_intimacy_shortcut(Params, Content, bStoryStarted, *Immortal, *Elf);
+	if (!Result.allowed)
+	{
+		OutMessage = FText::FromString(Utf8ToString(Result.reason));
+		return false;
+	}
+	// She is asked first. Her AI doesn't exist yet, so a stand-in mood answers for her: usually yes,
+	// sometimes not now, and a no is respected.
+	Scene = std::make_unique<radici::character::IntimateScene>(radici::character::ContentLevel::Explicit);
+	Scene->answer(radici::character::her_answer(radici::character::shortcut_mood(static_cast<uint64_t>(FPlatformTime::Cycles64()))));
+	OutMessage = FText::GetEmpty();
+	return true;
+}
+
+bool FRadiciCharacterEditorState::IsSceneOpen() const
+{
+	return Scene && Scene->phase() != radici::character::IntimateScene::Phase::Ended;
+}
+
+FText FRadiciCharacterEditorState::SceneText() const
+{
+	if (!Scene)
+	{
+		return FText::GetEmpty();
+	}
+	const radici::character::Preset* Elf = PresetFor("elf");
+	const FString Her = Elf && !Elf->name.empty() ? Utf8ToString(Elf->name) : FString(TEXT("Saelith"));
+	using Phase = radici::character::IntimateScene::Phase;
+	using Ending = radici::character::IntimateScene::Ending;
+	if (Scene->phase() == Phase::Playing)
+	{
+		return FText::FromString(FString::Printf(TEXT("%s said yes. The Explicit intimate scene plays here once it is built. Either of you can stop at any moment, and Skip always works."), *Her));
+	}
+	switch (Scene->ending())
+	{
+		case Ending::SheDeclined: return FText::FromString(FString::Printf(TEXT("%s says not now. Her answer is respected."), *Her));
+		case Ending::SheStopped: return FText::FromString(FString::Printf(TEXT("%s stopped the scene."), *Her));
+		case Ending::PlayerStopped: return FText::FromString(TEXT("You stopped the scene."));
+		case Ending::Skipped: return FText::FromString(TEXT("Scene skipped."));
+		case Ending::Finished: return FText::FromString(TEXT("The scene ended."));
+		default: return FText::GetEmpty();
+	}
+}
+
+void FRadiciCharacterEditorState::StopScene()
+{
+	if (Scene)
+	{
+		Scene->player_stops();
+	}
+}
+
+void FRadiciCharacterEditorState::SkipScene()
+{
+	if (Scene)
+	{
+		Scene->skip();
+	}
 }
 
 void FRadiciCharacterEditorState::MarkChanged(bool bContinuous)

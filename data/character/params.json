@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "about": "Character editor sliders (architecture doc section 12.2). A first set of 51; the design doc lists about 300. Ranges per character hold the adult-only limits (design doc 9.1). Colors are sRGB 0-255.",
+  "about": "Character editor sliders (architecture doc section 12.2). A first set of 52; the design doc lists about 300. Ranges per character hold the adult-only limits (design doc 9.1). Colors are sRGB 0-255. Sliders marked hidden are shown only after Ctrl+S in the editor (18+ confirmed); nude_only sliders shape only the nude body of Explicit intimate scenes, so the placeholder body, always in underwear, ignores them. Every range is an adult range.",
   "groups": [
     {"id": "overall", "label": "Overall"},
     {"id": "torso", "label": "Torso"},
@@ -9,7 +9,8 @@
     {"id": "face", "label": "Eyes, nose and mouth"},
     {"id": "colors", "label": "Skin, eyes and hair color"},
     {"id": "hair", "label": "Hair"},
-    {"id": "elf", "label": "Elf features"}
+    {"id": "elf", "label": "Elf features"},
+    {"id": "intimate", "label": "Intimate (Ctrl+S)"}
   ],
   "sliders": [
     {"id": "body_base", "group": "overall", "label": "Body base", "min": 0, "max": 1, "default": 0, "low": "Masculine", "high": "Feminine"},
@@ -21,7 +22,6 @@
     {"id": "shoulder_width", "group": "torso", "label": "Shoulder width", "min": -1, "max": 1, "default": 0},
     {"id": "chest_width", "group": "torso", "label": "Chest width", "min": -1, "max": 1, "default": 0},
     {"id": "chest_depth", "group": "torso", "label": "Chest depth", "min": -1, "max": 1, "default": 0},
-    {"id": "bust", "group": "torso", "label": "Bust size", "min": 0, "max": 1, "default": 0.35},
     {"id": "waist_width", "group": "torso", "label": "Waist width", "min": -1, "max": 1, "default": 0},
     {"id": "hip_width", "group": "torso", "label": "Hip width", "min": -1, "max": 1, "default": 0},
     {"id": "glutes", "group": "torso", "label": "Glute size", "min": -1, "max": 1, "default": 0},
@@ -69,7 +69,10 @@
     {"id": "beard", "group": "hair", "label": "Beard", "min": 0, "max": 1, "default": 0},
 
     {"id": "ear_length", "group": "elf", "label": "Ear length", "min": 0, "max": 1, "default": 0.55},
-    {"id": "ear_tip_angle", "group": "elf", "label": "Ear tip angle", "min": -1, "max": 1, "default": 0, "low": "Back", "high": "Up"}
+    {"id": "ear_tip_angle", "group": "elf", "label": "Ear tip angle", "min": -1, "max": 1, "default": 0, "low": "Back", "high": "Up"},
+
+    {"id": "bust", "group": "intimate", "label": "Breast size", "min": 0, "max": 1, "default": 0.35, "low": "Smaller", "high": "Larger", "hidden": true},
+    {"id": "penis_size", "group": "intimate", "label": "Penis size", "min": 0, "max": 1, "default": 0.5, "low": "Smaller", "high": "Larger", "hidden": true, "nude_only": true}
   ],
   "palettes": {
     "skin": [[255, 226, 210], [246, 208, 182], [234, 190, 158], [215, 165, 128], [190, 138, 100], [160, 110, 76], [124, 80, 54], [90, 58, 40], [62, 42, 32]],
@@ -94,7 +97,7 @@
       "name": "Saelith",
       "elf": true,
       "palettes": {"skin": "skin_elf", "eyes": "eyes_elf", "hair": "hair_elf"},
-      "exclude": ["beard"],
+      "exclude": ["beard", "penis_size"],
       "ranges": {"body_base": [0.75, 1], "height": [160, 200]},
       "defaults": {"body_base": 1, "height": 176, "frame": -0.3, "body_fat": 0.28, "muscle": 0.3, "bust": 0.4,
                    "skin_tone": 0.22, "eye_color": 0.29, "hair_color": 0.57, "hair_length": 0.85, "eye_size": 0.2,

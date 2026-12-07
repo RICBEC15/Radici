@@ -29,6 +29,11 @@ struct SliderDef {
     float min = 0.0f;
     float max = 1.0f;
     float def = 0.0f;
+    // Shown in the editor only after Ctrl+S, once the player has confirmed being 18 or older.
+    bool hidden = false;
+    // Shapes only the nude body of Explicit intimate scenes. The body seen in the editor and in the
+    // rest of the game always wears underwear, so it ignores these sliders.
+    bool nude_only = false;
 };
 
 struct Range {

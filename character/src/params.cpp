@@ -117,6 +117,8 @@ LoadResult load_params(std::string_view json_text) {
         slider.unit = text_of(item, "unit");
         slider.low_label = text_of(item, "low");
         slider.high_label = text_of(item, "high");
+        if (const json::Value* flag = item.find("hidden")) slider.hidden = flag->as_bool();
+        if (const json::Value* flag = item.find("nude_only")) slider.nude_only = flag->as_bool();
         const bool has_range = number_of(item, "min", slider.min) && number_of(item, "max", slider.max);
         if (slider.id.empty() || !has_range || !(slider.min < slider.max)) {
             result.error = "params.json: slider '" + slider.id + "' needs an id and min < max";

@@ -18,6 +18,7 @@ add_library(radici_character STATIC
   src/sdf.cpp
   src/mesher.cpp
   src/body.cpp
+  src/intimacy.cpp
 )
 target_include_directories(radici_character PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 

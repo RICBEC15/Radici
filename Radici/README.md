@@ -20,12 +20,22 @@ choose *Generate Visual Studio project files*, open `Radici.sln` and build `Radi
 
 - **The Immortal / Saelith, the elf**: switch character. Each keeps its own sliders while you switch.
 - **Name**, then the sliders by group: overall, torso, arms and legs, head and neck, eyes, nose and
-  mouth, colors, hair and the elf features. Every slider spans only the range allowed for that
+  mouth, colors, hair, the elf features and, after Ctrl+S, the intimate sliders. Every slider spans only the range allowed for that
   character, so no position gives a child-like body (design doc 9.1); the line under the buttons shows
   the proportion check the core's tests run.
 - **Randomize**, **Reset**, **Save** and **Load**. Presets are JSON files in `Radici/Saved/Characters/`
   (`immortal.json`, `elf.json`), the format of architecture doc 12.4, including the permanent
   `fromPhoto` mark.
+- **Content**: tick *I am 18 or older*, then choose the level of intimate scenes (Off, Fade, Explicit).
+  Explicit stays greyed out until the box is ticked. The choice is not saved yet.
+- **Ctrl+S**: shows or hides the hidden *Intimate* sliders at the bottom of the list (breast size for
+  both, penis size for the Immortal). Needs the 18+ box.
+- **Start story**: saves both characters and ends creation (the sliders lock; *Back to the editor*
+  undoes it). The world doesn't exist yet, so a card on the stage says where the story would begin.
+- **Ctrl+D** after Start story: opens the intimate scene shortcut with Saelith, even before they meet.
+  Only at Explicit, never with a character made from a photo. She is asked first and can say not now;
+  either of you can stop, and Skip always works. The scene itself is not built yet: the card shows
+  what happens. If Ctrl+S or Ctrl+D do nothing inside the Unreal Editor, run the game as *Standalone*.
 - On the stage: drag with the mouse to turn the body and tilt the view, use the wheel to zoom from the
   whole body to the face, or press **Whole body** and **Face**.
 

@@ -12,9 +12,10 @@ they also build on their own, with tests, on Windows, macOS and Linux.
 | `include/radici/character/params.hpp`, `src/params.cpp` | Loads and validates `data/character/params.json` (groups, sliders, palettes, the two characters with their own ranges); presets: defaults, randomize, clamping, JSON read and write, the permanent `fromPhoto` mark |
 | `include/radici/character/json.hpp`, `src/json.cpp` | A small JSON reader and writer, with no exceptions and no locale |
 | `include/radici/character/body.hpp`, `src/body.cpp` | Turns a preset into the placeholder body: about 80 simple shapes, then a mesh in sections (skin, lips, hair, cloth, eyes), plus the adult proportion check |
+| `include/radici/character/intimacy.hpp`, `src/intimacy.cpp` | Rules for intimate scenes: content level and 18+ confirmation, the hidden Ctrl+S sliders, the Ctrl+D shortcut checks (story started, Explicit, no photo mark, adult bodies), her consent and the scene's ask / play / stop / skip |
 | `src/sdf.hpp`, `src/sdf.cpp` | The shapes (ellipsoids, rounded cones, rounded boxes), blended smoothly |
 | `src/mesher.hpp`, `src/mesher.cpp` | Turns the shapes into a closed triangle mesh (surface nets on a sparse grid, in parallel) |
-| `tests/tests.cpp` | Table and preset checks, the adult-only limits on every range corner and 300 random bodies, a closed mesh with no cracks, the same mesh with any number of threads |
+| `tests/tests.cpp` | Table and preset checks, the adult-only limits on every range corner and 300 random bodies, a closed mesh with no cracks, the same mesh with any number of threads, the intimacy rules |
 | `tools/char_mesh.cpp` | Builds one body from the command line and writes it as a binary mesh, with timings |
 
 Units are centimeters and the axes are Unreal's: X forward (the character faces +X), Y to the side,
