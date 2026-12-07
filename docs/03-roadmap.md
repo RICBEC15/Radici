@@ -77,7 +77,7 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 
 ## Phase 8 — EA 0.5: "Industry & Network" (Era 5) · ~12 months
 - Machines, energy, communication, environmental crisis; planet-wide industry.
-- **The alien attack** (fixed), the funeral, grief systems, the first clue.
+- **The alien attack and the antimatter bomb** (fixed; spec in `docs/eras/era-5-the-loss.md`), the funeral, grief systems, the first clue.
 - Content warning system and options.
 - **Characters**: C201–C250.
 
