@@ -35,7 +35,7 @@ document is the single source of truth for the family's death; the invasion arou
 ## 2. When
 
 - **17 June SR 11**, after eleven in-game years of contact (chronicle Chapters A–D). In play it is the end of
-  the first chapter of Era 5 (roughly its first 15–20 hours).
+  the first chapter of Era 5: about 10 of its 80 hours (chronicle Section 5).
 - Aren was born mid Era 4 and is a young half-elf who ages slowly; he has grown up watching the Visitor.
 
 ## 3. Sequence of the event

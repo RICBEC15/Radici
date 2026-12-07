@@ -1,6 +1,6 @@
 # Radici
 
-An evolutionary civilization game. You are an immortal human who walks beside a species for its whole history, from a hominid band to a galactic civilization, shaping it through influence, not command. Alongside the simulation runs a love story: an elf you design yourself, a son, a loss in an alien invasion that nearly ends humanity, and a search across the stars to bring them back.
+An evolutionary civilization game. You are an immortal human who walks beside a species for its whole history, from a hominid band to a galactic civilization, shaping it through influence, not command. Alongside the simulation runs a love story: an elf you design yourself, a son, a loss in an [alien invasion](docs/story/invasion-chronicle.md) that nearly ends humanity, and a search across the stars to bring them back.
 
 **Read the documents:** [Design document](docs/01-design-document.md) · [Technical architecture](docs/02-technical-architecture.md) · [Roadmap](docs/03-roadmap.md) · [400 characters](docs/04-characters.md)
 
@@ -19,7 +19,6 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 | [Roadmap](docs/03-roadmap.md) | Phases from the character editors to 1.0 |
 | [Characters](docs/04-characters.md) | The 400 authored characters, 50 per era |
 | `docs/eras/` | Detailed per-era specs |
-| [Invasion chronicle](docs/story/invasion-chronicle.md) | The alien invasion of Eras 5–7, event by event, from Riccardo's reference videos |
 
 ## Status
 
