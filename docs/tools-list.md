@@ -14,7 +14,7 @@ Legend: **Now** = install before the first Unreal build. **Later** = install onl
 | 4 | **GitHub Desktop** | latest | Downloads the project from GitHub and sends back changes with clicks. It includes Git and Git LFS (needed for big 3D files) | Free |
 | 5 | **NVIDIA Studio Driver** | latest | Stable graphics driver for Unreal and Blender on the 4090 | Free |
 
-Why the v14.50 compiler: Epic recommends Visual Studio 2026 with MSVC 14.50 for Unreal 5.8 (14.50 is the toolset 5.8 was mastered with). From Visual Studio 18.6 the default compiler is 14.51, which fails to compile Unreal 5.8 (a header was removed) and Epic did not fix it in 5.8 hotfixes. So install 14.50 alongside it; the project pins Unreal's build to 14.50. Visual Studio 2022 17.14 (MSVC 14.44) also works if ever needed.
+Why the v14.50 compiler: Epic recommends Visual Studio 2026 with MSVC 14.50 for Unreal 5.8 (14.50 is the toolset 5.8 was mastered with). From Visual Studio 18.6 the default compiler is 14.51, which fails to compile Unreal 5.8 (a header was removed) and Epic did not fix it in 5.8 hotfixes. So install 14.50 alongside it. At the first Unreal build Claude pins the build to 14.50 (and checks it is the one used). Visual Studio 2022 17.14 (MSVC 14.44) also works if ever needed.
 
 Already installed: **Ollama** (drafting text such as character backstories during development) and **Node.js** (content scripts in `tools/`).
 
