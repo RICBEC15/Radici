@@ -18,7 +18,7 @@ Version 0.1 · 2026-11-28 · Owner: Riccardo (RICBEC15)
 | **Language** | English only |
 | **Rating target** | Adults only (18+). On Steam the game carries the "Adult Only Sexual Content" flag: violence, mature themes, death of a child, and explicit sex between the two adult main characters, with Fade to black and Off options (Sections 3.7 and 12.1). |
 | **Business** | Free Early Access on Steam → free full release. Nothing is ever sold inside the game. |
-| **Length** | ~1,150 hours of content across 8 eras for a completionist; ~120 hours for a single "story" run |
+| **Length** | ~1,150 hours of content across 8 eras for a completionist; ~120 hours for a single "story" run. All of it is **missions of at most 30 minutes** (~3,430, almost never repetitive) plus films (`05-missions.md`) |
 | **Multiplayer** | Not in scope. Architecture keeps the door open (Section 13). |
 
 ### The two hearts of the game
@@ -67,7 +67,7 @@ Real time with pause. Speeds: pause, ×1 (personal scale, one in-game day ≈ 20
 - She has a name the player chooses, and a default name if they don't.
 
 ### 3.2 Relationship structure
-The relationship is told through **Moments**: authored, voiced, cinematic or playable scenes that unlock when simulation and story conditions meet.
+The relationship is told through **Moments**: authored, voiced, cinematic or playable scenes that unlock when simulation and story conditions meet. Each Moment is either a story mission of at most 30 minutes (Bond family, `05-missions.md` §4) or a film between missions.
 
 | Stage | Era | Typical content |
 |---|---|---|
@@ -152,16 +152,24 @@ Decided by Riccardo: after the engagement, the Immortal and the elf can have sex
 
 ## 4. Core loops
 
-### 4.1 Main loop (minutes to hours): Observe → Influence → React
+### 4.0 Missions: how play is cut (decided 2026-12-07)
+All play is made of **missions of at most 30 minutes** (target 15–22), almost never repetitive, with **films**
+between them. Between missions there is a short **Interlude** (see what changed, let time run, choose the next
+mission from 1 story mission and 2–4 others). The loops below happen *inside* missions and Interludes: a
+strategic Observe → Influence → React cycle is a strategy mission in compressed time; a personal Walk → Meet →
+Act stretch is a personal mission. Long stories (wars, migrations, the courtship) are chains of short missions.
+Full rules, numbers, archetypes, variety rules and film budget: `05-missions.md`.
+
+### 4.1 Main loop (inside strategy missions): Observe → Influence → React
 1. **Observe**: zoom in or out, read the Chronicle, listen to people, inspect needs, beliefs and tensions.
 2. **Influence**: spend Influence (Section 6) on an action: inspire a prophet, propose a law, encourage a migration, fund an inventor, provoke or calm a crisis, or act personally as the Immortal.
 3. **React**: the simulation answers. Some people adopt the idea, some resist, it mutates. Consequences appear in the Chronicle and in the world.
 4. Repeat, with the world changing on its own in between.
 
-### 4.2 Personal loop (minutes): Walk → Meet → Act
+### 4.2 Personal loop (inside personal missions): Walk → Meet → Act
 Walk the world as the Immortal, talk to named characters, fight, gather, explore ruins, live Moments with the elf. Personal acts generate stories that become myths (an epic fight becomes a legend that strengthens a culture's courage meme).
 
-### 4.3 Era loop (tens of hours): Conditions → Breakthroughs → Transition
+### 4.3 Era loop (tens of hours, hundreds of missions): Conditions → Breakthroughs → Transition
 Each era has thresholds (population, energy use, information density, reach) rather than a tech checklist. When enough are crossed, a **Transition** plays: a crisis and an opportunity. How you pass it shapes the next era.
 
 ### 4.4 Run loop (hundreds of hours): Origin → Destiny → Fossil
@@ -273,7 +281,7 @@ Everything else (food, ore, energy, money) is the civilization's economy, visibl
 
 ## 7. The eight eras
 
-Durations are for a completionist run (exploring most content, side stories and characters). A focused story run is ~120 hours.
+Durations are for a completionist run (exploring most content, side stories and characters). A focused story run is ~120 hours. Every era's hours are missions of at most 30 minutes plus about one hour of films; mission counts per era are in `05-missions.md` §3.
 
 | # | Era | Hours | Core themes | Signature moments | Transition crisis |
 |---|---|---|---|---|---|
@@ -433,6 +441,7 @@ UI principle: **diegetic where possible** (in Era 1 the map is drawn on a hide; 
 ## 11. Duration balance and retention (for 1,000+ hours)
 
 ### 11.1 Where the hours come from
+- **Missions, not marathons** (decided 2026-12-07): ~3,430 missions of at most 30 minutes, plus ~8 hours of films. 320 story missions, ~1,000 character missions (the 400 characters), 320 era turning points and ~1,790 systemic missions that the Mission Director builds from the simulation. Details: `05-missions.md`.
 - **Breadth**: ~1,800 discoveries, ~400 authored characters, ~250 relationship Moments, hundreds of event chains per era.
 - **Emergence**: the simulation produces new stories without new content.
 - **Replays**: a single run does not show more than ~55% of discoveries or characters.
@@ -440,10 +449,11 @@ UI principle: **diegetic where possible** (in Era 1 the map is drawn on a hide; 
 
 ### 11.2 Keeping it from feeling long
 - **Time compression**: the player can accelerate anything that is not interesting. The simulation keeps generating events; the Chronicle interrupts only for significant ones (player-tunable).
-- **Era chapters**: each era is a self-contained chapter with an opening, a midpoint and a finale, so sessions have closure.
+- **Short missions**: no mission lasts more than 30 minutes, so every session has closure, and no two missions close together feel the same (variety rules in `05-missions.md` §5).
+- **Era chapters**: each era is a self-contained chapter with an opening, a midpoint and a finale.
 - **Personal goals always visible**: the next Moment with the elf, or the next resurrection clue.
 - **Avoid late-game tedium**: delegation and charters in eras 7–8 replace micromanagement (the classic 4X late-game problem).
-- **Session design**: a 1-hour session should always produce at least one notable Chronicle entry.
+- **Session design**: a 1-hour session is about 3 missions and should always produce at least one notable Chronicle entry.
 
 ### 11.3 Retention (for a free game)
 - **Early Access cadence**: release eras progressively; each major update adds an era or a big system.

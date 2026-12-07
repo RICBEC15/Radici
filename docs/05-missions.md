@@ -1,0 +1,254 @@
+# Radici — Missions
+
+Version 0.1 · 2026-12-07 · Owner: Riccardo (RICBEC15)
+
+> **Decision (Riccardo, 2026-12-07).** The 1,000+ hours are not made of very long missions. They are made of
+> **missions that last at most 30 minutes**, that are **almost never repetitive**, plus the game's **films**
+> (cutscenes). This document turns that decision into rules, numbers and tools. Where another document
+> disagrees, this one wins for mission length, variety and films.
+
+Related: design document §4 (loops), §7 (eras), §11 (duration); roadmap; `docs/eras/`; mission data in
+`data/missions/`; the checker in `tools/missions/`.
+
+---
+
+## 1. What counts as what
+
+| Piece | What it is | Length | Counts toward the 1,150 h |
+|---|---|---|---|
+| **Mission** | A self-contained piece of play with a goal, a place, people, stakes and an ending. Personal (walking, talking, fighting, crafting) or strategic (compressed time on the map). | **≤ 30 min**, target 15–22 | Yes |
+| **Film** | An authored cutscene between missions (fully animated, voiced). | ≤ 6 min; ≤ 12 min for a few signature films | Yes |
+| **Interlude** | The short pause between missions: see what changed, read the Chronicle, let time run, pick the next mission. | usually 1–3 min | No |
+| **Free roam** | Walking the world or running the simulation with no mission. Always allowed, never required. | any | No |
+
+Every hour in the 1,150 is a mission or a film. Nothing in the game requires free roam, grinding or waiting.
+
+---
+
+## 2. The 30-minute rule
+
+A mission **starts** when the player accepts it and **ends** on its result screen. Everything in between
+counts: travel, play, dialogue and the short scenes inside the mission. Films between missions do not count.
+
+How the rule is kept:
+
+1. **Design budget.** Every mission is written with a budget in minutes: `travel + play + talk + scene`. The
+   budget must be **≤ 25 minutes**, which leaves 5 minutes for slower players under the 30-minute cap. The
+   checker (§9) rejects any mission over 25.
+2. **Measured in playtests.** Telemetry records each mission's real length. Targets: median ≤ 20 minutes,
+   90th percentile ≤ 30. A mission whose 90th percentile goes over 30 is cut down or split in two before release.
+3. **The mission comes to the player.** A mission starts at or near the player, or opens with a short travel cut
+   (a few seconds of the journey). Long walks belong in free roam, not inside missions.
+4. **No waiting inside a mission.** If the simulation needs years to pass (a crop to grow, an idea to spread, a
+   colony to answer), the mission ends there and a follow-up opens later. Strategic missions run in
+   **compressed time** (days or years per minute) so their whole arc fits.
+5. **Chains, not marathons.** A big story (a war, a migration, a courtship) is split into a **chain** of
+   missions, each with its own ending. Other missions play between the parts. At most 3 parts of the same
+   chain in a row.
+6. **Battles are phases.** A battle with hundreds of fighters is one phase per mission (hold the ford, break the
+   line, cover the retreat).
+7. **Checkpoints and quitting.** Automatic checkpoint at least every 5 minutes. The player can quit at any time
+   and resume at the last checkpoint.
+8. **No visible timer** unless the mission's story has one (the tide, the storm, the launch window). The 30
+   minutes are a design limit, not a countdown.
+
+---
+
+## 3. How the 1,150 hours add up
+
+Average mission ≈ 20 minutes, so one hour ≈ 3 missions. Each era keeps about one hour for films.
+
+| Era | Hours | Films | Missions | Story | Characters | Era turning points | Systemic |
+|---|---|---|---|---|---|---|---|
+| 1 The Band | 80 | ~1 h | ~237 | 40 | 125 | 40 | ~32 |
+| 2 Tribes & Villages | 110 | ~1 h | ~327 | 40 | 125 | 40 | ~122 |
+| 3 Kingdoms & Empires | 150 | ~1 h | ~447 | 40 | 125 | 40 | ~242 |
+| 4 Age of Ideas | 150 | ~1 h | ~447 | 40 | 125 | 40 | ~242 |
+| 5 Industry & Network | 160 | ~1 h | ~477 | 40 | 125 | 40 | ~272 |
+| 6 Global Era | 160 | ~1 h | ~477 | 40 | 125 | 40 | ~272 |
+| 7 Planetary Expansion | 160 | ~1 h | ~477 | 40 | 125 | 40 | ~272 |
+| 8 Galactic Era | 180 | ~1 h | ~537 | 40 | 125 | 40 | ~332 |
+| **Total** | **~1,150** | **~8 h** | **~3,430** | **320** | **1,000** | **320** | **~1,790** |
+
+Where the missions come from:
+
+- **Story missions (320).** The Immortal and the elf, the son, the loss, the search, the mystery of the
+  Immortal's origin. Fully authored. The ~250 relationship Moments of the design doc become story missions or
+  films.
+- **Character missions (1,000).** The 400 named characters (`04-characters.md`) each get 1–4 missions (about
+  2.5 on average): their event chains, written as short missions.
+- **Era turning points (320).** Discoveries, first wonders, transitions, great battles, disasters: about 40
+  authored missions per era.
+- **Systemic missions (~1,790).** Built by the **Mission Director** (§6) from the simulation's real situations,
+  using templates. These carry the replayability.
+
+A focused story run (~120 hours) is about 340 missions plus all the story films. A single run shows about
+55% of the character and systemic content (design doc §11), so the full 1,150 hours span several runs. Across
+runs the Director prefers missions the player has not played yet (§5, rule V8).
+
+---
+
+## 4. Archetypes: the shapes of missions
+
+Every mission is built on one **archetype** (its basic shape). There are 71 archetypes in 12 families. The full
+list, with the eras where each is allowed and its play modes, is in `data/missions/archetypes.json`.
+
+| Family | # | Archetypes (eras if not all) |
+|---|---|---|
+| Survival | 6 | `shelter_before_dark`, `endure_the_night`, `hunger_run` (1–6), `escape_the_hazard`, `heal_the_sick`, `keep_the_flame` |
+| Discovery | 6 | `experiment`, `apprentice`, `save_the_lost_idea`, `inventor_patron` (2–8), `field_observation`, `first_demonstration` |
+| Social | 6 | `settle_a_quarrel`, `win_a_skeptic`, `festival`, `trial_or_judgement`, `succession`, `outsider_in` |
+| Diplomacy | 5 | `first_contact`, `trade_deal`, `peace_talks` (2–8), `hostage_exchange` (2–8), `alliance_oath` (2–8) |
+| Conflict | 6 | `hunt` (1–5), `duel`, `raid_defense`, `ambush`, `rescue_captives`, `battle_from_the_front` (2–8) |
+| Journey | 6 | `follow_the_tracks`, `crossing`, `guide_a_migration`, `scout_unknown_land`, `pilgrimage` (2–8), `escort` |
+| Shaping | 6 | `found_a_place`, `raise_a_monument` (2–8), `plan_the_stores`, `shape_a_law`, `reroute_water` (2–8), `raise_defenses` |
+| Mystery | 6 | `who_did_it`, `strange_sign`, `lost_person`, `hidden_enemy` (2–8), `decode` (3–8), `the_immortal_trace` |
+| Bond | 6 | `shared_task`, `gift` (1–4), `her_request` (1–4), `quarrel_and_repair` (1–4), `journey_together` (1–4), `family_day` (3–8) |
+| Crisis | 6 | `famine_winter`, `epidemic` (2–8), `revolt` (2–8), `disaster_relief`, `schism`, `collapse_watch` (3–8) |
+| Heritage | 6 | `ruin_dive` (2–8), `retell_the_myth` (2–8), `memorial`, `recover_lost_tech` (2–8), `archive_rescue` (3–8), `fossil_echo` (3–8) |
+| Space | 6 | `launch_window` (6–8), `orbital_rendezvous` (7–8), `colony_charter` (7–8), `lightlag_crisis` (7–8), `derelict` (7–8), `alien_contact` (8) |
+
+Bond missions in eras 5–8 before the resurrection are playable memories only (the family is dead by story).
+
+**Play modes.** Each mission has one primary mode: `action` (fighting, chasing, escaping), `talk`
+(conversation, persuasion, gestures), `explore` (searching, tracking, scouting), `stealth`, `strategy`
+(compressed time on the map), `craft` (making, experimenting, healing). The same archetype plays very
+differently in another mode: `hunt` in stealth (stalking alone) is not `hunt` in action (driving a herd).
+
+---
+
+## 5. Variety: how missions avoid repeating
+
+Each mission is described on **six variety axes**:
+
+| Axis | Examples |
+|---|---|
+| Archetype | `crossing`, `trial_or_judgement`, `derelict` |
+| Main verb | knap, gesture, bargain, sail, decode, dock |
+| Place | reed marsh, ford, temple roof, factory floor, Martian lava tube |
+| Stakes | own survival, one life, an idea, trust, a city, her safety |
+| Lead character | Oru, Kesh, a generated Life, Saelith, a colony governor |
+| Twist | the thief stole to save his child; the herd turns; the signal is a reply |
+
+### Rules (checked by the tool in §9 on every mission list)
+
+- **V1** The same archetype never appears twice within 8 consecutive missions.
+- **V2** The same family never appears twice in a row, except inside one chain, which may run at most 3
+  missions in a row.
+- **V3** Two missions played less than 10 hours apart share **at most 2 of the 6 axes**.
+- **V4** Any 5 consecutive missions use at least 3 different play modes.
+- **V5** At least 1 mission in 3 has a twist (the situation changes halfway).
+- **V6** The archetype must be allowed in the era, and the mode must be one of the archetype's modes.
+
+### Rules for the Mission Director at runtime
+
+- **V7** A systemic template is used at most **3 times per run**, never within 10 hours of itself, and each use
+  must change at least place, lead and twist.
+- **V8** Across runs, the Director keeps a record of missions already played on this machine and prefers unseen
+  ones. An authored mission is replayed in a later run only if the player chooses it.
+- **V9** Each era brings **at least 8 new verbs** (mechanics not seen before, §8), and at least a third of an
+  era's missions must use one of them. The same archetype in a new era is a new activity: `crossing` is a log
+  raft in Era 1, a ship in Era 4, an orbital transfer in Era 7.
+- **V10** Every systemic template needs at least 4 options for each open slot (place, lead, stakes), at least 2
+  possible twists and at least 2 different endings, or it is not accepted.
+
+### Why this is enough
+
+71 archetypes × 6 modes × hundreds of places × the 400 characters and thousands of generated Lives × dozens of
+twists, across 8 eras with new verbs in each, gives far more combinations than the ~3,430 missions needed. The
+risk of repetition is not the numbers but lazy templates, which is why V7 and V10 exist and why playtests
+include a **"felt repetition"** question after every session (target: fewer than 1 player in 10 says a mission
+felt like one they had already played).
+
+---
+
+## 6. Mission Director: how the simulation makes missions
+
+The simulation keeps running between missions. The **Mission Director** watches it and turns real situations
+into missions:
+
+1. **Hooks.** The simulation raises hooks when something worth playing happens: an idea is about to die, a
+   famine is coming, a rival band is near, a character's conditions are met, a story Moment is ready.
+2. **Matching.** Each hook can be played by one or more authored missions or systemic templates. The Director
+   fills the template slots with real people and places from the simulation (the real Life who is sick, the real
+   ford, the real rival).
+3. **Filtering.** Rules V1–V8 remove anything too close to what was played recently.
+4. **Offering.** In the Interlude the player sees **1 story mission** (when one is ready) and **2–4 others**.
+   The player chooses. In Era 1 they appear as signs around the fire; in Era 3 as a scroll; in Era 6 as a
+   holographic feed (the interface follows the era).
+5. **Results.** A mission's ending changes the simulation (who lives, what idea spreads, who trusts you). A
+   mission not taken can **expire**: the simulation resolves the situation on its own, sometimes badly, and the
+   Chronicle says so.
+
+**Failure** is real but never a game over. A failed mission changes the world and the story moves on. The fixed
+story events (the Meeting, the loss at the start of Era 5, the resurrection) cannot fail; how the player acts
+changes how they unfold.
+
+**Free roam and time.** In the Interlude the player can let time run fast until the next hook, or walk the
+world freely. Both are optional: the Director always has a mission ready within a few minutes of fast time.
+
+---
+
+## 7. Films (cutscenes)
+
+| Tier | What | Length | Where | Per era | Total |
+|---|---|---|---|---|---|
+| **A · Film** | Authored, fully animated and voiced, between missions. | 1–6 min; signature films up to 12 | between missions | 12–16 | ~110, ~8 h |
+| **B · Scene** | Short in-engine scene with authored camera and dialogue, inside a mission. | 30 s–3 min | inside missions (counted in the 30 min) | ~200 | ~1,600, ~35 h |
+| **C · Sting** | A few seconds of automatic camera: a mission's opening shot, a discovery, an arrival. | 3–20 s | inside missions | unlimited | generated |
+
+- **Signature films** (up to 12 minutes, about 4 in the whole game): the Meeting (Era 1), the wedding (Era 3),
+  the loss (start of Era 5) and the resurrection (end of Era 8).
+- Every film and scene can be **paused and skipped**. Skipping a film shows a one-line summary.
+- Everything already watched can be rewatched in the **Theatre** (title screen) and from the Relationship
+  journal.
+- Films never hide an important choice: choices always happen in play.
+
+---
+
+## 8. Era by era
+
+Each era spec in `docs/eras/` keeps its full mission list in `data/missions/era<N>-*.json`. The new verbs below
+are the minimum for rule V9; the era specs can add more.
+
+| Era | Missions | New verbs (examples) | Film highlights |
+|---|---|---|---|
+| 1 The Band | ~237 | build shelter, track, gesture, knap, carry an ember, capture fire, drive a herd, point (first words) | Waking · Taken In · **The Meeting** |
+| 2 Tribes & Villages | ~327 | sow and harvest, herd, fire pottery, raid at night, hold a rite, swear an oath, build a palisade, fight in a line | The first village · the first temple |
+| 3 Kingdoms & Empires | ~447 | read and write clay, judge in court, ride, drive a chariot, besiege, lead a caravan, raise a temple, quarantine | **The wedding** · the first written myth of the Immortal |
+| 4 Age of Ideas | ~447 | sail by the stars, print, map, dissect, duel with firearms, man a barricade, play with your son | The son's birth · circumnavigation |
+| 5 Industry & Network | ~477 | drive a train, send a telegraph, run a factory, fly early aircraft, take photographs, report as a journalist | **The loss** · the funeral · the first clue |
+| 6 Global Era | ~477 | hack, fly drones, edit genes in a lab, run a media campaign, talk with an AI person, prepare a launch | The first AI person · the signal decoded |
+| 7 Planetary Expansion | ~477 | spacewalk, drive a rover, repair a habitat, plan terraforming, mine an asteroid, write a colony charter | The first child born off-world · a colony secedes |
+| 8 Galactic Era | ~537 | navigate jump routes, learn an alien language, board derelicts, wake an ancient node, galactic diplomacy | Arrival at the unknown planet · **the resurrection** |
+
+The detailed Era 1 opening (the first ~9 hours as 29 missions and 4 films) is in
+`docs/eras/era-1-band.md` §9 and `data/missions/era1-opening.json`.
+
+---
+
+## 9. Data, tools and tests
+
+- `data/missions/archetypes.json`: the 71 archetypes, their families, allowed eras and modes.
+- `data/missions/era<N>-*.json`: mission lists in a reference order (one typical path). Each mission has its six
+  axes, its mode, its budget, a summary, and optionally a `chain`, a `condition` (when the simulation offers it)
+  and `spine: true` for story missions. Films have `minutes` and optionally `signature: true`.
+- `tools/missions/check_missions.py`: checks every list against L1 (budget ≤ 25 min), L2 (film length), V1–V6
+  and data completeness, and prints mission count, total hours, average and longest mission.
+- `tools/missions/test_check_missions.py`: breaks the Era 1 data on purpose, one rule at a time, and proves the
+  checker catches each one.
+- `.github/workflows/missions.yml`: runs both on every change to mission data.
+- Later (with the Unreal game): the Mission Director in the `Radici` module reads the same data; a soak bot plays
+  thousands of simulated runs and checks V1–V8 on the missions the Director actually offers; playtest telemetry
+  checks the 30-minute 90th percentile.
+
+To run the check locally: `python3 tools/missions/check_missions.py data/missions`
+
+---
+
+## 10. Open questions
+
+- Should the player be able to see a mission's expected length before accepting it (for example "~20 min")?
+  Proposed: yes, as a small icon.
+- Should there be an option to turn off mission offers entirely for a pure sandbox ("Chronicle mode", design doc
+  §8.3)? Proposed: yes; the story missions stay available.
