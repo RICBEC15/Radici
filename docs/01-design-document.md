@@ -18,7 +18,7 @@ Version 0.1 · 2026-11-28 · Owner: Riccardo (RICBEC15)
 | **Language** | English only |
 | **Rating target** | Adults only (18+). On Steam the game carries the "Adult Only Sexual Content" flag: violence, mature themes, death of a child, and explicit sex between the two adult main characters, with Fade to black and Off options (Sections 3.7 and 12.1). |
 | **Business** | Free Early Access on Steam → free full release. Nothing is ever sold inside the game. |
-| **Length** | ~1,150 hours of content across 8 eras for a completionist; ~120 hours for a single "story" run. All of it is **missions of at most 30 minutes** (~3,430, almost never repetitive) plus films (`05-missions.md`) |
+| **Length** | 500+ hours (~575 planned) across 8 eras for a completionist (target lowered from 1,000+ by Riccardo on 2026-12-07); ~90 hours for a single "story" run. All of it is **missions of at most 30 minutes** (~1,700, almost never repetitive) plus films (`05-missions.md`) |
 | **Multiplayer** | Not in scope. Architecture keeps the door open (Section 13). |
 
 ### The two hearts of the game
@@ -281,19 +281,19 @@ Everything else (food, ore, energy, money) is the civilization's economy, visibl
 
 ## 7. The eight eras
 
-Durations are for a completionist run (exploring most content, side stories and characters). A focused story run is ~120 hours. Every era's hours are missions of at most 30 minutes plus about one hour of films; mission counts per era are in `05-missions.md` §3.
+Durations are for a completionist run (exploring most content, side stories and characters). A focused story run is ~90 hours. Every era's hours are missions of at most 30 minutes plus about one hour of films; mission counts per era are in `05-missions.md` §3.
 
 | # | Era | Hours | Core themes | Signature moments | Transition crisis |
 |---|---|---|---|---|---|
-| 1 | **The Band** | 80 | Fire, tools, language, taboos, survival | First fire, first word, first burial; meeting the elf (~h10) | Climate shift forces settlement or migration |
-| 2 | **Tribes & Villages** | 110 | Agriculture, property, rites, first wars | Courtship, first temple, first raid | Population boom vs. famine |
-| 3 | **Kingdoms & Empires** | 150 | Writing, law, religion, trade, great cities | The wedding, the first written myth of the Immortal | Imperial overreach / plague |
-| 4 | **Age of Ideas** | 150 | Philosophy, science, navigation, revolutions | The son is born; circumnavigation; first printing | Revolution / reformation |
-| 5 | **Industry & Network** | 160 | Machines, energy, communication, environmental crisis | **The alien attack** (start); the first clue | Climate / resource crisis |
-| 6 | **Global Era** | 160 | AI, biotech, ethics, risk of collapse | First AI person; first human genome edit; decoding the alien signal | Existential risk event (AI, war, pandemic, collapse) |
-| 7 | **Planetary Expansion** | 160 | Orbit, Moon, Mars, terraforming, autonomous colonies | First child born off-world; first colony to secede | Interplanetary schism |
-| 8 | **Galactic Era** | 180 | Interstellar travel, FTL, thousands of systems, alien contact | Arrival at the unknown planet; **the resurrection** | Destiny |
-| | **Total** | **~1,150** | | | |
+| 1 | **The Band** | 40 | Fire, tools, language, taboos, survival | First fire, first word, first burial; meeting the elf (~h10) | Climate shift forces settlement or migration |
+| 2 | **Tribes & Villages** | 55 | Agriculture, property, rites, first wars | Courtship, first temple, first raid | Population boom vs. famine |
+| 3 | **Kingdoms & Empires** | 75 | Writing, law, religion, trade, great cities | The wedding, the first written myth of the Immortal | Imperial overreach / plague |
+| 4 | **Age of Ideas** | 75 | Philosophy, science, navigation, revolutions | The son is born; circumnavigation; first printing | Revolution / reformation |
+| 5 | **Industry & Network** | 80 | Machines, energy, communication, environmental crisis | **The alien attack** (start); the first clue | Climate / resource crisis |
+| 6 | **Global Era** | 80 | AI, biotech, ethics, risk of collapse | First AI person; first human genome edit; decoding the alien signal | Existential risk event (AI, war, pandemic, collapse) |
+| 7 | **Planetary Expansion** | 80 | Orbit, Moon, Mars, terraforming, autonomous colonies | First child born off-world; first colony to secede | Interplanetary schism |
+| 8 | **Galactic Era** | 90 | Interstellar travel, FTL, thousands of systems, alien contact | Arrival at the unknown planet; **the resurrection** | Destiny |
+| | **Total** | **~575** (500+ promised) | | | |
 
 Collapse is possible: a civilization can fall back an era (dark ages). This is not game over; it is a story, and the Immortal remains.
 
@@ -438,10 +438,10 @@ UI principle: **diegetic where possible** (in Era 1 the map is drawn on a hide; 
 
 ---
 
-## 11. Duration balance and retention (for 1,000+ hours)
+## 11. Duration balance and retention (for 500+ hours)
 
 ### 11.1 Where the hours come from
-- **Missions, not marathons** (decided 2026-12-07): ~3,430 missions of at most 30 minutes, plus ~8 hours of films. 320 story missions, ~1,000 character missions (the 400 characters), 320 era turning points and ~1,790 systemic missions that the Mission Director builds from the simulation. Details: `05-missions.md`.
+- **Missions, not marathons** (decided 2026-12-07): ~1,700 missions of at most 30 minutes, plus ~8 hours of films. 240 story missions, ~575 character missions (the 400 characters), 160 era turning points and ~726 systemic missions that the Mission Director builds from the simulation. Details: `05-missions.md`.
 - **Breadth**: ~1,800 discoveries, ~400 authored characters, ~250 relationship Moments, hundreds of event chains per era.
 - **Emergence**: the simulation produces new stories without new content.
 - **Replays**: a single run does not show more than ~55% of discoveries or characters.
@@ -508,7 +508,7 @@ Not in scope. To keep it possible later:
 
 These must be said clearly.
 
-1. **1,000+ hours with all-original assets at maximum graphics is the scope of a large AAA studio** (hundreds of people, many years). With one person and an AI assistant, it will take many years and requires heavy use of procedural generation. Plan for Early Access as a long, open-ended process.
+1. **500+ hours with all-original assets at maximum graphics is the scope of a large AAA studio** (hundreds of people, many years). With one person and an AI assistant, it will take many years and requires heavy use of procedural generation. Plan for Early Access as a long, open-ended process.
 2. **I can write design, code, shaders, tools, text and data, but I cannot run Unreal Engine or produce final 3D art from this environment.** Riccardo (or contributors) will need to run the editor, build, test and import. 3D art, animation, music and voice acting are the largest bottlenecks. Original assets can be produced with procedural tools (Houdini/PCG/Blender geometry nodes), photogrammetry of real objects you scan yourself, and AI-assisted tools whose output you own, but quality "best possible" art still needs skilled artists.
 3. **Thousands of simulated people + photoreal graphics** is technically hard, and consoles (if added later) would be harder still. The architecture (separate doc) is designed for it, but consoles would need lower simulation detail than a 4090 PC.
 4. **Consoles are deferred** (Steam only for now). If they are added later, they require platform-holder approval, dev kits, certification and a separate version without explicit scenes.

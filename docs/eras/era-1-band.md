@@ -8,7 +8,7 @@ Version 0.2 · 2026-12-07 (missions) · Builds on [01-design-document.md](../01-
 
 | | |
 |---|---|
-| **Length** | ~80 h for a completionist (~237 missions of at most 30 minutes, plus ~1 h of films), ~10–12 h for a focused story run (design doc §7) |
+| **Length** | ~40 h for a completionist (~117 missions of at most 30 minutes, plus ~1 h of films), ~10–12 h for a focused story run (design doc §7) |
 | **In-game time** | ~100–250 years, 4–10 generations, whatever the play style |
 | **Population** | 3 bands at the start (~70 Lives), up to ~300 Lives in the region |
 | **Signature moments** | First fire, first word, first burial, meeting the elf (~hour 10) |
@@ -288,7 +288,7 @@ Interludes. 28 different archetypes in 10 families; 18 of 29 missions have a twi
 | First words; a sound for the stranger | E1-M24, E1-M25 |
 | The Meeting, Tiv keeps the secret | E1-M26, E1-F04, E1-M27–M29 |
 
-After the opening, the rest of Era 1 (~70 hours, about 205 more missions) follows the same rules: the remaining
+After the opening, the rest of Era 1 (~30 hours, about 88 more missions) follows the same rules: the remaining
 named characters' missions (C002–C050), the events in §7 as turning-point missions, and systemic missions from
 the simulation (missions doc §3).
 

@@ -50,13 +50,13 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 - Influence actions: Inspire, Teach, Migrate, Calm, Provoke.
 - Strategic zoom from third person to region.
 - **Mission Director** (first version): hooks → missions, Interlude with mission choice, checkpoints, rules V1–V8, telemetry of real mission length.
-- The Era 1 opening as missions and films (`data/missions/era1-opening.json`), then the rest of the era's ~237 missions.
+- The Era 1 opening as missions and films (`data/missions/era1-opening.json`), then the rest of the era's ~117 missions.
 - **The meeting with the elf** (~hour 10) and first trust Moments.
 - **Characters delivered**: C001–C050 (Era 1 roster).
 - **Exit criteria**: 10–15 hours of play from editor to meeting the elf, internally playtested; every mission's 90th-percentile length ≤ 30 minutes; fewer than 1 tester in 10 reports a repeated-feeling mission.
 
 ## Phase 4 — Early Access 0.1: "The Band" · ~3 months
-- Era 1 complete (~80 h of content: ~237 missions of at most 30 minutes plus films), polish, accessibility, Steam integration (achievements, cloud saves).
+- Era 1 complete (~40 h of content: ~117 missions of at most 30 minutes plus films), polish, accessibility, Steam integration (achievements, cloud saves).
 - Steam page, trailer, Next Fest demo.
 - **Release**: free Early Access on Steam (Windows).
 
@@ -104,7 +104,7 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 - **Characters**: C351–C400.
 
 ## Phase 12 — 1.0 full release · ~6 months
-- Balancing across the full ~1,150 hours (~3,430 missions; soak bot checks the variety rules over thousands of runs), performance passes, bug fixing, localization-ready text (English only at launch).
+- Balancing across the full 500+ hours (~575 planned, ~1,700 missions; soak bot checks the variety rules over thousands of runs), performance passes, bug fixing, localization-ready text (English only at launch).
 - Steam 1.0 (Windows + macOS), still free.
 
 ## Phase 13 — Consoles (deferred) · ~6–9 months, only if added later
@@ -151,8 +151,8 @@ Per era: ~50 characters ≈ 6–10 weeks of content work inside the era phase.
 
 ## Mission production (per era, `05-missions.md`)
 Each era phase delivers its missions as data in `data/missions/`, checked by `tools/missions/check_missions.py` in CI:
-- ~40 story missions and ~1 hour of films (12–16 films),
-- ~125 character missions (the era's 50 characters, 1–4 each),
-- ~40 era turning points,
+- ~30 story missions and ~1 hour of films (12–16 films),
+- ~55–75 character missions (the era's 50 characters, 1–3 each),
+- ~20 era turning points,
 - systemic templates for the rest (at least 4 options per slot, 2 twists, 2 endings each),
 - at least 8 new verbs (mechanics) for the era.

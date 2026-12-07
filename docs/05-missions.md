@@ -2,9 +2,9 @@
 
 Version 0.1 · 2026-12-07 · Owner: Riccardo (RICBEC15)
 
-> **Decision (Riccardo, 2026-12-07).** The 1,000+ hours are not made of very long missions. They are made of
-> **missions that last at most 30 minutes**, that are **almost never repetitive**, plus the game's **films**
-> (cutscenes). This document turns that decision into rules, numbers and tools. Where another document
+> **Decision (Riccardo, 2026-12-07).** The game's 500+ hours (the target was 1,000+ until Riccardo lowered it
+> the same day) are not made of very long missions. They are made of **missions that last at most 30 minutes**,
+> that are **almost never repetitive**, plus the game's **films** (cutscenes). This document turns that decision into rules, numbers and tools. Where another document
 > disagrees, this one wins for mission length, variety and films.
 
 Related: design document §4 (loops), §7 (eras), §11 (duration); roadmap; `docs/eras/`; mission data in
@@ -14,14 +14,14 @@ Related: design document §4 (loops), §7 (eras), §11 (duration); roadmap; `doc
 
 ## 1. What counts as what
 
-| Piece | What it is | Length | Counts toward the 1,150 h |
+| Piece | What it is | Length | Counts toward the ~575 h |
 |---|---|---|---|
 | **Mission** | A self-contained piece of play with a goal, a place, people, stakes and an ending. Personal (walking, talking, fighting, crafting) or strategic (compressed time on the map). | **≤ 30 min**, target 15–22 | Yes |
 | **Film** | An authored cutscene between missions (fully animated, voiced). | ≤ 6 min; ≤ 12 min for a few signature films | Yes |
 | **Interlude** | The short pause between missions: see what changed, read the Chronicle, let time run, pick the next mission. | usually 1–3 min | No |
 | **Free roam** | Walking the world or running the simulation with no mission. Always allowed, never required. | any | No |
 
-Every hour in the 1,150 is a mission or a film. Nothing in the game requires free roam, grinding or waiting.
+Every one of the ~575 hours is a mission or a film. Nothing in the game requires free roam, grinding or waiting.
 
 ---
 
@@ -54,36 +54,40 @@ How the rule is kept:
 
 ---
 
-## 3. How the 1,150 hours add up
+## 3. How the ~575 hours add up
 
 Average mission ≈ 20 minutes, so one hour ≈ 3 missions. Each era keeps about one hour for films.
 
 | Era | Hours | Films | Missions | Story | Characters | Era turning points | Systemic |
 |---|---|---|---|---|---|---|---|
-| 1 The Band | 80 | ~1 h | ~237 | 40 | 125 | 40 | ~32 |
-| 2 Tribes & Villages | 110 | ~1 h | ~327 | 40 | 125 | 40 | ~122 |
-| 3 Kingdoms & Empires | 150 | ~1 h | ~447 | 40 | 125 | 40 | ~242 |
-| 4 Age of Ideas | 150 | ~1 h | ~447 | 40 | 125 | 40 | ~242 |
-| 5 Industry & Network | 160 | ~1 h | ~477 | 40 | 125 | 40 | ~272 |
-| 6 Global Era | 160 | ~1 h | ~477 | 40 | 125 | 40 | ~272 |
-| 7 Planetary Expansion | 160 | ~1 h | ~477 | 40 | 125 | 40 | ~272 |
-| 8 Galactic Era | 180 | ~1 h | ~537 | 40 | 125 | 40 | ~332 |
-| **Total** | **~1,150** | **~8 h** | **~3,430** | **320** | **1,000** | **320** | **~1,790** |
+| 1 The Band | 40 | ~1 h | ~117 | 30 | 55 | 20 | ~12 |
+| 2 Tribes & Villages | 55 | ~1 h | ~162 | 30 | 70 | 20 | ~42 |
+| 3 Kingdoms & Empires | 75 | ~1 h | ~222 | 30 | 75 | 20 | ~97 |
+| 4 Age of Ideas | 75 | ~1 h | ~222 | 30 | 75 | 20 | ~97 |
+| 5 Industry & Network | 80 | ~1 h | ~237 | 30 | 75 | 20 | ~112 |
+| 6 Global Era | 80 | ~1 h | ~237 | 30 | 75 | 20 | ~112 |
+| 7 Planetary Expansion | 80 | ~1 h | ~237 | 30 | 75 | 20 | ~112 |
+| 8 Galactic Era | 90 | ~1 h | ~267 | 30 | 75 | 20 | ~142 |
+| **Total** | **~575** | **~8 h** | **~1,700** | **240** | **575** | **160** | **~726** |
+
+575 hours is the planned content for a completionist; "500 or more" is the promise, so the extra ~75 hours are
+margin for cuts during production.
 
 Where the missions come from:
 
-- **Story missions (320).** The Immortal and the elf, the son, the loss, the search, the mystery of the
+- **Story missions (240).** The Immortal and the elf, the son, the loss, the search, the mystery of the
   Immortal's origin. Fully authored. The ~250 relationship Moments of the design doc become story missions or
   films.
-- **Character missions (1,000).** The 400 named characters (`04-characters.md`) each get 1–4 missions (about
-  2.5 on average): their event chains, written as short missions.
-- **Era turning points (320).** Discoveries, first wonders, transitions, great battles, disasters: about 40
+- **Character missions (575).** The 400 named characters (`04-characters.md`) each get 1–3 missions (about
+  1.5 on average): their event chains, written as short missions.
+- **Era turning points (160).** Discoveries, first wonders, transitions, great battles, disasters: about 20
   authored missions per era.
-- **Systemic missions (~1,790).** Built by the **Mission Director** (§6) from the simulation's real situations,
+- **Systemic missions (~726).** Built by the **Mission Director** (§6) from the simulation's real situations,
   using templates. These carry the replayability.
 
-A focused story run (~120 hours) is about 340 missions plus all the story films. A single run shows about
-55% of the character and systemic content (design doc §11), so the full 1,150 hours span several runs. Across
+A focused story run (~90 hours) is the 240 story missions, a few others they need, and all the films. A single
+run shows about 55% of the character and systemic content (design doc §11), so the full ~575 hours span
+several runs. Across
 runs the Director prefers missions the player has not played yet (§5, rule V8).
 
 ---
@@ -155,7 +159,7 @@ Each mission is described on **six variety axes**:
 ### Why this is enough
 
 71 archetypes × 6 modes × hundreds of places × the 400 characters and thousands of generated Lives × dozens of
-twists, across 8 eras with new verbs in each, gives far more combinations than the ~3,430 missions needed. The
+twists, across 8 eras with new verbs in each, gives far more combinations than the ~1,700 missions needed. The
 risk of repetition is not the numbers but lazy templates, which is why V7 and V10 exist and why playtests
 include a **"felt repetition"** question after every session (target: fewer than 1 player in 10 says a mission
 felt like one they had already played).
@@ -194,7 +198,7 @@ world freely. Both are optional: the Director always has a mission ready within 
 | Tier | What | Length | Where | Per era | Total |
 |---|---|---|---|---|---|
 | **A · Film** | Authored, fully animated and voiced, between missions. | 1–6 min; signature films up to 12 | between missions | 12–16 | ~110, ~8 h |
-| **B · Scene** | Short in-engine scene with authored camera and dialogue, inside a mission. | 30 s–3 min | inside missions (counted in the 30 min) | ~200 | ~1,600, ~35 h |
+| **B · Scene** | Short in-engine scene with authored camera and dialogue, inside a mission. | 30 s–3 min | inside missions (counted in the 30 min) | ~100 | ~800, ~17 h |
 | **C · Sting** | A few seconds of automatic camera: a mission's opening shot, a discovery, an arrival. | 3–20 s | inside missions | unlimited | generated |
 
 - **Signature films** (up to 12 minutes, about 4 in the whole game): the Meeting (Era 1), the wedding (Era 3),
@@ -213,14 +217,14 @@ are the minimum for rule V9; the era specs can add more.
 
 | Era | Missions | New verbs (examples) | Film highlights |
 |---|---|---|---|
-| 1 The Band | ~237 | build shelter, track, gesture, knap, carry an ember, capture fire, drive a herd, point (first words) | Waking · Taken In · **The Meeting** |
-| 2 Tribes & Villages | ~327 | sow and harvest, herd, fire pottery, raid at night, hold a rite, swear an oath, build a palisade, fight in a line | The first village · the first temple |
-| 3 Kingdoms & Empires | ~447 | read and write clay, judge in court, ride, drive a chariot, besiege, lead a caravan, raise a temple, quarantine | **The wedding** · the first written myth of the Immortal |
-| 4 Age of Ideas | ~447 | sail by the stars, print, map, dissect, duel with firearms, man a barricade, play with your son | The son's birth · circumnavigation |
-| 5 Industry & Network | ~477 | drive a train, send a telegraph, run a factory, fly early aircraft, take photographs, report as a journalist | **The loss** · the funeral · the first clue |
-| 6 Global Era | ~477 | hack, fly drones, edit genes in a lab, run a media campaign, talk with an AI person, prepare a launch | The first AI person · the signal decoded |
-| 7 Planetary Expansion | ~477 | spacewalk, drive a rover, repair a habitat, plan terraforming, mine an asteroid, write a colony charter | The first child born off-world · a colony secedes |
-| 8 Galactic Era | ~537 | steer an interstellar ship, learn an alien language, board derelicts, wake an ancient node, galactic diplomacy | Arrival at the unknown planet · **the resurrection** |
+| 1 The Band | ~117 | build shelter, track, gesture, knap, carry an ember, capture fire, drive a herd, point (first words) | Waking · Taken In · **The Meeting** |
+| 2 Tribes & Villages | ~162 | sow and harvest, herd, fire pottery, raid at night, hold a rite, swear an oath, build a palisade, fight in a line | The first village · the first temple |
+| 3 Kingdoms & Empires | ~222 | read and write clay, judge in court, ride, drive a chariot, besiege, lead a caravan, raise a temple, quarantine | **The wedding** · the first written myth of the Immortal |
+| 4 Age of Ideas | ~222 | sail by the stars, print, map, dissect, duel with firearms, man a barricade, play with your son | The son's birth · circumnavigation |
+| 5 Industry & Network | ~237 | drive a train, send a telegraph, run a factory, fly early aircraft, take photographs, report as a journalist | **The loss** · the funeral · the first clue |
+| 6 Global Era | ~237 | hack, fly drones, edit genes in a lab, run a media campaign, talk with an AI person, prepare a launch | The first AI person · the signal decoded |
+| 7 Planetary Expansion | ~237 | spacewalk, drive a rover, repair a habitat, plan terraforming, mine an asteroid, write a colony charter | The first child born off-world · a colony secedes |
+| 8 Galactic Era | ~267 | steer an interstellar ship, learn an alien language, board derelicts, wake an ancient node, galactic diplomacy | Arrival at the unknown planet · **the resurrection** |
 
 The detailed Era 1 opening (the first ~9 hours as 29 missions and 4 films) is in
 `docs/eras/era-1-band.md` §9 and `data/missions/era1-opening.json`.

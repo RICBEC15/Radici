@@ -18,7 +18,7 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 | [Technical architecture](docs/02-technical-architecture.md) | Engine choice and what to install, simulation LOD tiers, culture and discovery engines, galaxy scale, LLM use, saves |
 | [Roadmap](docs/03-roadmap.md) | Phases from the character editors to 1.0 |
 | [Characters](docs/04-characters.md) | The 400 authored characters, 50 per era |
-| [Missions](docs/05-missions.md) | How the 1,000+ hours are cut: missions of at most 30 minutes, almost never repetitive, plus films |
+| [Missions](docs/05-missions.md) | How the 500+ hours are cut: missions of at most 30 minutes, almost never repetitive, plus films |
 | `docs/eras/` | Detailed per-era specs |
 
 ## Status
