@@ -1,6 +1,6 @@
 # Radici — Spacecraft Bible (buildable ships)
 
-> Rule set by Riccardo on 2026-12-07: **every space machine that appears or is mentioned in the game must be a version that could actually be built in real life.** One exception, also chosen by Riccardo on 2026-12-07: **faster-than-light travel stays in the game as declared science fiction** (Section 4). An FTL ship is a fully buildable ship with an FTL module added. This document is the single source of truth for every spacecraft, space structure and alien vessel in *Radici*. Any new ship (including the ones that will come from the reference videos) must pass the checklist in Section 2 and get an entry in Section 5 before it is modeled.
+> Rule set by Riccardo on 2026-12-07: **every space machine that appears or is mentioned in the game must be a version that could actually be built in real life.** One exception, also chosen by Riccardo on 2026-12-07: **faster-than-light travel stays in the game as declared science fiction** (Section 4). An FTL ship is a fully buildable ship with an FTL module added. This document is the single source of truth for every spacecraft, space structure and alien vessel in *Radici*. The ships from Riccardo's reference videos are in Section 5.8. Any new ship must pass the checklist in Section 2 and get an entry in Section 5 before it is modeled.
 
 Status: draft for review (PR "Spacecraft bible"). Numbers marked *(src n)* come from the sources in Section 8. Numbers without a mark are standard physics computed in this document (rocket equation, orbital mechanics) and the formula is shown.
 
@@ -101,6 +101,8 @@ Riccardo's choice (2026-12-07): the four FTL routes of design doc 5.7 stay in th
 
 ## 5. Ship-by-ship catalogue
 
+> Era numbers below follow the original era table. PR #12 (the invasion from the reference videos) reshapes Eras 4–7: industry and 2030s launchers move to Era 4, the invasion fills Eras 5–7 (Section 5.8), and the planetary and interstellar ships of 5.4–5.7 belong to the rebuilding after it and to Era 8. The ships themselves do not change.
+
 Each entry: **where it comes from** in the docs, **what it is**, **real-world basis**, **key numbers**, **tier**, and **what the player sees**. Masses are wet (fueled) unless said otherwise.
 
 ### 5.1 Alien presence before Era 5
@@ -112,28 +114,17 @@ Each entry: **where it comes from** in the docs, **what it is**, **real-world ba
 - **Tier**: R3 (a probe surviving tens of thousands of years has not been demonstrated; nothing in it needs new physics).
 - **Player sees**: in Era 1 only a "moving star" or a glint on the Moon; in Era 8 the recovered probe (C386 reveal).
 
-#### The Hollow home vessel (in the outer Solar System)
-- **What it is**: where the Hollow live while they watch Earth. The docs never put them on a home world nearby; the simplest buildable answer is that a group of them **came and stayed**.
-- **Real-world basis**: generation-ship studies (Section 5.7) and Daedalus-type fusion propulsion. (The Hollow may also know an FTL route; their ships still follow Section 2.)
-- **Design**: a large rotating habitat (several km) parked in the Kuiper belt, invisible to pre-industrial astronomy, with fusion engines (D–He3) long cold and a refuelling industry on icy bodies. Very large radiators, folded when idle to stay cold and hard to spot.
-- **Tier**: R3.
-- **Player sees**: nothing until Era 6–7; found by C325's telescope work or by following the Hollow Raiders home.
+#### The Hollow ships of the invasion
+- The Visitor/Carrier, its landers, the antimatter craft and the Hollow fleet come from Riccardo's reference videos: see **Section 5.8**.
 
-### 5.2 Era 5 — Industry & Network
-
-#### The attack craft at the start of Era 5 (the loss)
-- **What it is**: the vehicle that delivers the antimatter bomb that kills Saelith and Aren. *The bomb itself (yield, exact sequence) is defined by the story work based on Riccardo's reference videos; this entry only fixes the vehicle so it stays buildable.*
-- **Real-world basis**: an atmospheric **re-entry vehicle** (like a ballistic warhead or a sample-return capsule) with a heat shield; the design doc already says the population mistakes it for a **meteor** — a re-entry vehicle at ~10+ km/s makes exactly a bright fireball.
-- **Design**: blunt ablative heat-shield cone, ~1–2 m wide, released from a Hollow carrier in high orbit. Payload: a magnetic/electrostatic trap holding a small amount of antimatter. Energy check: **1 g of antimatter annihilating with 1 g of matter releases 1.8 × 10¹⁴ J ≈ 43 kilotonnes of TNT** (`E = 2 m c²`). The Hollow can make grams of antimatter because they have had centuries and large solar collectors; humans can not (Section 3.2).
-- **Tier**: R3 (gram-scale antimatter storage is the missing step).
-- **Player sees**: a fireball across the sky, then the blast. Fragments of the trap become the **first clue** (C250).
+### 5.2 First rockets (Era 4 after the reshape in PR #12; Era 5 before it)
 
 #### The first rocket — C231 Hiro Tanabe
 - **Real-world basis**: Goddard's first liquid-fuel rocket (1926, gasoline + liquid oxygen, a 2.5-second flight to about 12 m) *(src 2)*, then the A-4/V-2 class (1944) *(src 1)*.
 - **In game**: two milestones. (1) A 3 m test rocket, a few seconds of flight. (2) Years later, a 14 m alcohol/LOX rocket of ~12.5 t, ~270 kN, that reaches space on a vertical shot (the V-2 reached about 175 km in 1944 *(src 1)*).
 - **Tier**: R1.
 
-### 5.3 Era 6 — Global Era
+### 5.3 Launchers up to the 2030s (Era 4 after the reshape in PR #12; Era 6 before it)
 
 #### Orbital programme launcher and capsule — C296 Talia Brooks
 - **Real-world basis**: Vostok/Soyuz and Saturn V/Apollo.
@@ -203,7 +194,7 @@ See Section 6 (combat rules). Ships:
 - Autonomous mining drones and electric tugs taken over by an AI; no crew, so they accept accelerations and doses that would kill people. **R2.**
 
 #### Hollow Raiders — C314 (Era 7)
-- Fusion-drive attack ships out of the Kuiper belt base (5.1): long-range, high Δv, few in number. Their weakness is the same as ours: huge radiators and a bright fusion plume that betrays them. **R3.**
+- Fusion-drive attack ships of the Hollow fleet (5.8): long-range, high Δv, few in number. Their weakness is the same as ours: huge radiators and a bright fusion plume that betrays them. **R3.**
 
 ### 5.6 Era 7 — the FTL research projects (R4, science fiction)
 
@@ -242,6 +233,88 @@ See Section 6 (combat rules). Ships:
 
 ---
 
+### 5.8 The invasion from Riccardo's reference videos (Eras 5–7)
+
+Source: [`docs/story/invasion-chronicle.md`](story/invasion-chronicle.md) Section 8 (PR #12), which lists every machine the four videos show. Names follow the chronicle: **the Hollow** (makers), **the Bloom** (their machine-growth), **the Vharr** (second alien power), **the Cloudborn** (cloned humans); places are roles: **Home**, **the Red World** (Mars), **the Cloud World** (Venus), **the Giant**, **the Ringed Giant**, **the Belt**. Dates are in **SR** (Sighting Reckoning; SR 0 = first year of Era 5). The invasion opens Era 5 with **2030s-level human technology** (Riccardo's choice, 2026-12-07), so every human machine below is R1–R2. Numbers from the videos are kept exactly and checked here.
+
+#### The Visitor, then the Carrier — Hollow (C202 Hollow Harvester is its mind)
+- **Videos**: a bright object from interstellar space (seen 15 Sep SR 0); controlled course changes; long, bright braking burns into the inner system; enters Red World orbit (Nov SR 2); releases landers; stays parked for decades until the Vharr destroy it.
+- **Real-world basis**: a Daedalus-class fusion ship (D–He3, exhaust ~10,000 km/s) *(src 9)* built for **braking**, not only for speed.
+- **Why it is bright**: a braking ship points its exhaust **forward**, toward where it is going. Seen from Home, the Visitor's fusion plume points almost straight at us. That is the "unexplained brightness" of the first weeks (chronicle A3), and it is real physics.
+- **Design**: ~1–2 km long. Front: dust shield and the drive's plume shield; middle: propellant tanks (deuterium and He-3, the largest part of the mass) and a long truss with folded radiators; back: payload and lander bays. Braking from a 3% of light-speed cruise needs Δv ≈ 9,000 km/s; with 10,000 km/s exhaust the mass ratio is `e^0.9 ≈ 2.5`, so a bit more than half its departure mass is fuel. Most braking happens before it is seen; the inner-system burns are the last tens of km/s.
+- **Tier**: R3.
+
+#### Red World landers and surface machines — Hollow (Bloom)
+- **Videos**: small craft land from orbit (Dec SR 2 – Mar SR 3); ground machines build, sample, leave tracks, strike human rovers, later travel beyond their area.
+- **Design**: landers like a large Mars lander (heat shield, supersonic retro-rockets: Mars air is too thin for parachutes alone at these masses). Surface machines: tracked or legged robots of 1–20 t with arms, drills and a small furnace; powered by compact fission reactors (like the SR-1 reactor, 20 kWe class *(src 6)*) because Mars sunlight is weak and dust storms last weeks.
+- **The Bloom**: robots that build more robots and factories from local rock. Every single part is ordinary engineering (mining, smelting, 3D metal printing); a fully self-copying factory is the R3 part.
+- **Tier**: landers and robots R2; the Bloom as a whole R3.
+
+#### The Red Continent lander — Hollow
+- **Videos**: leaves the Carrier 8 Sep SR 5; survives nuclear interception in late January SR 6 by **changing course**; lands intact in the Red Waste (4 Feb SR 6); openings in the hull; a striking limb destroys an inspection vehicle; destroyed by a combined air and ground assault (Nov SR 6).
+- **Why the nuclear interception fails (real physics)**: in vacuum a nuclear warhead makes **no blast wave**; it hurts a target only with X-rays and neutrons, which fade with the square of the distance. Against a hardened craft it must explode within roughly a few km. A craft that burns sideways in the last hours makes the interceptor miss that window. This matches the videos exactly.
+- **Design**: ~100–500 t landed; Mars-to-Home transfer in ~140 days (Sep→Jan) needs a few tens of km/s of Δv: easy for a fusion or nuclear-thermal stage. Heavy ablative heat shield for entry at ~12 km/s; landing on throttled rocket engines and legs; armoured hull (it takes conventional strikes before failing); a robotic arm as the "limb".
+- **Tier**: R2–R3.
+
+#### The antimatter craft — Hollow (kills Saelith and Aren)
+- **Videos**: leaves the Carrier Jan–18 Feb SR 11; passes **inside the innermost planet's orbit**; survives the Shield interception (14 Jun SR 11); detonates over the home city (17 Jun SR 11) with planet-wide effect, about **9.19 billion** dead.
+- **Why it dives toward the Sun (real tactics)**: coming in from inside the innermost planet's orbit, it reaches Home **out of the Sun's glare**, where telescopes and interceptor sensors cannot look. A burn close to the Sun also gives extra speed for the same fuel (Oberth effect).
+- **Payload**: the era-5 spec sizes it at **~500 to 5,000 t of antimatter** (`E = 2mc²`: 1 t gives 1.8 × 10²⁰ J; 500–5,000 t gives ~10²³–10²⁴ J, the scale of the dinosaur-killer impact). A large share of annihilation energy (up to about half) escapes as neutrinos, so the upper part of that range is the safer choice for the effect shown.
+- **Storage**: the only storage that scales is **frozen antihydrogen held without touching any wall**, levitated by magnetic or electric fields in deep cold and vacuum. Today humans make ~10 ng of antiprotons a year and have kept antihydrogen only for minutes, a few atoms at a time *(src 12)*. The craft is mostly trap: superconducting coils, cryo-coolers, power reserve and a thick radiation shield. The **containment fragment** the Immortal finds is a piece of a coil housing.
+- **Why it survives Shield**: same vacuum physics as the Red Continent lander, plus the approach from the glare.
+- **Tier**: R3 (gram-scale antimatter is already beyond us; thousands of tonnes needs a star-powered industry: the Hollow's scale, not ours).
+
+#### The Bloom ships and sea transports — Hollow (Bloom)
+- **Videos**: a new ship approaches Home, visible to the naked eye (SR 16); Bloom ships land on coasts, bring growth and resources, and fly back to the Red World (SR 23–34); Bloom sea transports cross oceans (SR 33–40).
+- **Design**: leaving Home's surface for the Red World needs ~13 km/s (≈9.4 to orbit + ≈3.6 to Mars). The buildable answer is a **nuclear-thermal** lifter (Isp ~900 s): mass ratio `e^(13000 / 8830) ≈ 4.4`, using water-derived hydrogen the Bloom produces on site. Visible to the naked eye because the plume and the sunlit hull are large and bright. Sea transports are ordinary ships (steel hulls, electric drive) built by the Bloom on the coast.
+- **Tier**: lifter R2–R3; sea transports R1.
+
+#### Contact-1, Contact-2, Contact-3 and the survey orbiters — human
+- **Videos**: Contact-1 reuses a qualified orbiter, lander and short-range rover; launches mid-SR 3; enters orbit 16 Jan SR 4 **after a 203-day cruise**; autonomous landing; rover with ramps and an automatic stop rule; destroyed 29 Jan SR 7. Contact-2 (lander relays through Contact-1's orbiter) and Contact-3 are also destroyed. Survey orbiters are already at the Red World in SR 0.
+- **Real-world basis**: **203 days is exactly the cruise of NASA's Perseverance** (launch 30 Jul 2020, landing 18 Feb 2021) *(src 26)*. Rover and sky-crane landing as Perseverance; orbiters like Mars Reconnaissance Orbiter (HiRISE camera, ~0.3 m per pixel), which also relays rover data.
+- **Tier**: R1.
+
+#### Nuclear interceptors (SR 5–6) and Shield (SR 7–11) — human
+- **Real-world basis**: nuclear-tipped exo-atmospheric interceptors were deployed in the 1970s (US LIM-49 Spartan, Safeguard system); space-based interceptors were studied as "Brilliant Pebbles" (1980s) and are being built again for Golden Dome, with a first demonstration planned for 2028 *(src 27)*. Nuclear weapons in orbit are banned by the Outer Space Treaty (Article IV), which is why the chronicle has governments withdrawing from it (C24, C28).
+- **Design**: Shield = a constellation of ~1–3 t interceptors in high orbit, each a solid-fuel kill vehicle with a nuclear warhead, sensors and a few km/s of Δv. They fail against the Hollow for the vacuum reasons above.
+- **Tier**: R1–R2.
+
+#### Vharr ships: fleet, defenders, small lander, passenger and supply ships
+- **Videos**: tall, pale, vertical slab shapes; a smaller craft from the new fleet lands at the Refuge (Apr SR 52); ship-sized defenders; passenger ships later built by the Cloudborn; supply ships.
+- **Why slabs (real engineering)**: a big ship's hardest problem is getting rid of heat (Section 2, rule 2). A tall flat slab is **one enormous two-sided radiator**: drive at the bottom, crew and cargo in the thick spine, and the plate edge-on to the enemy so it is a thin target. **Pale** = white high-emissivity coating that rejects sunlight and radiates heat well. A slab also works as a shadow shield in front of its reactor.
+- **Design**: defenders ~300–800 m tall, fusion main drive, laser batteries along the edges, coilguns in the spine. Passenger and supply ships the same shape, scaled down. The small lander that reaches Home uses a nuclear-thermal lifter (as the Bloom ships).
+- **Arrival**: the Vharr fleet reaches the Red World sub-light (fusion braking, like the Visitor) unless the run has given the Vharr an FTL route (Section 4); the story is the same.
+- **Tier**: R3.
+
+#### Vharr shipyards, observatories, Belt and Giant stations
+- **Shipyards in the open on the Red World**: Mars has 0.38 g and thin air, so leaving it costs ~4.1 km/s instead of ~9.4 from Home: building ships there is the smart choice (R2).
+- **Observatories**: very large segmented telescopes (tens of metres), in dust-free domes, plus radio dishes (R1–R2 at large scale).
+- **Belt stations**: built into or beside an asteroid for shielding, spun for gravity (Section 2, rule 3) (R2–R3).
+- **Giant station**: parked around the Giant's outermost large moon (like Callisto), outside the deadly radiation belts that would kill crews closer in (R2–R3).
+
+#### The Vharr guns outside Refuge Town and near Westport
+- **Videos**: a tall white structure built from pieces brought from orbit; each shot shakes the ground and **lights the valley for 30 s**; immense heat; it destroys a Hollow ship on a hill and ruins the land of three settlements.
+- **Buildable version**: a **ground-based gigawatt laser** firing **30-second pulses**. Tall, to fire over terrain and through less air; white, because most of the structure is radiator. At 1–10 GW for 30 s each shot delivers 30–300 GJ (≈7–70 t of TNT) on target. The valley lights up because air along the beam heats until it glows and scatters light; the ground shakes from the pulsed generators and flywheels, and from the shock of heated air and the target exploding. With ~30% efficiency, each shot also dumps 70–700 GJ of heat at the base: the "immense heat". A 2025 real system shows the principle at small scale: Israel's Iron Beam, the first operational high-power laser interceptor, delivered on 28 Dec 2025 *(src 28)*.
+- **Tier**: R3 (the principle is R1; the power is far beyond anything built).
+
+#### Cloud World floating camps — Vharr
+- Habitats floating ~50 km up in Venus's clouds: see the Venus cloud-city entry in Section 5.5 (NASA HAVOC *(src 23)*). **R3.**
+
+#### Hollow fleet, carriers, attackers and the object dropped from orbit
+- **Videos**: first seen as a moving light beyond the outer planets years ahead; several objects travelling together; on 6 Feb SR 108 "the Hollow have reached the outer system. **About 50 days**."; debris from a Hollow ship hits the mountains with an hour's warning (SR 112).
+- **Number check**: from ~30 AU (≈4.5 × 10¹² m) to Home in 50 days while braking to a stop means arriving at the outer system at about **2,100 km/s (0.7% of light speed)** and braking at about **0.05 g** the whole way (`v = 2d / t`, `a = v / t`). With 10,000 km/s exhaust that costs a mass ratio of only `e^0.21 ≈ 1.23`. The braking plumes pointing at the inner system are why they are seen "years ahead".
+- **Design**: carriers like the Visitor (R3); attackers ~50–200 m fusion ships with radiators and lasers (as the Hollow Raiders, 5.5). The object dropped from orbit is a **kinetic impactor**: a dense metal body that enters at several km/s (1 t at 8 km/s carries 32 GJ ≈ 7.6 t of TNT), detectable an hour ahead by radar.
+- **Tier**: R2 (impactor) – R3 (fusion ships).
+
+#### Defiance 1, Spartan, Laserpointer III, human defenders and the Red World telescope — human
+- **Videos**: Defiance 1, the first fully human warship, lifts off from the Peninsula; on 12 Oct SR 154 it fires **Projectile Charlie 10**: "**433 m/s** relative, impact predicted in **46 hours**", and it hits (14 Oct). Later the *Spartan* (Commander Okafor) and *Laserpointer III* fight with lasers (SR 176).
+- **Number check**: 433 m/s × 46 h ≈ **71,700 km**: the firing range. At 433 m/s a round carries only ~94 kJ per kg, so it is **not** a high-speed slug. The buildable reading: a **slow, cold, dark** guided round that coasts for two days without a hot engine, invisible against space (Section 2, rule 7), and kills with a shaped-charge penetrator at the end. It is how a weak navy beats a strong one: stealth by timing, not speed.
+- **Defiance 1 design**: a Starship-class methane/LOX hull (Section 5.3) launched on a booster from the Peninsula, refuelled in orbit; a cold-gas or small-motor launcher for ~1–2 t guided rounds; Whipple armour; water tanks as shielding. **R1–R2.**
+- **Spartan, Laserpointer III**: second-generation warships with a fission or fusion reactor (tens of MW), MW-class lasers, large retractable radiators and drone bays. **R2–R3.**
+- **Red World human telescope** (SR 73–74): a 1–4 m class telescope carried by the forty-person expedition, assembled on site. **R1.**
+
+---
+
 ## 6. Space combat rules (for 3D combat in Era 7–8)
 
 - **Ranges**: lasers are deadly at short range and weak far away: a 10 m mirror at 1 µm wavelength focuses to about 12 cm at 1,000 km but to about 12 m at 100,000 km. Fights happen from hundreds to tens of thousands of km; the camera shows tactical markers and close passes.
@@ -256,7 +329,7 @@ See Section 6 (combat rules). Ships:
 
 - Each ship becomes `data/spacecraft/<id>.json` with: tier, dry mass, propellant mass, Isp, thrust, Δv (computed, not typed), crew, radiator area, power, shielding, and the discoveries that unlock it. A build-time check recomputes Δv with the rocket equation and fails if a ship's stated range needs more than it carries.
 - Unreal: ships are modeled at real scale. Plumes: methane/LOX = blue-transparent, hydrogen = nearly invisible, fusion = thin violet/white jet; radiators glow dull red when hot.
-- **New ships from the reference videos** (coming in another thread) go through Section 2 and get an entry here before modeling.
+- **Ships from the reference videos** are in Section 5.8. Any new ship goes through Section 2 and gets an entry here before modeling.
 
 ---
 
@@ -287,3 +360,6 @@ See Section 6 (combat rules). Ships:
 23. NASA HAVOC (High Altitude Venus Operational Concept): https://ntrs.nasa.gov/citations/20160006329
 24. Jafferis et al., "Traversable wormhole dynamics on a quantum processor", Nature 612 (2022): https://resolver.caltech.edu/CaltechAUTHORS:20221117-173105698
 25. Project Hyperion winners (Chrysalis) — i4is: https://i4is.org/project-hyperion-winners-announced/ ; Centauri Dreams: https://www.centauri-dreams.org/2025/08/12/chrysalis-designing-a-generation-ship/
+26. NASA JPL, "Touchdown! NASA's Mars Perseverance Rover Safely Lands on Red Planet" (203-day journey): https://www.jpl.nasa.gov/news/touchdown-nasas-mars-perseverance-rover-safely-lands-on-red-planet/
+27. Space.com, "US Space Force wants space-based missile interceptors for Golden Dome ready by 2028": https://www.space.com/space-exploration/satellites/us-space-force-wants-space-based-missile-interceptors-for-golden-dome-ready-by-2028/amp/ ; LIM-49 Spartan — Wikipedia, "LIM-49 Spartan".
+28. Times of Israel, Iron Beam delivered to the IDF (28 Dec 2025): https://www.timesofisrael.com/defense-ministry-hands-idf-first-combat-ready-iron-beam-laser-interception-system
