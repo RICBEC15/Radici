@@ -261,7 +261,7 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | C221 | Arthur Pell | Everyday | Descendant of Pell the coward from Era 1; family legend. |
 | C222 | Lucien Morel | Thinker | Film pioneer who makes a film about "the Undying". |
 | C223 | Greta Holm | Thinker | Aviator, first to fly across the sea. |
-| C224 | Ezra Kahn | Thinker | Physicist of relativity; his theory sets the light-speed limit every ship must respect. |
+| C224 | Ezra Kahn | Thinker | Physicist of relativity, early theory hinting at FTL. |
 | C225 | Mira Kahn | Everyday | Ezra's daughter, becomes the Immortal's friend in grief. |
 | C226 | Pastor Ellery | Everyday | Priest who holds the funeral for Saelith and Aren. |
 | C227 | Rudi | Everyday | Gravedigger who tends their graves for fifty years. |
@@ -377,8 +377,8 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | C327 | Clone Seven | Mystery | An illegal clone of the Immortal; ages normally; seeks meaning. |
 | C328 | Yuna Park | Everyday | Hydroponics farmer on the Moon. |
 | C329 | Silas Ward | Leader | Founder of an independent Jovian league. |
-| C330 | Esme Ferro | Thinker | Physicist who runs the first warp field experiment and proves it can never beat a rocket; turns to fusion (see Spacecraft Bible 5.6). |
-| C331 | Dr. Oren Shai | Thinker | Physicist whose quantum-chip wormhole simulation shows portals carry no ships; his tools later help read the nodes (see Spacecraft Bible 5.6). |
+| C330 | Esme Ferro | Thinker | Physicist who builds the first warp field test (if the run allows). |
+| C331 | Dr. Oren Shai | Thinker | Physicist of tunnels and portals (alternative path). |
 | C332 | Amira Nasser | Thinker | Discovers an ancient node on Europa (alternative path). |
 | C333 | Lieutenant Ruiz | Everyday | Survivor of the Hollow raid on Europa. |
 | C334 | Mother Quell | Leader | Leader of a religious colony that refuses contact with Earth. |
@@ -413,8 +413,8 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | C358 | Hollow Defector (return) ★ | Mystery | Guides the player through Hollow space. |
 | C359 | Colony "New Radix" | Leader | A colony that turned into its own species and calls the Immortal "father". |
 | C360 | Rebel Prefect Vane | Rival | Leader of a colony at war with the homeworld. |
-| C361 | Navigator Selka | Everyday | Born during a decades-long crossing between stars; has never seen a sky that stays still. |
-| C362 | Dr. Talin Rhee | Thinker | Physicist who makes the chosen interstellar drive work at flight scale (fusion ignition many times per second). |
+| C361 | Navigator Selka | Everyday | Born in FTL transit; sees time differently. |
+| C362 | Dr. Talin Rhee | Thinker | Physicist who stabilizes the chosen FTL route. |
 | C363 | The Archivists | Mystery | Ancient AI ruins that store dead civilizations (including cultural fossils). |
 | C364 | The Drowned Choir | Mystery | Ruins of a civilization that died singing. |
 | C365 | Captain Orin Vasquez | Leader | Descendant of the first Martian, captain of the flagship. |

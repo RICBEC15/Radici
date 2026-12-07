@@ -1,6 +1,6 @@
 # Radici — Spacecraft Bible (buildable ships)
 
-> Rule set by Riccardo on 2026-12-07: **every space machine that appears or is mentioned in the game must be a version that could actually be built in real life.** This document is the single source of truth for every spacecraft, space structure and alien vessel in *Radici*. Any new ship (including the ones that will come from the reference videos) must pass the checklist in Section 2 and get an entry in Section 5 before it is modeled.
+> Rule set by Riccardo on 2026-12-07: **every space machine that appears or is mentioned in the game must be a version that could actually be built in real life.** One exception, also chosen by Riccardo on 2026-12-07: **faster-than-light travel stays in the game as declared science fiction** (Section 4). An FTL ship is a fully buildable ship with an FTL module added. This document is the single source of truth for every spacecraft, space structure and alien vessel in *Radici*. Any new ship (including the ones that will come from the reference videos) must pass the checklist in Section 2 and get an entry in Section 5 before it is modeled.
 
 Status: draft for review (PR "Spacecraft bible"). Numbers marked *(src n)* come from the sources in Section 8. Numbers without a mark are standard physics computed in this document (rocket equation, orbital mechanics) and the formula is shown.
 
@@ -15,7 +15,8 @@ No ship in the game may need physics that we do not have. Every ship is given on
 | **R1 — Flown** | Hardware of this kind has flown. | V-2, Saturn V, Soyuz, Falcon 9, Starship, Hall thrusters, solar sails (IKAROS) |
 | **R2 — Built and tested** | Built and tested on the ground or in partial flights, or funded and in development; not yet flown at this scale. | Nuclear thermal rockets (NERVA, 1960s), space fission reactors (SR-1 Freedom, launch target 2028), lunar elevator fibers (Zylon, M5) |
 | **R3 — Physics allows it** | Known physics allows it and the engineering has been studied in detail, but key parts have not been demonstrated. Needs scale, money and time, **not new physics**. | Fusion propulsion, laser sails at 100 GW, orbital rings, generation ships, Earth space elevator (needs a bulk material that does not exist yet), self-replicating factories, antimatter in gram quantities |
-| ~~R4 — New physics~~ | **Not allowed for any ship.** | Reactionless drives, faster-than-light travel, artificial gravity plates, force fields, inertial dampers, "hyperspace" |
+| **R4 — Speculative (FTL only)** | Needs physics nobody has shown to exist. **Allowed only for the four FTL routes of design doc 5.7**, and only as a module on a ship that is otherwise R1–R3. | Warp bubble, traversable wormhole, dimensional jump, the ancient node network |
+| ~~R5 — Fantasy~~ | **Never allowed.** | Reactionless drives, artificial gravity plates, force fields, inertial dampers, sound in space |
 
 The tier is **about the real world in 2026**, not about the game. Inside the game, a civilization reaches R3 ships by researching them; a ship is never handed out before its supporting discoveries exist.
 
@@ -73,16 +74,30 @@ Laboratory ignition exists: the National Ignition Facility produced 5.0 MJ from 
 
 ---
 
-## 4. Faster than light
+## 4. Faster than light (kept as science fiction)
 
-No FTL drive can be built: every known warp or wormhole solution either needs negative energy (never produced in usable amounts) or, in the 2024 "physical warp drive" papers, travels **slower than light** and needs a matter shell of planetary-scale mass *(src 14)*. Under the rule in Section 1, **no ship in Radici travels faster than light**.
+Riccardo's choice (2026-12-07): the four FTL routes of design doc 5.7 stay in the game. They are the **only** R4 technology, and the game is honest about it: the encyclopedia marks them "speculative physics: not buildable today", and the text explains why. Everything around the FTL module stays realistic.
 
-What changes in the game (proposed; Riccardo picks on the decision card in the thread):
-- **Warp, tunnels/portals and dimensional jump are no longer ship drives.** They survive as **research dead-ends** that the civilization can study in Era 7: a real-physics laboratory programme whose result is the proof that the route is closed (Section 5.6, entries for C330 and C331). This is good story material: the Immortal learns there is no shortcut to the unknown planet.
-- **The ancient node network stays** (C332, C369 The Gardener). It is **alien infrastructure, not a ship**, and the one deliberate mystery of the story: a buildable ship that enters a node comes out far away, and nobody in the game can explain how until the end. Ships that use nodes still follow every rule in Section 2. If Riccardo chooses "no FTL at all", the nodes become light-speed relays and fuel depots for sub-light ships, and nothing else changes.
-- **Era 8 is played at sub-light speed.** Ships reach 1% to 12% of light speed (Section 5.7). Nearby stars are reached in decades to centuries; the Immortal does not age, crews live in generation ships or in torpor. The galaxy map grows over centuries of in-game time; the T4 light-lag tier and the delegation loop (governors, charters) already fit this.
+### 4.1 What real physics says about each route
 
----
+| Route | Closest real physics | Why it can't be built today |
+|---|---|---|
+| Warp drive | Alcubierre metric (1994); "physical warp drive" papers (2021, 2024) | Faster-than-light versions need negative energy, never produced in usable amounts. The 2024 positive-energy solution travels **slower** than light and needs a huge matter shell *(src 14)* |
+| Tunnels / portals | Traversable wormholes in general relativity; quantum-chip simulation of wormhole dynamics (2022) | Keeping a wormhole open needs exotic matter. The 2022 experiment moved information inside a chip, not anything through space *(src 24)* |
+| Dimensional jump | No accepted theory | Pure invention: the game shows it as the least understood and most dangerous route |
+| Ancient node network | None: alien technology | Not human-built. Its working is unexplained until the end of the story |
+
+### 4.2 Rules for FTL ships (keep them grounded)
+1. **The FTL module is an add-on.** The ship still has a normal sub-light drive (Section 3.2), tanks, radiators, shielding and rotation for gravity, and it moves inside star systems with normal Δv.
+2. **FTL costs energy we can count.** A warp ship carries the biggest power plant of its era (fusion or antimatter, R3) and very large radiators; charging the field takes hours to days and fills the heat buffer.
+3. **Departure and arrival points are restricted.** Warp and jump work only far from a planet's or star's gravity well (a distance set per route in data); portals need a built gate at **both** ends, carried there first at sub-light speed; nodes are fixed where the aliens put them.
+4. **Risk follows the design doc table**: ship losses at high warp factor, unstable portal links, crew trauma and time effects for jump, hidden owners for nodes.
+5. **Information still travels at light speed** except along an FTL route actually flown or linked (couriers, portal relays, nodes).
+6. **Without FTL a run is complete**: sub-light ships (5.7) reach every place in the story, only slower.
+
+### 4.3 What the player sees
+- Encyclopedia badge "Speculative physics" on every FTL item, with a short real-science note (4.1).
+- Esme Ferro (C330) and Dr. Oren Shai (C331) start from the real experiments in 4.1. In a run that unlocks their route, they go beyond them (the fiction begins at that step, and the game says so).
 
 ## 5. Ship-by-ship catalogue
 
@@ -98,8 +113,8 @@ Each entry: **where it comes from** in the docs, **what it is**, **real-world ba
 - **Player sees**: in Era 1 only a "moving star" or a glint on the Moon; in Era 8 the recovered probe (C386 reveal).
 
 #### The Hollow home vessel (in the outer Solar System)
-- **What it is**: where the Hollow live while they watch Earth. The docs never put them on a home world nearby; with no FTL they must have **come sub-light and stayed**.
-- **Real-world basis**: generation-ship studies (Section 5.7) and Daedalus-type fusion propulsion.
+- **What it is**: where the Hollow live while they watch Earth. The docs never put them on a home world nearby; the simplest buildable answer is that a group of them **came and stayed**.
+- **Real-world basis**: generation-ship studies (Section 5.7) and Daedalus-type fusion propulsion. (The Hollow may also know an FTL route; their ships still follow Section 2.)
 - **Design**: a large rotating habitat (several km) parked in the Kuiper belt, invisible to pre-industrial astronomy, with fusion engines (D–He3) long cold and a refuelling industry on icy bodies. Very large radiators, folded when idle to stay cold and hard to spot.
 - **Tier**: R3.
 - **Player sees**: nothing until Era 6–7; found by C325's telescope work or by following the Hollow Raiders home.
@@ -190,15 +205,19 @@ See Section 6 (combat rules). Ships:
 #### Hollow Raiders — C314 (Era 7)
 - Fusion-drive attack ships out of the Kuiper belt base (5.1): long-range, high Δv, few in number. Their weakness is the same as ours: huge radiators and a bright fusion plume that betrays them. **R3.**
 
-### 5.6 Era 7 — the FTL research projects (now dead-ends)
+### 5.6 Era 7 — the FTL research projects (R4, science fiction)
 
-#### "Warp field test" — C330 Esme Ferro
-- **Real physics**: Esme builds the classic laboratory interferometer test that warp researchers have run since the 2010s, and models the 2024 constant-velocity "physical warp drive" (positive energy, but **slower than light** and needing a huge matter shell) *(src 14)*.
-- **Story result**: the experiment measures nothing usable, and her paper proves that a warp bubble cannot beat a normal rocket. The route closes; she redirects to fusion. A strong, sad character arc instead of a magic drive.
+#### First warp field test — C330 Esme Ferro (if the run allows)
+- **Real starting point**: the laboratory interferometer tests that warp researchers have run since the 2010s, and the 2024 "physical warp drive" models *(src 14)*.
+- **Fiction step**: in a run with the right physics memes, she finds a way to make the bubble faster than light. From here on the route is marked R4.
+- **Test ship**: a small uncrewed R2–R3 craft (fusion power plant, large radiators, ring-shaped field coils around the hull), launched far from Earth's gravity well (rule 4.2.3).
 
-#### Tunnels and portals — C331 Dr. Oren Shai
-- **Real physics**: a quantum-computer simulation of "traversable wormhole dynamics", like the 2022 Caltech/Google experiment, which moves information inside a chip and **not** through space *(src 24)*.
-- **Story result**: beautiful theory, no doorway. His tools later help decode the node network (C332).
+#### Tunnels and portals — C331 Dr. Oren Shai (alternative path)
+- **Real starting point**: the 2022 quantum-processor simulation of traversable wormhole dynamics *(src 24)*.
+- **Fiction step**: a gate pair that can be held open. Each gate is a megastructure built in orbit; the second gate must be hauled to its destination at sub-light speed first.
+
+#### Ancient node on Europa — C332 Amira Nasser (alternative path)
+- Alien infrastructure (R4). The human ships that use it are ordinary R2–R3 ships.
 
 ### 5.7 Era 7–8 — interstellar ships
 
@@ -213,7 +232,7 @@ See Section 6 (combat rules). Ships:
 - **In game**: Tamar Levin (C311) is born mid-voyage; Old Ezekiel (C312) is the last Earth-born passenger: both follow naturally from a 400-year trip. **R3.**
 
 #### Flagship and the ship ARIA guides to the unknown planet — C365, C351
-- **Design**: the most advanced human ship of the run. Default: a fusion torch ship (DFD or ICF, ~10% of light speed) with rotating habitat rings, deep water shielding and a front dust shield (at 0.1c a 1 mg grain carries ~450 MJ, about 100 kg of TNT). The trip time is **distance ÷ speed + about two years of acceleration and braking**, and the galaxy generator places the unknown planet within reach of that (decades to a few centuries). **R3.**
+- **Design**: the most advanced human ship of the run. If the run has an FTL route, it carries that module on top of everything below. Base ship: a fusion torch ship (DFD or ICF, ~10% of light speed) with rotating habitat rings, deep water shielding and a front dust shield (at 0.1c a 1 mg grain carries ~450 MJ, about 100 kg of TNT). The trip time is **distance ÷ speed + about two years of acceleration and braking**, and the galaxy generator places the unknown planet within reach of that (decades to a few centuries). **R3.**
 
 #### Final fleet, refugee fleet — C371, C385
 - Same families as 5.5 and 5.7, at a later tech level. A refugee fleet is **slow** (low Δv freighters and habitats under tow) and must be protected; that drives the missions around it. **R2–R3.**

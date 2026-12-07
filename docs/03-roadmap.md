@@ -94,7 +94,7 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 - **Characters**: C301–C350.
 
 ## Phase 11 — EA 0.8: "Galactic Era" (Era 8) · ~14–18 months
-- Procedural galaxy, sub-light routes (generation ships, fusion torch ships, laser-sail probes) and the ancient node network, alien civilizations. All ships follow the [Spacecraft Bible](spacecraft.md).
+- Procedural galaxy, FTL routes (warp, portals, jump, ancient nodes), alien civilizations. All ships follow the [Spacecraft Bible](spacecraft.md).
 - The unknown planet and **the resurrection**; all five Destinies.
 - Cultural Fossils (local).
 - **Characters**: C351–C400.
