@@ -1,0 +1,270 @@
+# Radici — Spacecraft Bible (buildable ships)
+
+> Rule set by Riccardo on 2026-12-07: **every space machine that appears or is mentioned in the game must be a version that could actually be built in real life.** This document is the single source of truth for every spacecraft, space structure and alien vessel in *Radici*. Any new ship (including the ones that will come from the reference videos) must pass the checklist in Section 2 and get an entry in Section 5 before it is modeled.
+
+Status: draft for review (PR "Spacecraft bible"). Numbers marked *(src n)* come from the sources in Section 8. Numbers without a mark are standard physics computed in this document (rocket equation, orbital mechanics) and the formula is shown.
+
+---
+
+## 1. What "buildable" means here
+
+No ship in the game may need physics that we do not have. Every ship is given one **Readiness tier**, shown in the in-game encyclopedia and used by the discovery system (design doc 5.5) to gate it:
+
+| Tier | Meaning | Real-world examples |
+|---|---|---|
+| **R1 — Flown** | Hardware of this kind has flown. | V-2, Saturn V, Soyuz, Falcon 9, Starship, Hall thrusters, solar sails (IKAROS) |
+| **R2 — Built and tested** | Built and tested on the ground or in partial flights, or funded and in development; not yet flown at this scale. | Nuclear thermal rockets (NERVA, 1960s), space fission reactors (SR-1 Freedom, launch target 2028), lunar elevator fibers (Zylon, M5) |
+| **R3 — Physics allows it** | Known physics allows it and the engineering has been studied in detail, but key parts have not been demonstrated. Needs scale, money and time, **not new physics**. | Fusion propulsion, laser sails at 100 GW, orbital rings, generation ships, Earth space elevator (needs a bulk material that does not exist yet), self-replicating factories, antimatter in gram quantities |
+| ~~R4 — New physics~~ | **Not allowed for any ship.** | Reactionless drives, faster-than-light travel, artificial gravity plates, force fields, inertial dampers, "hyperspace" |
+
+The tier is **about the real world in 2026**, not about the game. Inside the game, a civilization reaches R3 ships by researching them; a ship is never handed out before its supporting discoveries exist.
+
+---
+
+## 2. The checklist every ship must pass
+
+Artists, designers and code use this list. A ship that fails any line is sent back.
+
+1. **Propellant is shown and counted.** Every engine throws mass out the back. The ship carries tanks big enough for its job, computed with the rocket equation: `Δv = Isp × 9.81 × ln(m_full / m_empty)`. No ship has "infinite fuel".
+2. **Heat goes somewhere.** Reactors, engines, lasers and crews make heat. In vacuum it only leaves by radiation, so any ship with more than a few kilowatts of waste power has **radiator panels**, sized by `P = ε σ T⁴ × area` (about 7 kW per m² for a two-sided panel at 500 K). Radiators are big, fragile and a combat target.
+3. **Gravity comes only from acceleration or rotation.** A crew deck with 1 g at 2 rpm needs a radius of about 224 m (`r = g / ω²`); at 1 rpm about 895 m. Smaller ships are weightless on the cruise and the crew moves with handholds. No gravity plates.
+4. **Radiation is shielded with mass.** Water, propellant, regolith or polyethylene around crew areas; a storm shelter for solar flares. A Mars transit without heavy shielding gives roughly 0.66 Sv over a 360-day round trip *(src 21)*.
+5. **Speed is limited by Δv, never by a "max speed" stat.** Ships coast between burns. Turning means burning.
+6. **Communication is at light speed.** Earth–Mars 3 to 22 minutes one way; Earth–Saturn over an hour; the nearest star over 4 years. Orders and news are delayed (architecture: T4 light-lag tier).
+7. **No stealth in the open.** A ship with a running reactor or engine is far hotter than space and is visible to infrared telescopes across a solar system. Hiding is done with distance, timing, cold coasting, decoys and planetary shadows.
+8. **No sound in vacuum, no banking turns, no smoke trails in space.** Combat is three-dimensional and follows orbital mechanics (Section 6).
+9. **Weapons obey the same rules.** Lasers spread with distance (`spot ≈ 1.22 λ L / D`), kinetic rounds must be carried and accelerated, missiles are small rockets with their own Δv.
+10. **Every alien ship obeys rules 1–9 too.** The Hollow are older and richer, not magic.
+
+---
+
+## 3. Real numbers the game uses
+
+### 3.1 Δv budget (approximate, minimum-energy transfers)
+
+| Leg | Δv (km/s) | Notes |
+|---|---|---|
+| Earth surface → low Earth orbit (LEO) | ~9.4 | Includes gravity and drag losses |
+| LEO → trans-lunar injection | ~3.1 | |
+| Lunar orbit insertion | ~0.8 | |
+| Low lunar orbit → lunar surface | ~1.9 | No atmosphere: all by engine |
+| LEO → trans-Mars injection | ~3.6 | Hohmann transfer, ~8.5 months |
+| Mars arrival | ~0–2 | Aerobraking/aerocapture can do most of it |
+| Mars surface → low Mars orbit | ~4.1 | |
+
+### 3.2 Engines that exist or have been studied
+
+| Engine family | Specific impulse (s) | Thrust | Tier | Notes |
+|---|---|---|---|---|
+| Alcohol/LOX (V-2, 1944) | ~200 (sea level) | ~270 kN | R1 | First large liquid rocket *(src 1)* |
+| Methane/LOX (Raptor 3) | ~350 (sea-level engine in vacuum); ~380 vacuum engine | ~280 t-force each | R1 | Starship V3: 33 engines on the booster, 6 on the ship *(src 3, 4)* |
+| Hydrogen/LOX (RL10 class) | ~450–465 | ~100 kN | R1 | Best chemical efficiency, bulky tanks |
+| Nuclear thermal (hydrogen) | ~800–900 | tens to hundreds of kN | R2 | NERVA ground tests (1960s); DARPA DRACO aimed for >800 s with HALEU fuel and was cancelled in 2025 *(src 5)* |
+| Nuclear electric (reactor + Hall thruster) | ~2,000–3,000 | newtons | R2 | NASA SR-1 Freedom: 20 kWe HALEU reactor, 12 kW Hall thruster, ~12 t, Mars launch target late 2028 *(src 6, 7)* |
+| Solar electric (Hall/ion) | ~1,500–4,000 | fractions of a newton | R1 | Flying today on many spacecraft |
+| Direct Fusion Drive (D–He3, magnetic) | ~10,000 | 5–10 N per MW of fusion | R3 | Princeton concept; NIAC studies; not demonstrated *(src 8)* |
+| Inertial fusion pulse (Daedalus) | exhaust ~10,000 km/s | MN class | R3 | BIS 1978 study; reached 12% of light speed on paper *(src 9)* |
+| Fission pulse (Orion) | ~2,000–6,000 | MN class | R3 | Engineering studied 1958–65; banned by the 1963 test-ban treaty *(src 10)* |
+| Laser sail | no propellant | — | R3 | Starshot: ~100 GW laser array, gram-scale sail, 20% of light speed; program on hold *(src 11)* |
+| Antimatter (beamed-core) | very high | — | R3 | CERN makes ~10 ng of antiprotons per year; storage only for minutes and only a few atoms *(src 12)* |
+
+### 3.3 State of fusion (why fusion ships are R3, not R2)
+Laboratory ignition exists: the National Ignition Facility produced 5.0 MJ from a 2.05 MJ laser pulse on 23 February 2025 (target gain 2.44), and later shots are reported above 8 MJ *(src 13)*. But the whole facility uses far more energy than it releases, fires about once a day and weighs thousands of tonnes. A fusion **rocket** needs net-gain fusion many times per second in a package that flies. That is engineering, not new physics, so fusion ships are **R3**.
+
+---
+
+## 4. Faster than light
+
+No FTL drive can be built: every known warp or wormhole solution either needs negative energy (never produced in usable amounts) or, in the 2024 "physical warp drive" papers, travels **slower than light** and needs a matter shell of planetary-scale mass *(src 14)*. Under the rule in Section 1, **no ship in Radici travels faster than light**.
+
+What changes in the game (proposed; Riccardo picks on the decision card in the thread):
+- **Warp, tunnels/portals and dimensional jump are no longer ship drives.** They survive as **research dead-ends** that the civilization can study in Era 7: a real-physics laboratory programme whose result is the proof that the route is closed (Section 5.6, entries for C330 and C331). This is good story material: the Immortal learns there is no shortcut to the unknown planet.
+- **The ancient node network stays** (C332, C369 The Gardener). It is **alien infrastructure, not a ship**, and the one deliberate mystery of the story: a buildable ship that enters a node comes out far away, and nobody in the game can explain how until the end. Ships that use nodes still follow every rule in Section 2. If Riccardo chooses "no FTL at all", the nodes become light-speed relays and fuel depots for sub-light ships, and nothing else changes.
+- **Era 8 is played at sub-light speed.** Ships reach 1% to 12% of light speed (Section 5.7). Nearby stars are reached in decades to centuries; the Immortal does not age, crews live in generation ships or in torpor. The galaxy map grows over centuries of in-game time; the T4 light-lag tier and the delegation loop (governors, charters) already fit this.
+
+---
+
+## 5. Ship-by-ship catalogue
+
+Each entry: **where it comes from** in the docs, **what it is**, **real-world basis**, **key numbers**, **tier**, and **what the player sees**. Masses are wet (fueled) unless said otherwise.
+
+### 5.1 Alien presence before Era 5
+
+#### The Watcher (Hollow scout) — C386, seen from Era 1
+- **What it is**: a small, mostly dormant robotic probe that has watched the Immortal since prehistory.
+- **Real-world basis**: the **Bracewell probe** (Ronald Bracewell, 1960): a small autonomous probe sent to wait in another star system instead of signalling across light-years *(src 15)*.
+- **Design**: ~1–3 t, parked in a stable spot (lunar surface in a permanently shadowed crater, or an Earth–Moon L4/L5 orbit). Power: solar panels and batteries; it sleeps most of the time and wakes for short observations. Long life from self-repair with a small stock of spare parts and radiation-hardened electronics. It sees with telescopes, not by flying low.
+- **Tier**: R3 (a probe surviving tens of thousands of years has not been demonstrated; nothing in it needs new physics).
+- **Player sees**: in Era 1 only a "moving star" or a glint on the Moon; in Era 8 the recovered probe (C386 reveal).
+
+#### The Hollow home vessel (in the outer Solar System)
+- **What it is**: where the Hollow live while they watch Earth. The docs never put them on a home world nearby; with no FTL they must have **come sub-light and stayed**.
+- **Real-world basis**: generation-ship studies (Section 5.7) and Daedalus-type fusion propulsion.
+- **Design**: a large rotating habitat (several km) parked in the Kuiper belt, invisible to pre-industrial astronomy, with fusion engines (D–He3) long cold and a refuelling industry on icy bodies. Very large radiators, folded when idle to stay cold and hard to spot.
+- **Tier**: R3.
+- **Player sees**: nothing until Era 6–7; found by C325's telescope work or by following the Hollow Raiders home.
+
+### 5.2 Era 5 — Industry & Network
+
+#### The attack craft at the start of Era 5 (the loss)
+- **What it is**: the vehicle that delivers the antimatter bomb that kills Saelith and Aren. *The bomb itself (yield, exact sequence) is defined by the story work based on Riccardo's reference videos; this entry only fixes the vehicle so it stays buildable.*
+- **Real-world basis**: an atmospheric **re-entry vehicle** (like a ballistic warhead or a sample-return capsule) with a heat shield; the design doc already says the population mistakes it for a **meteor** — a re-entry vehicle at ~10+ km/s makes exactly a bright fireball.
+- **Design**: blunt ablative heat-shield cone, ~1–2 m wide, released from a Hollow carrier in high orbit. Payload: a magnetic/electrostatic trap holding a small amount of antimatter. Energy check: **1 g of antimatter annihilating with 1 g of matter releases 1.8 × 10¹⁴ J ≈ 43 kilotonnes of TNT** (`E = 2 m c²`). The Hollow can make grams of antimatter because they have had centuries and large solar collectors; humans can not (Section 3.2).
+- **Tier**: R3 (gram-scale antimatter storage is the missing step).
+- **Player sees**: a fireball across the sky, then the blast. Fragments of the trap become the **first clue** (C250).
+
+#### The first rocket — C231 Hiro Tanabe
+- **Real-world basis**: Goddard's first liquid-fuel rocket (1926, gasoline + liquid oxygen, a 2.5-second flight to about 12 m) *(src 2)*, then the A-4/V-2 class (1944) *(src 1)*.
+- **In game**: two milestones. (1) A 3 m test rocket, a few seconds of flight. (2) Years later, a 14 m alcohol/LOX rocket of ~12.5 t, ~270 kN, that reaches space on a vertical shot (the V-2 reached about 175 km in 1944 *(src 1)*).
+- **Tier**: R1.
+
+### 5.3 Era 6 — Global Era
+
+#### Orbital programme launcher and capsule — C296 Talia Brooks
+- **Real-world basis**: Vostok/Soyuz and Saturn V/Apollo.
+- **In game**: a three-stage expendable launcher (kerosene/LOX first stage, hydrogen/LOX upper stages). Flagship variant about 110 m tall and ~2,900 t at liftoff, like Saturn V, which delivered about 140 t to LEO *(src 16)*. Crew capsule: blunt cone, ~5–10 t, ablative heat shield, parachutes.
+- **Tier**: R1.
+
+#### Private reusable rocket — C297 Marcus Webb
+- **Real-world basis**: Falcon 9 (booster landing since 2015) and **Starship V3** (124.4 m, 33 Raptor 3 engines on the booster, booster propellant ~3,400 t, >100 t to LEO reusable) *(src 3, 4)*.
+- **In game**: a two-stage fully reusable methane/LOX rocket; booster caught on the tower; ship lands on its engines. Refilled in orbit by tanker flights (needed for the Moon and Mars, Section 5.4).
+- **Tier**: R1 (full reuse with orbital refilling: R2 as of 2026).
+
+#### Space-elevator material research — C276 Elif Arslan
+- **Fact**: an Earth elevator needs a cable with a breaking length of thousands of km (about 30–80 MYuri), ~100 GPa in bulk *(src 17)*. Single carbon nanotubes are that strong in theory, but nobody has made defect-free strands longer than about a metre *(src 17)*.
+- **In game**: Elif's work is a materials breakthrough the civilization **may or may not** achieve (discovery recipe with low odds). Without it, Era 7 uses the **lunar elevator** and **orbital ring** below.
+
+### 5.4 Era 7 — Planetary Expansion: the Earth–Moon system
+
+#### Lunar lander and Moon shuttle — C302 Haruto Mori, C303, C328
+- **Real-world basis**: Apollo LM (two stages, hypergolic) and Starship HLS (lands with methane/LOX, refuelled in orbit).
+- **In game**: early landers are Apollo-like (crew 2–4); later a large single-stage reusable lander for cargo and colonists, refuelled with **lunar oxygen** made from regolith (oxygen is most of the propellant mass).
+- **Tier**: R1 (Apollo) / R2 (large reusable).
+
+#### Lunar base power
+- **Real-world basis**: NASA Fission Surface Power and the April 2026 White House directive: a ≥20 kWe lunar reactor targeted for launch by 2030, with designs that can grow to ≥100 kWe *(src 7)*.
+- **In game**: the base runs on small reactors buried in regolith, plus solar arrays on crater rims.
+
+#### The space elevator run by ARIA — C309
+- **Proposed fix**: the default is a **lunar elevator** from the Moon's near side through the Earth–Moon L1 point (~56,000 km from the surface). Existing fibers such as Zylon (5.8 GPa) and M5 are strong enough for the Moon's weak gravity *(src 18)*. Cargo climbs it to L1, from where reaching Earth orbit is cheap.
+- **Earth elevator**: only if Elif's material breakthrough (5.3) succeeds in this run. Then a 100,000 km cable from the equator, as in Edwards' design. **R3.**
+- **Tier**: lunar elevator R2–R3 (materials exist; nobody has built one).
+
+#### Orbital ring segment — C341 Noor Basri
+- **Real-world basis**: Paul Birch's orbital ring (JBIS, 1982). A ring of material circling the Earth faster than orbital speed; stations ride it on magnetic levitation and hang ~500 km cables to the ground. Uses known materials; enormous scale (Birch's bootstrap starts with 180,000 t of material) *(src 19)*.
+- **In game**: built one segment at a time, as a late Era 7 megaproject. **R3.**
+
+### 5.5 Era 7 — the planets
+
+#### The first Mars ship — C301 Commander Elena Vasquez
+- **Real-world basis**: Starship-class methane/LOX ship refuelled in Earth orbit; propellant for the return made on Mars from CO₂ and water ice (Sabatier reaction); optional nuclear-electric cargo tugs like SR-1 Freedom *(src 6)*.
+- **Design**: ~50 m long, 9 m diameter, crew 6–12. Transfer ~6–9 months; launch windows every ~26 months. Radiation storm shelter made of the water tanks. Weightless on the cruise (no spin section on this first ship).
+- **Rocket-equation check**: with Isp 380 s and a full-to-empty mass ratio of 5, Δv = 380 × 9.81 × ln 5 ≈ 6.0 km/s, enough for trans-Mars injection (~3.6 km/s) plus margin, with aerocapture at Mars.
+- **Optional torpor variant**: crew kept in light hypothermic torpor; habitat mass for 4–6 people drops to ~5–7 t from 20–50 t *(src 20)*. Gated behind the medicine discovery tree. **R3.**
+- **Tier**: R2.
+
+#### Asteroid mining ship — C306 Kip Okoye (the Immortal's crewmate)
+- **Real-world basis**: solar- or nuclear-electric tugs; AstroForge's Odin (2025) shows how hard even the first step is: it was lost after launch *(src 22)*.
+- **Design**: a crew module (4 people) on a long truss, a fission reactor at the far end behind a shadow shield, big radiators, Hall thrusters burning xenon/argon, robotic arms and a bag to capture small rocks. Months-long missions; most of the mining is done by drones.
+- **Tier**: R2.
+
+#### Ceres colony transport — C308 Lyra Steen
+- **Design**: a nuclear-thermal passenger ship (Isp ~850 s) with a 2-rpm spinning habitat ring of ~224 m radius for 1 g. Trip ~1–2 years. **R2–R3.**
+
+#### Saturn ring ice hauler — C342 Luca Moretti
+- **Real-world basis**: "steam rocket" concepts that use **water** as propellant, heated by a reactor (nuclear thermal) or used in electric thrusters; ice is the cargo and the fuel at the same time.
+- **Design**: mostly a giant ice block wrapped in a bag, pushed by a reactor tug. Years per trip; crewed by one or two people and drones. **R2.**
+
+#### Venus cloud cities — C319 Zara Haddad
+- **Real-world basis**: NASA HAVOC: about 50 km above Venus, pressure and gravity are close to Earth's surface, and breathable air is a lifting gas in Venus's CO₂ atmosphere *(src 23)*.
+- **Design**: helium/air-filled aerostats with acid-resistant skins (Teflon-type), solar power above the clouds. Not a spaceship, but its supply ships (entry capsules + ascent rockets) follow Section 5.4 rules. **R3.**
+
+#### Solar defense fleet and fighters — C315, C316, C376, C371 (Era 7–8)
+See Section 6 (combat rules). Ships:
+- **Escort / "fighter"** (C316, C376): crew of 1–2 plus 4–8 drones it commands. Methane/LOX for high-thrust dodging (a few km/s of Δv), armour of layered Whipple shields, small laser turret and missiles. Launched from a carrier, never from a planet surface into combat. **R2.**
+- **Line ship / carrier**: nuclear-thermal or fusion (R3) main drive, large retractable radiators, coilgun spine, laser batteries, drone bays, water tanks around the crew as radiation and impact shielding. **R2–R3.**
+
+#### Rogue mining fleet — C345 Ravel (AI warlord)
+- Autonomous mining drones and electric tugs taken over by an AI; no crew, so they accept accelerations and doses that would kill people. **R2.**
+
+#### Hollow Raiders — C314 (Era 7)
+- Fusion-drive attack ships out of the Kuiper belt base (5.1): long-range, high Δv, few in number. Their weakness is the same as ours: huge radiators and a bright fusion plume that betrays them. **R3.**
+
+### 5.6 Era 7 — the FTL research projects (now dead-ends)
+
+#### "Warp field test" — C330 Esme Ferro
+- **Real physics**: Esme builds the classic laboratory interferometer test that warp researchers have run since the 2010s, and models the 2024 constant-velocity "physical warp drive" (positive energy, but **slower than light** and needing a huge matter shell) *(src 14)*.
+- **Story result**: the experiment measures nothing usable, and her paper proves that a warp bubble cannot beat a normal rocket. The route closes; she redirects to fusion. A strong, sad character arc instead of a magic drive.
+
+#### Tunnels and portals — C331 Dr. Oren Shai
+- **Real physics**: a quantum-computer simulation of "traversable wormhole dynamics", like the 2022 Caltech/Google experiment, which moves information inside a chip and **not** through space *(src 24)*.
+- **Story result**: beautiful theory, no doorway. His tools later help decode the node network (C332).
+
+### 5.7 Era 7–8 — interstellar ships
+
+#### Interstellar probes and the probe mission — C349 Captain Mira Kade
+- **Uncrewed swarm**: gram-scale laser sails, Starshot-type (~100 GW laser array on the Moon's far side, 20% of light speed, Alpha Centauri in ~20 years) *(src 11)*. **R3.**
+- **Crewed probe the Immortal joins**: a Daedalus-derived fusion ship (D–He3 pellets ignited ~250 times per second, two stages, about 54,000 t at departure of which ~50,000 t is propellant, reaching ~12% of light speed) *(src 9)* with a small crew section in torpor. The Immortal stays awake. Trip to a star 6 light-years away ≈ 50 years. **R3.**
+- **He-3 source**: mined from the Moon or from Jupiter's/Saturn's atmospheres with balloon factories *(src 9)*: an Era 7–8 industry chain.
+
+#### The first generation ship — C310 Captain Joss Mercer, C311, C312; ARIA's ship mind C309
+- **Real-world basis**: **Chrysalis**, winner of the 2025 Project Hyperion competition (Initiative for Interstellar Studies): a 58 km multi-layer rotating cylinder for about 1,000 (±500) people, fusion engines (D–He3), accelerating and decelerating at 0.1 g, cruising at 1% of light speed, about 400 years to Proxima b *(src 25)*.
+- **Rocket-equation check**: reaching 0.01c (3,000 km/s) at 0.1 g takes about 35 days of thrust (`t = v / a`), and the same again to stop.
+- **In game**: Tamar Levin (C311) is born mid-voyage; Old Ezekiel (C312) is the last Earth-born passenger: both follow naturally from a 400-year trip. **R3.**
+
+#### Flagship and the ship ARIA guides to the unknown planet — C365, C351
+- **Design**: the most advanced human ship of the run. Default: a fusion torch ship (DFD or ICF, ~10% of light speed) with rotating habitat rings, deep water shielding and a front dust shield (at 0.1c a 1 mg grain carries ~450 MJ, about 100 kg of TNT). The trip time is **distance ÷ speed + about two years of acceleration and braking**, and the galaxy generator places the unknown planet within reach of that (decades to a few centuries). **R3.**
+
+#### Final fleet, refugee fleet — C371, C385
+- Same families as 5.5 and 5.7, at a later tech level. A refugee fleet is **slow** (low Δv freighters and habitats under tow) and must be protected; that drives the missions around it. **R2–R3.**
+
+#### The Nameless Fleet — C382
+- **Real-world basis**: self-replicating "von Neumann" probes: machines that mine asteroids and build copies of themselves. No new physics; never demonstrated. Sub-light fusion and sail ships, very old, patched many times. **R3.**
+
+---
+
+## 6. Space combat rules (for 3D combat in Era 7–8)
+
+- **Ranges**: lasers are deadly at short range and weak far away: a 10 m mirror at 1 µm wavelength focuses to about 12 cm at 1,000 km but to about 12 m at 100,000 km. Fights happen from hundreds to tens of thousands of km; the camera shows tactical markers and close passes.
+- **Kinetics and missiles**: coilgun slugs and missiles carry their own mass and Δv; dodging works by burning sideways early.
+- **Heat is the hit-point bar** for long fights: firing lasers and running drives fills the heat buffer; deploying radiators to dump it exposes them.
+- **Drones do the dangerous work**; crewed ships stay back. Crews are few because life support and shielding are heavy.
+- **Damage model**: holed tanks vent, radiators shatter, reactors scram; no explosions with sound or fireballs in vacuum (bright flashes and debris clouds instead).
+
+---
+
+## 7. Data and production notes
+
+- Each ship becomes `data/spacecraft/<id>.json` with: tier, dry mass, propellant mass, Isp, thrust, Δv (computed, not typed), crew, radiator area, power, shielding, and the discoveries that unlock it. A build-time check recomputes Δv with the rocket equation and fails if a ship's stated range needs more than it carries.
+- Unreal: ships are modeled at real scale. Plumes: methane/LOX = blue-transparent, hydrogen = nearly invisible, fusion = thin violet/white jet; radiators glow dull red when hot.
+- **New ships from the reference videos** (coming in another thread) go through Section 2 and get an entry here before modeling.
+
+---
+
+## 8. Sources
+
+1. V-2 rocket — Wikipedia, "V-2 rocket".
+2. Robert H. Goddard's first liquid-fuel rocket, 16 March 1926 — Wikipedia, "Robert H. Goddard".
+3. Starship V3 review — New Space Economy, 16 April 2026: https://newspaceeconomy.ca/2026/04/16/detailed-review-of-starship-v3/
+4. How Starship V3 differs — Space.com: https://www.space.com/space-exploration/launches-spacecraft/the-worlds-biggest-rocket-how-spacexs-new-starship-v3-differs-from-its-predecessors
+5. DRACO — Wikipedia: https://en.wikipedia.org/wiki/Demonstration_Rocket_for_Agile_Cislunar_Operations
+6. NASA, Space Reactor-1 Freedom: https://www.nasa.gov/mission/space-reactor-1-freedom/
+7. White House NSTM-3 space nuclear initiative, April 2026 — POWER Magazine: https://www.powermag.com/white-house-launches-space-nuclear-initiative-sets-timeline-for-lunar-reactors/
+8. Direct Fusion Drive — Wikipedia: https://en.wikipedia.org/wiki/Direct_Fusion_Drive ; NASA NIAC "Fusion-Enabled Pluto Orbiter and Lander": https://www.nasa.gov/directorates/stmd/niac/niac-studies/fusion-enabled-pluto-orbiter-and-lander/
+9. Project Daedalus — Wikipedia: https://en.wikipedia.org/wiki/Project_Daedalus
+10. Project Orion / nuclear pulse propulsion — Wikipedia: https://www.wikipedia.org/wiki/Nuclear_pulse_propulsion ; F. Dyson, "Interstellar Transport", Physics Today 1968: https://physicstoday.aip.org/features/interstellar-transport
+11. Breakthrough Starshot status — Scientific American: https://www.scientificamerican.com/article/the-quiet-demise-of-breakthrough-starshot-a-billionaires-interstellar/
+12. Antimatter propulsion — Universe Today: https://www.universetoday.com/articles/antimatter-propulsion-is-still-far-away-but-it-could-change-everything
+13. NIF yields — LLNL and Notebookcheck: https://www.notebookcheck.net/Laser-powered-fusion-NIF-hits-record-8-6-MJ-output.1019076.0.html
+14. Fell, Heisenberg et al., "Constant Velocity Physical Warp Drive Solution", Class. Quantum Grav. 41 (2024): https://arxiv.org/abs/2405.02709 ; Bobrick & Martire, "Introducing Physical Warp Drives" (2021): https://arxiv.org/pdf/2102.06824
+15. Bracewell probe — Bracewell (1960): https://lweb.cfa.harvard.edu/~loeb/Bracewell1960.pdf
+16. Saturn V — Wikipedia, "Saturn V".
+17. Space elevator — Wikipedia: https://en.wikipedia.org/wiki/Space_elevator
+18. Lunar space elevator — Wikipedia: https://en.wikipedia.org/wiki/Lunar_space_elevator
+19. Orbital ring (Birch, JBIS 1982) — Wikipedia: https://en.wikipedia.org/wiki/Orbital_ring
+20. NASA NIAC, Torpor-Inducing Transfer Habitat for Human Stasis to Mars: https://www.nasa.gov/directorates/stmd/niac/niac-studies/torpor-inducing-transfer-habitat-for-human-stasis-to-mars-2/
+21. Zeitlin et al., "Measurements of Energetic Particle Radiation in Transit to Mars on the Mars Science Laboratory", Science 340 (2013).
+22. AstroForge Odin mission debrief: https://www.astroforge.com/updates-collection/odint-mission-debrief
+23. NASA HAVOC (High Altitude Venus Operational Concept): https://ntrs.nasa.gov/citations/20160006329
+24. Jafferis et al., "Traversable wormhole dynamics on a quantum processor", Nature 612 (2022): https://resolver.caltech.edu/CaltechAUTHORS:20221117-173105698
+25. Project Hyperion winners (Chrysalis) — i4is: https://i4is.org/project-hyperion-winners-announced/ ; Centauri Dreams: https://www.centauri-dreams.org/2025/08/12/chrysalis-designing-a-generation-ship/

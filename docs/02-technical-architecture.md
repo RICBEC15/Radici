@@ -86,7 +86,7 @@ The player can only look closely at a small part of the world. The simulation sp
 | **T1 Local** | Same region | Full Lives (no actors) | every 24 ticks (1 day) | 5,000–50,000 |
 | **T2 Regional** | Rest of the player's civilization | **Cohorts** per settlement: buckets by age band × sex × culture, with trait distributions (mean/variance), meme prevalence, named Lives kept individually | every 720 ticks (30 days) | thousands of settlements |
 | **T3 Distant** | Other continents, AI civilizations far away | **Polity aggregates**: population, economy, meme vector, military, tech set | every 8,760 ticks (1 year) | hundreds of polities |
-| **T4 Colonial** | Era 7–8: other planets/systems | **System aggregates** with governors and charters; messages travel with light-lag (or FTL delay) | yearly to per-decade | thousands of systems |
+| **T4 Colonial** | Era 7–8: other planets/systems | **System aggregates** with governors and charters; messages travel with light-lag (shorter only through ancient nodes, if found) | yearly to per-decade | thousands of systems |
 
 ### Promotion and demotion
 - **Promotion (T2 → T1 → T0)**: when the player approaches, Lives are instantiated from cohort distributions with seeded RNG. Named and notable Lives are always stored individually, so the people you met are the same when you come back.
@@ -129,7 +129,7 @@ Each tick, systems run as parallel jobs over the arrays in a fixed order: Needs 
 
 - The galaxy is generated lazily from a seed: thousands of systems, each with a deterministic generator for stars, planets, ruins and anomalies. Only visited or colonized systems are stored.
 - Colonies run at T4: an aggregate model of population, economy, culture vector (distance from the homeworld culture), loyalty and biology drift (cosmic speciation).
-- **Information delay**: every order and report is a message with a send time and an arrival time computed from distance and the available FTL route. The player always sees a *stale* picture of distant colonies, which is the core of the delegation gameplay.
+- **Information delay**: every order and report is a message with a send time and an arrival time computed from distance at light speed (or through the ancient node network, if the run has found it). Ship travel times come from real propulsion data, see [Spacecraft Bible](spacecraft.md). The player always sees a *stale* picture of distant colonies, which is the core of the delegation gameplay.
 - A colony can be promoted to T2/T1 when the Immortal travels there, so the player can walk on any colony world.
 
 ## 8. Rendering bridge (Unreal)

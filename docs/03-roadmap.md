@@ -88,13 +88,13 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 - **Characters**: C251–C300.
 
 ## Phase 10 — EA 0.7: "Planetary Expansion" (Era 7) · ~12–14 months
-- Orbit, Moon, Mars, terraforming, asteroid mining, generation ships; T4 colonies with light-lag.
+- Orbit, Moon, Mars, terraforming, asteroid mining, generation ships; T4 colonies with light-lag. Every ship and space structure built to the [Spacecraft Bible](spacecraft.md).
 - Delegation gameplay: governors and charters.
 - Cosmic speciation (first stage).
 - **Characters**: C301–C350.
 
 ## Phase 11 — EA 0.8: "Galactic Era" (Era 8) · ~14–18 months
-- Procedural galaxy, FTL routes (warp, portals, jump, ancient nodes), alien civilizations.
+- Procedural galaxy, sub-light routes (generation ships, fusion torch ships, laser-sail probes) and the ancient node network, alien civilizations. All ships follow the [Spacecraft Bible](spacecraft.md).
 - The unknown planet and **the resurrection**; all five Destinies.
 - Cultural Fossils (local).
 - **Characters**: C351–C400.

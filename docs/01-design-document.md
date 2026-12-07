@@ -37,7 +37,7 @@ The simulation gives the game its length; the love story gives it its meaning. E
 3. **Ideas are alive.** Myths, laws, languages and technologies are *memes* that mutate, compete, merge and die. You can lose a discovery forever.
 4. **One life inside the many.** You are always present as a body in the world: you can walk among your people in first, second or third person, fight, talk and love. Zooming out turns you into the strategist; zooming in turns you into a person.
 5. **Feel everything.** Joy, wonder, tenderness, grief, rage, guilt, hope. The game is built to make the player feel the widest possible range of emotions, and it earns each one.
-6. **No free lunch.** Every great power (agriculture, gunpowder, AI, FTL) carries costs, risks and side effects. Pushing too hard creates resistance.
+6. **No free lunch.** Every great power (agriculture, gunpowder, AI, interstellar flight) carries costs, risks and side effects. Pushing too hard creates resistance.
 
 ---
 
@@ -229,7 +229,7 @@ A discovery is a **recipe** of conditions:
 - *prior ideas* known (you can't get bronze without fire and ore knowledge),
 - *chance*.
 
-Each simulation tick, settlements roll against recipes whose conditions are partly met. Discoveries become memes and must spread or they vanish. Some discoveries **close** others (a culture that sacralizes iron may forbid steel; a civilization that picks a warp drive may never research portals). Total content target: ~1,800 discovery recipes across 8 eras, of which a given run sees roughly 40–60%.
+Each simulation tick, settlements roll against recipes whose conditions are partly met. Discoveries become memes and must spread or they vanish. Some discoveries **close** others (a culture that sacralizes iron may forbid steel; a civilization that commits to fusion torch ships may neglect laser-sail infrastructure). Total content target: ~1,800 discovery recipes across 8 eras, of which a given run sees roughly 40–60%.
 
 ### 5.6 Conflict and combat
 - **Personal combat** (third/first person): melee, ranged, later firearms and energy weapons. Weight, stamina, wounds. The elf fights at your side until Era 5.
@@ -239,16 +239,17 @@ Each simulation tick, settlements roll against recipes whose conditions are part
 ### 5.7 Cosmic expansion (Era 7–8)
 - **Solar System**: orbital stations, space elevators, asteroid mining, Moon and Mars colonies, terraforming (with ethical choices: native microbial life, generational cost, risk of runaway climate).
 - **Sub-light travel**: generation ships, autonomous probes, suspended animation. Travel takes decades to centuries; ships arrive to a home that has changed.
-- **FTL (emergent, not guaranteed)**: four possible families, each gated by different physics and culture memes:
+- **No faster-than-light ships.** Decided 2026-12-07 (Riccardo): every spacecraft must be a version that could really be built. All ships, human and alien, obey the rules in the [Spacecraft Bible](spacecraft.md): real propellant, radiators, rotation for gravity, light-speed communication. Interstellar ships reach 1–12% of light speed (fusion, laser sails); the nearest stars take decades to centuries, which the Immortal outlives.
+- **Sub-light routes (emergent)**: which families a run develops depends on its physics and culture memes:
 
 | Route | Requires | Cost / risk | Shape of empire |
 |---|---|---|---|
-| Warp drive | Exotic-energy physics, high energy economy | Huge energy, ship losses at high factor | Hub and spoke around fuel |
-| Tunnels / portals | Spacetime engineering | Building both ends; unstable links | Networked, fragile |
-| Dimensional jump | Speculative physics + a culture that accepts crew risk | Crew trauma, temporal effects | Scattered, fast but chaotic |
+| Generation ships | Closed ecology, fusion, rotating habitats | Centuries per trip; social drift on board | Slow waves of colonies that become their own peoples |
+| Fusion torch ships | Net-gain fusion, He-3 mining (Moon, gas giants) | Huge fuel industry; dust impacts at speed | Hub and spoke around He-3 sources |
+| Laser sails and probes | Gigawatt laser arrays, light sails | Uncrewed or tiny payloads; braking is hard | Scouting and data, not people |
 | Ancient node network | Discovery of pre-built alien nodes | Dependence on unknown tech, hidden owners | Shaped by the network map |
 
-  A run can find one, several, or none. Without FTL, Era 8 is played with generation ships and delegation, and it is still complete.
+  Warp, tunnels and dimensional jump remain in the game only as **research dead-ends** (C330, C331): real experiments whose result proves the shortcut is closed. Human and alien drives are always sub-light. The only shortcut is the ancient node network: alien infrastructure, not a ship, unexplained until the end of the story, and only if the run finds it (see Spacecraft Bible Section 4). Era 8 is played with delegation, charters and light-lag.
 - **Cosmic speciation**: isolated colonies evolve their own bodies, languages, religions and governments. They can stay loyal, rebel, ally or make war.
 - **Procedural galaxy**: thousands of systems with ruins, anomalies and hazards. Distance matters: orders and news travel at the speed of your communications. Distant colonies are governed by **charters** and **governors**, not micromanaged.
 - **Alien civilizations**: different biology and psychology (more than two sexes, hive minds, silicon life, slow minds). Contact, trade, merger, competition or avoidance. In a later update, aliens can be derived from other players' cultural fossils (Section 8.2).
@@ -284,7 +285,7 @@ Durations are for a completionist run (exploring most content, side stories and 
 | 5 | **Industry & Network** | 160 | Machines, energy, communication, environmental crisis | **The alien attack** (start); the first clue | Climate / resource crisis |
 | 6 | **Global Era** | 160 | AI, biotech, ethics, risk of collapse | First AI person; first human genome edit; decoding the alien signal | Existential risk event (AI, war, pandemic, collapse) |
 | 7 | **Planetary Expansion** | 160 | Orbit, Moon, Mars, terraforming, autonomous colonies | First child born off-world; first colony to secede | Interplanetary schism |
-| 8 | **Galactic Era** | 180 | Interstellar travel, FTL, thousands of systems, alien contact | Arrival at the unknown planet; **the resurrection** | Destiny |
+| 8 | **Galactic Era** | 180 | Interstellar travel (sub-light), the ancient nodes, thousands of systems, alien contact | Arrival at the unknown planet; **the resurrection** | Destiny |
 | | **Total** | **~1,150** | | | |
 
 Collapse is possible: a civilization can fall back an era (dark ages). This is not game over; it is a story, and the Immortal remains.
@@ -422,7 +423,7 @@ The son's appearance is generated by blending both characters' sliders with gene
 | **Chronicle** | Timeline of events, filters, pins |
 | **Relationship journal** | Moments lived, memories with her, letters, photos (from Era 5 onward, the photos are all that's left) |
 | **Delegation** (Era 7–8) | Colonies, governors, charters, report delays |
-| **Galaxy map** | Systems, routes, FTL network, anomalies, fossils |
+| **Galaxy map** | Systems, sub-light routes, ancient node network, anomalies, fossils |
 | **Photo mode** | Free camera, filters, time of day |
 | **Accessibility** | Subtitles, colorblind modes, difficulty of combat separate from simulation, reduced motion, remappable controls, full controller support |
 
