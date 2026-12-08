@@ -238,6 +238,7 @@ Each simulation tick, settlements roll against recipes whose conditions are part
 
 ### 5.7 Cosmic expansion (Era 7–8)
 - **Solar System**: orbital stations, space elevators, asteroid mining, Moon and Mars colonies, terraforming (with ethical choices: native microbial life, generational cost, risk of runaway climate).
+- **Every ship is buildable** (Riccardo, 2026-12-07): all spacecraft, human and alien, follow the [Spacecraft Bible](spacecraft.md): real propellant, radiators, rotation for gravity, shielding, light-speed communication. The only exception is the FTL module below, which is kept as declared science fiction.
 - **Sub-light travel**: generation ships, autonomous probes, suspended animation. Travel takes decades to centuries; ships arrive to a home that has changed.
 - **FTL (emergent, not guaranteed)**: four possible families, each gated by different physics and culture memes:
 
@@ -248,7 +249,7 @@ Each simulation tick, settlements roll against recipes whose conditions are part
 | Dimensional jump | Speculative physics + a culture that accepts crew risk | Crew trauma, temporal effects | Scattered, fast but chaotic |
 | Ancient node network | Discovery of pre-built alien nodes | Dependence on unknown tech, hidden owners | Shaped by the network map |
 
-  A run can find one, several, or none. Without FTL, Era 8 is played with generation ships and delegation, and it is still complete.
+  FTL is the one piece of the game that cannot be built today (Spacecraft Bible, Section 4). The in-game encyclopedia marks it "speculative physics", and an FTL ship is always a fully realistic ship with an FTL module added. A run can find one, several, or none. Without FTL, Era 8 is played with generation ships and delegation, and it is still complete.
 - **Cosmic speciation**: isolated colonies evolve their own bodies, languages, religions and governments. They can stay loyal, rebel, ally or make war.
 - **Procedural galaxy**: thousands of systems with ruins, anomalies and hazards. Distance matters: orders and news travel at the speed of your communications. Distant colonies are governed by **charters** and **governors**, not micromanaged.
 - **Alien civilizations**: different biology and psychology (more than two sexes, hive minds, silicon life, slow minds). Contact, trade, merger, competition or avoidance. In a later update, aliens can be derived from other players' cultural fossils (Section 8.2).
