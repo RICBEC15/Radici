@@ -10,7 +10,6 @@ namespace radici::sim {
 namespace {
 
 constexpr Fixed kFunctional = Fixed::ratio(3, 10);   // fidelity at which a meme "works"
-constexpr Tick kStartTick = 80 * kTicksPerYear;      // founders are born before tick 0 of history
 constexpr size_t kMaxBands = 12;
 constexpr int32_t kRegionalCapacity = 130;  // people the region feeds without tools; tools raise it (×1.8 max)
 
@@ -91,7 +90,7 @@ Simulation::Simulation(const WorldConfig& cfg) : Simulation() { found(cfg); }
 
 void Simulation::found(const WorldConfig& cfg) {
     world_.seed = cfg.seed;
-    world_.tick = kStartTick;
+    world_.tick = kHistoryStart;
     pop_.reserve(static_cast<size_t>(cfg.bands * cfg.foundersPerBand * 3));
 
     for (int b = 0; b < cfg.bands; ++b) {

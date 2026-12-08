@@ -18,6 +18,7 @@ every individual is simulated at full detail.
 | `src/save.cpp` | `RDCS` versioned binary saves with a chunk table and per-chunk migrations |
 | `tests/tests.cpp` | Unit tests, determinism tests, save/load round trip, century-long soak tests |
 | `tools/headless.cpp` | Balancing runner: plays many seeded worlds and reports when each idea appears |
+| `web/` | The same core compiled to WebAssembly, with a playable 2D page of Era 1 (see [web/README.md](web/README.md)) |
 
 ### How the simulation works, in short
 

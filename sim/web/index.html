@@ -1,0 +1,1242 @@
+<title>Radici Era 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the living camp scene is the stage; the Immortal's panel sits beside it on wide screens and below it on phones.
+   One deliberate look, dusk over a glacial valley: firelight and ochre on shadowed limestone. */
+:root {
+  color-scheme: dark;
+  --night: #151922;      /* page ground, the dusk sky */
+  --stone: #1d222c;      /* panel: shadowed limestone */
+  --stone-2: #272d39;    /* raised controls */
+  --stone-3: #323a48;    /* hover, tracks */
+  --line: #3a4252;
+  --bone: #ebe4d4;       /* text */
+  --bone-dim: #a8a191;   /* secondary text */
+  --ochre: #e3a63d;      /* fire, Influence, the main accent */
+  --ochre-ink: #1d1609;  /* text on ochre */
+  --red-ochre: #cf5d3e;  /* Resistance, danger, loss */
+  --lichen: #98b183;     /* ideas, growth */
+  --river: #86aec4;      /* words, belonging */
+  --shade: rgba(8, 10, 14, 0.62);
+  --font-display: "Amatic SC", "Trebuchet MS", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --r: 10px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--night); color: var(--bone); font: 400 15px/1.45 var(--font-body); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100%; }
+.stage { position: relative; height: clamp(270px, 50vh, 560px); overflow: hidden; background: var(--night); touch-action: manipulation; }
+.stage canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+.panel { min-width: 0; display: flex; flex-direction: column; gap: 18px; padding-block: 18px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--stone); }
+@media (min-width: 980px) {
+  .app { height: 100%; grid-template-columns: minmax(0, 1fr) 430px; }
+  .stage { height: 100%; }
+  .panel { overflow-y: auto; border-left: 1px solid var(--line); padding-left: 22px; padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+}
+
+/* --- Stage overlay ------------------------------------------------------------------ */
+.hud { position: absolute; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+  padding: 10px max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.date { font-family: var(--font-display); font-size: 34px; line-height: 0.95; letter-spacing: 0.02em; text-shadow: 0 1px 10px var(--shade); }
+.date small { display: block; margin-top: 4px; font: 500 12px/1.3 var(--font-body); letter-spacing: 0.03em; color: var(--bone-dim); }
+.clock { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: var(--shade); border: 1px solid var(--line); backdrop-filter: blur(6px); }
+.clock button { height: 34px; min-width: 38px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--bone-dim); font-size: 13px; font-weight: 500; cursor: pointer; }
+.clock button:hover { color: var(--bone); background: var(--stone-3); }
+.clock button[aria-pressed="true"] { background: var(--ochre); color: var(--ochre-ink); }
+.clock .play { min-width: 42px; color: var(--bone); }
+.clock .play svg { width: 14px; height: 14px; fill: currentColor; display: block; margin: auto; }
+.clock .sep { width: 1px; height: 20px; background: var(--line); margin: 0 3px; }
+.toasts { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: 12px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none; }
+.toast { display: flex; gap: 9px; align-items: flex-start; max-width: min(560px, 100%); padding: 8px 12px; border-radius: var(--r); background: var(--shade);
+  border: 1px solid var(--line); backdrop-filter: blur(6px); font-size: 13.5px; line-height: 1.35; animation: rise 0.35s ease-out; }
+.toast time { color: var(--bone-dim); font: 500 11.5px/1.5 var(--font-mono); white-space: nowrap; }
+@keyframes rise { from { transform: translateY(8px); opacity: 0.2; } to { transform: none; opacity: 1; } }
+.skipping { position: absolute; inset: auto 0 50% 0; text-align: center; font-family: var(--font-display); font-size: 30px; text-shadow: 0 1px 12px var(--shade); pointer-events: none; }
+
+/* --- Panel ------------------------------------------------------------------------- */
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--bone-dim); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.brand b { font-family: var(--font-display); font-size: 26px; letter-spacing: 0.04em; text-transform: none; color: var(--bone); font-weight: 700; }
+#bandView { display: flex; flex-direction: column; gap: 14px; }
+.band-head { display: flex; flex-direction: column; gap: 8px; }
+.land { font-size: 12px; color: var(--bone-dim); margin-right: 2px; align-self: center; }
+.band-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.band-title h2 { margin: 0; font: 700 44px/0.95 var(--font-display); letter-spacing: 0.02em; text-wrap: balance; }
+.band-title .who { color: var(--bone-dim); font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--stone-2); border: 1px solid var(--line); font-size: 12.5px; color: var(--bone); white-space: nowrap; }
+.chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--bone-dim); }
+.chip.fire i { background: var(--ochre); box-shadow: 0 0 8px var(--ochre); }
+.chip.cold i { background: var(--river); }
+.chip.warn i { background: var(--red-ochre); }
+.chip.good i { background: var(--lichen); }
+.chip.mat { background: transparent; color: var(--bone-dim); }
+
+.meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.meter { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.meter .row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--bone-dim); }
+.meter .row b { font: 500 12.5px var(--font-mono); color: var(--bone); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; border-radius: 3px; background: var(--stone-3); overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--bone-dim); transition: width 0.25s ease; }
+.bar.b-inf > span { background: var(--ochre); }
+.bar.b-res > span { background: var(--red-ochre); }
+.bar.b-idea > span { background: var(--lichen); }
+.bar.b-word > span { background: var(--river); }
+.needs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.needs .meter .row { font-size: 12px; }
+
+.presence { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: var(--r); background: var(--stone-2); border: 1px solid var(--line); font-size: 13.5px; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 560px) { .actions { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.act { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 62px; padding: 10px 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--stone-2); text-align: left; cursor: pointer; }
+.act b { font-size: 15px; font-weight: 600; }
+.act span { font-size: 12px; color: var(--bone-dim); }
+.act:hover:not(:disabled) { border-color: var(--ochre); background: var(--stone-3); }
+.act:disabled { cursor: not-allowed; opacity: 0.45; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--stone-2); font-size: 13.5px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.btn:hover:not(:disabled) { background: var(--stone-3); }
+.btn.primary { background: var(--ochre); border-color: var(--ochre); color: var(--ochre-ink); font-weight: 600; }
+.btn.primary:hover:not(:disabled) { background: var(--ochre); filter: brightness(1.08); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.note { font-size: 12.5px; color: var(--bone-dim); }
+
+.tabs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--night); border: 1px solid var(--line); }
+.tabs button { flex: 1; min-width: 0; height: 34px; border: 0; border-radius: 999px; background: transparent; color: var(--bone-dim); font-size: 13px; font-weight: 500; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--stone-3); color: var(--bone); }
+.tab-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.filter { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--bone-dim); }
+.filter label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+.log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.log li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.log li.minor { color: var(--bone-dim); font-size: 12.5px; padding: 5px 0; }
+.log time { display: block; font: 500 11px/1.4 var(--font-mono); color: var(--bone-dim); letter-spacing: 0.02em; }
+.ico { width: 16px; height: 16px; margin-top: 2px; }
+.ico.disc { fill: var(--lichen); } .ico.fire { fill: var(--ochre); } .ico.loss { fill: var(--red-ochre); } .ico.you { fill: var(--bone); }
+.ico.people { fill: var(--bone-dim); } .ico.word { fill: var(--river); }
+.empty { padding: 14px 0; color: var(--bone-dim); font-size: 13.5px; }
+
+.group { display: flex; flex-direction: column; gap: 8px; }
+.group h3 { margin: 6px 0 0; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone-dim); }
+.idea { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: var(--r); background: var(--stone-2); border: 1px solid var(--line); }
+.idea.unknown { background: transparent; border-style: dashed; }
+.idea .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.idea .top b { font-size: 14.5px; font-weight: 600; }
+.idea .top span { font: 500 12px var(--font-mono); color: var(--bone-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.idea p { margin: 0; font-size: 12.5px; color: var(--bone-dim); }
+.idea .lost { color: var(--red-ochre); }
+.req { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 12px; }
+.req span { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--bone-dim); }
+.req span.ok { color: var(--lichen); border-color: color-mix(in srgb, var(--lichen) 45%, var(--line)); }
+.req span.no { color: var(--red-ochre); border-color: color-mix(in srgb, var(--red-ochre) 45%, var(--line)); }
+
+.people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.person { border-radius: var(--r); background: var(--stone-2); border: 1px solid var(--line); }
+.person > button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 9px 12px; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.person .nm { font-weight: 600; font-size: 14px; }
+.person .nm small { font-weight: 400; color: var(--bone-dim); font-size: 12.5px; margin-left: 6px; }
+.person .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--bone-dim); }
+.person .cur { width: 64px; }
+.person .detail { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 10px; }
+.traits { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px 12px; }
+.tag { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 11.5px; line-height: 18px; border: 1px solid var(--line); }
+.tag.insp { color: var(--ochre); border-color: color-mix(in srgb, var(--ochre) 50%, var(--line)); }
+.tag.grief { color: var(--river); border-color: color-mix(in srgb, var(--river) 50%, var(--line)); }
+.tag.preg { color: var(--lichen); border-color: color-mix(in srgb, var(--lichen) 50%, var(--line)); }
+
+.goals { display: flex; flex-direction: column; gap: 12px; }
+.goal { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+.goal .bar { grid-column: 1 / -1; }
+.goal b { font-weight: 500; font-size: 14px; }
+.goal span { font: 500 12.5px var(--font-mono); color: var(--bone-dim); font-variant-numeric: tabular-nums; }
+.goal.done span { color: var(--lichen); }
+.banner { padding: 14px; border-radius: var(--r); background: color-mix(in srgb, var(--lichen) 14%, var(--stone-2)); border: 1px solid color-mix(in srgb, var(--lichen) 40%, var(--line)); font-size: 13.5px; }
+
+.foot { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--bone-dim); }
+.foot .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.foot input[type="text"] { width: 110px; height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--night); color: var(--bone); font: 500 13px var(--font-mono); }
+
+/* --- Sheets and the intro ------------------------------------------------------------ */
+.scrim { position: fixed; inset: 0; z-index: 20; display: grid; place-items: end center; background: var(--shade); padding: 12px max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+@media (min-width: 700px) { .scrim { place-items: center; } }
+.sheet { width: min(560px, 100%); max-height: min(86vh, 760px); overflow-y: auto; border-radius: 16px; background: var(--stone); border: 1px solid var(--line); box-shadow: 0 20px 60px var(--shade); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.sheet h2 { margin: 0; font: 700 40px/1 var(--font-display); letter-spacing: 0.02em; text-wrap: balance; }
+.sheet h2 small { display: block; margin-top: 6px; font: 500 12px/1.3 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone-dim); }
+.sheet p { margin: 0; font-size: 14.5px; line-height: 1.55; max-width: 62ch; }
+.sheet ul.rules { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; }
+.sheet .end { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.pick { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pick li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 10px 12px; border-radius: var(--r); background: var(--stone-2); border: 1px solid var(--line); }
+.pick li b { font-weight: 600; font-size: 14.5px; }
+.pick li p { margin: 2px 0 0; font-size: 12.5px; color: var(--bone-dim); line-height: 1.4; }
+.fatal { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; background: var(--night); z-index: 40; }
+.fatal div { max-width: 46ch; display: flex; flex-direction: column; gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } .bar > span { transition: none; } }
+</style>
+
+<div class="app">
+  <section class="stage" id="stage" aria-label="The valley and its camps">
+    <canvas id="scene"></canvas>
+    <div class="hud">
+      <div class="date" id="date" aria-live="polite">Year 1<small>Spring</small></div>
+      <div class="clock" role="group" aria-label="Time">
+        <button class="play" id="play" type="button" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="playIcon" d="M4 2.5v11l9-5.5z"/></svg></button>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" data-speed="1" aria-pressed="false" title="One day per second">Day</button>
+        <button type="button" data-speed="7" aria-pressed="true" title="One week per second">Week</button>
+        <button type="button" data-speed="30" aria-pressed="false" title="One month per second">Month</button>
+        <button type="button" data-speed="365" aria-pressed="false" title="One year per second">Year</button>
+      </div>
+    </div>
+    <div class="skipping" id="skipping" hidden>Waiting for a new idea…</div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+  </section>
+
+  <aside class="panel" id="panel">
+    <div class="brand"><b>Radici</b><span>Era 1 · The Band</span></div>
+    <div id="bandView"></div>
+    <div class="tabs" role="tablist" aria-label="Band details">
+      <button type="button" role="tab" id="tab-chronicle" aria-selected="true">Chronicle</button>
+      <button type="button" role="tab" id="tab-ideas" aria-selected="false">Ideas</button>
+      <button type="button" role="tab" id="tab-people" aria-selected="false">People</button>
+      <button type="button" role="tab" id="tab-goals" aria-selected="false">Era goal</button>
+    </div>
+    <div class="tab-body" id="tabBody" role="tabpanel"></div>
+    <div class="foot">
+      <div class="row">
+        <button class="btn" type="button" id="howBtn">How to play</button>
+        <button class="btn" type="button" id="skipBtn" title="Run time forward until your band finds a new idea">Skip to the next idea</button>
+        <label><input type="checkbox" id="autoPause" checked> Pause on new ideas</label>
+      </div>
+      <div class="row">
+        <span>World <b id="seedLabel" style="font-family: var(--font-mono); color: var(--bone)">-</b></span>
+        <input type="text" id="seedInput" inputmode="numeric" placeholder="any number" aria-label="Seed for a new world">
+        <button class="btn" type="button" id="newBtn">New world</button>
+      </div>
+      <div id="saveNote">Your game is saved in this browser.</div>
+    </div>
+  </aside>
+</div>
+
+<div class="scrim" id="sheet" hidden><div class="sheet" id="sheetBody" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div></div>
+
+<script>
+"use strict";
+// ============================================================================================
+// Radici, Era 1: a browser demo of the band simulation.
+// The simulation is the real C++ core (sim/) compiled to WebAssembly; this page only draws it
+// and forwards the Immortal's actions. Built by sim/web/build.sh, which inlines the engine below.
+// ============================================================================================
+const ENGINE_B64 = "__ERA1_WASM_BASE64__";
+const SAVE_KEY = "radici.era1.save.v1";
+
+const SEASONS = ["Spring", "Summer", "Autumn", "Winter"];
+const KIND = ["Techniques", "Language", "Beliefs", "Customs", "Stories"];
+const EV = { Birth: 0, Death: 1, Discovery: 2, MemeLost: 3, FireGained: 4, FireLost: 5, TabooFormed: 6, BandSplit: 7, Paired: 8,
+  Contact: 9, Taught: 10, Inspired: 11, Calmed: 12, FireGifted: 13 };
+const FOODS = ["river mushrooms", "red berries", "marsh roots", "white grubs", "bitter nuts", "speckled eggs"];
+const MATS = [["Flint", 1], ["Obsidian", 2], ["Ochre", 4], ["Dry wood", 8], ["Pyrite", 16], ["Hides", 32], ["Meat", 64], ["Straight wood", 128]];
+const CONDS = { 1: "a lightning fire nearby", 2: "the cold season", 4: "a death in the band", 8: "a meeting with neighbours", 16: "food to spare", 32: "a cave", 64: "a living fire in camp" };
+const NEED_WORD = { 1: "hungry", 2: "cold", 4: "afraid", 8: "lonely" };
+const COST = { teach: 0.2, inspire: 0.25, calm: 0.3, fire: 0.3 };
+const WALK_DAYS = 3;
+
+const IDEAS = {
+  "tech.sharp_flake": ["Sharp flake", "A stone flake sharp enough to cut meat and hide."],
+  "tech.knapping": ["Knapping", "Shaping stone on purpose, blow by blow, into blades and scrapers."],
+  "tech.fire_keeping": ["Fire keeping", "Carrying and feeding a fire so that it never dies."],
+  "tech.fire_making": ["Fire making", "Starting a fire at will, by friction or by sparks."],
+  "tech.cooking": ["Cooking", "Meat roasted in the embers: softer, safer, more food from every hunt."],
+  "tech.hide_clothing": ["Hide clothing", "Scraped hides worn against the cold."],
+  "tech.spear": ["Spear", "A straight shaft with a sharp point, for hunting and for defence."],
+  "lang.mimicry": ["Mimicry", "Copying calls and gestures until they mean the same thing to everyone."],
+  "lang.proto_words": ["First words", "Sounds that stand for things: water, fire, lion."],
+  "lang.pointing_grammar": ["Grammar", "Words in order, to say who does what to whom."],
+  "belief.ochre_symbol": ["Ochre marks", "Red ochre on skin and stone, for the dead and for the living."],
+  "belief.burial": ["Burial", "The dead are laid in the earth, not left behind."],
+  "norm.gift_exchange": ["Gift exchange", "Gifts between bands that turn strangers into allies."],
+  "story.origin": ["Origin story", "A story of where the band came from."],
+};
+const DISCOVERY_TEXT = {
+  "disc.sharp_flake.struck": n => `${n} struck flint on stone and kept the sharp flake that broke off.`,
+  "disc.sharp_flake.obsidian": n => `${n} found that black glass breaks into edges sharper than teeth.`,
+  "disc.knapping.practice": n => `${n} began to shape stone on purpose, blow after blow.`,
+  "disc.fire_keeping.lightning": n => `${n} carried a burning branch away from the lightning fire and kept it alive.`,
+  "disc.fire_keeping.gift": n => `${n} learned to feed the fire and keep it from dying.`,
+  "disc.fire_making.friction": n => `${n} spun a stick on dry wood until it smoked and caught. Fire, made by hand.`,
+  "disc.fire_making.sparks": n => `${n} struck pyrite against flint, and a spark lit the tinder.`,
+  "disc.cooking.accident": n => `${n} pulled meat out of the embers and found it better.`,
+  "disc.hide_clothing": n => `${n} wrapped a scraped hide around their body against the cold.`,
+  "disc.spear": n => `${n} bound a sharp point to a straight shaft.`,
+  "disc.mimicry": n => `${n} copied a call so well that everyone understood it.`,
+  "disc.proto_words": n => `${n} made a sound that meant one thing, and the others repeated it.`,
+  "disc.pointing_grammar": n => `${n} put words together: who, what, where.`,
+  "disc.ochre_symbol": n => `${n} smeared red ochre on the body of the dead.`,
+  "disc.burial": n => `${n} laid a body in the earth and covered it.`,
+  "disc.gift_exchange": n => `${n} offered a gift to the strangers, and they gave one back.`,
+  "disc.origin_story": n => `${n} told the first story of where the band came from.`,
+};
+const DEATH_TEXT = [
+  (n) => `${n} died of old age.`, (n) => `${n} starved.`, (n) => `${n} died of cold.`,
+  (n, id) => `${n} ${["was taken by a cave lion", "was killed by hyenas", "was mauled by a cave bear"][id % 3]}.`,
+  (n) => `${n} died after eating something bad.`, (n) => `${n} died of a fever.`,
+];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const pct = (v) => `${Math.round(clamp(v, 0, 1) * 100)}%`;
+function hash32(n) { let h = (n >>> 0) ^ 0x9e3779b9; h = Math.imul(h ^ (h >>> 16), 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35); return (h ^ (h >>> 16)) >>> 0; }
+function rng(seed) { let s = hash32(seed) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+
+// --- Names: every Life gets a stable name from its id ------------------------------------------
+const ONSET = ["", "k", "t", "m", "n", "r", "s", "h", "v", "l", "g", "b", "d", "sh", "th", "z", "y", "kh", "dr", "ts", "p", "w"];
+const VOWEL = ["a", "e", "i", "o", "u", "a", "e", "o", "ai", "ei", "ou", "aa", "ia"];
+const CODA = ["", "", "", "", "n", "r", "k", "l", "sh", "m", "t", "s"];
+const nameCache = new Map();
+function nameOf(id) {
+  if (!id) return "someone";
+  let n = nameCache.get(id);
+  if (n) return n;
+  const r = rng(id * 7919 + 13);
+  const syllables = r() < 0.22 ? 3 : 2;
+  n = "";
+  for (let k = 0; k < syllables; k++) {
+    n += ONSET[Math.floor(r() * ONSET.length)] + VOWEL[Math.floor(r() * VOWEL.length)];
+    if (k === syllables - 1 || r() < 0.25) n += CODA[Math.floor(r() * CODA.length)];
+  }
+  n = n.charAt(0).toUpperCase() + n.slice(1);
+  nameCache.set(id, n);
+  return n;
+}
+
+// ============================================================================================
+// Engine
+// ============================================================================================
+const engine = { x: null, dec: new TextDecoder() };
+async function loadEngine() {
+  if (typeof WebAssembly !== "object") throw new Error("This browser cannot run WebAssembly.");
+  const bin = atob(ENGINE_B64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const wasi = new Proxy({}, {
+    get(_, name) {
+      if (name === "proc_exit") return (code) => { throw new Error(`The engine stopped (code ${code}).`); };
+      if (name === "fd_write") return (fd, iovs, count, written) => {
+        const mem = new DataView(engine.x.memory.buffer);
+        let total = 0, text = "";
+        for (let i = 0; i < count; i++) {
+          const p = mem.getUint32(iovs + i * 8, true), len = mem.getUint32(iovs + i * 8 + 4, true);
+          text += engine.dec.decode(new Uint8Array(engine.x.memory.buffer, p, len));
+          total += len;
+        }
+        mem.setUint32(written, total, true);
+        if (text.trim()) console.warn("[engine]", text.trim());
+        return 0;
+      };
+      return () => 0;
+    },
+  });
+  const { instance } = await WebAssembly.instantiate(bytes, { wasi_snapshot_preview1: wasi });
+  engine.x = instance.exports;
+  engine.x._initialize();
+}
+const X = () => engine.x;
+function text(len) { return engine.dec.decode(new Uint8Array(X().memory.buffer, X().rd_text_ptr(), len)); }
+function json(len) { return len ? JSON.parse(text(len)) : null; }
+function saveBytes() { const n = X().rd_save(); return new Uint8Array(X().memory.buffer, X().rd_bytes_ptr(), n).slice(); }
+function loadBytes(bytes) {
+  const p = X().rd_bytes_reserve(bytes.length);
+  new Uint8Array(X().memory.buffer, p, bytes.length).set(bytes);
+  return X().rd_load() === 1;
+}
+function toB64(bytes) { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+function fromB64(b64) { const s = atob(b64); const out = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; }
+
+// ============================================================================================
+// Game state (the page's own; the world itself lives in the engine)
+// ============================================================================================
+const G = {
+  state: null, memes: [], memeById: new Map(), rootIds: [], discById: new Map(), recipesByResult: new Map(),
+  events: [], eventsSeen: 0, firstSeen: new Map(), lost: new Map(), // per band: Map(root -> {tick, by})
+  immortal: 0, travel: null, selected: 0, speed: 7, running: false, carry: 0, tab: "chronicle", logAll: false, logMinor: false,
+  people: [], peopleBand: -1, peopleTick: -1, openPerson: 0, progress: null, progressTick: -1,
+  eraDone: false, skip: null, lastSave: 0, dirty: true, seed: 0, autoPause: true,
+};
+
+function bandOf(i) { return G.state && G.state.bands[i]; }
+function bandAlive(i) { const b = bandOf(i); return !!b && b.n > 0; }
+function ideaName(id) {
+  const d = G.memeById.get(id);
+  if (!d) return "an idea";
+  const root = G.memeById.get(d.root) || d;
+  if (IDEAS[root.key]) return IDEAS[root.key][0];
+  const m = /^norm\.taboo\.food\.(\d+)$/.exec(root.key);
+  if (m) return `Taboo on ${FOODS[+m[1]] || "a food"}`;
+  return root.key;
+}
+function ideaBlurb(root) {
+  if (IDEAS[root.key]) return IDEAS[root.key][1];
+  const m = /^norm\.taboo\.food\.(\d+)$/.exec(root.key);
+  if (m) return `Nobody eats ${FOODS[+m[1]] || "that food"} since the sickness. Sometimes the band blames the wrong food.`;
+  return "";
+}
+function dateOf(tick) {
+  const day = Math.floor((tick - G.historyStart) / 24);
+  return `Year ${Math.floor(day / 365) + 1} · ${SEASONS[Math.floor(((day % 365) * 4) / 365)]}`;
+}
+function ageOf(born) { return Math.max(0, Math.floor((G.state.tick - born) / 8760)); }
+
+function refreshState() {
+  G.state = json(X().rd_state());
+  if (G.historyStart === undefined) G.historyStart = G.state.tick - G.state.day * 24;
+  if (G.state.memes !== G.memes.length) {
+    G.memes = json(X().rd_memes());
+    G.memeById = new Map(G.memes.map((m) => [m.id, m]));
+    G.rootIds = G.memes.filter((m) => m.root === m.id).map((m) => m.id);
+  }
+  pullEvents();
+  // The Immortal arrives, or loses the band they were with.
+  if (G.travel && G.state.day >= G.travel.arrive) { G.immortal = G.travel.to; G.travel = null; G.dirty = true; }
+  if (!G.travel && !bandAlive(G.immortal)) {
+    const biggest = G.state.bands.filter((b) => b.n > 0).sort((a, b) => b.n - a.n)[0];
+    if (biggest) { toast(`The ${G.state.bands[G.immortal].name} band is gone. You join the ${biggest.name} band.`, G.state.tick, "loss"); G.immortal = biggest.i; G.selected = biggest.i; }
+  }
+  if (!bandAlive(G.selected) && G.selected !== G.immortal) G.selected = G.immortal;
+  G.dirty = true;
+}
+
+function people(band) {
+  if (G.peopleBand !== band || G.peopleTick !== G.state.tick) {
+    G.people = json(X().rd_people(band)) || [];
+    G.peopleBand = band;
+    G.peopleTick = G.state.tick;
+  }
+  return G.people;
+}
+function progress(band) {
+  if (G.progressTick !== G.state.tick || !G.progress || G.progress.band !== band) {
+    G.progress = Object.assign({ band }, json(X().rd_progress(band)));
+    G.progressTick = G.state.tick;
+  }
+  return G.progress;
+}
+
+// --- Events -> chronicle, toasts, discovery records --------------------------------------------
+function pullEvents() {
+  while (G.eventsSeen < G.state.events) {
+    const chunk = json(X().rd_events(G.eventsSeen, 5000));
+    for (const e of chunk.ev) absorb(e, chunk.from === 0 && G.loading);
+    G.eventsSeen = chunk.to;
+    if (chunk.to === chunk.from) break;
+  }
+  if (G.events.length > 3000) G.events.splice(0, G.events.length - 2500);
+}
+function absorb(e, quiet) {
+  const [tick, kind, band, life, a] = e;
+  if (kind === EV.Discovery) {
+    const d = G.discById.get(a);
+    if (d) {
+      const k = band + ":" + d.res;
+      if (!G.firstSeen.has(k)) G.firstSeen.set(k, { tick, by: life, key: d.key });
+      const lost = G.lost.get(band); if (lost) lost.delete(d.res);
+    }
+  }
+  if (kind === EV.MemeLost) { if (!G.lost.has(band)) G.lost.set(band, new Map()); G.lost.get(band).set(a, tick); }
+  if (kind === EV.Taught) {
+    const k = band + ":" + rootOf(a);
+    if (!G.firstSeen.has(k)) G.firstSeen.set(k, { tick, by: 0, taught: true });
+    const lost = G.lost.get(band); if (lost) lost.delete(rootOf(a));
+  }
+  G.events.push(e);
+  if (quiet || G.loading) return;
+  const mine = band === G.immortal;
+  const major = kind === EV.Discovery || kind === EV.FireLost || kind === EV.BandSplit || kind === EV.TabooFormed || kind === EV.MemeLost ||
+    (kind === EV.FireGained && a !== 2);
+  if (major && (mine || kind === EV.BandSplit && a === G.immortal)) {
+    toast(eventText(e), tick, iconFor(kind));
+    if (kind === EV.Discovery && G.autoPause && G.running && !G.skip) setRunning(false);
+  }
+  if (kind === EV.Discovery && mine && G.skip) { G.skip = null; $("skipping").hidden = true; setRunning(false); }
+}
+function rootOf(id) { const d = G.memeById.get(id); return d ? d.root : id; }
+function bandName(i) { const b = bandOf(i); return b ? b.name : "a band"; }
+function eventText(e) {
+  const [tick, kind, band, life, a] = e;
+  const B = bandName(band);
+  switch (kind) {
+    case EV.Birth: return `${nameOf(life)} was born to the ${B} band.`;
+    case EV.Death: return (DEATH_TEXT[a] || DEATH_TEXT[0])(nameOf(life), life);
+    case EV.Discovery: {
+      const d = G.discById.get(a);
+      const line = d && DISCOVERY_TEXT[d.key] ? DISCOVERY_TEXT[d.key](nameOf(life)) : `${nameOf(life)} had an idea.`;
+      return `${line} New idea for the ${B} band: ${d ? ideaName(d.res) : "?"}.`;
+    }
+    case EV.MemeLost: return `The ${B} band has forgotten ${ideaName(a)}. Nobody left knows it.`;
+    case EV.FireGained: return a === 1 ? `The ${B} band lit a fire with their own hands.` : a === 0 ? `The ${B} band carried fire home from the lightning blaze.` : `The ${B} band has fire.`;
+    case EV.FireLost: return `The fire of the ${B} band went out.`;
+    case EV.TabooFormed: return `After the sickness, the ${B} band refuses ${ideaName(a).replace("Taboo on ", "")}.`;
+    case EV.BandSplit: return `Part of the ${B} band walked away and became the ${bandName(a)} band.`;
+    case EV.Paired: return `${nameOf(life)} and ${nameOf(a)} became mates.`;
+    case EV.Contact: return `The ${B} band met the ${bandName(a)} band at the ford.`;
+    case EV.Taught: return `You showed the ${B} band: ${ideaName(a)}.`;
+    case EV.Inspired: return `You planted a vision in ${nameOf(life)}'s mind.`;
+    case EV.Calmed: return `You sat with the ${B} band until their fear passed.`;
+    case EV.FireGifted: return `You gave the ${B} band a burning branch.`;
+  }
+  return "";
+}
+function iconFor(kind) {
+  if (kind === EV.Discovery) return "disc";
+  if (kind === EV.FireGained || kind === EV.FireGifted) return "fire";
+  if (kind === EV.FireLost || kind === EV.Death || kind === EV.MemeLost || kind === EV.BandSplit) return "loss";
+  if (kind >= EV.Taught) return "you";
+  if (kind === EV.Contact || kind === EV.TabooFormed) return "word";
+  return "people";
+}
+const ICON_PATH = {
+  disc: "M8 1l1.7 4.3L14 7l-4.3 1.7L8 13l-1.7-4.3L2 7l4.3-1.7z",
+  fire: "M8 1c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1.5.8 2.4 1.6 2.4C7.6 5.5 7 3.5 8 1z",
+  loss: "M3 13h10l-1.5-3h-7zM5.2 9.3l1.3-4h3l1.3 4z",
+  you: "M8 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-3 12l1-6h4l1 6z",
+  people: "M5 4a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 5 4zm6 0a1.6 1.6 0 1 1 0 3.2A1.6 1.6 0 0 1 11 4zM2.5 13l1-4.5h3L7.5 13zm6 0l1-4.5h3l1 4.5z",
+  word: "M2 3h12v7H7l-3 3v-3H2z",
+};
+const icon = (k) => `<svg class="ico ${k}" viewBox="0 0 16 16" aria-hidden="true"><path d="${ICON_PATH[k]}"/></svg>`;
+
+let toastTimer = 0;
+function toast(msg, tick, kind) {
+  const box = $("toasts");
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.innerHTML = `${icon(kind || "disc")}<div><time>${esc(dateOf(tick))}</time><div>${esc(msg)}</div></div>`;
+  box.appendChild(el);
+  while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(() => el.remove(), 6500);
+  clearTimeout(toastTimer);
+}
+
+// ============================================================================================
+// Time
+// ============================================================================================
+function setRunning(on) {
+  G.running = on;
+  $("play").setAttribute("aria-label", on ? "Pause" : "Play");
+  $("playIcon").setAttribute("d", on ? "M3.5 2.5h3.2v11H3.5zm5.8 0h3.2v11H9.3z" : "M4 2.5v11l9-5.5z");
+  if (!on) saveGame();
+}
+function setSpeed(s) {
+  G.speed = s;
+  document.querySelectorAll("[data-speed]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.speed === s)));
+}
+function advance(dt) {
+  if (G.skip) {
+    const t0 = performance.now();
+    while (G.skip && performance.now() - t0 < 12) {
+      const ran = X().rd_run_until(30, 1 << EV.Discovery, G.immortal);
+      G.skip.days += ran;
+      refreshState();
+      if (G.skip && G.skip.days >= 30 * 365) { G.skip = null; $("skipping").hidden = true; toast("Thirty years passed without a new idea.", G.state.tick, "people"); setRunning(false); }
+    }
+    return;
+  }
+  if (!G.running) return;
+  G.carry += G.speed * Math.min(dt, 0.25);
+  let days = Math.floor(G.carry);
+  if (days <= 0) return;
+  G.carry -= days;
+  const t0 = performance.now();
+  while (days > 0 && performance.now() - t0 < 14) {
+    const step = Math.min(days, 5);
+    X().rd_run_days(step);
+    days -= step;
+    refreshState();
+    if (!G.running) break;
+  }
+  if (days > 0) G.carry = 0; // the machine is slower than the chosen speed: drop the backlog instead of stuttering
+  if (performance.now() - G.lastSave > 30000) saveGame();
+}
+
+// ============================================================================================
+// The Immortal's actions
+// ============================================================================================
+function here() { return !G.travel && G.selected === G.immortal; }
+function influence(i) { const b = bandOf(i); return b ? b.inf / 1000 : 0; }
+function holders(list, root) { return list.filter((p) => p.m.some(([id]) => rootOf(id) === root)).length; }
+
+function doTeach(memeId) {
+  const before = holders(people(G.immortal), memeId);
+  if (!X().rd_teach(G.immortal, memeId)) return toast("Not enough Influence left with this band.", G.state.tick, "loss");
+  refreshState();
+  const after = holders(people(G.immortal), memeId);
+  const learned = after - before;
+  toast(learned > 0 ? `You showed them ${ideaName(memeId)}. ${learned} ${learned === 1 ? "person" : "people"} picked it up.` :
+    `You showed them ${ideaName(memeId)}. They watched closely, but nobody managed to copy it this time.`, G.state.tick, "you");
+  closeSheet();
+}
+function doInspire(id) {
+  if (!X().rd_inspire(id)) return toast("Not enough Influence left with this band.", G.state.tick, "loss");
+  refreshState();
+  toast(`${nameOf(id)} has a vision. For half a year their mind reaches further.`, G.state.tick, "you");
+  closeSheet();
+}
+function doCalm() {
+  if (!X().rd_calm(G.immortal)) return;
+  refreshState();
+  toast("You sat with them by the fire until the anger passed. Resistance fell.", G.state.tick, "you");
+}
+function doFire() {
+  if (!X().rd_gift_fire(G.immortal)) return;
+  refreshState();
+  toast("You handed them a burning branch. Now someone has to learn to keep it alive.", G.state.tick, "fire");
+}
+function walkTo(i) {
+  if (i === G.immortal || G.travel) return;
+  G.travel = { from: G.immortal, to: i, start: G.state.day, arrive: G.state.day + WALK_DAYS };
+  if (!G.running) setRunning(true);
+  G.dirty = true;
+}
+
+// ============================================================================================
+// Panel
+// ============================================================================================
+function meter(label, value, cls, shown) {
+  return `<div class="meter"><div class="row"><span>${esc(label)}</span><b>${esc(shown ?? value.toFixed(2))}</b></div><div class="bar b-${cls}"><span style="width:${pct(value)}"></span></div></div>`;
+}
+function renderBand() {
+  const b = bandOf(G.selected);
+  if (!b) return;
+  const immortalHere = here();
+  const chips = [];
+  chips.push(b.fire ? `<span class="chip fire"><i></i>Fire burning</span>` : `<span class="chip warn"><i></i>No fire</span>`);
+  chips.push(`<span class="chip"><i></i>${b.n} people · ${b.kids} children</span>`);
+  if (b.cond & 2) chips.push(`<span class="chip cold"><i></i>Cold season</span>`);
+  if (b.cond & 1) chips.push(`<span class="chip fire"><i></i>Lightning fire nearby</span>`);
+  if (b.cond & 4) chips.push(`<span class="chip warn"><i></i>Mourning</span>`);
+  if (b.cd > 0) chips.push(`<span class="chip good"><i></i>Meeting the ${esc(bandName(b.cw))}</span>`);
+  const land = MATS.filter(([, bit]) => bit & 0x17 & b.mat).map(([n]) => `<span class="chip mat">${n}</span>`);
+  const where = G.travel ? `You are walking to the ${esc(bandName(G.travel.to))} band.` :
+    immortalHere ? `You live with this band.` : `You are with the ${esc(bandName(G.immortal))} band.`;
+  let presence = "";
+  if (!immortalHere && !G.travel) presence = `<div class="presence"><span>${where}</span><button class="btn primary" type="button" data-walk="${b.i}">Walk here · ${WALK_DAYS} days</button></div>`;
+  else if (G.travel) presence = `<div class="presence"><span>${where}</span></div>`;
+  const inf = b.inf / 1000, res = b.res / 1000;
+  const acts = immortalHere ? `<div class="actions">
+      <button class="act" type="button" data-act="teach" ${inf < COST.teach ? "disabled" : ""}><b>Teach</b><span>Show a technique · ${COST.teach}</span></button>
+      <button class="act" type="button" data-act="inspire" ${inf < COST.inspire ? "disabled" : ""}><b>Inspire</b><span>A vision for one mind · ${COST.inspire}</span></button>
+      <button class="act" type="button" data-act="calm" ${inf < COST.calm ? "disabled" : ""}><b>Calm</b><span>Resistance −0.4 · ${COST.calm}</span></button>
+      <button class="act" type="button" data-act="fire" ${inf < COST.fire || b.fire ? "disabled" : ""}><b>Give fire</b><span>${b.fire ? "They have fire" : "A burning branch · " + COST.fire}</span></button>
+    </div><div class="note">Influence regrows a little every day. Every act also raises Resistance; above 0.8 the band may split.</div>` : "";
+  const N = b.need.map((v) => v / 1000);
+  setHTML($("bandView"), `<div class="band-head">
+      <div class="band-title"><h2>The ${esc(b.name)}</h2><span class="who">${immortalHere ? "your band" : G.travel && G.travel.to === b.i ? "you are on the way" : "neighbours"}</span></div>
+      <div class="chips">${chips.join("")}</div>
+      ${land.length ? `<div class="chips"><span class="land">In their land</span>${land.join("")}</div>` : ""}
+    </div>
+    ${presence}
+    <div class="meters">${meter("Influence", inf, "inf")}${meter("Resistance", res, "res")}</div>
+    <div class="needs">${meter("Hunger", N[0], "res", pct(N[0]))}${meter("Cold", N[1], "word", pct(N[1]))}${meter("Fear", N[2], "res", pct(N[2]))}${meter("Loneliness", N[3], "word", pct(N[3]))}</div>
+    ${acts}`);
+}
+
+function renderTab() {
+  ["chronicle", "ideas", "people", "goals"].forEach((t) => $("tab-" + t).setAttribute("aria-selected", String(G.tab === t)));
+  const body = $("tabBody");
+  setHTML(body, G.tab === "chronicle" ? renderChronicle() : G.tab === "ideas" ? renderIdeas() : G.tab === "people" ? renderPeople() : renderGoals());
+}
+function renderChronicle() {
+  const items = [];
+  for (let k = G.events.length - 1; k >= 0 && items.length < 120; k--) {
+    const e = G.events[k];
+    const kind = e[1];
+    if (!G.logAll && e[2] !== G.selected && !(kind === EV.BandSplit && e[4] === G.selected) && !(kind === EV.Contact && e[4] === G.selected)) continue;
+    const minor = kind === EV.Birth || kind === EV.Death || kind === EV.Paired || kind === EV.Contact;
+    if (minor && !G.logMinor) continue;
+    items.push(`<li class="${minor ? "minor" : ""}">${icon(iconFor(kind))}<div><time>${esc(dateOf(e[0]))}${G.logAll ? " · " + esc(bandName(e[2])) : ""}</time>${esc(eventText(e))}</div></li>`);
+  }
+  return `<div class="filter"><span>${G.logAll ? "All bands" : "The " + esc(bandName(G.selected)) + " band"}</span>
+      <span style="display:flex; gap:14px; flex-wrap:wrap"><label><input type="checkbox" id="logMinor" ${G.logMinor ? "checked" : ""}> Everyday life</label>
+      <label><input type="checkbox" id="logAll" ${G.logAll ? "checked" : ""}> All bands</label></span></div>
+    ${items.length ? `<ul class="log">${items.join("")}</ul>` : `<div class="empty">Nothing has happened here yet. Let time run, or teach them something.</div>`}`;
+}
+function recipeHint(recipe, band, knownRoots) {
+  const parts = [];
+  for (const pre of recipe.pre) parts.push(`<span class="${knownRoots.has(pre) ? "ok" : "no"}">${esc(ideaName(pre))}</span>`);
+  if (recipe.mat) {
+    const names = MATS.filter(([, bit]) => bit & recipe.mat);
+    const has = (band.mat & recipe.mat) !== 0;
+    parts.push(`<span class="${has ? "ok" : "no"}">${esc(names.map(([n]) => n).join(" or "))}${has ? "" : " (not in this land)"}</span>`);
+  }
+  for (const bit of [1, 2, 4, 8, 16, 32, 64]) if (recipe.cond & bit) parts.push(`<span>${esc(CONDS[bit])}</span>`);
+  const who = [];
+  if (recipe.need) who.push(NEED_WORD[recipe.need] || "in need");
+  who.push(recipe.cur >= 550 ? "very curious" : "curious");
+  parts.push(`<span>someone ${who.join(" and ")}</span>`);
+  return `<div class="req">${parts.join("")}</div>`;
+}
+function renderIdeas() {
+  const b = bandOf(G.selected);
+  const known = new Map(b.known.map(([id, c]) => [id, c]));
+  const knownRoots = new Set([...known.entries()].filter(([, c]) => c > 0).map(([id]) => id));
+  const lost = G.lost.get(b.i) || new Map();
+  const out = [];
+  for (let kind = 0; kind < 5; kind++) {
+    const roots = G.rootIds.map((id) => G.memeById.get(id)).filter((d) => d.kind === kind && (!d.rt || known.has(d.id) || lost.has(d.id)));
+    if (!roots.length) continue;
+    const cards = roots.map((d) => {
+      const c = known.get(d.id);
+      const first = G.firstSeen.get(b.i + ":" + d.id);
+      if (c !== undefined) {
+        const share = b.n ? c / b.n : 0;
+        const origin = !first ? "Learned from others." : first.taught ? `You first showed it to them in ${dateOf(first.tick)}.` : `Found in ${dateOf(first.tick)} by ${nameOf(first.by)}.`;
+        return `<div class="idea"><div class="top"><b>${esc(ideaName(d.id))}</b><span>${c} of ${b.n} know it well</span></div>
+          <div class="bar b-${kind === 1 ? "word" : "idea"}"><span style="width:${pct(share)}"></span></div><p>${esc(ideaBlurb(d))} ${esc(origin)}</p></div>`;
+      }
+      if (lost.has(d.id)) return `<div class="idea unknown"><div class="top"><b>${esc(ideaName(d.id))}</b><span class="lost">lost</span></div><p class="lost">Forgotten in ${esc(dateOf(lost.get(d.id)))}: the last people who knew it are gone.</p></div>`;
+      const recipes = G.recipesByResult.get(d.id) || [];
+      return `<div class="idea unknown"><div class="top"><b>${esc(ideaName(d.id))}</b><span>not yet</span></div><p>${esc(ideaBlurb(d))}</p>
+        ${recipes.map((r) => recipeHint(r, b, knownRoots)).join("")}</div>`;
+    });
+    out.push(`<div class="group"><h3>${KIND[kind]}</h3>${cards.join("")}</div>`);
+  }
+  return out.join("") + `<div class="note">"Know it well" counts people who carry the idea well enough to use it. Ideas fade if nobody uses them, and die with their last carrier.</div>`;
+}
+function renderPeople() {
+  const b = bandOf(G.selected);
+  const list = people(b.i).slice().sort((p, q) => p.born - q.born);
+  const alive = new Set(list.map((p) => p.id));
+  const canInspire = here() && influence(b.i) >= COST.inspire;
+  const rows = list.map((p) => {
+    const age = ageOf(p.born);
+    const tags = [];
+    if (p.preg) tags.push(`<span class="tag preg">expecting</span>`);
+    if (p.grief) tags.push(`<span class="tag grief">grieving</span>`);
+    if (p.insp) tags.push(`<span class="tag insp">inspired</span>`);
+    const mate = p.mate && alive.has(p.mate) ? `mate of ${nameOf(p.mate)}` : p.mate ? `mate in another band` : age >= 15 ? "no mate" : "child";
+    const ideas = p.m.filter(([, f]) => f >= 300).length;
+    let detail = "";
+    if (G.openPerson === p.id) {
+      const held = p.m.slice().sort((u, v) => v[1] - u[1]).map(([id, f]) => meter(ideaName(id), f / 1000, rootOf(id) && G.memeById.get(rootOf(id))?.kind === 1 ? "word" : "idea", pct(f / 1000))).join("");
+      const parents = [p.mo, p.fa].filter(Boolean).map(nameOf).join(" and ");
+      detail = `<div class="detail">
+        <div class="note">${parents ? "Child of " + esc(parents) + ". " : "One of the founders. "}Curiosity ${pct(p.cur / 1000)}, memory ${pct(p.wm / 1000)}, learning from others ${pct(p.soc / 1000)}.</div>
+        <div class="traits">${meter("Hunger", p.need[0] / 1000, "res", pct(p.need[0] / 1000))}${meter("Cold", p.need[1] / 1000, "word", pct(p.need[1] / 1000))}${meter("Fear", p.need[2] / 1000, "res", pct(p.need[2] / 1000))}${meter("Loneliness", p.need[3] / 1000, "word", pct(p.need[3] / 1000))}</div>
+        <div class="traits">${meter("Openness", p.open / 1000, "idea", pct(p.open / 1000))}${meter("Diligence", p.con / 1000, "idea", pct(p.con / 1000))}${meter("Sociability", p.ext / 1000, "idea", pct(p.ext / 1000))}${meter("Kindness", p.agr / 1000, "idea", pct(p.agr / 1000))}${meter("Anxiety", p.neu / 1000, "res", pct(p.neu / 1000))}</div>
+        ${held ? `<div class="traits">${held}</div>` : `<div class="note">Knows nothing beyond what every hominin knows.</div>`}
+        ${here() && age >= 12 ? `<div><button class="btn primary" type="button" data-inspire="${p.id}" ${canInspire && !p.insp ? "" : "disabled"}>Inspire ${esc(nameOf(p.id))} · ${COST.inspire}</button></div>` : ""}
+      </div>`;
+    }
+    return `<li class="person"><button type="button" data-person="${p.id}" aria-expanded="${G.openPerson === p.id}">
+        <span class="nm">${esc(nameOf(p.id))}<small>${p.sex ? "♂" : "♀"} ${age}</small></span>
+        <span class="cur" title="Curiosity"><span class="bar b-idea"><span style="width:${pct(p.cur / 1000)}"></span></span></span>
+        <span class="meta"><span>${esc(mate)}</span><span>${ideas} ideas</span>${tags.join("")}</span>
+      </button>${detail}</li>`;
+  });
+  return `<div class="filter"><span>${list.length} people, oldest first. The bar is curiosity: the curious find new ideas.</span></div><ul class="people">${rows.join("")}</ul>`;
+}
+function renderGoals() {
+  const b = bandOf(G.selected);
+  const p = progress(b.i);
+  const goal = (label, have, need, unit) => {
+    const done = have >= need;
+    return `<div class="goal ${done ? "done" : ""}"><b>${esc(label)}</b><span>${done ? "done" : `${have} / ${need}${unit ? " " + unit : ""}`}</span><div class="bar b-idea"><span style="width:${pct(have / need)}"></span></div></div>`;
+  };
+  return `${p.ready ? `<div class="banner"><b>The ${esc(b.name)} band is ready for Era 2.</b> They keep and make fire, speak in sentences, honour their dead, share customs and have food to spare. In the full game the climate turns now, and they must settle or migrate.</div>` : ""}
+    <p class="note" style="margin:0">To leave Era 1, the band needs all five at once. People count when they carry the idea firmly.</p>
+    <div class="goals">
+      ${goal("People who can make fire", p.fire, 10)}
+      ${goal("People who speak with grammar", p.grammar, 10)}
+      ${goal("People who bury their dead or tell the origin story", p.rite, 10)}
+      ${goal("Customs shared by ten or more", p.norms, 2)}
+      ${goal("Tools good enough for food to spare", p.surplus, 1, "")}
+    </div>`;
+}
+
+function setHTML(el, html) { if (el._html !== html) { el._html = html; el.innerHTML = html; } }
+function renderAll() {
+  if (!G.state) return;
+  if (G.pointerDown) { G.dirty = true; return; }
+  const d = G.state.day;
+  setHTML($("date"), `Year ${Math.floor(d / 365) + 1}<small>${SEASONS[G.state.season]} · ${G.state.pop} people in ${G.state.bands.filter((b) => b.n > 0).length} bands</small>`);
+  $("seedLabel").textContent = G.state.seed;
+  renderBand();
+  renderTab();
+  if (!G.eraDone && bandAlive(G.immortal) && Math.abs(G.state.day - (G.eraCheck || 0)) >= 30) {
+    G.eraCheck = G.state.day;
+    const p = progress(G.immortal);
+    if (p.ready) { G.eraDone = true; setRunning(false); openEraDone(); }
+  }
+}
+
+// ============================================================================================
+// Sheets
+// ============================================================================================
+function openSheet(html) { $("sheetBody").innerHTML = html; $("sheet").hidden = false; const f = $("sheetBody").querySelector("button"); if (f) f.focus(); }
+function closeSheet() { $("sheet").hidden = true; G.dirty = true; }
+function openTeach() {
+  const b = bandOf(G.immortal);
+  const list = people(b.i);
+  const known = new Map(b.known);
+  const techs = G.memes.filter((d) => d.kind === 0 && !d.rt);
+  const rows = techs.map((d) => {
+    const ready = list.filter((p) => p.born <= G.state.tick - 3 * 8760 && d.pre.every((r) => p.m.some(([id, f]) => rootOf(id) === r && f >= 200))).length;
+    const have = known.get(d.id) || 0;
+    const missing = d.pre.filter((r) => !(known.get(r) > 0)).map(ideaName);
+    const note = missing.length ? `First they need: ${missing.join(", ")}.` : `${ready} could copy it now · ${have} already know it well.`;
+    return `<li><div><b>${esc(ideaName(d.id))}</b><p>${esc(IDEAS[d.key][1])} ${esc(note)}</p></div><button class="btn primary" type="button" data-teach="${d.id}">Show them</button></li>`;
+  });
+  openSheet(`<h2 id="sheetTitle">Teach<small>Influence ${(b.inf / 1000).toFixed(2)} · costs ${COST.teach} and raises Resistance</small></h2>
+    <p>You do it in front of them. The curious ones watch, and some copy you. Nobody learns a technique whose basics they lack.</p>
+    <ul class="pick">${rows.join("")}</ul><div class="end"><button class="btn" type="button" data-close>Close</button></div>`);
+}
+function openInspire() {
+  const b = bandOf(G.immortal);
+  const list = people(b.i).filter((p) => ageOf(p.born) >= 12).sort((p, q) => q.cur - p.cur);
+  const rows = list.slice(0, 30).map((p) => `<li><div><b>${esc(nameOf(p.id))}</b> <span class="note">${p.sex ? "♂" : "♀"} ${ageOf(p.born)}${p.insp ? " · already inspired" : ""}</span>
+      <p>Curiosity ${pct(p.cur / 1000)} · memory ${pct(p.wm / 1000)} · knows ${p.m.filter(([, f]) => f >= 300).length} ideas</p></div>
+      <button class="btn primary" type="button" data-inspire="${p.id}" ${p.insp ? "disabled" : ""}>Inspire</button></li>`);
+  openSheet(`<h2 id="sheetTitle">Inspire<small>Influence ${(b.inf / 1000).toFixed(2)} · costs ${COST.inspire}</small></h2>
+    <p>For half a year this person's mind reaches further: more curious, three times as likely to find something new. You can't choose what they find.</p>
+    <ul class="pick">${rows.join("")}</ul><div class="end"><button class="btn" type="button" data-close>Close</button></div>`);
+}
+function openIntro(hasSave) {
+  openSheet(`<h2 id="sheetTitle">Radici<small>Era 1 · The Band · browser demo</small></h2>
+    <p>You are the Immortal, the only modern mind on Earth, living with a small band of early humans in a cold valley. They have no words, no fire and only the stones they pick up.</p>
+    <ul class="rules">
+      <li>You can't command them. You can <b>teach</b> a technique, <b>inspire</b> one curious person, <b>calm</b> their fear, or <b>give them fire</b>.</li>
+      <li>Each act spends Influence and raises Resistance. Push too hard and the band splits.</li>
+      <li>Ideas live in people. They spread by imitation, fade if unused, and die with their last carrier.</li>
+      <li>Goal: a band that makes fire, speaks with grammar, honours its dead, shares customs and has food to spare.</li>
+      <li>Tap a camp to look at another band. Walk there to influence it.</li>
+    </ul>
+    <p class="note">A simple 2D preview of the real game's simulation. Everything you see is decided by the same engine the full game will use.</p>
+    <div class="end">${hasSave ? `<button class="btn" type="button" data-fresh>New world</button><button class="btn primary" type="button" data-continue>Continue · ${esc(hasSave)}</button>` : `<button class="btn primary" type="button" data-begin>Begin</button>`}</div>`);
+}
+function openEraDone() {
+  const b = bandOf(G.immortal);
+  const ideas = b.known.filter(([, c]) => c > 0).length;
+  openSheet(`<h2 id="sheetTitle">Era 1 complete<small>${esc(dateOf(G.state.tick))}</small></h2>
+    <p>The ${esc(b.name)} band keeps and makes fire, speaks with grammar, honours its dead, shares customs and has food to spare. ${b.n} people carry ${ideas} ideas.</p>
+    <p>In the full game the climate turns here: the band must settle or migrate, and Era 2 begins. In this demo you can keep playing.</p>
+    <div class="end"><button class="btn primary" type="button" data-close>Keep playing</button></div>`);
+}
+
+// ============================================================================================
+// Saving
+// ============================================================================================
+function snapshot() {
+  return { v: 1, b64: toB64(saveBytes()), immortal: G.immortal, selected: G.selected, travel: G.travel, speed: G.speed, eraDone: G.eraDone,
+    autoPause: G.autoPause, year: G.state ? Math.floor(G.state.day / 365) + 1 : 1 };
+}
+function saveGame() {
+  if (!engine.x || !G.state) return;
+  G.lastSave = performance.now();
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot())); $("saveNote").textContent = `Saved in this browser at ${dateOf(G.state.tick)}.`; }
+  catch (e) { $("saveNote").textContent = "This browser isn't keeping saves, so the game restarts when you close the page."; }
+}
+function readSave() { try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function resetPageState() {
+  Object.assign(G, { events: [], eventsSeen: 0, firstSeen: new Map(), lost: new Map(), travel: null, people: [], peopleBand: -1, peopleTick: -1,
+    progress: null, progressTick: -1, openPerson: 0, eraDone: false, skip: null, memes: [] });
+  G.historyStart = undefined;
+}
+function newWorld(seed, keep = true) {
+  resetPageState();
+  X().rd_new(seed >>> 0, 3, 24);
+  G.immortal = 0; G.selected = 0;
+  G.loading = true; refreshState(); G.loading = false;
+  scene.reset();
+  if (keep) saveGame();
+}
+function restore(s) {
+  resetPageState();
+  if (!s || !s.b64 || !loadBytes(fromB64(s.b64))) return false;
+  G.loading = true; refreshState(); G.loading = false;
+  G.immortal = bandAlive(s.immortal) ? s.immortal : 0;
+  G.selected = bandAlive(s.selected) ? s.selected : G.immortal;
+  G.travel = s.travel || null; G.eraDone = !!s.eraDone;
+  if (s.speed) setSpeed(s.speed);
+  if (typeof s.autoPause === "boolean") { G.autoPause = s.autoPause; $("autoPause").checked = s.autoPause; }
+  refreshState();
+  scene.reset();
+  return true;
+}
+
+// ============================================================================================
+// The scene: a valley at dusk, drawn from the world seed. Camps, fires and people come from the engine.
+// ============================================================================================
+const PALETTES = [ // spring, summer, autumn, winter
+  { top: "#1b2232", low: "#6d7f86", far: "#38464b", mid: "#2c3a33", near: "#33432f", ground: "#3f5134", ground2: "#4c5f3b", tree: "#1f2b21", river: "#5d7f8c" },
+  { top: "#1d2234", low: "#c58c52", far: "#4a4436", mid: "#3a3c2a", near: "#4b4a2c", ground: "#5d5a30", ground2: "#6d6836", tree: "#272a1a", river: "#6b8a8c" },
+  { top: "#1b1d2b", low: "#a8573a", far: "#4a3a33", mid: "#3c2f28", near: "#53392a", ground: "#614129", ground2: "#70502f", tree: "#2a1f19", river: "#5a7078" },
+  { top: "#161c2b", low: "#8b9bae", far: "#a6b1bd", mid: "#8e9aa6", near: "#b8c2cb", ground: "#c9d2d9", ground2: "#d8dfe4", tree: "#2a333b", river: "#7d93a3" },
+];
+function mixHex(a, b, t) {
+  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  const ch = (s) => Math.round(lerp((pa >> s) & 255, (pb >> s) & 255, t));
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+}
+const SLOTS = [[0.5, 0.52], [0.17, 0.36], [0.83, 0.38], [0.3, 0.78], [0.7, 0.76], [0.08, 0.64], [0.92, 0.62], [0.4, 0.26], [0.62, 0.28], [0.22, 0.56], [0.78, 0.56], [0.52, 0.9]];
+const scene = {
+  cv: null, ctx: null, w: 0, h: 0, dpr: 1, t: 0, land: null, figs: new Map(), snow: [], flash: 0, lastLightning: 0, fireX: 0.7,
+  init() {
+    this.cv = $("scene"); this.ctx = this.cv.getContext("2d");
+    new ResizeObserver(() => this.resize()).observe(this.cv);
+    this.resize();
+  },
+  resize() {
+    const r = this.cv.getBoundingClientRect();
+    this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.w = Math.max(1, r.width); this.h = Math.max(1, r.height);
+    this.cv.width = Math.round(this.w * this.dpr); this.cv.height = Math.round(this.h * this.dpr);
+    this.reset();
+  },
+  reset() {
+    const seed = (G.state && G.state.seed) || 1;
+    const R = rng(seed + 101);
+    const w = this.w, h = this.h, hz = h * 0.4;
+    const ridge = (base, amp, waves) => {
+      const ph = waves.map(() => R() * Math.PI * 2), fr = waves;
+      const pts = [];
+      for (let x = 0; x <= w + 8; x += 8) {
+        let y = 0;
+        fr.forEach((f, k) => { y += Math.sin((x / w) * Math.PI * 2 * f + ph[k]) / (k + 1); });
+        pts.push([x, base - amp * (0.6 + 0.4 * y)]);
+      }
+      return pts;
+    };
+    const trees = [];
+    for (let k = 0; k < 70; k++) {
+      const gx = R(), gy = Math.pow(R(), 0.8);
+      if (SLOTS.some(([sx, sy]) => Math.abs(sx - gx) < 0.09 && Math.abs(sy - gy) < 0.12)) continue;
+      trees.push({ gx, gy, kind: R() < 0.65 ? 0 : 1, s: 0.7 + R() * 0.6 });
+    }
+    trees.sort((a, b) => a.gy - b.gy);
+    this.land = {
+      hz, far: ridge(hz, h * 0.11, [1.3, 3.1, 7.2]), mid: ridge(hz + h * 0.06, h * 0.07, [2.1, 4.7]), near: ridge(hz + h * 0.13, h * 0.05, [1.7, 5.3, 9.1]),
+      river: [R() * 0.2, 0.35 + R() * 0.3, 0.6 + R() * 0.25, R()], trees,
+      stars: Array.from({ length: 70 }, () => [R(), R() * 0.85, R()]),
+    };
+    this.snow = Array.from({ length: 90 }, () => [R(), R(), 0.4 + R() * 0.8]);
+    this.figs.clear();
+  },
+  campXY(i) {
+    const [gx, gy] = SLOTS[i % SLOTS.length];
+    const top = this.land.hz + this.h * 0.14, bottom = this.h * 0.95;
+    return { x: gx * this.w, y: lerp(top, bottom, gy), s: clamp(0.62 + gy * 0.65, 0.5, 1.3) * clamp(this.h / 480, 0.7, 1.25) };
+  },
+  palette() {
+    const st = G.state;
+    const f = st ? ((st.tick % 8760) / 8760) * 4 : 0;
+    const i = Math.floor(f) % 4, frac = f - Math.floor(f);
+    const t = frac > 0.7 ? (frac - 0.7) / 0.3 : 0;
+    const a = PALETTES[i], b = PALETTES[(i + 1) % 4], p = {};
+    for (const k in a) p[k] = mixHex(a[k], b[k], t * t * (3 - 2 * t));
+    p.winter = i === 3 ? 1 - t : i === 2 ? t : 0;
+    return p;
+  },
+  figures(band) {
+    let list = this.figs.get(band.i);
+    const want = Math.min(band.n, 46);
+    if (!list) { list = []; this.figs.set(band.i, list); }
+    const R = rng(band.i * 977 + list.length);
+    while (list.length < want) list.push({ a: R() * Math.PI * 2, r: 0.45 + R() * 0.55, ph: R() * 10, sp: 0.3 + R() * 0.7, h: 0.85 + R() * 0.3 });
+    if (list.length > want) list.length = want;
+    return list;
+  },
+  draw(dt) {
+    const c = this.ctx, w = this.w, h = this.h, L = this.land;
+    if (!L) return;
+    this.t += dt;
+    const t = this.t, st = G.state, P = this.palette();
+    c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    // sky
+    let g = c.createLinearGradient(0, 0, 0, L.hz + h * 0.1);
+    g.addColorStop(0, P.top); g.addColorStop(1, P.low);
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    if (this.flash > 0) { c.fillStyle = `rgba(255,244,220,${this.flash * 0.35})`; c.fillRect(0, 0, w, h); this.flash = Math.max(0, this.flash - dt * 2.5); }
+    for (const [sx, sy, tw] of L.stars) {
+      const a = 0.25 + 0.35 * Math.sin(t * (0.6 + tw) + tw * 20);
+      c.fillStyle = `rgba(235,228,212,${clamp(a, 0, 1) * (1 - sy) * 0.9})`;
+      c.fillRect(sx * w, sy * L.hz * 0.8, 1.4, 1.4);
+    }
+    c.fillStyle = "rgba(235,228,212,0.85)"; c.beginPath(); c.arc(w * 0.84, L.hz * 0.28, Math.max(8, h * 0.028), 0, Math.PI * 2); c.fill();
+    // lightning fire on the far hills
+    if (st && st.lightning > 0) {
+      if (this.lastLightning === 0) { this.flash = 1; this.fireX = 0.15 + hash32(st.tick) / 4294967296 * 0.7; }
+      const fx = this.fireX * w, fy = L.hz - h * 0.05;
+      g = c.createRadialGradient(fx, fy, 2, fx, fy, h * 0.16);
+      g.addColorStop(0, "rgba(255,170,70,0.75)"); g.addColorStop(1, "rgba(255,120,40,0)");
+      c.fillStyle = g; c.fillRect(fx - h * 0.2, fy - h * 0.2, h * 0.4, h * 0.4);
+      for (let k = 0; k < 6; k++) {
+        const life = (t * 0.25 + k / 6) % 1;
+        c.fillStyle = `rgba(70,60,60,${0.35 * (1 - life)})`;
+        c.beginPath(); c.arc(fx + Math.sin(k * 3 + t) * 8 + life * 30, fy - life * h * 0.22, 6 + life * 22, 0, Math.PI * 2); c.fill();
+      }
+    }
+    this.lastLightning = st ? st.lightning : 0;
+    const ridge = (pts, color, base) => {
+      c.fillStyle = color; c.beginPath(); c.moveTo(0, h);
+      for (const [x, y] of pts) c.lineTo(x, y);
+      c.lineTo(w, h); c.closePath(); c.fill();
+    };
+    ridge(L.far, P.far); ridge(L.mid, P.mid); ridge(L.near, P.near);
+    // ground
+    const gTop = L.hz + h * 0.12;
+    g = c.createLinearGradient(0, gTop, 0, h);
+    g.addColorStop(0, P.ground); g.addColorStop(1, P.ground2);
+    c.fillStyle = g; c.fillRect(0, gTop, w, h - gTop);
+    // river
+    const [r0, r1, r2, r3] = L.river;
+    c.strokeStyle = P.river; c.lineCap = "round";
+    for (let k = 0; k < 3; k++) {
+      c.lineWidth = (k === 0 ? 16 : k === 1 ? 9 : 3) * clamp(h / 480, 0.7, 1.3);
+      c.globalAlpha = k === 0 ? 0.35 : k === 1 ? 0.65 : 0.5;
+      if (k === 2) c.strokeStyle = "rgba(235,228,212,0.35)";
+      c.beginPath(); c.moveTo(-20, gTop + (h - gTop) * (0.1 + r0 * 0.2));
+      c.bezierCurveTo(w * r1, gTop + (h - gTop) * 0.25, w * r2, gTop + (h - gTop) * (0.55 + r3 * 0.2), w + 20, h * 0.97);
+      c.stroke();
+    }
+    c.globalAlpha = 1;
+    // trees behind and in front of camps, sorted by depth with the camps
+    const items = L.trees.map((tr) => ({ y: lerp(gTop, h * 0.98, tr.gy), draw: () => this.tree(tr, gTop, P) }));
+    if (st) for (const b of st.bands) if (b.n > 0) { const p = this.campXY(b.i); items.push({ y: p.y, draw: () => this.camp(b, p, P) }); }
+    items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+    if (st) this.contacts(st);
+    this.immortalFigure();
+    // snow
+    if (P.winter > 0.05) {
+      c.fillStyle = `rgba(240,244,248,${0.75 * P.winter})`;
+      for (const f of this.snow) {
+        f[1] = (f[1] + dt * 0.05 * f[2]) % 1;
+        const x = (f[0] * w + Math.sin(t + f[2] * 9) * 12 + w) % w;
+        c.fillRect(x, f[1] * h, 2 * f[2], 2 * f[2]);
+      }
+    }
+  },
+  tree(tr, gTop, P) {
+    const c = this.ctx, x = tr.gx * this.w, y = lerp(gTop, this.h * 0.98, tr.gy), s = (0.5 + tr.gy * 0.9) * tr.s * clamp(this.h / 480, 0.7, 1.2);
+    if (G.state) for (const b of G.state.bands) {
+      if (b.n <= 0) continue;
+      const p = this.campXY(b.i);
+      if (Math.abs(p.x - x) < 62 * p.s && Math.abs(p.y - y) < 26 * p.s) return; // keep the camp clear
+    }
+    if (tr.kind === 0) {
+      c.fillStyle = P.tree;
+      c.beginPath(); c.moveTo(x, y - 34 * s); c.lineTo(x - 9 * s, y); c.lineTo(x + 9 * s, y); c.closePath(); c.fill();
+    } else {
+      c.fillStyle = P.tree;
+      c.beginPath(); c.ellipse(x, y - 5 * s, 8 * s, 5.5 * s, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = P.ground2; c.globalAlpha = 0.35;
+      c.beginPath(); c.ellipse(x - 2 * s, y - 7.5 * s, 4.5 * s, 2.5 * s, 0, 0, Math.PI * 2); c.fill();
+      c.globalAlpha = 1;
+    }
+  },
+  camp(b, p, P) {
+    const c = this.ctx, s = p.s, t = this.t;
+    const sel = b.i === G.selected, mine = b.i === G.immortal && !G.travel;
+    // ground shadow and selection ring
+    c.fillStyle = "rgba(10,10,12,0.28)"; c.beginPath(); c.ellipse(p.x, p.y + 2 * s, 44 * s, 13 * s, 0, 0, Math.PI * 2); c.fill();
+    if (sel) { c.strokeStyle = "rgba(227,166,61,0.8)"; c.lineWidth = 1.5; c.setLineDash([4, 4]); c.beginPath(); c.ellipse(p.x, p.y + 2 * s, 50 * s, 16 * s, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]); }
+    // shelters
+    const huts = clamp(Math.ceil(b.n / 9), 1, 6);
+    for (let k = 0; k < huts; k++) {
+      const a = Math.PI * (1.1 + (k / Math.max(1, huts - 1)) * 0.8);
+      const hx = p.x + Math.cos(a) * 32 * s, hy = p.y + Math.sin(a) * 9 * s - 2 * s;
+      c.fillStyle = "#5b4636"; c.beginPath(); c.ellipse(hx, hy, 10 * s, 8 * s, 0, Math.PI, 0); c.fill();
+      c.fillStyle = "#2a201a"; c.beginPath(); c.ellipse(hx, hy, 3 * s, 4 * s, 0, Math.PI, 0); c.fill();
+    }
+    // fire
+    if (b.fire) {
+      const fl = 0.85 + 0.15 * Math.sin(t * 9 + b.i) + 0.08 * Math.sin(t * 23);
+      const gl = c.createRadialGradient(p.x, p.y - 4 * s, 2, p.x, p.y - 4 * s, 70 * s * fl);
+      gl.addColorStop(0, "rgba(255,190,90,0.55)"); gl.addColorStop(1, "rgba(255,140,50,0)");
+      c.fillStyle = gl; c.fillRect(p.x - 80 * s, p.y - 80 * s, 160 * s, 120 * s);
+      for (const [col, sc] of [["#c4502a", 1], ["#eb9a3a", 0.68], ["#ffe2a0", 0.36]]) {
+        c.fillStyle = col; c.beginPath();
+        const fh = 15 * s * sc * fl, fw = 6 * s * sc;
+        c.moveTo(p.x - fw, p.y); c.quadraticCurveTo(p.x - fw, p.y - fh * 0.6, p.x + Math.sin(t * 7) * 1.5 * s, p.y - fh);
+        c.quadraticCurveTo(p.x + fw, p.y - fh * 0.6, p.x + fw, p.y); c.closePath(); c.fill();
+      }
+    } else {
+      c.fillStyle = "#4a4744"; c.beginPath(); c.ellipse(p.x, p.y, 7 * s, 2.5 * s, 0, 0, Math.PI * 2); c.fill();
+    }
+    // people
+    const figs = this.figures(b), kids = Math.min(b.kids, figs.length);
+    figs.forEach((f, k) => {
+      const kid = k >= figs.length - kids;
+      const a = f.a + 0.25 * Math.sin(t * 0.15 * f.sp + f.ph);
+      const r = (16 + f.r * 26 + 3 * Math.sin(t * 0.4 * f.sp + f.ph * 2)) * s;
+      const x = p.x + Math.cos(a) * r, y = p.y + Math.sin(a) * r * 0.32 + 4 * s;
+      this.person(x, y, s * 1.3 * (kid ? 0.62 : f.h), b.fire ? clamp(1 - r / (60 * s), 0, 1) : 0, false);
+    });
+    // label
+    const label = `${b.name} · ${b.n}`;
+    c.font = `600 ${Math.round(12 * clamp(s, 0.85, 1.1))}px "IBM Plex Sans", system-ui, sans-serif`;
+    const tw = c.measureText(label).width, lx = p.x - tw / 2 - 8, ly = p.y - 46 * s - 16;
+    c.fillStyle = "rgba(10,12,16,0.62)"; this.round(lx, ly, tw + 16 + (mine ? 12 : 0), 20, 10); c.fill();
+    c.fillStyle = sel ? "#e3a63d" : "#ebe4d4"; c.textBaseline = "middle"; c.fillText(label, lx + 8, ly + 10.5);
+    if (mine) { c.fillStyle = "#ebe4d4"; c.beginPath(); const dx = lx + tw + 15, dy = ly + 10; c.moveTo(dx, dy - 4); c.lineTo(dx + 4, dy); c.lineTo(dx, dy + 4); c.lineTo(dx - 4, dy); c.closePath(); c.fill(); }
+  },
+  round(x, y, w, h, r) { const c = this.ctx; c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); },
+  person(x, y, s, lit, immortal) {
+    const c = this.ctx;
+    c.fillStyle = immortal ? "#efe8da" : lit > 0.05 ? mixHex("#2b2420", "#9a6a42", lit * 0.7) : "#2b2420";
+    c.beginPath(); c.moveTo(x - 3 * s, y); c.lineTo(x - 2 * s, y - 8 * s); c.lineTo(x + 2 * s, y - 8 * s); c.lineTo(x + 3 * s, y); c.closePath(); c.fill();
+    c.beginPath(); c.arc(x, y - 10.5 * s, 2.4 * s, 0, Math.PI * 2); c.fill();
+  },
+  contacts(st) {
+    const c = this.ctx;
+    for (const b of st.bands) {
+      if (b.cd <= 0 || b.cw <= b.i || !bandAlive(b.cw)) continue;
+      const p = this.campXY(b.i), q = this.campXY(b.cw);
+      c.strokeStyle = "rgba(227,166,61,0.45)"; c.lineWidth = 1.5; c.setLineDash([3, 6]);
+      c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); c.setLineDash([]);
+      for (let k = 0; k < 3; k++) {
+        const u = (this.t * 0.08 + k / 3) % 1;
+        this.person(lerp(p.x, q.x, u), lerp(p.y, q.y, u) + 4, lerp(p.s, q.s, u) * 0.8, 0, false);
+      }
+    }
+  },
+  immortalFigure() {
+    if (!G.state) return;
+    let x, y, s;
+    if (G.travel && bandOf(G.travel.from) && bandOf(G.travel.to)) {
+      const p = this.campXY(G.travel.from), q = this.campXY(G.travel.to);
+      const u = clamp((G.state.day + G.carry - G.travel.start) / (G.travel.arrive - G.travel.start), 0, 1);
+      x = lerp(p.x, q.x, u); y = lerp(p.y, q.y, u) + 6; s = lerp(p.s, q.s, u);
+    } else {
+      const p = this.campXY(G.immortal);
+      x = p.x + 22 * p.s; y = p.y + 12 * p.s; s = p.s;
+    }
+    const c = this.ctx, g = c.createRadialGradient(x, y - 10 * s, 1, x, y - 10 * s, 22 * s);
+    g.addColorStop(0, "rgba(239,232,218,0.45)"); g.addColorStop(1, "rgba(239,232,218,0)");
+    c.fillStyle = g; c.fillRect(x - 24 * s, y - 34 * s, 48 * s, 48 * s);
+    this.person(x, y, s * 1.45, 0, true);
+  },
+  pick(px, py) {
+    if (!G.state) return -1;
+    let best = -1, bd = 1e9;
+    for (const b of G.state.bands) {
+      if (b.n <= 0) continue;
+      const p = this.campXY(b.i), d = Math.hypot(px - p.x, (py - p.y + 14 * p.s) * 1.4);
+      if (d < 70 * p.s && d < bd) { bd = d; best = b.i; }
+    }
+    return best;
+  },
+};
+
+// ============================================================================================
+// Wiring
+// ============================================================================================
+function wire() {
+  $("play").addEventListener("click", () => setRunning(!G.running));
+  document.querySelectorAll("[data-speed]").forEach((b) => b.addEventListener("click", () => { setSpeed(+b.dataset.speed); if (!G.running) setRunning(true); }));
+  ["chronicle", "ideas", "people", "goals"].forEach((t) => $("tab-" + t).addEventListener("click", () => { G.tab = t; G.dirty = true; }));
+  $("scene").addEventListener("click", (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const i = scene.pick(e.clientX - r.left, e.clientY - r.top);
+    if (i >= 0) { G.selected = i; G.openPerson = 0; G.dirty = true; }
+  });
+  const panel = $("panel");
+  panel.addEventListener("pointerdown", () => { G.pointerDown = true; });
+  const release = () => setTimeout(() => { G.pointerDown = false; }, 0);
+  panel.addEventListener("pointerup", release);
+  panel.addEventListener("pointercancel", release);
+  panel.addEventListener("pointerleave", release);
+  panel.addEventListener("click", (e) => {
+    const el = e.target.closest("button, input");
+    if (!el) return;
+    if (el.dataset.walk) walkTo(+el.dataset.walk);
+    else if (el.dataset.act === "teach") openTeach();
+    else if (el.dataset.act === "inspire") openInspire();
+    else if (el.dataset.act === "calm") doCalm();
+    else if (el.dataset.act === "fire") doFire();
+    else if (el.dataset.inspire) doInspire(+el.dataset.inspire);
+    else if (el.dataset.person) { G.openPerson = G.openPerson === +el.dataset.person ? 0 : +el.dataset.person; }
+    else if (el.id === "logAll") G.logAll = el.checked;
+    else if (el.id === "logMinor") G.logMinor = el.checked;
+    else return;
+    G.dirty = true;
+  });
+  $("sheet").addEventListener("click", (e) => {
+    const el = e.target.closest("button");
+    if (e.target === $("sheet")) return closeSheet();
+    if (!el) return;
+    if (el.dataset.teach) doTeach(+el.dataset.teach);
+    else if (el.dataset.inspire) doInspire(+el.dataset.inspire);
+    else if (el.dataset.begin !== undefined) { closeSheet(); saveGame(); setRunning(true); }
+    else if (el.dataset.continue !== undefined) { restore(readSave()); closeSheet(); setRunning(true); }
+    else if (el.dataset.fresh !== undefined) { newWorld(Math.floor(Math.random() * 1e9)); closeSheet(); setRunning(true); }
+    else if (el.dataset.close !== undefined) closeSheet();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("sheet").hidden) closeSheet();
+    if (e.target.closest("input, textarea")) return;
+    if (e.key === " " && $("sheet").hidden) { e.preventDefault(); setRunning(!G.running); }
+    const sp = { 1: 1, 2: 7, 3: 30, 4: 365 }[e.key];
+    if (sp) setSpeed(sp);
+  });
+  $("howBtn").addEventListener("click", () => { setRunning(false); openIntro(null); $("sheetBody").querySelector(".end").innerHTML = `<button class="btn primary" type="button" data-close>Back to the band</button>`; });
+  $("skipBtn").addEventListener("click", () => { if (!bandAlive(G.immortal)) return; G.skip = { days: 0 }; G.running = false; $("skipping").hidden = false; });
+  $("autoPause").addEventListener("change", (e) => { G.autoPause = e.target.checked; });
+  $("newBtn").addEventListener("click", () => {
+    const v = $("seedInput").value.trim();
+    const seed = v ? (parseInt(v.replace(/\D/g, ""), 10) || hash32(v.length * 31 + v.charCodeAt(0))) : Math.floor(Math.random() * 1e9);
+    newWorld(seed); $("seedInput").value = ""; setRunning(true);
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && G.running) setRunning(false); });
+  window.addEventListener("pagehide", saveGame);
+}
+
+let lastFrame = 0, lastPanel = 0;
+function frame(now) {
+  const dt = Math.min(0.1, (now - (lastFrame || now)) / 1000);
+  lastFrame = now;
+  try {
+    advance(dt);
+    scene.draw(dt);
+    if (G.dirty && now - lastPanel > 220) { G.dirty = false; lastPanel = now; renderAll(); }
+  } catch (err) { console.error(err); showFatal(err); return; }
+  requestAnimationFrame(frame);
+}
+function showFatal(err) {
+  setRunning(false);
+  const box = document.createElement("div");
+  box.className = "fatal";
+  box.innerHTML = `<div><h2 style="font:700 40px/1 var(--font-display); margin:0">The fire went out</h2><p>The demo hit an error and stopped: ${esc(err && err.message || err)}</p><p class="note">Reloading the page usually brings it back, with your last save.</p></div>`;
+  document.body.appendChild(box);
+}
+
+async function start(data) {
+  wire();
+  scene.init();
+  try { await loadEngine(); } catch (err) { showFatal(err); return; }
+  X().rd_new(1, 1, 8); // the recipe table is the same in every world; read it before any history is replayed
+  G.discById = new Map(json(X().rd_discoveries()).map((d) => [d.id, d]));
+  for (const d of G.discById.values()) { if (!G.recipesByResult.has(d.res)) G.recipesByResult.set(d.res, []); G.recipesByResult.get(d.res).push(d); }
+  const saved = data && data.b64 ? data : null;
+  if (saved && restore(saved)) {
+    if (saved.running) setRunning(true);
+  } else {
+    const s = readSave();
+    newWorld(Math.floor(Math.random() * 1e9), false);
+    openIntro(s && s.b64 ? `Year ${s.year || 1}` : null);
+  }
+  try { window.claude?.hot?.snapshot?.(() => Object.assign(snapshot(), { running: G.running })); } catch (e) { /* not in a viewer */ }
+  G.dirty = true;
+  requestAnimationFrame(frame);
+}
+function boot(data) { start(data || {}).catch(showFatal); }
+try { window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {}); } catch (e) { boot({}); }
+</script>
