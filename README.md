@@ -19,6 +19,7 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 | [Roadmap](docs/03-roadmap.md) | Phases from the character editors to 1.0 |
 | [Characters](docs/04-characters.md) | The 400 authored characters, 50 per era |
 | [Missions](docs/05-missions.md) | How the 500+ hours are cut: missions of at most 30 minutes, almost never repetitive, plus films |
+| [Tools list](docs/tools-list.md) | Every program needed to make the game, with versions, cost, and what to install now vs later |
 | `docs/eras/` | Detailed per-era specs |
 
 ## Status
