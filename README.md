@@ -19,6 +19,7 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 | [Roadmap](docs/03-roadmap.md) | Phases from the character editors to 1.0 |
 | [Characters](docs/04-characters.md) | The 400 authored characters, 50 per era |
 | [Spacecraft Bible](docs/spacecraft.md) | Every ship and space structure, redesigned to be really buildable: propulsion, masses, readiness tier, sources |
+| [Tools list](docs/tools-list.md) | Every program needed to make the game, with versions, cost, and what to install now vs later |
 | `docs/eras/` | Detailed per-era specs |
 
 ## Status
