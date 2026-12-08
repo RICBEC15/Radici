@@ -21,6 +21,15 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 | [Tools list](docs/tools-list.md) | Every program needed to make the game, with versions, cost, and what to install now vs later |
 | `docs/eras/` | Detailed per-era specs |
 
+## Code
+
+| Folder | Contents |
+|---|---|
+| [`Radici/`](Radici/README.md) | The Unreal Engine 5 project. It opens on the character editor for the Immortal and Saelith |
+| [`character/`](character/README.md) | Engine-independent character core: sliders, presets, adult-only limits, placeholder body, with tests |
+| [`sim/`](sim/README.md) | Engine-independent simulation core, era 1 so far, with tests |
+| `data/` | Content tables, such as the character editor's sliders (`data/character/params.json`) |
+
 ## Status
 
-Pre-production. First feature to build: the Immortal and elf character editors.
+Pre-production. First feature in progress: the Immortal and elf character editors. The editor screen runs in Unreal with a placeholder body; the sculpted base bodies come next (see the [roadmap](docs/03-roadmap.md)).

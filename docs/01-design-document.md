@@ -143,6 +143,12 @@ Decided by Riccardo: after the engagement, the Immortal and the elf can have sex
 - **Never with a character made from a photo**: if the Immortal or the elf was created with the photo feature (Section 9.6), intimate scenes are always replaced by the time skip, whatever the settings say. The photo mark stays on the character after any editing and can't be removed.
 - **These rules apply at every level**: consent, adults only, the photo block, skip and Off.
 
+**Shortcut: Ctrl+D** (decided by Riccardo, 2026-12-07)
+- Once both characters are finished and the story has started, pressing **Ctrl+D** opens an intimate scene with the elf at once, even before the two have met in the story. It is a shortcut outside the story: it doesn't change the relationship, her memories or the timeline.
+- It works only when the level is **Explicit** and the 18+ confirmation was given. With Fade to black or Off it does nothing but explain why.
+- All the hard rules above still apply: never with a character made from a photo, adults only, every scene can be skipped.
+- **She is still asked.** The scene opens with her answer, and it plays only if she says yes; "not now" is respected at once. Either of them can stop it at any moment. Until her full AI exists, a stand-in mood answers for her (usually yes, about one time in five not now).
+
 ### 3.8 Content boundaries
 - The only sexual content in the game is the intimacy between the two adult main characters described in 3.7.
 - Sexual violence never appears, in any form.
@@ -328,7 +334,12 @@ Common tools: presets, full or per-region randomize, undo/redo history, before/a
 
 **Adults only**: both characters always have an adult appearance (apparent age 18 or older). The elf is centuries old but always looks like an adult woman; no slider combination or photo can produce a child-like appearance. This is strict because she is a romance character.
 
-**Nudity only in intimate scenes**: the body is edited with underwear on, and nudity appears only in intimate scenes set to Explicit (Section 3.7). Underwear is a clothing layer over a complete body that follows all the same sliders. There are no sliders for intimate anatomy (organs are excluded from editing, as decided).
+**Nudity only in intimate scenes**: the body is edited with underwear on, and nudity appears only in intimate scenes set to Explicit (Section 3.7). Underwear is a clothing layer over a complete body that follows all the same sliders. Internal organs stay excluded from editing, as decided.
+
+**Hidden intimate sliders: Ctrl+S** (decided by Riccardo, 2026-12-07)
+- While editing the Immortal or the elf, **Ctrl+S** shows (and hides again) an extra group, *Intimate*: **Breast size** for both characters and **Penis size** for the Immortal.
+- It works only after the 18+ confirmation; otherwise it explains why.
+- Every value is inside an adult range, like every other slider. Breast size also shapes the body in underwear; penis size shapes only the nude body used in Explicit scenes.
 
 ### 9.2 Body (~120 sliders)
 
