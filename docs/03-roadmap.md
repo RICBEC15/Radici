@@ -70,25 +70,26 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 - **Characters**: C101–C150.
 - **Platform**: macOS build added.
 
-## Phase 7 — EA 0.4: "Age of Ideas" (Era 4) · ~10–12 months
-- Philosophy, science, navigation, revolutions, printing, continents.
+## Phase 7 — EA 0.4: "Ideas & Industry" (Era 4) · ~14–16 months
+- Philosophy, science, navigation, revolutions, printing, continents; then machines, energy, telegraph, radio, flight, computers, rockets, nuclear power and the network, up to 2030s-level technology (moved here from Era 5 on 2026-12-07).
 - **Aren**: birth and childhood Moments.
 - **Characters**: C151–C200.
 
-## Phase 8 — EA 0.5: "Industry & Network" (Era 5) · ~12 months
-- Machines, energy, communication, environmental crisis; planet-wide industry.
-- **The alien attack** (fixed), the funeral, grief systems, the first clue.
+## Phase 8 — EA 0.5: "First Contact & the Catastrophe" (Era 5) · ~12 months
+- The invasion from Riccardo's reference videos, Chapters A–G of `docs/story/invasion-chronicle.md`: the Visitor, the Red World probes, the Red Continent landing, Shield.
+- **The antimatter explosion** (fixed; spec in `docs/eras/era-5-the-loss.md`), the crater, the memorial, grief systems, the first clue.
+- The Bloom, the radio survivor network, the fall of every refuge but one; world population systems for collapse to a few million.
 - Content warning system and options.
 - **Characters**: C201–C250.
 
-## Phase 9 — EA 0.6: "Global Era" (Era 6) · ~12 months
-- AI, biotech, ethics, collapse risk; existential-risk events.
+## Phase 9 — EA 0.6: "The Alliance" (Era 6) · ~10 months
+- Chapters H–J of the invasion chronicle: the Vharr, clearing the Bloom, cloning chambers and consent, the first humans on the Red World.
 - ARIA; decoding the signal; the seed-memory.
 - Optional in-game LLM dialogue (PC) via embedded llama.cpp, with template fallback.
 - **Characters**: C251–C300.
 
-## Phase 10 — EA 0.7: "Planetary Expansion" (Era 7) · ~12–14 months
-- Orbit, Moon, Mars, terraforming, asteroid mining, generation ships; T4 colonies with light-lag.
+## Phase 10 — EA 0.7: "The War for the Sun" (Era 7) · ~12–14 months
+- Chapters K–N of the invasion chronicle: the Hollow war, the Cloudborn camps on the Cloud World, the first human warships, the uprising against the Vharr, the Great Reclamation; T4 light-lag across the solar system.
 - Delegation gameplay: governors and charters.
 - Cosmic speciation (first stage).
 - **Characters**: C301–C350.

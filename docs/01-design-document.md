@@ -18,7 +18,7 @@ Version 0.1 · 2026-11-28 · Owner: Riccardo (RICBEC15)
 | **Language** | English only |
 | **Rating target** | Adults only (18+). On Steam the game carries the "Adult Only Sexual Content" flag: violence, mature themes, death of a child, and explicit sex between the two adult main characters, with Fade to black and Off options (Sections 3.7 and 12.1). |
 | **Business** | Free Early Access on Steam → free full release. Nothing is ever sold inside the game. |
-| **Length** | ~1,150 hours of content across 8 eras for a completionist; ~120 hours for a single "story" run |
+| **Length** | 500+ hours (~575 planned) across 8 eras for a completionist (target lowered from 1,000+ by Riccardo on 2026-12-07); ~90 hours for a single "story" run. All of it is **missions of at most 30 minutes** (~1,700, almost never repetitive) plus films (`05-missions.md`) |
 | **Multiplayer** | Not in scope. Architecture keeps the door open (Section 13). |
 
 ### The two hearts of the game
@@ -79,7 +79,7 @@ The relationship is told through **Moments**: authored, voiced, cinematic or pla
 | Marriage | Era 3 | A wedding in a culture of the player's species; the culture's rites shape the ceremony |
 | Life together | Era 3–4 | A home that persists across centuries, daily-life moments, travel |
 | Son | mid Era 4 | Pregnancy, birth, the son's childhood (he ages normally for a half-elf: slowly) |
-| Loss | start of Era 5 | The alien attack (Section 3.4) |
+| Loss | start of Era 5 | The Hollow attack and the antimatter bomb (Section 3.4) |
 | Search | Era 5–8 | The resurrection quest (Section 3.5) |
 
 Moments can be **chosen, missed, postponed or answered badly**. Failure is real but rarely final.
@@ -95,10 +95,12 @@ Moments can be **chosen, missed, postponed or answered badly**. Failure is real 
 - She acts in the world: she travels with the player, fights in 3D combat as a capable ally (bow and blade in early eras, her own style later), and gives opinions on the player's influence choices. She can disagree publicly.
 
 ### 3.4 The loss (fixed)
-- At the **start of Era 5**, an **alien attack** kills the elf and the son. It is always the same event, in every run.
-- It is the first proof that the species is not alone. It looks like an "industrial accident" or a meteor to the population; only the Immortal knows what they saw.
-- It is fully playable and cannot be prevented. The player can fight, and their actions change *how* the scene unfolds (who else survives, what is recovered, what the son's last words are), never the outcome.
-- What is recovered from the attack site (an artifact, a signal, a fragment of alien technology) is the first clue toward the resurrection.
+- In the **first chapter of Era 5** (17 June SR 11, eleven years after first contact), the Hollow set off **an antimatter explosion over the family's home city that kills the elf and the son**. It is always the same event, in every run. Full event spec: [`docs/eras/era-5-the-loss.md`](eras/era-5-the-loss.md); the invasion around it (Eras 5–7, from Riccardo's reference videos): [`docs/story/invasion-chronicle.md`](story/invasion-chronicle.md).
+- It is not hidden: the explosion kills almost every living thing on the planet (about 9.19 billion). Survivors in shelters believe it was antimatter; only the Immortal holds the proof.
+- It cannot be prevented. The player's actions change *how* the days before it unfold (where the Immortal is, what is recovered, what the son's last words are), never the outcome: Saelith and Aren are always at the centre of the blast.
+- The Immortal survives because they cannot die: they "fall" and wake in the crater five years later. Nothing of Saelith and Aren is left to bury.
+- What is recovered (a fragment of the device's containment trap) is the first clue toward the resurrection.
+- The scene is never graphic: the deaths are told through light, the map, radio voices, silence and what is no longer there, not through bodies.
 
 ### 3.5 The resurrection (fixed outcome, emergent path)
 - From Era 5 onward a personal goal runs alongside the civilization: **find a way to bring them back**.
@@ -109,7 +111,7 @@ Moments can be **chosen, missed, postponed or answered badly**. Failure is real 
 ### 3.6 The son
 - Born mid Era 4. The player names him. His appearance is inherited from both characters (Section 9.8).
 - Child years are a series of Moments (first word, first fall, first question about death, first time he sees the sea). He is the emotional peak before the loss.
-- Dies with his mother at the start of Era 5; returns with her at the end.
+- Dies with his mother in the antimatter bomb at the start of Era 5; returns with her at the end.
 
 ### 3.7 Intimacy
 Decided by Riccardo: after the engagement, the Immortal and the elf can have sex. It is part of their relationship and is written with the same care as every other Moment.
@@ -273,19 +275,21 @@ Everything else (food, ore, energy, money) is the civilization's economy, visibl
 
 ## 7. The eight eras
 
-Durations are for a completionist run (exploring most content, side stories and characters). A focused story run is ~120 hours.
+Durations are for a completionist run (exploring most content, side stories and characters). A focused story run is ~90 hours. Every era's hours are missions of at most 30 minutes plus about one hour of films; mission counts per era are in `05-missions.md` §3.
 
 | # | Era | Hours | Core themes | Signature moments | Transition crisis |
 |---|---|---|---|---|---|
-| 1 | **The Band** | 80 | Fire, tools, language, taboos, survival | First fire, first word, first burial; meeting the elf (~h10) | Climate shift forces settlement or migration |
-| 2 | **Tribes & Villages** | 110 | Agriculture, property, rites, first wars | Courtship, first temple, first raid | Population boom vs. famine |
-| 3 | **Kingdoms & Empires** | 150 | Writing, law, religion, trade, great cities | The wedding, the first written myth of the Immortal | Imperial overreach / plague |
-| 4 | **Age of Ideas** | 150 | Philosophy, science, navigation, revolutions | The son is born; circumnavigation; first printing | Revolution / reformation |
-| 5 | **Industry & Network** | 160 | Machines, energy, communication, environmental crisis | **The alien attack** (start); the first clue | Climate / resource crisis |
-| 6 | **Global Era** | 160 | AI, biotech, ethics, risk of collapse | First AI person; first human genome edit; decoding the alien signal | Existential risk event (AI, war, pandemic, collapse) |
-| 7 | **Planetary Expansion** | 160 | Orbit, Moon, Mars, terraforming, autonomous colonies | First child born off-world; first colony to secede | Interplanetary schism |
-| 8 | **Galactic Era** | 180 | Interstellar travel, FTL, thousands of systems, alien contact | Arrival at the unknown planet; **the resurrection** | Destiny |
-| | **Total** | **~1,150** | | | |
+| 1 | **The Band** | 40 | Fire, tools, language, taboos, survival | First fire, first word, first burial; meeting the elf (~h10) | Climate shift forces settlement or migration |
+| 2 | **Tribes & Villages** | 55 | Agriculture, property, rites, first wars | Courtship, first temple, first raid | Population boom vs. famine |
+| 3 | **Kingdoms & Empires** | 75 | Writing, law, religion, trade, great cities | The wedding, the first written myth of the Immortal | Imperial overreach / plague |
+| 4 | **Ideas & Industry** | 95 | Philosophy, science, navigation, revolutions, then machines, energy, telegraph, radio, flight, computers, rockets, nuclear power, the network (up to 2030s-level technology) | The son is born; circumnavigation; first printing; first flight; first satellite | Revolution / reformation; climate and resource crisis |
+| 5 | **First Contact & the Catastrophe** | 80 | The Visitor, the Red World probes, the landing, the antimatter explosion, the Bloom, survival by radio (chronicle Chapters A–G) | **The antimatter explosion kills the elf and the son** (first chapter); the first clue | Only one refuge left; a new fleet arrives |
+| 6 | **The Alliance** | 60 | The Vharr, clearing the Bloom, cloning chambers, the first humans on the Red World (chronicle Chapters H–J) | First chamber-born children; the question of bringing back the dead | The Hollow fleet enters the system |
+| 7 | **The War for the Sun** | 80 | The Hollow war, the Cloudborn, the first human warships, the uprising against the Vharr (chronicle Chapters K–N) | First human warship; the Cloudborn breakout; the Great Reclamation | Freedom, and four hundred years of rebuilding |
+| 8 | **Galactic Era** | 90 | Interstellar travel, FTL, thousands of systems, alien contact | Arrival at the unknown planet; **the resurrection** | Destiny |
+| | **Total** | **~575** (500+ promised) | | | |
+
+Eras 4–7 were reshaped on 2026-12-07 by Riccardo's choice that the invasion from his reference videos opens Era 5 **with the videos' technology** (2030s level). Industry and the network move into Era 4; from Era 5 the invasion is a fixed story spine and the simulation fills in everything around it ([`docs/story/invasion-chronicle.md`](story/invasion-chronicle.md), Section 3).
 
 Collapse is possible: a civilization can fall back an era (dark ages). This is not game over; it is a story, and the Immortal remains.
 
