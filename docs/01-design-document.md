@@ -79,7 +79,7 @@ The relationship is told through **Moments**: authored, voiced, cinematic or pla
 | Marriage | Era 3 | A wedding in a culture of the player's species; the culture's rites shape the ceremony |
 | Life together | Era 3–4 | A home that persists across centuries, daily-life moments, travel |
 | Son | mid Era 4 | Pregnancy, birth, the son's childhood (he ages normally for a half-elf: slowly) |
-| Loss | start of Era 5 | The alien attack (Section 3.4) |
+| Loss | start of Era 5 | The Hollow attack and the antimatter bomb (Section 3.4) |
 | Search | Era 5–8 | The resurrection quest (Section 3.5) |
 
 Moments can be **chosen, missed, postponed or answered badly**. Failure is real but rarely final.
@@ -95,10 +95,12 @@ Moments can be **chosen, missed, postponed or answered badly**. Failure is real 
 - She acts in the world: she travels with the player, fights in 3D combat as a capable ally (bow and blade in early eras, her own style later), and gives opinions on the player's influence choices. She can disagree publicly.
 
 ### 3.4 The loss (fixed)
-- At the **start of Era 5**, an **alien attack** kills the elf and the son. It is always the same event, in every run.
-- It is the first proof that the species is not alone. It looks like an "industrial accident" or a meteor to the population; only the Immortal knows what they saw.
-- It is fully playable and cannot be prevented. The player can fight, and their actions change *how* the scene unfolds (who else survives, what is recovered, what the son's last words are), never the outcome.
-- What is recovered from the attack site (an artifact, a signal, a fragment of alien technology) is the first clue toward the resurrection.
+- At the **start of Era 5**, the Hollow attack and **an antimatter bomb kills the elf and the son**. It is always the same event, in every run. Full event spec: [`docs/eras/era-5-the-loss.md`](eras/era-5-the-loss.md).
+- It is the first proof that the species is not alone. To the population the blast looks like a meteor or an "industrial explosion"; only the Immortal knows what they saw.
+- It is fully playable and cannot be prevented. The player can fight, and their actions change *how* the scene unfolds (who else survives, what is recovered, what the son's last words are), never the outcome: Saelith and Aren are always at the centre of the blast.
+- The Immortal survives because they cannot die: they "fall" and wake in the crater. Nothing of Saelith and Aren is left to bury.
+- What is recovered from the attack site (a fragment of the bomb's containment casing, plus the signal it was sending) is the first clue toward the resurrection.
+- The scene is never graphic: the deaths are told through light, sound, silence and what is no longer there, not through bodies.
 
 ### 3.5 The resurrection (fixed outcome, emergent path)
 - From Era 5 onward a personal goal runs alongside the civilization: **find a way to bring them back**.
@@ -109,7 +111,7 @@ Moments can be **chosen, missed, postponed or answered badly**. Failure is real 
 ### 3.6 The son
 - Born mid Era 4. The player names him. His appearance is inherited from both characters (Section 9.8).
 - Child years are a series of Moments (first word, first fall, first question about death, first time he sees the sea). He is the emotional peak before the loss.
-- Dies with his mother at the start of Era 5; returns with her at the end.
+- Dies with his mother in the antimatter bomb at the start of Era 5; returns with her at the end.
 
 ### 3.7 Intimacy
 Decided by Riccardo: after the engagement, the Immortal and the elf can have sex. It is part of their relationship and is written with the same care as every other Moment.
@@ -281,7 +283,7 @@ Durations are for a completionist run (exploring most content, side stories and 
 | 2 | **Tribes & Villages** | 110 | Agriculture, property, rites, first wars | Courtship, first temple, first raid | Population boom vs. famine |
 | 3 | **Kingdoms & Empires** | 150 | Writing, law, religion, trade, great cities | The wedding, the first written myth of the Immortal | Imperial overreach / plague |
 | 4 | **Age of Ideas** | 150 | Philosophy, science, navigation, revolutions | The son is born; circumnavigation; first printing | Revolution / reformation |
-| 5 | **Industry & Network** | 160 | Machines, energy, communication, environmental crisis | **The alien attack** (start); the first clue | Climate / resource crisis |
+| 5 | **Industry & Network** | 160 | Machines, energy, communication, environmental crisis | **The alien attack and the antimatter bomb** (start); the first clue | Climate / resource crisis |
 | 6 | **Global Era** | 160 | AI, biotech, ethics, risk of collapse | First AI person; first human genome edit; decoding the alien signal | Existential risk event (AI, war, pandemic, collapse) |
 | 7 | **Planetary Expansion** | 160 | Orbit, Moon, Mars, terraforming, autonomous colonies | First child born off-world; first colony to secede | Interplanetary schism |
 | 8 | **Galactic Era** | 180 | Interstellar travel, FTL, thousands of systems, alien contact | Arrival at the unknown planet; **the resurrection** | Destiny |
