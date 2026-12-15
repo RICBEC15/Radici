@@ -18,7 +18,7 @@ Version 0.1 · 2026-11-28 · Owner: Riccardo (RICBEC15)
 | **Language** | English only |
 | **Rating target** | Adults only (18+). On Steam the game carries the "Adult Only Sexual Content" flag: violence, mature themes, death of a child, and explicit sex between the two adult main characters, with Fade to black and Off options (Sections 3.7 and 12.1). |
 | **Business** | Free Early Access on Steam → free full release. Nothing is ever sold inside the game. |
-| **Length** | 500+ hours (~575 planned) across 8 eras for a completionist (target lowered from 1,000+ by Riccardo on 2026-12-07); ~90 hours for a single "story" run. All of it is **missions of at most 30 minutes** (~1,700, almost never repetitive) plus films (`05-missions.md`) |
+| **Length** | **Story mode: 500+ hours** (~520 planned), in a game of ~575 hours across 8 eras (decided by Riccardo on 2026-12-07/08; the target was 1,000+ before). All of it is **missions of at most 30 minutes** (~1,700, almost never repetitive) plus films (`05-missions.md`) |
 | **Multiplayer** | Not in scope. Architecture keeps the door open (Section 13). |
 
 ### The two hearts of the game
@@ -63,7 +63,7 @@ Real time with pause. Speeds: pause, ×1 (personal scale, one in-game day ≈ 20
 
 ### 3.1 Who she is
 - An **elf**: a long-lived, non-human but humanoid being. She is not part of the species you guide, which is the point: she is the other outsider. She has her own small, dying people hidden in the world. Their fate is part of her story.
-- She is **customized by the player before the run starts** (body, face, voice, temperament; Section 9, including creation from a photo), but the player does **not meet her until roughly hour 10**, late in Era 1. The editor gives anticipation; the meeting pays it off.
+- She is **customized by the player before the run starts** (body, face, voice, temperament; Section 9, including creation from a photo), but the player does **not meet her until roughly hour 3** of Era 1 (moved from hour 10 by Riccardo on 2026-12-08). The editor gives anticipation; the meeting pays it off.
 - She has a name the player chooses, and a default name if they don't.
 
 ### 3.2 Relationship structure
@@ -71,7 +71,7 @@ The relationship is told through **Moments**: authored, voiced, cinematic or pla
 
 | Stage | Era | Typical content |
 |---|---|---|
-| Meeting | late Era 1 (~10 h) | She is wounded / lost / hunting; first contact without a shared language |
+| Meeting | early Era 1 (~3 h) | She is wounded / lost / hunting; first contact without a shared language |
 | Trust | Era 1–2 | Learning each other's language, sharing food, protecting her people |
 | Courtship | Era 2 | Gifts, journeys, a festival, a quarrel and a reconciliation |
 | Engagement | Era 2–3 | A proposal scene the player stages (place, words, gift) |
@@ -281,11 +281,11 @@ Everything else (food, ore, energy, money) is the civilization's economy, visibl
 
 ## 7. The eight eras
 
-Durations are for a completionist run (exploring most content, side stories and characters). A focused story run is ~90 hours. Every era's hours are missions of at most 30 minutes plus about one hour of films; mission counts per era are in `05-missions.md` §3.
+Durations are for a completionist run (exploring most content, side stories and characters). Story mode is about 90% of each era (~520 hours in all, `05-missions.md` §3). Every era's hours are missions of at most 30 minutes plus about one hour of films; mission counts per era are in `05-missions.md` §3.
 
 | # | Era | Hours | Core themes | Signature moments | Transition crisis |
 |---|---|---|---|---|---|
-| 1 | **The Band** | 40 | Fire, tools, language, taboos, survival | First fire, first word, first burial; meeting the elf (~h10) | Climate shift forces settlement or migration |
+| 1 | **The Band** | 40 | Fire, tools, language, taboos, survival | First fire, first word, first burial; meeting the elf (~h3) | Climate shift forces settlement or migration |
 | 2 | **Tribes & Villages** | 55 | Agriculture, property, rites, first wars | Courtship, first temple, first raid | Population boom vs. famine |
 | 3 | **Kingdoms & Empires** | 75 | Writing, law, religion, trade, great cities | The wedding, the first written myth of the Immortal | Imperial overreach / plague |
 | 4 | **Age of Ideas** | 75 | Philosophy, science, navigation, revolutions | The son is born; circumnavigation; first printing | Revolution / reformation |

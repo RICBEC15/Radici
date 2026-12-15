@@ -8,10 +8,10 @@ Version 0.2 · 2026-12-07 (missions) · Builds on [01-design-document.md](../01-
 
 | | |
 |---|---|
-| **Length** | ~40 h for a completionist (~117 missions of at most 30 minutes, plus ~1 h of films), ~10–12 h for a focused story run (design doc §7) |
+| **Length** | ~40 h for a completionist (~117 missions of at most 30 minutes, plus ~1 h of films), ~36 h in story mode (missions doc §3) |
 | **In-game time** | ~100–250 years, 4–10 generations, whatever the play style |
 | **Population** | 3 bands at the start (~70 Lives), up to ~300 Lives in the region |
-| **Signature moments** | First fire, first word, first burial, meeting the elf (~hour 10) |
+| **Signature moments** | First fire, first word, first burial, meeting the elf (~hour 3) |
 | **Transition crisis** | A climate shift forces the band to settle or migrate |
 | **Simulation code** | [`sim/`](../../sim/README.md), engine-independent C++20, already running headless |
 
@@ -29,8 +29,8 @@ None of this is unlocked from a tree. Every step is a **discovery** that emerges
 materials, needs and minds meet (§6). Two runs end Era 1 with different words, different taboos, different
 myths and sometimes different tools.
 
-Era 1 is also the quiet opening of the personal story: the Immortal walks among the band for about ten hours
-before meeting Saelith, the elf (§9).
+Era 1 is also the quiet opening of the personal story: the Immortal walks among the band for about three hours
+before meeting Saelith, the elf (§9; moved from hour 10 to hour 3 by Riccardo on 2026-12-08).
 
 ## 2. Design pillars for this era
 
@@ -216,7 +216,7 @@ and Ka's taboo against killing kin (C020) are the authored faces of this system.
 | **Strangers at the Ford** | contact with a neighbour band | Hasi (C040), the first trader; Neya (C025) |
 | **The Split** | crowding, or high Resistance | Lio and Lan (C015, C016), the twins who part |
 | **The Stranger Falls** | the Immortal falls in front of the band | Zhul (C023) calls the Immortal a demon |
-| **The Meeting** (~hour 10, fixed) | play time and a winter hunt | Saelith (C001); Tiv (C044) sees her first |
+| **The Meeting** (~hour 3, fixed) | play time and a winter hunt | Saelith (C001); Tiv (C044) sees her first |
 | **The Watcher** | rare, late in the era | C050, a shape at the edge of the firelight |
 
 ## 8. Combat
@@ -228,7 +228,9 @@ the Immortal's side once she trusts them.
 ## 9. The first ~10 hours, as missions
 
 Play is cut into **missions of at most 30 minutes** with films between them (decided by Riccardo on 2026-12-07;
-rules in `docs/05-missions.md`). The first ~10 hours are 29 missions and 4 films. This is the **reference
+rules in `docs/05-missions.md`). The first ~10 hours are 29 missions and 4 films. **The Meeting with Saelith comes
+at about hour 3** (decided by Riccardo on 2026-12-08), after 10 missions; from then on she is part of the band's
+years, and the discoveries, deaths, births and crises of the era happen with her nearby. This is the **reference
 path**, one typical order: in a real run the Mission Director (missions doc §6) reorders missions and swaps the
 conditional ones by what the simulation does (for example, *Stolen Fire* only if the fire goes out or Red Ochre
 is near). The source of truth is `data/missions/era1-opening.json`; `tools/missions/check_missions.py` checks it
@@ -250,29 +252,29 @@ compressed time, so years pass between missions. Start times below include the ~
 | 2:08 | E1-F02 | Film: **Taken In** | — | 3 | The first night at their fire. A child touches your hand. Kesh watches from the dark. |
 | 2:11 | E1-M07 | Show, Don't Tell | `apprentice` · craft · Bram (C028) | 17 | The influence radial opens. Teach Bram a better grip on a stone by doing, not telling. |
 | 2:30 | E1-M08 | Kesh's Challenge | `duel` · action · Kesh (C007) | 14 | Combat tutorial: a wrestle to the ground in front of everyone. How you win matters more than winning. Twist: winning too easily frightens the band. |
-| 2:46 | E1-M09 | Sharp Edge | `experiment` · craft · Iyo (C011) | 19 | Strike stone on stone with Iyo until a sharp flake appears: the band's first discovery. Twist: the best flake comes from the stone Iyo threw away. |
-| 3:07 | E1-M10 | The Herd Crossing | `hunt` · action · Kesh (C007) | 22 | A coordinated ambush at the river: drivers, blockers, throwers. Pick your role. |
-| 3:31 | E1-M11 | Ideas Die | `save_the_lost_idea` · strategy · Iyo (C011) | 17 | First strategic mission. Iyo falls ill; in compressed time, get the flake technique to three more carriers before it dies with him. |
-| 3:50 | E1-M12 | The Lion in the Cave | `raid_defense` · action · Ruk (C018) | 21 | A cave lion steals the band's kills. Ruk wants to follow it; you must drive it off, or move the hunt elsewhere. Twist: she has cubs. |
-| 4:13 | E1-M13 | High Water | `escape_the_hazard` · action · Pell (C041) | 20 | The river rises at night. Get people and food uphill before the camp is gone. Twist: Pell, the coward, goes back for the babies. *Offered when: rainy season and camp below the flood line.* |
-| 4:35 | E1-M14 | Pebbles | `settle_a_quarrel` · talk · Tiku (C029) | 15 | Two families fight over Tiku's pebble game. Use Calm, and find what the fight is really about. |
-| 4:52 | E1-M15 | The First Grave | `memorial` · talk · Sura (C013) | 14 | Sura will not leave her child's body. A quiet mission: stay with her, and see the first burial invented. *Offered when: a death among Sura's kin.* |
-| 5:08 | E1-M16 | A New Voice | `heal_the_sick` · craft · Nembe (C009) | 20 | A hard birth. Gather what Nembe asks for, keep the scavengers away, and hear the first cry. Twist: the birth comes early, at night. |
-| 5:30 | E1-M17 | Kesh Leads | `ambush` · action · Kesh (C007) | 22 | Kesh takes the young hunters on a reckless hunt. Follow, stop him, or save him when it fails. Twist: the ambush is on you: the herd turns. |
-| 5:54 | E1-F03 | Film: **Dry Lightning** | — | 2 | A storm with no rain. Lightning hits the hill above the plain. The grass burns. |
-| 5:56 | E1-M18 | The Burning Hill | `first_demonstration` · action · Grath (C010) | 21 | Take a burning branch from the wildfire and prove to a terrified band that fire can be held. Twist: the band runs from the flame you bring them. *Offered when: lightning fire in the dry season.* |
-| 6:19 | E1-M19 | The Ember | `keep_the_flame` · explore · Grath (C010) | 18 | Carry an ember in a horn of moss through rain back to camp with Grath, before it dies. |
-| 6:39 | E1-M20 | Before the Snow | `plan_the_stores` · strategy · Ka (C020) | 19 | Strategic, compressed time: hunt, dry, store and decide who eats first before the Long Winter. Twist: half the dried meat is rotten. *Offered when: a cold climate swing (the Long Winter).* |
-| 7:00 | E1-M21 | Grath's Fire | `endure_the_night` · action · Grath (C010) | 19 | The coldest night. Keep the fire alive with Grath through wind and wolves. He does not see the morning. Twist: Grath gives his own furs to the fire. |
-| 7:21 | E1-M22 | Strangers at the Ford | `first_contact` · talk · Hasi (C040) | 21 | Another band at the ford. Hasi wants to swap ochre for flint. Keep spears down long enough to trade. Twist: one of them is Neya, taken from Red Ochre. |
-| 7:44 | E1-M23 | Stolen Fire | `who_did_it` · stealth · Arrak (C024) | 23 | The fire pit is cold and the embers are gone. Follow Arrak to the Red Ochre camp and decide how to get fire back. Twist: Arrak stole it to save his own sick child. *Offered when: the band's fire goes out, or Red Ochre is near.* |
-| 8:09 | E1-M24 | Tomorrow | `field_observation` · talk · Ama-Tu (C008) | 18 | Ama-Tu keeps making one sound at sunset. Watch, point and repeat until you understand it means 'tomorrow'. |
-| 8:29 | E1-M25 | A Sound for the Stranger | `festival` · talk · Ewa (C027) | 17 | A night of fire, games and Ewa's stories. By the end the band has a sound for you. Twist: the name they choose also means 'the one who does not grow old'. |
-| 8:48 | E1-M26 | The White Hunt | `scout_unknown_land` · explore · Tiv (C044) | 20 | A winter hunt far from camp, with Tiv. A blizzard, lost tracks, and a trail of blood leading somewhere new. Twist: the blood in the snow is not from the deer. |
-| 9:10 | E1-F04 | Film: **The Meeting** | — | 6 | Saelith, wounded, behind a fallen tree, bow drawn at you. Neither of you has a word the other knows. |
-| 9:16 | E1-M27 | No Shared Words | `shared_task` · talk · Saelith (C001) | 19 | Make fire, clean her wound, share food, all without language. Every gesture is read. She sleeps only when you do. |
-| 9:37 | E1-M28 | Tiv's Secret | `outsider_in` · stealth · Tiv (C044) | 19 | Bring food and herbs to her hiding place without the band noticing. Tiv covers for you. Twist: Kesh finds the arrows. |
-| 9:58 | E1-M29 | Where She Goes at Dawn | `her_request` · explore · Saelith (C001) | 21 | Healed enough to walk, she asks you with a gesture to follow. A long walk to the edge of her people's forest. Twist: she leads you to a grave marked with elven signs. |
+| 2:46 | E1-M09 | The White Hunt | `scout_unknown_land` · explore · Tiv (C044) | 20 | A winter hunt far from camp, with Tiv. A blizzard, lost tracks, and a trail of blood leading somewhere new. Twist: the blood in the snow is not from the deer. |
+| 3:08 | E1-F03 | Film: **The Meeting** | — | 6 | Saelith, wounded, behind a fallen tree, bow drawn at you. Neither of you has a word the other knows. |
+| 3:14 | E1-M10 | No Shared Words | `shared_task` · talk · Saelith (C001) | 19 | Make fire, clean her wound, share food, all without language. Every gesture is read. She sleeps only when you do. |
+| 3:35 | E1-M11 | Tiv's Secret | `outsider_in` · stealth · Tiv (C044) | 19 | Bring food and herbs to her hiding place without the band noticing. Tiv covers for you. Twist: Kesh finds the arrows. |
+| 3:56 | E1-M12 | Where She Goes at Dawn | `her_request` · explore · Saelith (C001) | 21 | Healed enough to walk, she asks you with a gesture to follow. A long walk to the edge of her people's forest. Twist: she leads you to a grave marked with elven signs. |
+| 4:19 | E1-M13 | Sharp Edge | `experiment` · craft · Iyo (C011) | 19 | Strike stone on stone with Iyo until a sharp flake appears: the band's first discovery. Twist: the best flake comes from the stone Iyo threw away. |
+| 4:40 | E1-M14 | The Herd Crossing | `hunt` · action · Kesh (C007) | 22 | A coordinated ambush at the river: drivers, blockers, throwers. Pick your role. |
+| 5:04 | E1-M15 | Ideas Die | `save_the_lost_idea` · strategy · Iyo (C011) | 17 | First strategic mission. Iyo falls ill; in compressed time, get the flake technique to three more carriers before it dies with him. |
+| 5:23 | E1-M16 | The Lion in the Cave | `raid_defense` · action · Ruk (C018) | 21 | A cave lion steals the band's kills. Ruk wants to follow it; you must drive it off, or move the hunt elsewhere. Twist: she has cubs. |
+| 5:46 | E1-M17 | High Water | `escape_the_hazard` · action · Pell (C041) | 20 | The river rises at night. Get people and food uphill before the camp is gone. Twist: Pell, the coward, goes back for the babies. *Offered when: rainy season and camp below the flood line.* |
+| 6:08 | E1-M18 | Pebbles | `settle_a_quarrel` · talk · Tiku (C029) | 15 | Two families fight over Tiku's pebble game. Use Calm, and find what the fight is really about. |
+| 6:25 | E1-M19 | The First Grave | `memorial` · talk · Sura (C013) | 14 | Sura will not leave her child's body. A quiet mission: stay with her, and see the first burial invented. *Offered when: a death among Sura's kin.* |
+| 6:41 | E1-M20 | A New Voice | `heal_the_sick` · craft · Nembe (C009) | 20 | A hard birth. Gather what Nembe asks for, keep the scavengers away, and hear the first cry. Twist: the birth comes early, at night. |
+| 7:03 | E1-M21 | Kesh Leads | `ambush` · action · Kesh (C007) | 22 | Kesh takes the young hunters on a reckless hunt. Follow, stop him, or save him when it fails. Twist: the ambush is on you: the herd turns. |
+| 7:27 | E1-F04 | Film: **Dry Lightning** | — | 2 | A storm with no rain. Lightning hits the hill above the plain. The grass burns. |
+| 7:29 | E1-M22 | The Burning Hill | `first_demonstration` · action · Grath (C010) | 21 | Take a burning branch from the wildfire and prove to a terrified band that fire can be held. Twist: the band runs from the flame you bring them. *Offered when: lightning fire in the dry season.* |
+| 7:52 | E1-M23 | The Ember | `keep_the_flame` · explore · Grath (C010) | 18 | Carry an ember in a horn of moss through rain back to camp with Grath, before it dies. |
+| 8:12 | E1-M24 | Before the Snow | `plan_the_stores` · strategy · Ka (C020) | 19 | Strategic, compressed time: hunt, dry, store and decide who eats first before the Long Winter. Twist: half the dried meat is rotten. *Offered when: a cold climate swing (the Long Winter).* |
+| 8:33 | E1-M25 | Grath's Fire | `endure_the_night` · action · Grath (C010) | 19 | The coldest night. Keep the fire alive with Grath through wind and wolves. He does not see the morning. Twist: Grath gives his own furs to the fire. |
+| 8:54 | E1-M26 | Strangers at the Ford | `first_contact` · talk · Hasi (C040) | 21 | Another band at the ford. Hasi wants to swap ochre for flint. Keep spears down long enough to trade. Twist: one of them is Neya, taken from Red Ochre. |
+| 9:17 | E1-M27 | Stolen Fire | `who_did_it` · stealth · Arrak (C024) | 23 | The fire pit is cold and the embers are gone. Follow Arrak to the Red Ochre camp and decide how to get fire back. Twist: Arrak stole it to save his own sick child. *Offered when: the band's fire goes out, or Red Ochre is near.* |
+| 9:42 | E1-M28 | Tomorrow | `field_observation` · talk · Ama-Tu (C008) | 18 | Ama-Tu keeps making one sound at sunset. Watch, point and repeat until you understand it means 'tomorrow'. |
+| 10:02 | E1-M29 | A Sound for the Stranger | `festival` · talk · Ewa (C027) | 17 | A night of fire, games and Ewa's stories. By the end the band has a sound for you. Twist: the name they choose also means 'the one who does not grow old'. |
 
 Totals: 535 minutes of missions (average 18.4, longest 23), 13 minutes of films, about 10 hours with editors and
 Interludes. 28 different archetypes in 10 families; 18 of 29 missions have a twist.
@@ -282,11 +284,12 @@ Interludes. 28 different archetypes in 10 families; 18 of 29 missions have a twi
 | Waking alone, first night | E1-F01, E1-M01, E1-M02 |
 | First sighting, approach, gift | E1-M03, E1-M04, E1-M05 |
 | Oru takes the stranger in; influence radial; first Teach | E1-M06, E1-F02, E1-M07 |
-| First discovery; ideas spread and die | E1-M09, E1-M11 |
-| First death, first birth; Kesh's challenge | E1-M08, E1-M15, E1-M16, E1-M17 |
-| A crisis (the Burning Hill or the Long Winter) | E1-F03, E1-M18–M21 (and E1-M13 *High Water*, E1-M23 *Stolen Fire*) |
-| First words; a sound for the stranger | E1-M24, E1-M25 |
-| The Meeting, Tiv keeps the secret | E1-M26, E1-F04, E1-M27–M29 |
+| Kesh's challenge | E1-M08 |
+| The Meeting (now ~hour 3), Tiv keeps the secret | E1-M09, E1-F03, E1-M10, E1-M11, E1-M12 |
+| First discovery; ideas spread and die | E1-M13, E1-M15 |
+| First death, first birth | E1-M19, E1-M20, E1-M21 |
+| A crisis (the Burning Hill or the Long Winter) | E1-F04, E1-M22, E1-M23, E1-M24, E1-M25 (and E1-M17 *High Water*, E1-M27 *Stolen Fire*) |
+| First words; a sound for the stranger | E1-M28, E1-M29 |
 
 After the opening, the rest of Era 1 (~30 hours, about 88 more missions) follows the same rules: the remaining
 named characters' missions (C002–C050), the events in §7 as turning-point missions, and systemic missions from
@@ -322,7 +325,7 @@ Discoveries screen shows what is missing and why. `Simulation::era1Progress()` c
 
 ## 12. Balancing
 
-Targets are in in-game years, so they hold for both the completionist and the story run. They are checked with
+Targets are in in-game years, so they hold for both the completionist and story mode. They are checked with
 the headless runner (`radici_headless`, see `sim/README.md`), which plays many seeded worlds in minutes.
 
 Current results: 12 worlds × 250 years each, measured on the player's band and the bands that split from it.

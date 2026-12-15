@@ -2,8 +2,8 @@
 
 Version 0.1 · 2026-12-07 · Owner: Riccardo (RICBEC15)
 
-> **Decision (Riccardo, 2026-12-07).** The game's 500+ hours (the target was 1,000+ until Riccardo lowered it
-> the same day) are not made of very long missions. They are made of **missions that last at most 30 minutes**,
+> **Decision (Riccardo, 2026-12-07 and 2026-12-08).** **Story mode lasts 500+ hours**, in a game of about 575
+> hours in all (the target was 1,000+ until Riccardo lowered it). Those hours are not made of very long missions. They are made of **missions that last at most 30 minutes**,
 > that are **almost never repetitive**, plus the game's **films** (cutscenes). This document turns that decision into rules, numbers and tools. Where another document
 > disagrees, this one wins for mission length, variety and films.
 
@@ -58,24 +58,28 @@ How the rule is kept:
 
 Average mission ≈ 20 minutes, so one hour ≈ 3 missions. Each era keeps about one hour for films.
 
-| Era | Hours | Films | Missions | Story | Characters | Era turning points | Systemic |
-|---|---|---|---|---|---|---|---|
-| 1 The Band | 40 | ~1 h | ~117 | 30 | 55 | 20 | ~12 |
-| 2 Tribes & Villages | 55 | ~1 h | ~162 | 30 | 70 | 20 | ~42 |
-| 3 Kingdoms & Empires | 75 | ~1 h | ~222 | 30 | 75 | 20 | ~97 |
-| 4 Age of Ideas | 75 | ~1 h | ~222 | 30 | 75 | 20 | ~97 |
-| 5 Industry & Network | 80 | ~1 h | ~237 | 30 | 75 | 20 | ~112 |
-| 6 Global Era | 80 | ~1 h | ~237 | 30 | 75 | 20 | ~112 |
-| 7 Planetary Expansion | 80 | ~1 h | ~237 | 30 | 75 | 20 | ~112 |
-| 8 Galactic Era | 90 | ~1 h | ~267 | 30 | 75 | 20 | ~142 |
-| **Total** | **~575** | **~8 h** | **~1,700** | **240** | **575** | **160** | **~726** |
+| Era | Hours | Story mode | Films | Missions | Main story | Characters | Era turning points | Systemic |
+|---|---|---|---|---|---|---|---|---|
+| 1 The Band | 40 | ~36 | ~1 h | ~117 | 30 | 55 | 20 | ~12 |
+| 2 Tribes & Villages | 55 | ~50 | ~1 h | ~162 | 30 | 70 | 20 | ~42 |
+| 3 Kingdoms & Empires | 75 | ~68 | ~1 h | ~222 | 30 | 75 | 20 | ~97 |
+| 4 Age of Ideas | 75 | ~68 | ~1 h | ~222 | 30 | 75 | 20 | ~97 |
+| 5 Industry & Network | 80 | ~72 | ~1 h | ~237 | 30 | 75 | 20 | ~112 |
+| 6 Global Era | 80 | ~72 | ~1 h | ~237 | 30 | 75 | 20 | ~112 |
+| 7 Planetary Expansion | 80 | ~72 | ~1 h | ~237 | 30 | 75 | 20 | ~112 |
+| 8 Galactic Era | 90 | ~82 | ~1 h | ~267 | 30 | 75 | 20 | ~142 |
+| **Total** | **~575** | **~520** | **~8 h** | **~1,700** | **240** | **575** | **160** | **~726** |
 
-575 hours is the planned content for a completionist; "500 or more" is the promise, so the extra ~75 hours are
-margin for cuts during production.
+**Story mode is the game** (decided by Riccardo on 2026-12-08, option "story 500+, total ~575"). A run in story
+mode lasts about **520 hours**: about 90% of each era's hours, about 1,540 missions plus all the films. The other
+~55 hours (~160 missions) are optional: missions the player skips or lets expire, extra side missions, and
+missions that only exist in runs where the simulation produces their conditions. 520 is above the promised 500
+so that cuts during production cannot break the promise. Per-era detail specs plan their story-mode hours from
+the "Story mode" column (≈ 90% of the era's hours).
 
 Where the missions come from:
 
-- **Story missions (240).** The Immortal and the elf, the son, the loss, the search, the mystery of the
+- **Main story missions (240).** The Immortal and the elf, the son, the loss, the search, the mystery of the
   Immortal's origin. Fully authored. The ~250 relationship Moments of the design doc become story missions or
   films.
 - **Character missions (575).** The 400 named characters (`04-characters.md`) each get 1–3 missions (about
@@ -85,10 +89,12 @@ Where the missions come from:
 - **Systemic missions (~726).** Built by the **Mission Director** (§6) from the simulation's real situations,
   using templates. These carry the replayability.
 
-A focused story run (~90 hours) is the 240 story missions, a few others they need, and all the films. A single
-run shows about 55% of the character and systemic content (design doc §11), so the full ~575 hours span
-several runs. Across
-runs the Director prefers missions the player has not played yet (§5, rule V8).
+In story mode every mission belongs to the story: the main story missions carry the Immortal's own life, and the
+character, turning-point and systemic missions are the life of the species around them, always framed by the
+current story goal (the next Moment with her, the next clue after the loss). The Mission Director keeps one
+main story mission available at all times. When a run does not produce a character's conditions, the Director
+fills the gap with missions of the same weight, so every story-mode run lasts about 520 hours. Across runs the
+Director prefers missions the player has not played yet (§5, rule V8).
 
 ---
 

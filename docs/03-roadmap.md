@@ -51,9 +51,9 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 - Strategic zoom from third person to region.
 - **Mission Director** (first version): hooks → missions, Interlude with mission choice, checkpoints, rules V1–V8, telemetry of real mission length.
 - The Era 1 opening as missions and films (`data/missions/era1-opening.json`), then the rest of the era's ~117 missions.
-- **The meeting with the elf** (~hour 10) and first trust Moments.
+- **The meeting with the elf** (~hour 3) and first trust Moments.
 - **Characters delivered**: C001–C050 (Era 1 roster).
-- **Exit criteria**: 10–15 hours of play from editor to meeting the elf, internally playtested; every mission's 90th-percentile length ≤ 30 minutes; fewer than 1 tester in 10 reports a repeated-feeling mission.
+- **Exit criteria**: 10–15 hours of play from the editors through the meeting with the elf (~hour 3) and the first trust Moments, internally playtested; every mission's 90th-percentile length ≤ 30 minutes; fewer than 1 tester in 10 reports a repeated-feeling mission.
 
 ## Phase 4 — Early Access 0.1: "The Band" · ~3 months
 - Era 1 complete (~40 h of content: ~117 missions of at most 30 minutes plus films), polish, accessibility, Steam integration (achievements, cloud saves).
