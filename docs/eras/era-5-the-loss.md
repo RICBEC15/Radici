@@ -36,7 +36,8 @@ document is the single source of truth for the family's death; the invasion arou
 
 - **17 June SR 11**, after eleven in-game years of contact (chronicle Chapters A–D). In play it is the end of
   the first chapter of Era 5: about 10 of its 80 hours (chronicle Section 5).
-- Aren was born mid Era 4 and is a young half-elf who ages slowly; he has grown up watching the Visitor.
+- Aren was born mid Era 4. He grew like a human until 20 and then stopped ageing (Riccardo, 2026-12-15), so in
+  SR 11 he looks 20 and is centuries old. He has followed the Visitor since the first night.
 
 ## 3. Sequence of the event
 
@@ -63,8 +64,8 @@ The outcome and the dates are fixed; these vary with the player's choices:
 - **Where the Immortal is** on 17 June (interception watch or shelters), and so what the last call sounds like.
 - **What is recovered**: the containment fragment is always found; a recording of the craft's approach, or Shield
   telemetry, are optional extras that open side clues.
-- **Aren's last words**, drawn from Moments of his childhood (the sea, the music box, the first question about
-  death, the greeting he wrote for the Visitor in SR 1).
+- **Aren's last words**, drawn from Moments of his life: his childhood (the sea, the music box, the first question
+  about death) and the greeting he wrote for the Visitor in SR 1.
 - **The emotional framing**: if Saelith had left the Immortal because of abuse (design doc 3.3), the event still
   happens, and the grief is mixed with guilt.
 - **Saelith's position on the Red Continent assault** (chronicle C15–C22): she wanted contact, not war. Whether the
