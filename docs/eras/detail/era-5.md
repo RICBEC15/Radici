@@ -57,7 +57,7 @@ Dates are on the SR calendar (day and month are the videos'). Hours are approxim
 
 | SR | Hours | Chronicle | What happens | For the family |
 |---|---|---|---|---|
-| 0 | 0–1 | A1–A3 | The Visitor is seen; it came from interstellar space; its brightness is unexplained | Aren watches it on screens every night |
+| 0 | 0–1 | A1–A3 | The Visitor is seen; it came from interstellar space; its brightness is unexplained | Aren, an astronomer, tracks it with his own telescope |
 | 1 | 1–2 | A4–A7 | It changes course: engineered. Lake City talks. Greetings from schools | Aren writes a greeting |
 | 2 | 2–3 | A8–A10, B1–B2 | It brakes into the inner system and enters Red World orbit; becomes the Carrier; drops a craft | |
 | 3–4 | 3–4 | B3–B12 | Landers on the Red World; Contact-1 launches, lands, and its rover's lights are answered; a machine moves | |
@@ -81,6 +81,8 @@ Dates are on the SR calendar (day and month are the videos'). Hours are approxim
   numbers, in every run. The simulation fills in everything the videos do not show: which cultures and towns exist
   before SR 11, who the named survivors are, what each refuge builds, how people live, which of the player's
   friends from Era 4 are alive.
+- **The home city** is the family's city since Era 3, with the house on the hill built in Era 4. The explosion is
+  centred over it.
 - **Before SR 11** the world is the run's own 2030s civilization: its cultures, cities, beliefs and politics come
   from Eras 1–4. The great powers, the Red Continent and the Archipelago are roles the world generator fills
   (chronicle §1.3).
@@ -184,10 +186,10 @@ stays fixed: the player changes how a mission goes, never whether the event happ
 | Id | Title | Chronicle | Archetype / mode | Min | What you do |
 |---|---|---|---|---|---|
 | **E5-F01** | 🎬 **The Visitor** | A1 | film | 5 | Era 5 opens on a night sky. Observatories race to fix the path of a bright object crossing the outer system; the first images spread across the network. |
-| E5-M01 | **Brighter Than It Should Be** ★ | A4 | `field_observation` / explore | 20 | With Aren, follow the Visitor night after night on a small telescope and the live feeds, and plot its path on paper. Teaches the era's screens, feeds and the strategic map. Lead: Aren. *Twist: the dot leaves the line Aren drew: it has changed course.* |
+| E5-M01 | **Brighter Than It Should Be** ★ | A4 | `field_observation` / explore | 20 | Aren is an astronomer and instrument maker. With him, follow the Visitor night after night on the telescope he built and on the live feeds, and plot its path on paper. Teaches the era's screens, feeds and the strategic map. Lead: Aren. *Twist: the dot leaves the line Aren drew: it has changed course.* |
 | **E5-F02** | 🎬 **Engineered** | A5 | film | 4 | Repeated, controlled course changes are confirmed. Crowds outside the southern observatories; celebrations, arguments, a few voices urging caution. |
 | E5-M02 | **Who Speaks for Home** | A6 | `peace_talks` / talk | 22 | In Lake City the governments agree to share tracking and to disclose any reply, but not on who speaks. The Immortal can attend as an adviser, a journalist or a volunteer translator; the outcome is fixed, the alliances it builds are not. *Twist: the deal holds only because nobody is allowed to speak for Home.* |
-| E5-M03 | **A Greeting from Aren** ★ | A7 | `family_day` / talk | 19 | Schools send greetings to the Visitor. Help Aren write his. What he writes is stored and can become one of his last words on 17 June SR 11. Lead: Aren. *Twist: Saelith adds a line in her own language that nobody else can read.* |
+| E5-M03 | **A Greeting from Aren** ★ | A7 | `family_day` / talk | 19 | Schools and groups send thousands of greetings to the Visitor. Aren, who has lived three centuries in a body of twenty, helps a class write theirs and then writes his own. What he writes is stored and can become one of his last words on 17 June SR 11. Lead: Aren. *Twist: Saelith adds a line in her own language that nobody else can read.* |
 | E5-M04 | **Contact-1** | A9 | `inventor_patron` / strategy | 21 | Compressed time: help the consortium turn a Red World mission already in development into Contact-1 (reuse the qualified orbiter, lander and short-range rover). The choice is fixed; how many allies and engineers the Immortal brings is not. Lead: Dr. Wren Aldous. *Twist: to launch next year the rover's range is cut and instruments are removed.* |
 | **E5-F03** | 🎬 **Into Orbit** | B1 | film | 4 | The Visitor's arrival burn binds it to the Red World. A human survey orbiter returns close images; crowds cheer. |
 | E5-M05 | **Outside the Working Area** | B4 | `scout_unknown_land` / explore | 22 | Study orbiter images of the Red World with the team and pick Contact-1's landing site outside the visitors' working area. Scientists want closer, engineers want room to stop. Lead: Dr. Wren Aldous. *Twist: the ridge you reject is the one where fresh tracks appear a month later.* |
@@ -196,7 +198,7 @@ stays fixed: the player changes how a mission goes, never whether the event happ
 | E5-M07 | **The Machine Moves** | B10 | `decode` / craft | 21 | Frame by frame, work out whether the surface machine followed the rover or something else. The rover withdraws; there is no collision and no answer. Lead: Dr. Wren Aldous. *Twist: the automatic stop fires before Home's approval arrives.* |
 | E5-M08 | **Purchase Limits** ★ | C4 | `hunger_run` / explore | 21 | Shortages in the home city. With Saelith, gather water, fuel and long-life food under the new purchase limits, and decide what to share. Lead: Saelith. *Twist: a neighbour without a car asks for your place in the line.* |
 | E5-M09 | **Those Who Stay at Home** ★ | C6 | `shared_task` / talk | 22 | Saelith volunteers to register people who need help and are left out of hospital transport. Work beside her, door to door. Lead: Saelith. *Twist: an old man refuses to be registered: he will not leave his garden.* |
-| E5-M10 | **Strike First?** ★ | C7 | `schism` / talk | 20 | Two great powers back nuclear interception; two refuse. The argument reaches the family table. Saelith wants contact, not war. The player's line here colours the rest of the chapter and the last call. Lead: Saelith. *Twist: Aren asks whether the visitors have children too.* |
+| E5-M10 | **Strike First?** ★ | C7 | `schism` / talk | 20 | Two great powers back nuclear interception; two refuse. The argument reaches the family table. Saelith wants contact, not war. The player's line here colours the rest of the chapter and the last call. Lead: Saelith. *Twist: Aren has measured its course changes himself: they are careful, not hostile.* |
 | **E5-F05** | 🎬 **Interception** | C8 | film | 4 | The craft changes course in the last hours and survives the nuclear detonations in vacuum. Governments trade blame. |
 | **E5-F06** | 🎬 **Landing in the Red Waste** | C9 | film | 4 | It comes down intact in the Red Continent's northern territory. Aircraft are ordered away; a perimeter is set. The vessel does not move. |
 | E5-M11 | **Escorted Access** | C11 | `escort` / action | 23 | Traditional owners and local councils have won escorted access to essential sites inside the exclusion zone. Escort Elder Marrin's party in and out while the cordon watches. Lead: Elder Marrin. *Twist: the elder stops at a site that is not on the permit.* |
@@ -215,7 +217,7 @@ stays fixed: the player changes how a mission goes, never whether the event happ
 | E5-M23 | **Where Do We Go?** ★ | D2 | `shelter_before_dark` / explore | 23 | Three rovers and the Red Continent craft destroyed; no reply to any call. Emergency lines are jammed. Walk the city with Aren and choose the family's shelter. Lead: Aren. *Twist: Aren has already made his own plan, with a map.* |
 | E5-M24 | **Two Places** ★ | D6 | `trial_or_judgement` / talk | 21 | Shelter admissions begin. Make the case before the admissions board for Saelith and Aren's places in the central shelter. Lead: Saelith. *Twist: the board gives two places, not three, and the Immortal knows they do not need one.* |
 | E5-M25 | **The Last Ordinary Day** ★ | D8 | `family_day` / explore | 24 | Era-5 loss spec beat 1. A day at home with Saelith and Aren. Oona Fitch (C218) can take the last photo. Choose where the Immortal will be on 17 June: the interception watch or the shelters. Lead: Saelith. *Twist: the interceptor fails during dinner: the radio says it.* |
-| E5-M26 | **Separated** ★ | D9 | `keep_the_flame` / action | 12 | Era-5 loss spec beats 2-3. The sky opens (scene). Saelith takes Aren to the central shelter; the Immortal is across the city. Keep the radio or phone line alive while moving. Aren's last words come from earlier choices. Lead: Aren. |
+| E5-M26 | **Separated** ★ | D9 | `keep_the_flame` / action | 12 | Era-5 loss spec beats 2-3. The sky opens (scene). Saelith and Aren go to the central shelter together; the Immortal is across the city. Keep the radio or phone line alive while moving. Aren's last words come from earlier choices. Lead: Aren. |
 | **E5-F08** | 🎬 **White** (signature) | D9-D10 | film | 12 | Era-5 loss spec beats 4-5. The flash over the home city, the white spreading over the planet, the counter rising to 9.19 billion, silence. Then, over black, the 'morning test' radio calls between shelters while the Immortal falls. Skippable with a warning. |
 | E5-M27 | **The Crater** ★ | D11 | `the_immortal_trace` / explore | 22 | Era-5 loss spec beat 6. 14 July SR 16: the Immortal wakes alone, five years later; the vegetation is back. Walk what is left of the city, find the containment fragment and hear the survivors' broadcast. *Twist: the survivors' broadcast names the device before you find the proof.* |
 | **E5-F09** | 🎬 **It Lands** | D13 | film | 4 | The new ship does not explode. It lands on the Delta coast, and something grows out of it: the Bloom. |
@@ -279,7 +281,7 @@ back: it shows what was, and what the Immortal chose then (as remembered from th
 
 | # | Arc | Set in (SR) | Opens (SR) | Missions | Premise | Ends with |
 |---|---|---|---|---|---|---|
-| 1 | **Remembered Home** | 0–11 | 16–52 | 14 | Memories of ordinary life while the sky changed: Aren's school and friends, Saelith's own goals (contact, not war; the sea), the music box, Oona Fitch (C218) and her camera. Each memory is opened by an object or place found after SR 16. | The last photo, found again |
+| 1 | **Remembered Home** | 0–11 | 16–52 | 14 | Memories of ordinary life while the sky changed: Aren's work as an astronomer and instrument maker and his human friends who age while he does not, Saelith's own goals (contact, not war; the sea), the music box, Oona Fitch (C218) and her camera. Each memory is opened by an object or place found after SR 16. | The last photo, found again |
 | 2 | **The Contact Recordings** | 2–10 | 19–30 | 8 | The Immortal finds what is left of the Contact team's archive; survivors on the network (Dr. Wren Aldous, if alive in this run) remember rover nights, light delay and the losses of Contact-2 and -3. Archive rescue in the present, memories of mission control. | The last rover feed (D1), watched again |
 | 3 | **Veterans of the Red Waste** | 5–7 | 20–40 | 8 | Survivors who served in the cordon or lived near it (Elder Marrin's people, Spring Town) meet on the radio. Memories of the cordon; in the present, what they think it all meant. | Was destroying the craft right? (no answer) |
 | 4 | **The Shelter Builders** | 7–11 | 16–30 | 10 | Visiting the shelters that held (the ones M22 built, shelter 1116, the Highland Nation's tunnel), meeting who is inside; memories of building them and of the border-war ceasefire (C27). | The names of the builders read on the radio |
@@ -310,7 +312,7 @@ The chronicle (§9) asks for a roster rework; until then this table is the worki
 |---|---|
 | **The Immortal** (player) | Parent and spouse until SR 11; then the one who wakes in the crater, holds the proof, and carries the Search |
 | **Saelith** (elf; renameable) | Wants contact, not war. Volunteers (C6), may come to Spring Town (C18). Dies at the centre of the explosion |
-| **Aren** (son; renameable) | A slow-ageing half-elf child who grows up watching the Visitor. His greeting (M03) and his plan (M23) can become his last words |
+| **Aren** (son; renameable) | Grew like any child to twenty, then stopped ageing (Riccardo, 2026-12-15; Era 4 detail §3.2). In SR 0–11 he is twenty in body and about 330 years old: an astronomer and instrument maker with his own telescope, who tracks the Visitor longer and closer than anyone in the family. His last words can draw on his greeting (M03), his plan (M23) and his childhood: the music box (age 10), the death of his dog Pim (his first question about death), the sealed letter he left with the Fen family |
 | **C206 Vaelor** | Saelith's brother. Blames the Immortal over the radio (M29). His reconciliation starts here and is the hardest arc of the game |
 | **C218 Oona Fitch** | Photographer and family friend; takes the last photo of Saelith (M25) |
 | **C249 Orm's Relic** | The Era 1 relic; matched to the fragment (M37) |
@@ -403,7 +405,7 @@ Rule V9 asks for at least 8 mechanics not seen before. Era 5 brings:
 | Fixed (every run) | Shaped by the player |
 |---|---|
 | Every chronicle event, date and number | Where the Immortal is on 17 June SR 11 (interception watch or shelters) |
-| The explosion; Saelith and Aren at its centre | Aren's last words (from M03 and M23); the last call |
+| The explosion; Saelith and Aren at its centre | Aren's last words (from M03, M23 and his childhood memories); the last call |
 | The Bloom's spread; every refuge but one falls | How many shelters exist in SR 11 (M22) |
 | The plaques never work | Who stays and who boards (M54, M58); who is saved in each mission |
 | The Vharr arrive in SR 52 | Alliances made at Lake City (M02); Saelith's stance and its echo |

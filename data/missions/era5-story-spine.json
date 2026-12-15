@@ -31,7 +31,7 @@
     "talk": 4,
     "scene": 2
    },
-   "summary": "With Aren, follow the Visitor night after night on a small telescope and the live feeds, and plot its path on paper. Teaches the era's screens, feeds and the strategic map."
+   "summary": "Aren is an astronomer and instrument maker. With him, follow the Visitor night after night on the telescope he built and on the live feeds, and plot its path on paper. Teaches the era's screens, feeds and the strategic map."
   },
   {
    "id": "E5-F02",
@@ -84,7 +84,7 @@
     "talk": 6,
     "scene": 3
    },
-   "summary": "Schools send greetings to the Visitor. Help Aren write his. What he writes is stored and can become one of his last words on 17 June SR 11."
+   "summary": "Schools and groups send thousands of greetings to the Visitor. Aren, who has lived three centuries in a body of twenty, helps a class write theirs and then writes his own. What he writes is stored and can become one of his last words on 17 June SR 11."
   },
   {
    "id": "E5-M04",
@@ -245,7 +245,7 @@
    "place": "family_kitchen",
    "stakes": "family_stance",
    "lead": "Saelith",
-   "twist": "Aren asks whether the visitors have children too",
+   "twist": "Aren has measured its course changes himself: they are careful, not hostile",
    "spine": true,
    "track": "story",
    "budget": {
@@ -634,7 +634,7 @@
     "talk": 3,
     "scene": 3
    },
-   "summary": "Era-5 loss spec beats 2-3. The sky opens (scene). Saelith takes Aren to the central shelter; the Immortal is across the city. Keep the radio or phone line alive while moving. Aren's last words come from earlier choices."
+   "summary": "Era-5 loss spec beats 2-3. The sky opens (scene). Saelith and Aren go to the central shelter together; the Immortal is across the city. Keep the radio or phone line alive while moving. Aren's last words come from earlier choices."
   },
   {
    "id": "E5-F08",
