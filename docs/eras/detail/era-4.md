@@ -1,6 +1,6 @@
 # Radici — Era 4 in detail: Ideas & Industry
 
-Version 0.1 · 2026-12-08 · Owner: Riccardo (RICBEC15)
+Version 0.2 · 2026-12-15 · Owner: Riccardo (RICBEC15)
 
 > **What this is.** Riccardo asked (2026-12-08) for a detailed text of every era: its timeline, every discovery,
 > the major missions. This is Era 4. It follows the decisions already taken:
@@ -12,6 +12,7 @@ Version 0.1 · 2026-12-08 · Owner: Riccardo (RICBEC15)
 >   mode: there is no "short story path plus optional content" split. Section 6 says how.
 > - **Aren is born mid Era 4** (design doc §3.2, §3.6) and dies with Saelith at the start of Era 5
 >   (`docs/eras/era-5-the-loss.md`).
+> - **Aren grows until he is 20, then stays 20 forever** (Riccardo, 2026-12-15; Section 3.2).
 >
 > Where this text and `05-missions.md` disagree on mission length, variety or film rules, `05-missions.md` wins.
 > Era hours follow `05-missions.md` §3 if it changes them.
@@ -29,7 +30,7 @@ Related: design document §3, §5.5, §7 · `docs/04-characters.md` (C151–C200
 4. Discoveries (every idea of the era, by field)
 5. Thresholds, crises and the end of the era
 6. Missions in story mode: budget and structure
-7. Main story missions (36)
+7. Main story missions (38)
 8. Era turning points (34)
 9. Films (14)
 10. Characters and their missions
@@ -52,7 +53,7 @@ Related: design document §3, §5.5, §7 · `docs/04-characters.md` (C151–C200
 | **Calendar** | The invasion's Sighting Reckoning counted backwards: the reference run covers **SR −600 to SR 0**. Real-world equivalent ≈ 1430–2032 (year = SR + 2032). Every run is different: dates here are those of the reference run |
 | **Population** | ~0.5 billion → ~9.2 billion (the number the antimatter explosion later kills: era-5 spec §1.8) |
 | **Core themes** | The printed word; faith split; the open ocean and other continents; reason and science; the son; revolutions; steam, iron and coal; electricity and the wire; flight; world wars and the bomb; computers, orbit and the network; a warming planet |
-| **The two hearts** | Civilization: ideas that move faster than the Immortal can walk. Love story: Saelith's pregnancy, Aren's birth and a childhood that lasts three centuries |
+| **The two hearts** | Civilization: ideas that move faster than the Immortal can walk. Love story: Saelith's pregnancy, Aren's birth and childhood, and a son who stops ageing at twenty, like his mother |
 | **Signature moments** | The first printed book of the Immortal · Myrrwen's last verse · circumnavigation · **Aren's birth** · the barricades · the first train · the city lit by electricity · the first flight across the sea · the bomb · the first satellite · the whole world online |
 | **Transition crises** | Revolution / reformation (first half) and climate and resource crisis (second half) |
 | **Mystery thread** | The Watcher's glint, the Silent Ship in the telescope, the regular signal nobody believes, the Man in Grey, the empty thing under the sea. Nothing becomes public proof: the world learns it is not alone only on SR 0 |
@@ -62,9 +63,10 @@ Related: design document §3, §5.5, §7 · `docs/04-characters.md` (C151–C200
 1. **Ideas outrun the Immortal.** For three eras influence was strongest where the Immortal stood. Now print,
    then wire, then radio, then the network carry ideas everywhere at once. The Influence radius grows with media
    (Section 12), and so does the risk: a pamphlet against the Immortal also travels.
-2. **A child who does not grow up.** Aren is a half-elf: his body ages about one year every 25 calendar years
-   (Section 3.2). He is a small boy while his human friends grow old and die. The era's emotional line is a
-   family that keeps losing everyone except each other, which is exactly what Era 5 takes away.
+2. **A son who stops at twenty.** Aren grows up like any child; at twenty he stops ageing, like his mother, and
+   stays twenty forever (Section 3.2). His human friends grow old and die while he does not change. The era's
+   emotional line is a family of three who never age and keep losing everyone except each other, which is
+   exactly what Era 5 takes away.
 3. **Acceleration you can feel.** The first chapter covers 80 years; the last 85. In between, each new verb
    arrives faster than the one before: the player sails for months in Chapter 2 and crosses the ocean in a day
    by air in Chapter 7.
@@ -83,16 +85,16 @@ feels like; the game never names real countries or people.
 | 1 | **The Printed Word** | −600 → −520 (≈1430–1510) | 0–11 | Movable type; cheap paper; the faith of the Immortal splits (reformation); book burnings; the first universities copy the Immortal's myth | Saelith and the Immortal have been married for centuries; Myrrwen dies and gives Saelith the last verse of the song of the man who does not age | movable type, oil ink, printed scripture, perspective, double-entry books |
 | 2 | **Sails and Stars** | −520 → −430 (≈1510–1600) | 11–24 | Ocean ships, compass and astrolabe, the new continents, first contact with Ixchela's empire, conquest or alliance, epidemics carried by ships; circumnavigation; heliocentrism and its trial | Elaris returns: the elves are dying; Saelith wants to look for elves across the ocean; she and the Immortal sail together | carrack, magnetic compass, latitude by the stars, world map, heliocentric model, telescope |
 | 3 | **The Age of Reason** | −430 → −340 (≈1600–1690) | 24–38 | Clocks and longitude, microscopes and germs, salons and coffeehouses, markets theory, probability, inheritance; the Immortal is studied, painted, hunted and dueled | Cora Lindqvist wants the Immortal's blood; Corvin Hale tests whether the Immortal can die; the quarrel by the sea: Saelith wants a child before the elves are gone | pendulum clock, microscope, germ theory, calculus, probability, scientific method, learned societies |
-| 4 | **Aren** | −340 → −290 (≈1690–1740) | 38–47 | A quiet chapter for the world (trade, public schools, the first encyclopaedia); for the family, everything | **Pregnancy (14 months), the dangerous birth (SR −330, around hour 42), the naming, Tahl's farewell, the first word in elven** | public school, encyclopaedia, smallpox inoculation, insurance, postal service |
-| 5 | **Barricades** | −290 → −230 (≈1740–1800) | 47–55 | Revolutions, the king's fate, a new constitution, abolition against the slave trade, newspapers; the pamphleteer exposes the Immortal | The family is hunted through the revolution; the Man in Grey asks Aren questions; Oskar Fen, Aren's best friend, grows taller than him | constitution, newspaper, abolition, metric system, lightning rod, hot-air balloon |
-| 6 | **Steam and Iron** | −230 → −160 (≈1800–1870) | 55–64 | Steam pump, then factories, railways, coal, slums and cholera, unions and the great strike, the telegraph across the sea, photography, evolution | Aren sees the sea; is lost at sea and found by a pirate; Oskar grows old and dies: "Why does everyone leave?" | steam engine, railway, telegraph, photography, anaesthesia, evolution by selection, cement |
-| 7 | **Lightning in the Wires** | −160 → −118 (≈1870–1914) | 64–72 | Generators and electric light, the war of currents, the telephone, radio, the analytic engine, the first films, the first powered flight and the first flight across the sea; relativity | The family moves to the growing city on the Delta continent: **the home city of SR 11**. Mireille's portrait. The regular signal from the sky | dynamo, electric grid, telephone, radio, combustion engine, aeroplane, relativity, film |
-| 8 | **The World Wars** | −118 → −85 (≈1914–1947) | 72–80 | The first mechanized war, trenches and field hospitals, a dictator from the economic collapse, the resistance, cipher rooms, the second world war, the bomb | They try to conscript Aren (legally 200 years old); air raids and the shelter under the hill; Saelith takes Aren to the last grove | tank, radar, penicillin, rocket (V-2 class), cipher machines, electronic computer, nuclear fission |
-| 9 | **Orbit and the Network** | −85 → 0 (≈1947–2032) | 80–95 | The nuclear standoff, satellites, people on the Moon, transistors and personal computers, the network, the treaty in Lake City, a warming planet, robotic probes around the Red World, reusable rockets, a Red World lander being built | Aren, still a boy, wants to be an astronaut; the family archive goes online; the empty thing under the sea; the last summer before SR 0 | transistor, satellite, Moon landing, internet, mobile phone, genome reading, reusable booster, Red World orbiters and rovers, deep shelters |
+| 4 | **Aren** | −340 → −308 (≈1690–1725) | 38–50 | A quiet chapter for the world (trade, public schools, the first encyclopaedia); for the family, everything | **Pregnancy (14 months), the dangerous birth (SR −330, around hour 41), the naming, Tahl's farewell, the first word in elven, the island and the sea, the pirate ship, Pim's death; at twenty Aren stops ageing** | public school, encyclopaedia, smallpox inoculation, insurance, postal service |
+| 5 | **Barricades** | −308 → −230 (≈1725–1800) | 50–57 | Revolutions, the king's fate, a new constitution, abolition against the slave trade, newspapers; the pamphleteer exposes the Immortal | The pamphlet reveals a family that does not age; the family is hunted through the revolution; the Man in Grey questions Aren; Oskar Fen, Aren's childhood friend, dies an old man while Aren is still twenty | constitution, newspaper, abolition, metric system, lightning rod, hot-air balloon |
+| 6 | **Steam and Iron** | −230 → −160 (≈1800–1870) | 57–65 | Steam pump, then factories, railways, coal, slums and cholera, unions and the great strike, the telegraph across the sea, photography, evolution | Aren chooses the sky as his life's work; the census makes three people who never age hard to hide | steam engine, railway, telegraph, photography, anaesthesia, evolution by selection, cement |
+| 7 | **Lightning in the Wires** | −160 → −118 (≈1870–1914) | 65–72 | Generators and electric light, the war of currents, the telephone, radio, the analytic engine, the first films, the first powered flight and the first flight across the sea; relativity | The family builds the house on the hill above their old city, now an industrial metropolis: **the home city of SR 11**. Saelith's songs recorded; Mireille's portrait; the regular signal from the sky | dynamo, electric grid, telephone, radio, combustion engine, aeroplane, relativity, film |
+| 8 | **The World Wars** | −118 → −85 (≈1914–1947) | 72–80 | The first mechanized war, trenches and field hospitals, a dictator from the economic collapse, the resistance, cipher rooms, the second world war, the bomb | Aren wants to go to war and Saelith forbids it; air raids and the shelter under the hill; Saelith takes Aren to the last grove | tank, radar, penicillin, rocket (V-2 class), cipher machines, electronic computer, nuclear fission |
+| 9 | **Orbit and the Network** | −85 → 0 (≈1947–2032) | 80–95 | The nuclear standoff, satellites, people on the Moon, transistors and personal computers, the network, the treaty in Lake City, a warming planet, robotic probes around the Red World, reusable rockets, a Red World lander being built | Aren, an astronomer who looks twenty, wants to fly to space and must hide his genome; the family archive goes online; the empty thing under the sea; the last summer before SR 0 | transistor, satellite, Moon landing, internet, mobile phone, genome reading, reusable booster, Red World orbiters and rovers, deep shelters |
 
 **Speed of time.** At ×1 a day lasts ~20 minutes, as in every era. Between missions the Interlude lets time run:
-in Chapter 1 a few years pass between missions; in Chapter 9 a few months. The Mission Director (05-missions §6)
-spaces missions so that each chapter's history fits its hours.
+in Chapter 1 a few years pass between missions; in Chapter 4 (Aren's childhood) about one; in Chapter 9 a few
+months. The Mission Director (05-missions §6) spaces missions so that each chapter's history fits its hours.
 
 ---
 
@@ -114,32 +116,40 @@ spaces missions so that each chapter's history fits its hours.
   happen as written: Aren is still born mid Era 4 (fixed), Saelith raises him apart, and the Immortal must earn
   the right to see his son through a chain of redemption missions (Section 7, alternates S10a–S12a).
 
-### 3.2 Aren: how a half-elf grows (proposal)
+### 3.2 Aren: grows to twenty, then never ages
 
-The design doc says Aren "ages normally for a half-elf: slowly" and the Era 5 spec needs him **young** on SR 11
-(he writes a school greeting to the Visitor in SR 1). This text fixes the rate so both are true:
+**Decided by Riccardo (2026-12-15): Aren's growth stops at 20 and he stays like that forever.** This text reads it
+as: he grows at a normal human pace from birth to 20, then his body stops ageing, as his mother's never did. It
+holds to the end: he dies on 17 June SR 11 looking twenty, and returns at the resurrection looking twenty (Era 8).
 
-- **Rule: Aren's body ages about 1 year every 25 calendar years** until it reaches about 20, then far more slowly.
-- Born **SR −330** (around hour 42 of 95, the middle of the era). Body age: 1 at SR −305 · 3 at SR −255 ·
-  6 at SR −180 · 8 at SR −130 · 10 at SR −80 · **13 at SR 0** · 13½ at SR 11, when he dies.
-- His mind grows faster than his body: he is a child in size and feelings, but he has seen centuries. He reads
-  everything, speaks every language his family meets, and remembers people nobody else remembers.
+- Born **SR −330** (around hour 41 of 95, the middle of the era). Twenty at **SR −310**. On 17 June SR 11 he is
+  twenty in body and 341 years old.
+- **His whole childhood is in Chapter 4.** The chapter runs slowly in calendar time (about a year between
+  missions), so every childhood Moment of design doc §3.6 gets its own mission.
+- **From Chapter 5 he is a young man who never changes.** He travels, works and can fight at his parents' side
+  (Section 12.1). Every human he grew up with grows old and dies.
+- His mind keeps maturing: by Chapter 9 he has the memory and patience of someone who has lived three centuries,
+  in a face of twenty. Hiding three people who never age becomes a thread of the era (S20, S25, S35).
+- He is ageless, not immortal: he can be wounded and he can die, which is why Era 5 can take him.
 
-His childhood Moments (design doc §3.6) placed on the timeline:
+His Moments on the timeline:
 
-| Moment | SR (body age) | Chapter | Where it is played |
+| Moment | SR (age) | Chapter | Where it is played |
 |---|---|---|---|
 | Birth and naming | −330 (0) | 4 | S12, S13, film F05 |
-| First word (in elven, a language with only a few living speakers) | −305 (1) | 4 | S14 |
-| First steps, first fall | −290 (1½) | 4–5 | S15 (inside the mission) |
-| First friend (Oskar Fen, a human boy) | −265 (2½) | 5 | S17 |
-| First time he sees the sea | −215 (4½) | 6 | S20 |
-| Lost at sea | −195 (5) | 6 | S21 |
-| First question about death (Oskar dies old) | −180 (6) | 6 | S22 |
-| The oldest boy in school | −150 (7) | 7 | S24 |
-| The music box (later his last words can recall it) | −135 (8) | 7 | S25 |
-| Wants to be an astronaut | −65 (10½) | 9 | S31 |
-| Writes his greeting to the Visitor | SR 1 (13) | Era 5 | chronicle A7 |
+| First word (in elven, a language with only a few living speakers); first steps, first fall | −329 (1) | 4 | S14 |
+| First friend (Oskar Fen, the boy next door) | −325 (5) | 4 | S15 |
+| First time he sees the sea | −324 (6) | 4 | S16 |
+| First day at school | −324 (6) | 4 | C190's mission, after T16 |
+| Lost at sea, found by a pirate | −321 (9) | 4 | S17 |
+| The music box (a birthday gift; his last words can recall it) | −320 (10) | 4 | C151's mission |
+| First question about death (his dog Pim dies) | −318 (12) | 4 | S18 |
+| Twenty: the marks on the door frame stop | −310 (20) | 4 | film F06, S19 |
+| Oskar dies an old man while Aren is still twenty; Aren's sealed letter for his father goes to the Fen family | −250 | 5 | S23 |
+| Chooses the sky as his life's work | −190 | 6 | S24 |
+| Wants to go to war | −115 | 8 | S30 |
+| Wants to fly to space; the medical that could expose him | −75 / −30 | 9 | S33, S35 |
+| Sees the Visitor first, at his telescope | SR 0 | 9 | S38, film F14 |
 
 ### 3.3 The elves fade
 
@@ -150,16 +160,17 @@ not a war: their groves die as forests are cut and cities grow, and few children
 
 ### 3.4 The house
 
-The family keeps one home that persists across centuries (design doc §3.2). In Era 4 it changes twice:
+The family keeps one home that persists across centuries (design doc §3.2): the city they have lived in since
+Era 3 (the house of E3-S01 in the Era 3 detail, PR #19). It stays their city until SR 11:
 
-1. **The old house** in the Era 3 capital (Chapters 1–6): a stone house with an elven garden, rebuilt after the
-   revolution's fire.
-2. **The summer island** with Ines Faro's lighthouse (C194, Chapters 6–9): where Aren sees the sea and learns to
+1. **The old house** (Chapters 1–6): the Era 3 stone house with an elven garden, where Aren is born. It burns in
+   the revolution (S21) and is rebuilt.
+2. **The summer island** with Ines Faro's lighthouse (C194, Chapters 4–9): where Aren sees the sea and learns to
    sail.
-3. **The house on the hill in the home city** (Chapters 7–9): the city on the continent with the Delta coast to the
-   east, as the world generator must place it (chronicle §1.3). This is the city over which the antimatter
-   explosion is centred on 17 June SR 11. The player chooses the district and builds the house in S23; the whole
-   of Era 5's beat 1 happens in it.
+3. **The house on the hill** (Chapters 7–9): built above the same city, now an industrial metropolis (S26). This
+   is **the home city of Era 5**, over which the antimatter explosion is centred on 17 June SR 11; Era 5's beat 1
+   happens in this house. The world generator places the Delta coast relative to it (chronicle §1.3: on the east
+   coast of the same continent, ~1,000 km away).
 
 ---
 
@@ -209,7 +220,7 @@ ideas · **Effect** = what changes in the game (verbs, missions, systems).
 | Encyclopaedia | −310 | salons + printing + a project leader | learned society | idea loss −50% across the region |
 | **Newspaper** | −280 | postal service + presses + trade news | pamphlet | Influence by media; daily public opinion indicator |
 | Copyright and patents | −270 | inventors suing each other | newspaper | ideas can be **locked**; inventors earn; spread slows |
-| Public school | −300 | a reformer + a city budget | vernacular books | literacy rises quickly; more minds per generation |
+| Public school | −326 | a reformer + a city budget | vernacular books | literacy rises quickly; more minds per generation; Aren's school (T16) |
 | Rotary steam press | −190 | steam engine + mass newspapers | newspaper, steam engine | penny papers; whole nations read the same story |
 | Typewriter | −160 | offices + precision mechanics | — | office work; women enter offices (C239) |
 | Paperback and mass literacy | −110 | rotary press + school for all | public school | ~90% literacy in industrial nations |
@@ -242,7 +253,7 @@ ideas · **Effect** = what changes in the game (verbs, missions, systems).
 | Analytic geometry | −395 | — | algebraic notation | prerequisite for calculus |
 | Calculus | −365 | physics problems + two rival minds | analytic geometry | mechanics, orbits, engineering |
 | **Probability** | −380 | gambling + insurance (C186) | algebraic notation | insurance, statistics, the epidemic map |
-| Statistics | −200 | censuses + states | probability | the strategic view shows reliable numbers; public health |
+| Statistics | −200 | censuses + states | probability | the strategic view shows reliable numbers; public health; censuses record ages (S25) |
 | Non-Euclidean geometry | −200 | pure maths | calculus | prerequisite for relativity |
 | Boolean logic | −185 | — | algebraic notation | prerequisite for computing |
 | Theory of computation | −96 | logic + war ciphers | boolean logic | prerequisite for the electronic computer |
@@ -263,7 +274,7 @@ ideas · **Effect** = what changes in the game (verbs, missions, systems).
 | Longitude by clock | −300 | pendulum or marine chronometer + a prize | pendulum clock | safe navigation; trade +20% |
 | Gravitation | −345 | calculus + planetary laws | calculus | mechanics; the Red World's orbit predicted |
 | Spectroscopy | −170 | prism + chemistry | — | stars' chemistry; later exoplanets |
-| Radio astronomy | −95 | radio + a curious engineer | radio | **C198 Senna Vale's regular signal** (S27) |
+| Radio astronomy | −120 | radio + a curious listener (C198) | radio | **C198 Senna Vale's regular signal** (S29) |
 | ⚑ Infrared and space telescopes | −40 | electronics + launchers | satellite | the two southern observatories can do what chronicle A4 needs |
 
 #### E. Medicine and life sciences (16)
@@ -285,7 +296,7 @@ ideas · **Effect** = what changes in the game (verbs, missions, systems).
 | **Penicillin / antibiotics** | −104 | mould + laboratory luck | germ theory | death by infection −70% |
 | DNA structure | −79 | X-ray crystallography + genetics | inheritance | genetics era (prepares Era 6) |
 | Organ transplant | −65 | surgery + immunology | antibiotics | — |
-| Genome reading | −30 | computing + DNA | DNA structure | Aren's half-elf genome could be read: the family must hide it (S33) |
+| Genome reading | −30 | computing + DNA | DNA structure | Aren's half-elf genome could be read: the family must hide it (S35) |
 
 #### F. Society, politics and economy (18)
 
@@ -357,7 +368,7 @@ ideas · **Effect** = what changes in the game (verbs, missions, systems).
 | Undersea cable | −166 | telegraph + steel + a ship | electric telegraph | continents linked (T20) |
 | **Photography** | −193 | silver salts + optics | chemistry | verb **take photographs**; Mystery missions can capture evidence (and lose it) |
 | Telephone | −156 | electric telegraph + voice | electric telegraph | — |
-| Phonograph | −155 | — | — | Saelith's songs recorded (S26) |
+| Phonograph | −155 | — | — | Saelith's songs recorded (S27) |
 | Motion pictures | −137 | photography + projection | photography | C222's film about the Undying (T23) |
 | **Radio** | −137 | electromagnetic waves (C213) | electromagnetism | verb **broadcast**; Influence by broadcast |
 | Television | −100 | radio + electronics | radio | public screenings (chronicle A2) |
@@ -410,7 +421,7 @@ ideas · **Effect** = what changes in the game (verbs, missions, systems).
 | Ironclad warship | −170 | steel + steamship | steamship | — |
 | Machine gun | −150 | machine tools + cartridges | — | trenches |
 | Tank | −116 | combustion engine + trenches | automobile | — |
-| Military aircraft | −115 | aeroplane + war | aeroplane | air raids (S29) |
+| Military aircraft | −115 | aeroplane + war | aeroplane | air raids (S31) |
 | Radar | −95 | radio + bombers | radio | — |
 | Cipher machine | −100 | radio + war | radio | decode missions (T28) |
 | ⚑ **Nuclear weapon** | −87 | fission + war + a state programme | nuclear fission | the bomb (T29); the standoff (T30); the Shield of SR 7 is possible |
@@ -448,7 +459,7 @@ ideas · **Effect** = what changes in the game (verbs, missions, systems).
 | Integrated circuit | −74 | transistor + space race | transistor | computers in rockets |
 | Personal computer | −55 | microprocessor + a company (C238) | integrated circuit | — |
 | Computer networks | −63 | defence + universities | integrated circuit | prerequisite for the internet |
-| Search engines | −34 | internet + statistics | internet | the archive of the Immortal becomes findable (S33) |
+| Search engines | −34 | internet + statistics | internet | the archive of the Immortal becomes findable (S36) |
 | Smartphones | −25 | phones + internet | mobile phone | the strategic view's era interface (Section 12) |
 | Early machine learning | −10 | big data + computers | — | prepares Era 6 (no AI person before the invasion) |
 
@@ -467,7 +478,7 @@ ideas · **Effect** = what changes in the game (verbs, missions, systems).
 
 | Idea | SR | Recipe | Needs | Effect |
 |---|---|---|---|---|
-| Linear perspective | −595 | painters + geometry | — | Mireille's line (portrait S25) |
+| Linear perspective | −595 | painters + geometry | — | Mireille's line (portrait S28) |
 | Opera | −430 | music + theatres | — | — |
 | The novel | −390 | print + literacy | vernacular books | memes spread by stories |
 | Symphony | −280 | orchestras + patrons | — | C191's symphony with Saelith's song |
@@ -493,7 +504,7 @@ Chapter 7 gets cheap Inspire but slow science (scepticism and secularism recipes
 | burns the heliocentric books (T08 lost) | telescope findings spread 50% slower for 100 years |
 | bans dissection | anatomy routes through another continent; medicine late by ~40 years |
 | keeps slavery past SR −150 | industry grows but revolt and war risk stay high; universal suffrage late |
-| sacralises the Immortal's body | Cora Lindqvist's line is closed; the genome-reading crisis (S33) never happens |
+| sacralises the Immortal's body | Cora Lindqvist's line is closed; the genome-reading crisis (S35) never happens |
 | picks direct current in the war of currents | grids stay local longer; radio and electronics unaffected |
 | keeps the analytic engine secret (C211 lost) | the electronic computer arrives only with war ciphers |
 | a great power wins the bomb race alone | no standoff (T30 replaced by an occupation chain); the Lake City forum is weaker |
@@ -558,15 +569,15 @@ played in story mode, in an order the Mission Director chooses from the simulati
 
 | Kind | Count | What | Detailed in |
 |---|---|---|---|
-| **Main story** | 36 | The Immortal, Saelith, Aren, the elves, the mystery. Always offered, in a fixed order within the era | §7 |
+| **Main story** | 38 | The Immortal, Saelith, Aren, the elves, the mystery. Always offered, in a fixed order within the era | §7 |
 | **Era turning points** | 34 | Discoveries, wonders, revolutions, wars, the crises. Always offered; their order follows the simulation | §8 |
 | **Character missions** | ~80 | One per named character in Era 4's cast (Section 10). Most cast members always appear in story mode; ~15 are conditional and are replaced by a twin character when their conditions fail | §10 |
-| **Chapter missions** | ~130 | Built from the simulation by the Mission Director with Era 4 templates, set in the real places and people of the run | §11 |
+| **Chapter missions** | ~128 | Built from the simulation by the Mission Director with Era 4 templates, set in the real places and people of the run | §11 |
 | **Films** | 14 | ~55 minutes in total | §9 |
 | **Total** | **~280 missions + 14 films ≈ 95 hours** | average ~20 minutes per mission | |
 
 Missions are about 3 per play hour, so each chapter of Section 2 holds roughly: Ch1 33 · Ch2 39 · Ch3 42 ·
-Ch4 27 · Ch5 24 · Ch6 27 · Ch7 24 · Ch8 24 · Ch9 45 (≈ 285, rounded to ~280 after films).
+Ch4 36 · Ch5 21 · Ch6 24 · Ch7 21 · Ch8 24 · Ch9 45 (≈ 285, rounded to ~280 after films).
 
 Counts above replace the old Era 4 row of 05-missions §3 (story 30 · characters 75 · turning points 20 ·
 systemic ~97). If the missions thread changes the per-era budget for the new story-mode rule, the counts here
@@ -578,7 +589,7 @@ that cannot fail (fixed story): how it is played changes what follows, never tha
 
 ---
 
-## 7. Main story missions (36)
+## 7. Main story missions (38)
 
 ### Chapter 1 — The Printed Word
 
@@ -602,7 +613,7 @@ that cannot fail (fixed story): how it is played changes what follows, never tha
 |---|---|---|---|---|---|---|---|
 | S07 | **Blood Under Glass** | −375 | C154 | experiment · craft · observe (microscope) | 20 | your cells do not divide like everyone else's: they repair | Cora Lindqvist asks for the Immortal's blood. Give it (science takes the Immortal seriously; risk later), refuse, or swap it. Under her microscope the player sees their own cells. |
 | S08 | **Can You Die?** | −360 | C175 | duel · action · duel with firearms | 18 | the second at Hale's side is Hugo Brem, the spymaster, taking notes | Corvin Hale is paid to find out. A flintlock duel at dawn: let him shoot, outshoot him, or let Saelith end it from the trees. Whatever happens, someone now knows the Immortal walks away from a fatal wound. |
-| S09 | **Quarrel by the Sea** ★ | −345 | C001 | quarrel_and_repair · talk · reconcile | 22 | Saelith reveals she has waited centuries for him to be ready | Saelith wants a child before her people are gone. The Immortal's fears (a child who may die, a child who may be hunted) against her hope. The quarrel can go badly, but it always ends with both choosing to try (fixed). How it ends sets Bond values and a line Aren will one day hear. |
+| S09 | **Quarrel by the Sea** ★ | −345 | C001 | quarrel_and_repair · talk · reconcile | 22 | Saelith reveals she has waited centuries for him to be ready | Saelith wants a child before her people are gone. The Immortal's fears (a child who may die, a child who may be hunted) against her hope. The quarrel can go badly, but it always ends with both choosing to try (fixed). How it ends sets Bond values and a line Aren will one day hear. Since Myrrwen's funeral (F02) the grove has sung again, the sign the elders asked for in Era 3 (E3-S27). |
 
 ### Chapter 4 — Aren
 
@@ -612,54 +623,56 @@ that cannot fail (fixed story): how it is played changes what follows, never tha
 | S11 | **Fourteen Months** | −332 | C152 | heal_the_sick · craft · prepare remedy | 22 | the herb Ilse needs grows only in Vaelor's grove, and Vaelor brings it himself | An elven pregnancy lasts 14 months and a half-human one is dangerous. The midwife Ilse Marrow needs an elven herb. The search ends with Vaelor at the door: the first crack in his distrust. |
 | S12 | **Born at Night** ★ | −330 | C152 | endure_the_night · action · protect | 21 | Hugo Brem's men are outside, sent to take the child | The birth during a storm. Inside, Ilse and Saelith; outside, the Immortal keeps the house: shutters, fire, a flooded street, and the spymaster's men. Ends on Aren's first cry. Film F05 follows. |
 | S13 | **A Name** ★ | −330 | C196 | festival · talk · name | 18 | Tahl comes, holds the baby, and finally lets Saelith go | The naming rite. **The player names the son** (default Aren) and sees his face for the first time (design doc §9.8, inheritance; re-roll once). Tahl returns, sees Aren and leaves for good. |
-| S14 | **First Word** | −305 | C001 | family_day · talk · play with your son | 16 | his first word is elven: a language almost nobody speaks | Twenty-five years later Aren is one year old in body. A day of play. His first word is in Saelith's language. Saelith cries; she knows what it means for the song to live. |
+| S14 | **First Word** | −329 | C001 | family_day · talk · play with your son | 16 | his first word is elven: a language almost nobody speaks | A year later. A day of play: first steps, a first fall, and a first word in Saelith's language. Saelith cries; she knows what it means for the song to live. |
+| S15 | **Oskar** | −325 | C169 | shared_task · action · build | 17 | Oskar has noticed that Aren's mother never gets older, and asks if Aren will be the same | Aren's first friend: Oskar Fen, the boy next door, the same age. A day building a raft together. The two boys will grow up side by side for fifteen years. |
+| S16 | **The Sea** ★ | −324 | C195 | journey_together · explore · sail | 21 | at night the water glows in one spot, far out, and does not move with the waves | The family buys a summer house on Ines Faro's lighthouse island, away from the capital and its spies. Aren sees the sea for the first time and old Jory teaches him to sail. Saelith wanted to see the sea in Era 1: now she watches her son see it. The glow far out is the thing under the sea (C200). |
+| S17 | **Overboard** | −321 | C187 | lost_person · explore · search at sea | 23 | Tamsin Grey, the pirate captain, found him first and wants to bargain | A squall off the island; nine-year-old Aren's little boat is gone. Search the reefs and the sea lanes by sail. He is aboard a pirate ship, safe and delighted. Bargain, fight, or let Saelith charm the captain. |
+| S18 | **Where Did Pim Go?** ★ | −318 | C170 | memorial · talk · bury | 18 | Aren asks whether his mother and father will die too, and waits for the truth | Pim, the dog who grew up with him, dies old. Aren's first question about death. What the Immortal answers is kept and can come back in Aren's last words (era-5 spec §4). Film F06 follows. |
+| S19 | **Twenty** ★ | −310 | C002 | festival · explore · celebrate | 18 | Saelith marks his height on the door frame, as on every birthday: the new mark lies exactly on last year's | Aren's twentieth birthday on the island, with Oskar and half the village. Saelith and the Immortal understand before he does: he has stopped growing and will look twenty forever, like her. That night he asks his mother what it is like to watch everyone else grow old. |
 
 ### Chapter 5 — Barricades
 
 | Id | Title | SR | Lead | Shape | Min | Twist | What happens |
 |---|---|---|---|---|---|---|---|
-| S15 | **The Pamphlet** | −285 | C172 | who_did_it · explore · investigate | 20 | Ash's source is Hugo Brem, and Brem has a sketch of Aren | Leopold Ash prints "The Undying Among Us". Find his press and his source. The family's secret is now public in the capital. (Inside: Aren's first fall, a small scene.) |
-| S16 | **The Night of the Mob** | −270 | C161 | escape_the_hazard · action · flee | 22 | Sister Odile hides them in the convent: the people they are fleeing are her congregation | The revolution starts and a crowd comes for "the demon and his child". Over rooftops, through barricades, to the convent. The old house burns. |
-| S17 | **Oskar** | −265 | C169 | shared_task · action · build | 17 | Oskar is human: next year he will already be taller | Aren's first friend. A day building a raft with Oskar Fen. The game shows their heights side by side: in the next chapter Oskar will be a man. |
-| S18 | **The Man in Grey** | −250 | C199 | hidden_enemy · stealth · tail | 22 | he walks into a dead-end alley and is not there | A stranger asks Aren strange questions in the park: how old are you, does your father sleep. Follow him through the city. He leaves only a sliver of grey metal (it does not match anything on Home). |
+| S20 | **The Pamphlet** | −290 | C172 | who_did_it · explore · investigate | 20 | Ash's source is Hugo Brem, and Brem has two sketches of Aren made twenty years apart, with the same face | Leopold Ash prints "The Undying Among Us": not one person who does not age, but a family of three. Find his press and his source. The family's secret is now public in the capital. |
+| S21 | **The Night of the Mob** | −270 | C161 | escape_the_hazard · action · flee | 22 | Sister Odile hides them in the convent: the people they are fleeing are her congregation | The revolution starts and a crowd comes for "the demons who do not age". Aren carries the neighbours' children; over rooftops and barricades to the convent. The old house burns. |
+| S22 | **The Man in Grey** | −255 | C199 | hidden_enemy · stealth · tail | 22 | he walks into a dead-end alley and is not there | A stranger stops Aren in the park with strange questions: when did you stop growing, does your father sleep, do you dream. Follow him through the city. He leaves only a sliver of grey metal that matches nothing on Home. |
+| S23 | **Why Does Everyone Leave?** ★ | −250 | C169 | memorial · talk · keep vigil | 19 | Oskar asks Aren to write a letter for his father "for the day you are not there", and promises the Fens will keep it | Oskar Fen is 80 and dying; Aren, who still looks twenty, sits with the old man who was the boy on the raft. It is the day Aren understands what being like his mother means. His sealed letter starts the Fen family's tradition; it is read only at the resurrection (Era 8). |
 
 ### Chapter 6 — Steam and Iron
 
 | Id | Title | SR | Lead | Shape | Min | Twist | What happens |
 |---|---|---|---|---|---|---|---|
-| S19 | **The Island of the Lighthouse** | −220 | C194 | found_a_place · explore · settle | 18 | the lighthouse keeper already knows who you are: her grandmother told her | The family buys a summer house on Ines Faro's island, away from the city's smoke and from hunters. |
-| S20 | **The Sea** ★ | −215 | C195 | journey_together · explore · sail | 20 | at night the water glows in one spot, far out, and does not move with the waves | Aren sees the sea for the first time. Jory teaches him to sail. Saelith wanted to see the sea in Era 1: now she watches her son see it. The glow far out is the thing under the sea (C200). |
-| S21 | **Overboard** | −195 | C187 | lost_person · explore · search at sea | 23 | Tamsin Grey, the pirate captain, found him first and wants to bargain | A squall; Aren's boat is gone. Search by steamship and sail. He is aboard a pirate ship, safe and delighted. Bargain, fight, or let Saelith charm the captain. |
-| S22 | **Why Does Everyone Leave?** ★ | −180 | C169 | memorial · talk · keep vigil | 19 | Oskar gives Aren a letter "to open when I am gone", the first of a family tradition | Oskar Fen is old and dying; Aren, six in body, is still his friend. The first question about death. What the Immortal answers is kept and can come back in Aren's last words (era-5 spec §4). |
+| S24 | **A Trade for Ever** | −190 | C002 | apprentice · talk · try a trade | 21 | after the shipyard, the railway works and the telegraph office, Aren picks none of them: he wants the observatory | Forever twenty, Aren needs a life's work. Spend a day trying trades with him: Agatha Strand's shipyard, the first railway, Joaquín Ruiz's telegraph office. The player can push him toward any of them; the sky stays his passion either way. From now on he is an astronomer and instrument maker. |
+| S25 | **Papers** | −175 | C001 | outsider_in · stealth · forge papers | 20 | the clerk who catches the forgery offers to help: his great-grandmother was Ilse Marrow's apprentice and told him about the baby born in the storm | The first full census records everyone's age, and three people who never age cannot appear on it as they are. Forge papers so that Aren becomes "his own son" and the Immortal "his own grandson", and get them past the census office. |
 
 ### Chapter 7 — Lightning in the Wires
 
 | Id | Title | SR | Lead | Shape | Min | Twist | What happens |
 |---|---|---|---|---|---|---|---|
-| S23 | **The House on the Hill** ★ | −155 | C001 | found_a_place · strategy · choose and build | 22 | the foundations hit a stone carved with elven letters | The family moves to the growing city on the Delta continent. Choose the district and build the house where they will live until SR 11. The elven stone shows elves were here first. |
-| S24 | **The Oldest Boy in School** | −150 | C190 | outsider_in · talk · fit in | 18 | the teacher's great-grandmother taught him too | Aren is seven in body and 180 years old. A day at the public school Clémence founded long ago. Other children call him a freak; the Immortal helps him find his place. |
-| S25 | **Portrait** | −140 | C176 | gift · craft · pose | 17 | Saelith asks to be painted "the way you'll remember me" | Mireille paints the three of them. The painting survives to Era 8 (C176). Aren's music box, a gift for the sitting, is wound for the first time. |
-| S26 | **Her Voice on Wax** | −150 | C191 | save_the_lost_idea · talk · record | 18 | Lorcan Wyse wants the song for a symphony; Saelith wants it to stay elven | Record Saelith singing the elven songs on a phonograph before they are lost. Who may use them? The recording exists in every run; who owns it changes Era 6's archive. |
-| S27 | **Static** | −120 | C198 | decode · craft · listen | 22 | the signal stops the night Senna publishes | Senna Vale hears a regular signal from the sky with her radio telescope (and Sofia Brandt-Lehr's receiver). Decode its rhythm with her. She is ridiculed; the signal does not come back. No proof survives. |
+| S26 | **The House on the Hill** ★ | −155 | C001 | found_a_place · strategy · choose and build | 22 | the foundations hit a stone carved with elven letters | The old city has become an industrial metropolis. The family builds a new house on the hill above it: choose the place and build. They will live here until SR 11 (Era 5's beat 1 is played in this house). The elven stone shows that elves lived here first. |
+| S27 | **Her Voice on Wax** | −150 | C191 | save_the_lost_idea · talk · record | 18 | Lorcan Wyse wants the song for a symphony; Saelith wants it to stay elven | Record Saelith singing the elven songs on a phonograph before they are lost; Aren builds the recording horn. Who may use them? The recording exists in every run; who owns it changes Era 6's archive. |
+| S28 | **Portrait** | −140 | C176 | gift · craft · pose | 17 | Saelith asks to be painted "the way you'll remember me" | Mireille paints the three of them: three faces that will look the same in a hundred years. The painting survives to Era 8 (C176). |
+| S29 | **Static** | −120 | C198 | decode · craft · listen | 22 | the signal stops the night Senna publishes | Senna Vale hears a regular signal from the sky; Aren builds her a better receiver from Sofia Brandt-Lehr's design. Decode its rhythm together. She is ridiculed; the signal does not come back. No proof survives. Film F10 follows and opens Chapter 8. |
 
 ### Chapter 8 — The World Wars
 
 | Id | Title | SR | Lead | Shape | Min | Twist | What happens |
 |---|---|---|---|---|---|---|---|
-| S28 | **Not My Son** | −115 | C001 | trial_or_judgement · talk · argue in court | 21 | the judge is Oskar Fen's grandson, and he has the letter | The war office finds Aren's birth record: 215 years old. They want to conscript him. A hearing: prove he is a child. |
-| S29 | **The Shelter Under the Hill** ★ | −95 | C001 | disaster_relief · action · lead to shelter | 23 | Saelith refuses to go down while there are wounded in the street | The first air raid on the home city. Get Aren, Saelith and the neighbours into the shelter. Saelith stays out helping; the Immortal must choose between carrying Aren down and going back for her. (Era 5 beat 1 echoes this mission.) |
-| S30 | **The Last Grove** | −90 | C003 | pilgrimage · explore · sing | 20 | Vaelor kneels and calls Aren "nephew" in the old tongue | Saelith takes Aren to the last grove to learn the songs. Vaelor, who has distrusted the Immortal since Era 1, accepts the child. |
+| S30 | **Aren Enlists** | −115 | C002 | quarrel_and_repair · talk · mediate | 21 | the recruiting officer is Oskar Fen's grandson, and he still keeps Aren's sealed letter | War. Aren, twenty in body and 215 years old, wants to volunteer as a field engineer; Saelith forbids it. Side with one of them or find a third way (he serves in the field hospital where his mother nurses). If he goes, he comes back with a scar he carries to the end: the story never lets him die before Era 5. |
+| S31 | **The Shelter Under the Hill** ★ | −95 | C001 | disaster_relief · action · lead to shelter | 23 | Saelith refuses to go down while there are wounded in the street, and Aren runs back out for her | The first air raid on the home city. Get the neighbours into the shelter under the hill. Saelith stays out with the wounded; Aren goes after her. The Immortal must choose whom to follow. (Era 5's beat 1 echoes this mission.) |
+| S32 | **The Last Grove** | −90 | C003 | pilgrimage · explore · sing | 20 | Vaelor kneels and calls Aren "nephew" in the old tongue | Saelith takes Aren to the last grove to learn the songs. Vaelor, who has distrusted the Immortal since Era 1, accepts him. |
 
 ### Chapter 9 — Orbit and the Network
 
 | Id | Title | SR | Lead | Shape | Min | Twist | What happens |
 |---|---|---|---|---|---|---|---|
-| S31 | **A Moving Star** | −75 | C002 | family_day · explore · stargaze | 16 | two moving stars cross the sky, and only one is ours | The first satellite crosses the night sky; the family watches from the roof. Aren decides he will be an astronaut. The Immortal sees a second, fainter moving light: the Watcher. |
-| S32 | **Grey Dust** | −63 | C002 | festival · explore · celebrate | 15 | Aren is the only child in the crowd who remembers horses in the streets | The Moon landing on every screen; a street party. Aren, ten in body, explains to the other children what the world was like before trains. |
-| S33 | **Read Me** | −30 | C001 | hidden_enemy · stealth · erase records | 22 | Cora Lindqvist's notes from S07 were in an archive all along | Genome reading arrives. A lab wants a sample of "the half-elf boy". Erase the family's traces from hospital and school archives before a company finds them. |
-| S34 | **The Archive of Us** | −20 | C001 | archive_rescue · strategy · upload | 19 | Aren uploads the elven songs publicly: the elves' secret is out, and Saelith is glad | The family decides what of their centuries goes into the network: letters, photos, the portrait, the song recording. What is saved becomes the archive Hana Weiss (C267) keeps in later eras. |
-| S35 | **Under the Sea Light** | −8 | C200 | ruin_dive · explore · dive | 24 | it is empty, its ports open toward the sky, and the mud says it left very recently | With a research submersible, the Immortal reaches the glow Aren saw from the island in S20. A hollow craft, not made by any people of Home, abandoned. Nobody will believe the footage. |
-| S36 | **The Last Summer** ★ | SR 0 | C002 | journey_together · explore · sail | 20 | on the night of 15 September Aren, at his telescope, sees a bright new star first | A summer on the island, the three of them, sailing and swimming. The era's last mission ends on the night the Visitor is seen; the Era 5 opening film (chronicle A1) begins. |
+| S33 | **A Moving Star** | −75 | C002 | family_day · explore · stargaze | 16 | two moving stars cross the sky, and only one is ours | The first satellite crosses the night sky; the family watches from the roof. Aren, the astronomer, decides he will fly one day. The Immortal sees a second, fainter moving light: the Watcher. |
+| S34 | **Grey Dust** | −63 | C002 | festival · talk · tell stories | 15 | a little girl asks Aren why he looks like the young man in her great-grandmother's wedding photo | The Moon landing on every screen; a street party. Aren looks like any student in the crowd, but he is the only one there who remembers horses in the streets, and the children want his stories. |
+| S35 | **Read Me** | −30 | C002 | hidden_enemy · stealth · erase records | 22 | Cora Lindqvist's notes from S07 were in an archive all along | Aren applies to the astronaut corps. The medical now includes genome reading, and a half-elf genome would expose him and his mother. Erase the family's traces from hospital and school archives before the result is read, or help Aren withdraw. |
+| S36 | **The Archive of Us** | −20 | C001 | archive_rescue · strategy · upload | 19 | Aren uploads the elven songs publicly: the elves' secret is out, and Saelith is glad | The family decides what of their centuries goes into the network: letters, photos, the portrait, the song recording. What is saved becomes the archive Hana Weiss (C267) keeps in later eras. |
+| S37 | **Under the Sea Light** | −8 | C200 | ruin_dive · explore · dive | 24 | it is empty, its ports open toward the sky, and the mud says it left very recently | With a research submersible, the Immortal and Aren reach the glow Aren first saw from the island as a boy (S16). A hollow craft, not made by any people of Home, abandoned. Nobody will believe the footage. |
+| S38 | **The Last Summer** ★ | SR 0 | C002 | journey_together · explore · sail | 20 | on the night of 15 September Aren, at his telescope, sees a bright new star first | A summer on the island, the three of them, sailing and swimming. The era's last mission ends on the night the Visitor is seen; the Era 5 opening film (chronicle A1) begins. |
 
 **Alternates when Saelith has left** (design doc §3.3): S09 becomes **S09a "The Letter"** (she writes that she will
 have the child alone), S10–S12 become **S10a–S12a**, a redemption chain where the Immortal is allowed to be present
@@ -684,10 +697,10 @@ their emotional lines change, their events do not.
 | T10 | **The Pump on Tanners' Lane** | 3 | −350 | C177 | epidemic · strategy · map the outbreak | 21 | the outbreak's source is the new public fountain the city is proud of | A fever kills half a district. With Ignatius Roe's microscope and a map of the dead, find the source. Germ theory wins or loses. |
 | T11 | **The Tick of Longitude** | 3 | −340 | C167 | experiment · craft · calibrate | 20 | the clock must survive a ship's motion, not a tower's stillness | Mattias Klee builds a pendulum clock; take it to sea and prove longitude can be measured. (Klee becomes Aren's tutor later.) |
 | T12 | **The Salon** | 3 | −320 | C185 | win_a_skeptic · talk · charm | 19 | Lady Cressida already knows the Immortal is the Immortal, and so does everyone in the room | One evening in the most powerful salon. Make an idea fashionable (inoculation, the markets, the social contract). The chosen idea spreads at double speed. |
+| T16 | **Every Child Reads** | 4 | −326 | C190 | shape_a_law · strategy · pass a law | 18 | the law passes only if the church schools are included | Clémence's public school for all. Build the coalition in compressed time. (Aren will attend it.) |
 | T13 | **The Barricade** | 5 | −262 | C158 | battle_from_the_front · action · man a barricade | 24 | the soldiers sent to clear it are conscripts from the same street | Elena Varga's revolution: hold the barricade, then break the line or open it. Transition crisis 1 peaks. |
 | T14 | **The King's Fate** | 5 | −258 | C159 | trial_or_judgement · talk · decide | 21 | King Aldric IX asks the Immortal, who crowned his ancestor, to speak for him | Execution, exile, or a constitutional crown. The choice sets the state's form for the rest of the era. |
 | T15 | **The Freedom Road** | 5 | −250 | C178 | escort · action · escort | 22 | one of the fugitives is Baltazar Krell's own daughter | Nadia Sorel's abolitionists move escaped people along a secret road; Krell's hunters follow. Abolition wins or is delayed. |
-| T16 | **Every Child Reads** | 4 | −300 | C190 | shape_a_law · strategy · pass a law | 18 | the law passes only if the church schools are included | Clémence's public school for all. Build the coalition in compressed time. (Aren will attend it.) |
 | T17 | **The Steam Pump** | 6 | −245 | C182 | experiment · craft · run an engine | 21 | the boiler is going to burst, and Gustav knows | Gustav Lehr's first steam pump in a flooded mine. Get it working without killing anyone. Industry begins. |
 | T18 | **The Iron Road** | 6 | −200 | — | first_demonstration · action · drive a train | 19 | the rival's horse-carriage company has loosened a rail | The trial race of the first locomotive against horses. Drive it. |
 | T19 | **The Great Strike** | 6 | −185 | C209 | revolt · talk · negotiate | 22 | Mallin's son marches with the strikers | Rosa Kahlberg's strike against Victor Mallin's mills. Negotiate, organise or break it. Sets workers' rights for the era. |
@@ -707,12 +720,11 @@ their emotional lines change, their events do not.
 | T33 | **Too Hot** | 9 | −25 | C236 | collapse_watch · strategy · balance energy | 23 | the island Kai Moana lives on floods during the summit | Transition crisis 2: warming, oil, and the summit. Steer the energy mix with Clara Dunn against Magnus Reyes. |
 | T34 | **Eyes on the Red World** | 9 | −12 | C293 | launch_window · craft · guide a probe | 20 | the orbiter's images show a strange regular pattern of dust on the Red World's south pole (wind, probably) | The high-resolution survey orbiter to the Red World and the decision to build the Contact-1 lander and rover (chronicle A9 heritage). Ends Era 4's space programme. |
 
-(T16 sits in Chapter 4 by date; it is listed with Ch5 turning points because it is a political mission.)
-
-**On variety** (05-missions §5): the 70 main missions use 46 different archetypes, all 6 modes, and 40+ different
-verbs. Turning points and main story missions alternate in the reference order, with character and chapter
-missions in between, so V1 (no archetype twice in 8) and V2 hold. When the mission list is turned into
-`data/missions/era4-*.json`, the checker will confirm it.
+**On variety** (05-missions §5): the 72 main and turning-point missions use 47 different archetypes, all 6 modes
+and 66 different verbs, each within the 25-minute budget. Turning points and main story missions alternate in the
+reference order, with character and chapter missions in between, which is how V1 (no archetype twice in 8) and V2
+are meant to hold; the checker will confirm it when the list becomes `data/missions/era4-*.json`. T31 and T34 use
+`launch_window`, which needs the archetype change in Section 14.
 
 ---
 
@@ -725,15 +737,15 @@ missions in between, so V1 (no archetype twice in 8) and V2 hold. When the missi
 | F03 | **Around the World** | T07 | 5 | The battered ship returning from the other side, a fifth of its crew left; the map closing into a sphere. |
 | F04 | **The Quiet Years** | S09 | 3 | Saelith and the Immortal after the quarrel: a season of happiness, travel, the decision made together. (No sexual content; the intimacy system is played, never shown in films.) |
 | F05 | **Aren** | S12 | 6 | Dawn after the storm. Ilse washes her hands. Saelith holds the baby. The Immortal holds him for the first time. The longest non-signature film of the era. |
-| F06 | **Small Hands** | S14 | 4 | Montage across 40 years: Aren crawling while the city changes outside the window; the same toy in different centuries. |
+| F06 | **Growing Up** | S18 | 4 | Montage across twenty years: crawling, the first day at school, island summers, a voice breaking, the pencil marks of his height climbing the door frame year after year. |
 | F07 | **The Fall of the Palace** | T14 | 4 | The revolution's crowds, the crown on the floor, the new flag. |
 | F08 | **Smoke** | T17 | 4 | Chapter 6's world: chimneys rising, the first trains, slums and fortunes, Aren watching from a hill. |
 | F09 | **The Night the City Lit Up** | T22 | 3 | The home city switched on, street by street. Saelith sees her son's face lit by electric light. |
-| F10 | **Summer of Guns** | S28 | 4 | The war begins: trains of soldiers, songs, and then the first casualty lists in the newspaper Aren reads. |
+| F10 | **Summer of Guns** | S29 | 4 | The war begins (opens Chapter 8): trains of soldiers, songs, and then the first casualty lists in the newspaper Aren reads. |
 | F11 | **Brighter Than Noon** | T29 | 3 | The atomic test seen from far away; the city's celebrations; Saelith not celebrating. |
 | F12 | **The First Satellite** | T31 | 3 | The beep heard on the family radio; the world looking up. |
 | F13 | **Everyone, Everywhere** | T32 | 3 | The network's growth on the strategic map like rivers of light; Aren posts the elven song. |
-| F14 | **Fifteen September** (era close) | S36 | 3 | The island at night; Aren at the telescope; "Dad, there's a new star." The image cuts to a bulletin. The Era 5 opening film follows directly. |
+| F14 | **Fifteen September** (era close) | S38 | 3 | The island at night; Aren at the telescope; "Dad, there's a new star." The image cuts to a bulletin. The Era 5 opening film follows directly. |
 
 **Total ≈ 54 minutes**, within 05-missions §7 (12–16 Tier A films per era, ≤ 6 min each; no signature film in Era 4).
 
@@ -753,32 +765,32 @@ when the simulation produces the situation; if not, a twin character with the sa
 
 | Id | Name | Ch | Character mission |
 |---|---|---|---|
-| C151 | Aren ★ | 4–9 | (S13, S14, S31, S32, S36) and **"The Music Box Breaks"**: repair it together; a Bond mission between father and son |
+| C151 | Aren ★ | 4–9 | (S19, S24, S30, S33, S34, S35, S38) and **"The Music Box"**: a tenth-birthday gift that plays Saelith's elven tune; it breaks, and father and son repair it together |
 | C152 | Ilse Marrow | 4 | (S11, S12) **"The Midwife's Fee"**: she is accused of witchcraft for delivering "a demon's child"; defend her |
 | C153 | Teodor Vance | 3 | **"Natural, Not Divine"**: a public debate where the philosopher argues the Immortal is a natural being; help or hinder |
 | C154 | Cora Lindqvist | 3 | (S07) **"The Notebook"**: her research notes are stolen; get them back or let them go |
 | C155 | Admiral Hesketh | 2 | (T04) **"Mutiny"**: the crew wants to turn back; keep the voyage going |
-| C156 | Bel Okonkwo-Reyes | 2, 4 | (T07) **"The Old Sailor"**: decades later, old Bel tells baby Aren the voyage; Aren's first hero |
+| C156 | Bel Okonkwo-Reyes | 2, 4 | (T07) **"The Ship's Boy's Book"**: young Aren reads Bel's printed account of the voyage and makes him his first hero; the Immortal, who sailed with Bel, takes him aboard the old ship kept in the harbour |
 | C157 | Mathis Grau | 1 | (S02, T01) **"The Banned Edition"**: smuggle his last books out before the censors |
 | C158 | Elena Varga | 5 | (T13) **"After the Victory"**: the revolution starts eating its own; save her from her comrades |
 | C159 | King Aldric IX | 5 | (T14) **"The Crown in a Sack"**: if exiled, escort him across the border |
 | C160 | Father Anselm | 1 | (T02) **"The Reformer's Doubt"**: old Anselm asks the Immortal if he was right |
-| C161 | Sister Odile | 1, 5 | (T03, S16) **"Both Sides"**: shelter wounded from both camps in her convent during a siege |
+| C161 | Sister Odile | 1, 5 | (T03, S21) **"Both Sides"**: shelter wounded from both camps in her convent during a siege |
 | C162 | Rafael Duarte | 2 | (T08) **"The Last Observation"**: under house arrest, he needs one more night of observations |
 | C163 | Juno Achterberg | 2 | (T09) **"A Coast That Isn't There"**: prove a famous map wrong |
 | C164 | Tolu Adeyemi | 2 | *Cond.* **"The Free City"**: defend the free city in the new lands from both empires |
 | C165 | Captain Varn | 2 | (T06) **"Varn's Treasure"**: follow his gold to the people he robbed |
 | C166 | Ixchela | 2 | (T05) **"The Queen's Envoy"**: escort her envoy to the old world's court |
-| C167 | Mattias Klee | 3, 6 | (T11) **"The Tutor"**: Klee, aged, gives Aren a lesson in clocks; time measured against a boy who doesn't age |
-| C168 | Lise Brandt | 5 | **"Nanny's Day Off"**: Aren escapes his nanny; find him in the market |
-| C169 | Oskar Fen | 5–6 | (S17, S22) Oskar's missions are main story |
-| C170 | Pim | 5 | **"Pim's Trail"**: Aren's dog (a descendant of Tesh's wolf line) is lost in the woods; follow his tracks |
+| C167 | Mattias Klee | 3, 4 | (T11) **"The Tutor"**: old Klee teaches the boy Aren clocks and stars, and they build Aren's first instrument together |
+| C168 | Lise Brandt | 4 | **"Nanny's Day Off"**: four-year-old Aren escapes his nanny; find him in the market |
+| C169 | Oskar Fen | 4–5 | (S15, S23) Oskar's missions are main story |
+| C170 | Pim | 4 | (S18) **"Pim's Trail"**: Aren's puppy (a descendant of Tesh's wolf line) is lost in the woods; follow his tracks |
 | C171 | Hanne Voss | 3 | **"Blue Fire"**: an experiment with the gas that burns blue goes wrong in a crowded lab |
-| C172 | Leopold Ash | 5 | (S15) **"The Retraction"**: make him retract, or let him become a martyr of free speech |
+| C172 | Leopold Ash | 5 | (S20) **"The Retraction"**: make him retract, or let him become a martyr of free speech |
 | C173 | Amara Sule | 5 | **"The Market Has No King"**: protect her book against the king's censors |
 | C174 | Ewald | 5 | **"The Executioner's Refusal"**: he will not execute the king's ministers; hide him |
 | C175 | Corvin Hale | 3 | (S08) **"Rematch"**: years later he wants to know if he missed |
-| C176 | Mireille | 7 | (S25) **"The Lost Canvas"**: the portrait is stolen for an exhibition of "the Undying"; get it back |
+| C176 | Mireille | 7 | (S28) **"The Lost Canvas"**: the portrait is stolen for an exhibition of "the Undying"; get it back |
 | C177 | Ignatius Roe | 3 | (T10) **"Laughed Out"**: the medical academy laughs at his tiny creatures; prove them wrong in a live demonstration |
 | C178 | Nadia Sorel | 5 | (T15) **"The Vote"**: win the abolition vote in parliament |
 | C179 | Baltazar Krell | 5 | **"The Baron's Ships"**: board a slave ship before it sails |
@@ -789,20 +801,20 @@ when the simulation produces the situation; if not, a twin character with the sa
 | C184 | Quentin Arlo | 5 | **"The Coffeehouse"**: the police raid his coffeehouse where the revolution is planned |
 | C185 | Lady Cressida | 3 | (T12) **"The Fashionable Idea"**: a salon rival spreads an idea against the Immortal |
 | C186 | Dmitri Sol | 3 | **"The Gambler's Problem"**: solve a game of chance with him to save a ruined friend |
-| C187 | Tamsin Grey | 6 | (S21) **"Pirate's Due"**: she calls in the favour: help her escape the navy |
+| C187 | Tamsin Grey | 4 | (S17) **"Pirate's Due"**: years later she calls in the favour: help her escape the navy |
 | C188 | Hugo Brem | 3–5 | **"The Spymaster's File"**: steal his file on the family before it reaches the throne |
 | C189 | Yusuf Kader | 3 | **"The Silent Ship"**: through his telescope, see the Watcher's shape; nobody believes him |
-| C190 | Clémence | 4 | (T16, S24) **"The First Class"**: her first day: thirty children, one room, one half-elf |
-| C191 | Lorcan Wyse | 7 | (S26) **"The Symphony"**: the premiere of the symphony with Saelith's song; Saelith's choice decides if it is played |
+| C190 | Clémence | 4 | (T16) **"The First Class"**: her first day: thirty children, one room, and six-year-old Aren, who already speaks three languages |
+| C191 | Lorcan Wyse | 7 | (S27) **"The Symphony"**: the premiere of the symphony with Saelith's song; Saelith's choice decides if it is played |
 | C192 | Agatha Strand | 6 | **"The Widow's Shipyard"**: launch her first steamship despite the guild |
 | C193 | Victor Mallin | 6–7 | **"Mallin's Rivers"**: his mills poison the river; prove it (merges with old C208) |
-| C194 | Ines Faro | 6 | (S19) **"The Lamp"**: keep the lighthouse burning in a storm with ships coming in |
-| C195 | Jory | 6 | (S20) **"Jory's Last Catch"**: the old fisherman's last trip with Aren |
+| C194 | Ines Faro | 4–9 | (S16) **"The Lamp"**: keep the lighthouse burning in a storm with ships coming in |
+| C195 | Jory | 4 | (S16) **"Jory's Last Catch"**: the old fisherman's last trip with Aren, now a young man |
 | C196 | Tahl ★ | 4 | (S13) main story |
 | C197 | Benedikt Orr | 2 | (S06) **"The Museum"**: the cave painting is to be exhibited; decide who may see it |
-| C198 | Senna Vale | 7 | (S27) **"Ridiculed"**: defend her at the Academy, or help her keep listening in secret |
-| C199 | The Man in Grey ★ | 5, 9 | (S18) **"Again"**: in Chapter 9 the same man, unchanged, is in a crowd photo; find the photographer |
-| C200 | The Hollow (first sign) ★ | 6, 9 | (S20, S35) main story |
+| C198 | Senna Vale | 7 | (S29) **"Ridiculed"**: defend her at the Academy, or help her keep listening in secret |
+| C199 | The Man in Grey ★ | 5, 9 | (S22) **"Again"**: in Chapter 9 the same man, unchanged, is in a crowd photo; find the photographer |
+| C200 | The Hollow (first sign) ★ | 4, 9 | (S16, S37) main story |
 
 ### 10.2 Industrial-age characters from the old Era 5 roster (now Era 4)
 
@@ -813,7 +825,7 @@ when the simulation produces the situation; if not, a twin character with the sa
 | C210 | Edmund Thorne | 7 | (T22) **"Thorne's Fire"**: his lab burns; rescue his notes |
 | C211 | Ada Linnell | 7 | (T25) **"The First Program"**: write the first program with her, on paper |
 | C212 | Joaquín Ruiz | 6 | (T20) **"Line Down"**: a storm cuts the telegraph line during a crisis; repair it in the hills |
-| C213 | Sofia Brandt-Lehr | 7 | (S27) **"Waves"**: prove radio waves exist in front of a hostile academy |
+| C213 | Sofia Brandt-Lehr | 7 | (S29) **"Waves"**: prove radio waves exist in front of a hostile academy |
 | C214 | Chancellor Harrow | 7 | **"Unification"**: the treaty uniting the industrial nations |
 | C215 | General Kessler | 8 | **"Kessler's Offensive"**: stop an attack ordered for glory |
 | C216 | Private Tom Ashby | 8 | (T26) **"The Poems"**: carry his poems home to his mother |
@@ -900,7 +912,9 @@ templates (each with ≥ 4 options per slot, ≥ 2 twists, ≥ 2 endings, used a
 | 9 | modern firearms (rare) | combat is rare and serious | none by default (the standoff stays cold unless the run fails T30) |
 
 Saelith fights at the Immortal's side through Chapter 7 (bow, then rifle); from Chapter 8 she chooses to heal, not
-fight. Aren is never in combat; he can be in danger (S12, S16, S21, S29).
+fight. Aren never fights as a child (Chapter 4), though he can be in danger (S12, S17). From Chapter 5 he is a
+young man and can join missions as a companion: a good sailor and a good shot, later a field engineer if he goes
+to war (S30). He is ageless but mortal: before Era 5 the story never lets him die, but he can be wounded.
 
 ### 12.2 Interface that follows the era (05-missions §6.4)
 
@@ -936,11 +950,11 @@ world-generator role (chronicle §1.3). The simulation must produce them; the st
 | A spaceport on a low-latitude coast | B5 (Contact-1 launch) | spaceport row (M) |
 | An international forum in Lake City, two great powers + two others + a regional bloc | A6 | forum and blocs rows (F), C246 |
 | Nuclear-armed states and an outer-space treaty forbidding nuclear weapons in space | C24 (Shield) | nuclear weapon, ballistic missile (L), T30 |
-| Deep civil-defence shelters in big cities, with admissions | D6, era-5 spec beat 1 | civil defence row (F), S29 |
+| Deep civil-defence shelters in big cities, with admissions | D6, era-5 spec beat 1 | civil defence row (F), S31 |
 | Amateur radio networks | D10, Chapter E (survivor radio) | amateur radio row (I) |
 | The word and idea of "antimatter" | era-5 spec §1.8 ("we believe it was an antimatter device") | antimatter row (J) |
-| The family's house in the home city on the Delta continent | era-5 spec beat 1 | S23 |
-| Aren aged ~13 in body, in school, with a telescope | chronicle A7, era-5 spec §4 (last words) | Section 3.2 |
+| The family's house on the hill in the home city (their city since Era 3) | era-5 spec beat 1 | S26 |
+| Aren twenty in body (and forever), ~330 years old, an astronomer with a telescope; his last words can draw on the music box, Pim, Oskar and his Era 5 choices | chronicle A7, era-5 spec §4 (last words) | Section 3.2 |
 | Map roles: the Red Continent with its desert and Spring Town, the Archipelago, the Alpine Refuge, the Northlands, the Peninsula, the Lakes Country, the Far Isles… | Chapters C–N | world generator + Era 4 politics |
 
 ---
@@ -950,7 +964,7 @@ world-generator role (chronicle §1.3). The simulation must produce them; the st
 These are not made in this PR (other threads own those files); they are listed so they are not forgotten.
 
 1. **`docs/05-missions.md` §3 and §8, row 4**: name "Ideas & Industry", 95 h; mission split as in Section 6 here
-   (main 36, turning points 34, characters ~80, chapter missions ~130, films 14); new verbs as in §12.3; film
+   (main 38, turning points 34, characters ~80, chapter missions ~128, films 14); new verbs as in §12.3; film
    highlights "The son's birth · circumnavigation · the first satellite". To be aligned with the new story-mode
    rule the missions thread is writing.
 2. **`data/missions/archetypes.json`**: `launch_window` is allowed only in Eras 6–8; after the reshape it must
@@ -958,17 +972,21 @@ These are not made in this PR (other threads own those files); they are listed s
    which fits: Bond missions in Era 4 are the last ones with the family alive.
 3. **`docs/04-characters.md`**: Era 4 cast as in Section 10 (moves C208–C247 industrial characters and C277, C278,
    C293, C296, C297 into Era 4). For the roster rework thread.
-4. **Design doc §3.6**: add the half-elf ageing rule (Section 3.2 here) once Riccardo confirms it.
+4. **Aren's age** (Riccardo, 2026-12-15: grows to 20, then stays 20 forever) must replace "ages slowly" and "a
+   child" in: design doc §3.2 (Son row) and §3.6; chronicle §4 and A7, and era-5 spec §2 (PRs #12, #8); the Era 5
+   detail (PR #14); the Era 8 detail (PR #20, where Aren "wakes as the boy he was"); and the son's inheritance in
+   the character editor (design doc §9.8: child stages, then his look at twenty). The threads that own those files
+   have been told.
 5. **Mission data**: write `data/missions/era4-main.json` from Sections 7–8 and run the checker (follow-up, after
    PR #11 merges).
+6. **Era 3 detail (PR #19)** asks whether the Era 3 house becomes the family's home city in Era 5: this text says
+   yes (Section 3.4).
 
 ---
 
 ## 15. Open questions for Riccardo
 
-1. **Aren's ageing** (Section 3.2): his body ages 1 year every 25 calendar years, so he is a boy for the whole era
-   and about 13 when he dies. The alternative is a faster rate (for example 1 year every 10), which makes him an
-   adult in the industrial chapters, able to fight and work beside his father, but then he is not a child at the
-   loss.
-2. **The Visitor's trigger** (Section 5.1): the Hollow come when the species launches toward the Red World. It is
+1. **The Visitor's trigger** (Section 5.1): the Hollow come when the species launches toward the Red World. It is
    our addition (the videos never say why they come). Keep it, or leave the reason unknown?
+
+Answered on 2026-12-15: **Aren's age**. His growth stops at 20 and he stays twenty forever (Section 3.2).
