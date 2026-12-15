@@ -10,10 +10,14 @@ Version 0.1 · 2026-12-15 · Owner: Riccardo (RICBEC15)
 > Spacecraft Bible (`docs/spacecraft.md`, PR #10: every ship really buildable; faster-than-light travel is the only
 > declared science fiction).
 >
-> **Story mode is the whole game (Riccardo, 2026-12-08).** The 500+ hours are story mode, not a short story plus
-> free play. So in Era 8 every hour is story: the 53 major missions below are the spine, and the story arcs of
-> Section 7 fill the rest of the era with authored story missions. The exact hours per era are being updated in
-> `05-missions.md` §3; this file uses the current plan (**90 hours**) and scales with it (Section 7.3).
+> **Story mode is the game (Riccardo, 2026-12-08).** The 500+ hours are story mode, not a short story plus free
+> play. `05-missions.md` §3 (PR #11) gives Era 8 **90 hours, of which ~82 are story mode**. The 53 major missions
+> below are the spine, and the story arcs of Section 7 fill the rest of the story-mode hours with authored story
+> missions; the last ~8 hours are optional missions. If the hours change, only the arcs change (Section 7.3).
+>
+> **Aren stops growing at twenty (Riccardo, 2026-12-15).** Aren grows like any child until he is twenty, then stays
+> twenty forever, like his mother (Era 4 detail §3.2, PR #16). He dies on 17 June SR 11 twenty in body and 341
+> years old, and in this era he **returns as he was: twenty** (Section 4.4).
 >
 > The mission list is also in data form, `data/missions/era8-major.json`, and passes the mission checker
 > (`tools/missions/check_missions.py`, from PR #11): 53 missions, 15 films, every mission 25 minutes or less by
@@ -36,9 +40,10 @@ Twin Sun**.
 
 **What happens.** Seven chapters:
 
-1. **The Four-Hundredth Year.** The anniversary, the candidate, the fragment's map, and the **Watcher** of Era 1
-   recovered from a dark crater on Home's moon: it watched the Immortal for the whole of human history and reported
-   to the Hollow. A laser-sail probe swarm leaves for the Twin Sun.
+1. **The Four-Hundredth Year.** The anniversary, where a descendant of the Fen family brings the Immortal Aren's
+   sealed letter (Era 4); the candidate; the fragment's map; and the **Watcher** of Era 1 recovered from a dark
+   crater on Home's moon: it watched the Immortal for the whole of human history and reported to the Hollow. A
+   laser-sail probe swarm leaves for the Twin Sun.
 2. **The Crossing.** The starship *Threshold* (a fusion ship at a tenth of light speed) carries a sleeping crew,
    the sleeping elf Vaelor and Saelith's seed-memory on a 46-year crossing. The Immortal never sleeps. Selka is
    born between the stars.
@@ -53,7 +58,7 @@ Twin Sun**.
    **Hollow Matriarch** who ordered the antimatter bomb (vengeance, mercy or truce), and the last battle at the
    **Narrows**, the dust lane every route to the planet must cross.
 7. **The Unknown Planet.** The Keepers, the truth of the Immortal's origin, **the Loom**, **the Price** and
-   **the resurrection**. Saelith wakes and asks how long she was gone; Aren wakes as the boy he was. Aren's letter
+   **the resurrection**. Saelith wakes and asks how long she was gone; Aren wakes as he was, twenty. Aren's letter
    is read aloud at last. The run's **Destiny** closes the game and the post-story sandbox opens.
 
 **How it ends.** Always the same way: the family returns (design doc §3.5: fixed outcome, emergent path). What
@@ -179,9 +184,9 @@ different missions, but the chain always reaches the planet.
 
 | # | Clue | Where | What it tells |
 |---|---|---|---|
-| P1 | **The map was drawn from the Twin Sun** | E8-M03 | Whoever made the fragment's map lived at, or went to, the Twin Sun. |
+| P1 | **The map was drawn from the Twin Sun** | E8-M03 | Whoever made the fragment's map lived at, or went to, the Twin Sun. It agrees with the Hollow star record of Era 7 (D7.48, 7.I12, proposed in PR #17), whose marked star lies in the Twin Sun's direction. |
 | P2 | **The Watcher's log** | E8-M05 | The Hollow watched the Immortal since the first fire. |
-| P3 | **The message from elsewhere** | E8-M05 | Long before the Hollow, someone sent the probe the same map, with one star marked. |
+| P3 | **The message from elsewhere** | E8-M05 | In SR −120 someone else sent the probe the same map, with one star marked. It was the regular signal that Senna Vale heard on the receiver Aren built for her (Era 4, S29, PR #16): a message to the Watcher, not to humans. |
 | P4 | **The Loom** | E8-M23 | The Archivists' word for the machinery on the marked world. |
 | P5 | **The refused region** | E8-M28 | The Gardener's network goes everywhere except there. |
 | P6 | **The song's direction** | E8-M36 | The Drowned Choir died singing toward it. |
@@ -213,6 +218,9 @@ the run's leading science is one of four **paths**, read from the simulation whe
 - **The Loom (C391)** is the machinery that made the walkers, and it can weave a life again from memory and seed.
   It needs a true pattern: Saelith's seed-memory (kept by Liraen's line since Era 6), the Immortal's memories (tested
   by Keeper Thol), and for Aren everything that remembers him (both parents, Mireille's portrait, Oskar Fen's letter).
+- **Why the copies aged.** If Era 7's proposal is kept (PR #17, 7.I04–7.I05: the Vharr cloned the Immortal, and the
+  copies grew old), this is the answer: the Immortal does not age because the Loom made them, not because of their
+  genes.
 - **Why the Hollow struck Home.** A species that can remake its dead cannot be conquered by killing. The Hollow
   strike every world where a walker lives. The Watcher showed them one on Home. This gives the antimatter bomb of
   Era 5 a reason without changing a single event of the videos (the chronicle's events and dates stay fixed).
@@ -233,7 +241,10 @@ the run's leading science is one of four **paths**, read from the simulation whe
 
 - Saelith's AI is the same as in Eras 1–4 (design doc §3.3): she is herself, not a reward, and she reacts to
   everything the Immortal tells (or hides) about the nine centuries she missed.
-- Aren is the boy he was. Bond missions (`family_day`, `shared_task`) become live again instead of memories.
+- Aren is as he was on the last day: **twenty in body**, as he has been since his twentieth birthday (SR −310),
+  with all his memories up to SR 11: the boy on the island, Oskar, the observatory, the Visitor he tracked through
+  his own telescope. He stays twenty (Riccardo, 2026-12-15). Bond missions (`family_day`, `shared_task`) become
+  live again instead of memories.
 - Design doc §3.7 applies again for the couple in the post-story sandbox, with the same settings and rules.
 - Vaelor wakes (C379, C397); the first elf born on the planet (C398) shows the elves will survive.
 
@@ -277,7 +288,7 @@ new, and nothing in it changes an event of the videos.
 
 **E8-M01 · The Last Witness ★** · SR 580 · `memorial` / talk · 21 min · lead: the Immortal  
 5 January SR 580, the 400th anniversary of the Great Reclamation. The Immortal is the last living person who saw it. Speak at the memorial in Refuge Town, read the names, and decide what the young are told about the Vharr and the Hollow.  
-*Twist:* A child asks who the two names without a photo are, and the Immortal has the photos.
+*Twist:* A young woman of the Fen family hears Aren's name read out and brings a sealed letter her family has kept for eight centuries: 'For my father, for the day I am not there'.
 
 **E8-M02 · Infrared ★** · SR 580 · `field_observation` / explore · 23 min · lead: ARIA (C351)  
 At the Red World observatory, with ARIA, run the year of follow-up observations on the candidate: separate the two stars' glare, read the planet's spectrum (water, oxygen, a seasonal tilt) and rule out false signals one by one.  
@@ -295,7 +306,7 @@ The Watcher of Era 1 is found: a small probe parked for hundreds of thousands of
 
 **E8-M05 · What the Watcher Saw ★** · SR 582 · `the_immortal_trace` / explore · 23 min · lead: the Watcher (C386)  
 Walk through the probe's log as a gallery of moments: the Immortal at the first fire, at the wedding, holding Aren, in the crater. It reported everything to the Hollow. The Immortal learns that the Hollow knew about them from the beginning.  
-*Twist:* Once, long before the Hollow, the probe received a message from elsewhere: the same star map, with one star marked.
+*Twist:* The log holds a message the probe received from elsewhere in SR −120: the regular signal Aren helped Senna Vale hear (Era 4). It carries the same star map, with one star marked.
 
 **E8-M06 · Quiet Home** · SR 583 · `collapse_watch` / strategy · 24 min · lead: the Steward of Home (C378)  
 Home is green again but nearly empty: most people now live on the Red World, in the Cloud World habitats and in the stations. With the Steward of Home, stop a cascade of failing forests, rivers and pollinators in compressed time.  
@@ -515,15 +526,15 @@ Bring together everything carried through four eras: Saelith's seed-memory, the 
 The Loom asks for something in return. Depending on the path, two of these are offered: the Immortal's immortality, one era of their memories, or ARIA's mind. The player chooses one. The resurrection always happens.  
 *Twist:* ARIA has already chosen her answer and waits for the Immortal to choose theirs.
 
-**E8-F14 · Film · The Resurrection** (12 min ★ signature film, SR 881). Signature film. Light, breath, a hand. Saelith wakes with her memories and asks how long she was gone. Aren wakes as the boy he was and looks for the sea. The Immortal's theme and Saelith's theme play together for the first time since Era 5.
+**E8-F14 · Film · The Resurrection** (12 min ★ signature film, SR 881). Signature film. Light, breath, a hand. Saelith wakes with her memories and asks how long she was gone. Aren wakes as he always was after his twentieth birthday, twenty in body, and the first thing he looks for is the sky: an astronomer under stars nobody has charted. The Immortal's theme and Saelith's theme play together for the first time since Era 5.
 
 **E8-M52 · How Long Was I Gone? ★** · SR 881 · `family_day` / talk · 24 min · lead: Saelith (C394)  
 The first day back. Tell Saelith what happened in nine hundred years, as much or as little as you choose. Her AI reacts as it always has: she is not a reward, she is herself.  
 *Twist:* Saelith already knows: the Keepers let her hear one voice while she slept, and it was the Immortal's.
 
 **E8-M53 · The Letter ★** · SR 882 · `festival` / explore · 22 min · lead: Oskar Fen's letter (C396)  
-Vaelor wakes; the crew, the Keepers and the first elf born on the planet gather on the shore. Aren's letter to his father, carried by the Fen line for nine hundred years, is finally read.  
-*Twist:* Aren asks to read his own letter aloud, and stops halfway to ask who Oskar was to the people who kept it.
+Vaelor wakes; the crew, the Keepers and the first elf born on the planet gather on the shore. Aren's letter to his father, written at old Oskar Fen's bedside in Era 4, kept by the Fen family for eight centuries and by the Immortal ever since, is finally read aloud.  
+*Twist:* Aren asks to read it himself: he wrote it for the day he would not be there, and now he is. Halfway through, a girl in the crowd says her name is Fen: Maren's descendant, born at Second Hearth. She asks Aren what Oskar was like.
 
 **E8-F15 · Film · Destiny** (5 min, SR 882). Five versions, one per Destiny (design doc 8.1). The run's civilization as it is now, and the world the family wakes into. The Last Chronicler closes the History Book. In the dark beyond the galaxy, something new turns its lens.
 
@@ -532,9 +543,11 @@ Vaelor wakes; the crew, the Keepers and the first elf born on the planet gather 
 
 ## 7. The rest of the era: story arcs
 
-Riccardo's rule (2026-12-08) is that the 500+ hours are **story mode**. The 53 major missions and 15 films are
-about **22 hours**. The other ~68 hours of Era 8 are **story arcs**: authored chains of story missions with named
-people, played between the major missions. They follow the same rules (≤ 30 min each, chains of at most 3 in a
+Riccardo's rule (2026-12-08) is that the 500+ hours are **story mode**; `05-missions.md` §3 gives Era 8 90 hours,
+~82 of them in story mode. The 53 major missions and 15 films are about **22 hours**. The rest of the era is
+**story arcs**: authored chains of story missions with named people, played between the major missions (~60 hours
+in story mode, plus ~8 hours of optional arc missions that a player can skip or let expire, or that only exist in
+runs where the simulation produces their conditions). They follow the same rules (≤ 30 min each, chains of at most 3 in a
 row, variety rules V1–V10). The Mission Director (`05-missions.md` §6) offers the next arc mission in the Interlude
 and the player picks which arc to follow.
 
@@ -549,10 +562,10 @@ and the player picks which arc to follow.
 | **E. Colonies and species** | ~26 | New Radix, Prefect Vane, Lio's Line (C377), Nura's Promise (C384), interstellar law, colonies that stay, rebel, ally or make war (design doc §5.7). | E8-M30, E8-M33 |
 | **F. Other minds** | ~26 | The Vashari and Speaker Thrum, the Kesh-Nu and Unit 1 (C356), the Gardener and Quorra Ven, the Entropy Scholars (C381), the Archivists' halls of other runs (fossils). | E8-M28, M31, M32, M34, M36 |
 | **G. The Hollow** | ~22 | The Defector's life among humans, Hollow border worlds, the refugee fleet, Shaak's Heir, the Nameless Fleet's endless war, what to do with the Hollow after the Narrows. | E8-M38 → E8-M46 |
-| **H. The Immortal** | ~20 | Grief turning into hope: the fragment's trap studied (D7), letters never sent, ARIA, Vaelor's pod, the clues P1–P9, the days after the Echo, and whether to love again (the player decides; nothing is forced, and nothing changes the resurrection). | E8-M03, M05, M13, M17, M35 |
+| **H. The Immortal** | ~20 | Grief turning into hope: Aren's sealed letter and the Fen woman who carried it (open it now or keep it sealed for him: the player decides), the fragment's trap studied (D7), letters never sent, ARIA, Vaelor's pod, the clues P1–P9, the days after the Echo, and whether to love again (the player decides; nothing is forced, and nothing changes the resurrection). | E8-M01, M03, M05, M13, M17, M35 |
 | **I. Ascension** | ~12 | Dr. Ines Novak-Shai (C374) and the upload project, the Merged (C375), the Kesh-Nu merger debate. | E8-M34 |
 | **J. Relics** | ~13 | Brother Matthias VII (C373) carrying Era 1 relics, the Archive of Endings, Cultural Fossils as ruins, the Last Chronicler (C399) starting the History Book. | E8-M22, M39, M53 |
-| | **~205** | **≈ 68 hours** at ~20 minutes each | |
+| | **~205** | **≈ 68 hours** at ~20 minutes each: ~181 in story mode (~60 h) and ~24 optional (~8 h) | |
 
 ### 7.2 Era 8 in numbers
 
@@ -560,14 +573,16 @@ and the player picks which arc to follow.
 |---|---|---|
 | Major missions (Section 6) | 53 | 21.0 |
 | Films (Section 5) | 15 | 0.95 |
-| Story-arc missions (Section 7.1) | ~205 | ~68 |
-| **Era 8 story mode** | **~258 missions** | **~90** |
+| Story-arc missions in story mode (Section 7.1) | ~181 | ~60 |
+| **Era 8 story mode** | **~249 missions and films** | **~82** |
+| Optional arc missions | ~24 | ~8 |
+| **Era 8 in all** | **~273 missions and films** | **~90** |
 
 ### 7.3 If the era's hours change
 
-`05-missions.md` §3 is being updated for Riccardo's 2026-12-08 decision. Whatever hours it gives Era 8, the major
-missions and films stay as they are and only the arcs grow or shrink: about 3 arc missions per hour, spread in
-proportion to the table above. With more hours, arcs C (Second Hearth) and F (other minds) grow first.
+Whatever hours `05-missions.md` §3 gives Era 8 in the future, the major missions and films stay as they are and
+only the arcs grow or shrink: about 3 arc missions per hour, spread in proportion to the table above. With more
+hours, arcs C (Second Hearth) and F (other minds) grow first.
 
 ---
 
@@ -602,8 +617,10 @@ story-critical (always appears).
 | **The Watcher ★ (C386)** | Hollow scout probe since Era 1 | Recovered in Chapter 1; its log. |
 | **Mireille's portrait ★ (C387)** | The Era 4 painting | Found in the Hollow Collection; part of Aren's pattern. |
 | **Keeper Ansa, Keeper Thol ★ (C388, C389)** | Guardians of the planet | The arrival; the memory test. |
-| **Saelith ★ (C394)**, **Aren ★ (C395)** | Wife and son | Return. |
-| **Oskar Fen's letter ★ (C396)** | Aren's letter, carried by the Fen line | Read aloud at last. |
+| **Saelith ★ (C394)** | Wife | Returns with her memories and asks how long she was gone. |
+| **Aren ★ (C395)** | Son; stopped ageing at twenty (Riccardo, 2026-12-15) | Returns as he was: twenty in body, an astronomer with all his memories up to SR 11. |
+| **Oskar Fen's letter ★ (C396)** | Aren's sealed letter "for the day I am not there", written at old Oskar Fen's bedside (Era 4, S23, SR −250) | Brought back to the Immortal at the anniversary (E8-M01); read aloud by Aren himself at last (E8-M53). |
+| **Maren Fen** (*new*, no roster ID yet) | Descendant of Oskar Fen's family, from the Red World | Brings the letter (E8-M01), sails on *Threshold* as a sleeper and settles at Second Hearth; her descendant is on the shore when Aren reads it (E8-M53). |
 | **The First Elf Born Free (C398)**, **the Last Chronicler (C399)**, **the Next Watcher (C400)** | | Epilogue and post-story hook. |
 
 ---
@@ -642,6 +659,20 @@ Every ship is really buildable (Spacecraft Bible §1–2); FTL is an add-on modu
 | The Nameless Fleet | §5.7 | Self-replicating war machines, very old. |
 | Hollow collection station; Hollow border ships | **new entry needed**; family of §5.8 | Obey rules 1–10 like every alien ship: radiators, propellant, no stealth with engines on. |
 
+### 10.1 Where the old "Era 7" machines go
+
+The Spacecraft Bible §5.4–5.7 still labels some machines "Era 7" from before the reshape. The Era 7 detail (PR #17,
+§4.9 and open point 3) left their placement to this thread. With the invasion filling Eras 5–7, they go here:
+
+| Bible entry (old label) | New place | How the player meets it |
+|---|---|---|
+| Lunar lander, Moon base power, orbital ring segment, space elevator (§5.4) | **The 400 years between Era 7 and Era 8** | Already built and working when Era 8 opens: film E8-F01 and arc A. The space elevator is the one ARIA runs. |
+| First Red World ship, asteroid mining ship, Belt colony transport, ring-ice hauler (§5.5) | **The 400 years** | The Red World already has humans from Era 6 (the forty); these are the ships of the rebuilt System in arc A. "Venus cloud cities" are the Cloudborn's Cloud World habitats, kept and rebuilt. |
+| Solar defence fleet and fighters (§5.5) | **Era 8, Chapter 6** | Kade's final fleet and Darrow's fighters at the Narrows. |
+| Rogue mining fleet, Hollow Raiders (§5.5) | **Dropped** (the Hollow Raiders), or arc A/G (the rogue fleet, as a side story) | The Hollow war of Era 7 replaces the old raids. |
+| Warp test, tunnels and portals, ancient node (§5.6) | **Era 8, Chapter 4** | E8-M26, E8-M27, E8-M28, arc D. |
+| Interstellar probes, first generation ship, flagship, final and refugee fleets, the Nameless Fleet (§5.7) | **Era 8** | Chapters 1, 2, 4 and 6 (Section 10 above). |
+
 ---
 
 ## 11. What the player can and cannot change
@@ -663,8 +694,16 @@ Every ship is really buildable (Spacecraft Bible §1–2); FTL is an add-on modu
    and the Hollow strike walkers' worlds. It explains the bomb without changing the videos. Confirm or change.
 2. **The three prices (Section 4.3).** Immortality, one era of memories, or ARIA's mind. Confirm the list.
 3. **Roster fixes for C351–C400.** Small changes from the reshape: C365 descends from one of the forty humans on the
-   Red World (not "the first Martian"); C378 is the Steward of *Home*; ARIA's and Kestrel's origins depend on the
-   roster rework of C201–C350 (chronicle §9).
-4. **Spacecraft Bible.** Three new entries (Section 10) and the magnetic sail on *Threshold*; the Bible's §5.4–5.7
-   still use the old era names.
-5. **Hours.** 90 hours assumed; only the arcs change if `05-missions.md` §3 changes (Section 7.3).
+   Red World (not "the first Martian"); C378 is the Steward of *Home*; **C395 Aren returns as he was, twenty (not
+   "as the boy he was")**; Maren Fen needs an ID; ARIA's and Kestrel's origins depend on the roster rework of
+   C201–C350 (chronicle §9).
+4. **How the letter survived the bomb.** The Fens lived in the home city (Era 4). Proposed, for the Era 5–7 docs: a
+   Fen survived 17 June SR 11 in a deep shelter with the letter (deep shelters survive, era-5 spec §5), and the line
+   later settled on the Red World. Nothing in the videos changes.
+5. **Ties to other eras (proposals).** Senna Vale's regular signal (Era 4, S29) was the message to the Watcher
+   (P3); the Hollow star record (Era 7, D7.48) agrees with the fragment's map (P1); the Immortal's ageing copies
+   (Era 7, 7.I04–7.I05) are explained by the Loom (Section 4.2). If those Era 4 and Era 7 proposals change, only
+   these lines change here.
+6. **Spacecraft Bible.** Three new entries (Section 10) and the magnetic sail on *Threshold*; the old "Era 7" labels
+   in §5.4–5.7 should follow Section 10.1.
+7. **Hours.** 90 hours, ~82 in story mode (`05-missions.md` §3); only the arcs change if that changes (Section 7.3).

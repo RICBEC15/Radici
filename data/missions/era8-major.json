@@ -22,7 +22,7 @@
    "place": "refuge_town_square",
    "stakes": "memory",
    "lead": null,
-   "twist": "a child asks who the two names without a photo are, and the Immortal has the photos",
+   "twist": "a young woman of the Fen family hears Aren's name read out and brings a sealed letter her family has kept for eight centuries: 'For my father, for the day I am not there'",
    "spine": true,
    "budget": {
     "travel": 2,
@@ -114,7 +114,7 @@
    "place": "watcher_lab",
    "stakes": "the_origin",
    "lead": "C386",
-   "twist": "once, long before the Hollow, the probe received a message from elsewhere: the same star map, with one star marked",
+   "twist": "the log holds a message the probe received from elsewhere in SR −120: the regular signal Aren helped Senna Vale hear (Era 4). It carries the same star map, with one star marked",
    "spine": true,
    "budget": {
     "travel": 1,
@@ -1187,7 +1187,7 @@
    "when": "SR 881",
    "title": "The Resurrection",
    "minutes": 12,
-   "summary": "Signature film. Light, breath, a hand. Saelith wakes with her memories and asks how long she was gone. Aren wakes as the boy he was and looks for the sea. The Immortal's theme and Saelith's theme play together for the first time since Era 5.",
+   "summary": "Signature film. Light, breath, a hand. Saelith wakes with her memories and asks how long she was gone. Aren wakes as he always was after his twentieth birthday, twenty in body, and the first thing he looks for is the sky: an astronomer under stars nobody has charted. The Immortal's theme and Saelith's theme play together for the first time since Era 5.",
    "signature": true
   },
   {
@@ -1222,7 +1222,7 @@
    "place": "keepers_shore",
    "stakes": "family",
    "lead": "C396",
-   "twist": "Aren asks to read his own letter aloud, and stops halfway to ask who Oskar was to the people who kept it",
+   "twist": "Aren asks to read it himself: he wrote it for the day he would not be there, and now he is. Halfway through, a girl in the crowd says her name is Fen: Maren's descendant, born at Second Hearth. She asks Aren what Oskar was like",
    "spine": true,
    "budget": {
     "travel": 2,
@@ -1230,7 +1230,7 @@
     "talk": 8,
     "scene": 4
    },
-   "summary": "Vaelor wakes; the crew, the Keepers and the first elf born on the planet gather on the shore. Aren's letter to his father, carried by the Fen line for nine hundred years, is finally read."
+   "summary": "Vaelor wakes; the crew, the Keepers and the first elf born on the planet gather on the shore. Aren's letter to his father, written at old Oskar Fen's bedside in Era 4, kept by the Fen family for eight centuries and by the Immortal ever since, is finally read aloud."
   },
   {
    "id": "E8-F15",
