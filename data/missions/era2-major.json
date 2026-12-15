@@ -610,7 +610,7 @@
     "talk": 14,
     "scene": 2
    },
-   "summary": "Ezer will stop raiding the valley if the elves give him a hostage: Saelith. Bargain for another price, or refuse and prepare for what follows.",
+   "summary": "Ezer will stop raiding the valley if the elves give him a hostage: Saelith. Bargain for another price (an elven envoy who lives in his village), or refuse and prepare for what follows.",
    "hour": 28
   },
   {
@@ -748,7 +748,7 @@
    "place": "ezer_stockade",
    "stakes": "one_life",
    "lead": "C051",
-   "twist": "Liraen does not want to be rescued: she loves Ezer's son",
+   "twist": "she will not leave without Ezer's son Yaro, who protected her",
    "spine": true,
    "chain": "ezer",
    "condition": "Ezer's Price refused or failed",
@@ -758,7 +758,7 @@
     "talk": 2,
     "scene": 2
    },
-   "summary": "Refused, Ezer takes Liraen instead. Get into his stockade at night and bring her out, or bring her and Ezer's son out together.",
+   "summary": "Refused, Ezer takes Liraen instead. Get into his stockade at night and bring her home.",
    "hour": 36.5
   },
   {
@@ -860,6 +860,14 @@
    "hour": 41
   },
   {
+   "id": "E2-F09",
+   "kind": "film",
+   "title": "The First Joining",
+   "minutes": 4,
+   "summary": "Liraen and Yaro marry under the oaks she once marked as the border, elves on one side of the stones, humans on the other. Saelith holds the Immortal's hand and asks, without words, when.",
+   "hour": 41.6
+  },
+  {
    "id": "E2-M36",
    "kind": "mission",
    "tier": "T",
@@ -882,7 +890,7 @@
    "hour": 42
   },
   {
-   "id": "E2-F09",
+   "id": "E2-F10",
    "kind": "film",
    "title": "The First Temple",
    "minutes": 5,
@@ -1093,7 +1101,7 @@
    "hour": 50
   },
   {
-   "id": "E2-F10",
+   "id": "E2-F11",
    "kind": "film",
    "title": "Hadra",
    "minutes": 3,
@@ -1124,7 +1132,7 @@
    "hour": 51
   },
   {
-   "id": "E2-F11",
+   "id": "E2-F12",
    "kind": "film",
    "title": "Lights over the Steppe",
    "minutes": 2,
@@ -1177,11 +1185,11 @@
    "hour": 52.3
   },
   {
-   "id": "E2-F12",
+   "id": "E2-F13",
    "kind": "film",
    "title": "The Elves Go West",
    "minutes": 4,
-   "summary": "Iorveth-Nal leads most of the elves away from the human lands. Liraen and a few stay. Saelith does not turn around.",
+   "summary": "Iorveth-Nal leads his followers west, away from the human lands. Saelith's own grove stays, and Liraen stays with Yaro. Iorveth-Nal does not look back.",
    "hour": 52.8
   },
   {
@@ -1204,7 +1212,7 @@
     "talk": 6,
     "scene": 2
    },
-   "summary": "The elves are leaving. Their column must cross three human villages that remember the body in the river. Walk with them and keep the spears down.",
+   "summary": "Iorveth-Nal's elves are leaving. Their column must cross three human villages that remember the body in the river. Walk with them and keep the spears down.",
    "hour": 53
   },
   {
@@ -1230,7 +1238,7 @@
    "hour": 54
   },
   {
-   "id": "E2-F13",
+   "id": "E2-F14",
    "kind": "film",
    "title": "Clay Remembers",
    "minutes": 3,

@@ -3,7 +3,7 @@
 > The species stops walking. Fields, pots, granaries, "mine", festivals, the first temple, the first raids and
 > the first peace. And a courtship that ends in a question.
 
-Version 0.1 · 2026-12-08 · Part of the era-by-era detail asked for by Riccardo on 2026-12-08 ("detail every era,
+Version 0.2 · 2026-12-15 (0.1: 2026-12-08) · Part of the era-by-era detail asked for by Riccardo on 2026-12-08 ("detail every era,
 discovery and major mission in a text").
 
 This file is the **full content list** of Era 2: timeline, every discovery, every major mission, the character and
@@ -15,7 +15,7 @@ village missions, the films and the key characters. It builds on, and must stay 
 - the Era 2 roster in [04-characters.md](../../04-characters.md) (C051–C100);
 - the Era 1 detail (Moments 2–5 of the courtship are lived in Era 1, see §4.1).
 
-Machine-readable list of the 50 major missions and 13 films:
+Machine-readable list of the 50 major missions and 14 films:
 [`data/missions/era2-major.json`](../../../data/missions/era2-major.json). It passes
 `tools/missions/check_missions.py` (every budget ≤ 25 minutes; rules V1–V6).
 
@@ -27,6 +27,8 @@ Machine-readable list of the 50 major missions and 13 films:
 | 2026-12-07 | All play is missions of at most 30 minutes, rarely repetitive, plus films. | Every mission below has a budget ≤ 25 minutes and is checked for repetition. |
 | 2026-12-08 | The 500+ hours are **story mode**, not ~90 hours of story plus free play. | All ~162 Era 2 missions are authored story-mode content (main story, characters, turning points, village chronicle). Free roam is extra and never needed. The per-era budgets in 05-missions.md are being updated; Era 2 keeps **55 hours** here until they change. |
 | 2026-12-08 | The Meeting with the elf moves to **hour 3** of play. | Era 1 ends with the trust stage already lived (Moments 2–5). Era 2 starts at about hour 40 of a full story-mode run (Era 1 = 40 h). The Meeting trigger in the simulation (era-2 spec §9.2, `story.cpp`) must move from "9 h 30 + winter, 12 h at the latest" to about "2 h 30 + winter, 3 h 30 at the latest". |
+| 2026-12-15 | Liraen marries Ezer's son. | §4.4: Liraen and Yaro, Ezer's son, are the second human–elf couple of the story. Their wedding (film E2-F09) always happens; they have no children, so Era 3's question about a child stays open. |
+| 2026-12-15 | The Grey Visitor stays a mystery until Era 5. | §4.6: in Era 2 it is never seen clearly and never explained. |
 
 ---
 
@@ -34,7 +36,7 @@ Machine-readable list of the 50 major missions and 13 films:
 
 | | |
 |---|---|
-| **Length** | **55 hours** of story mode: ~162 missions (~54 h) + 13 films (~47 min). The era-2 spec's older "~110 h" is replaced by 05-missions.md. |
+| **Length** | **55 hours** of story mode: ~162 missions (~54 h) + 14 films (~51 min). The era-2 spec's older "~110 h" is replaced by 05-missions.md. |
 | **Where in the game** | About hour 40 to hour 95 of a full run. The engagement falls near hour 75. |
 | **In-game time** | From the settlement to the gate of Era 3. Design target: the courtship takes the first 5–10 in-game years of the village (the simulation's warm stand-in player gets engaged ~3 years after settling); the rest of the era runs over a few generations, mostly in the compressed time of strategy missions and Interludes. |
 | **People** | One village of 60–80 at the start; several villages and 300–600 people in the region by the end. |
@@ -60,8 +62,8 @@ Era hours count from the first film of Era 2. "Run hour" is the hour of a full s
 | **2. First fields** | 3–13 | 43–53 | The first field, the first goats, fired clay, the first honey, the first "mine". The courtship grows: the bow, the oaks, the honey, the sea. | E2-M05 – M12 |
 | **3. Stores and rites** | 13–21 | 53–61 | The granary, the Hungry Spring, the first planting festival. The first raid of the region and the first peace offering. | E2-M13 – M18 |
 | **4. Forest and fire** | 21–35 | 61–75 | The fields eat the elven forest: the quarrel and the reconciliation. Palisade, Dorrik's raid, copper. Saelith sees the Immortal heal. Ezer wants her as a hostage. The round house, a winter together, Mirrin's wedding, **the engagement**. | E2-M19 – M30 |
-| **5. Promised** | 35–47 | 75–87 | Free part of the story. Liraen taken, the elders' judgement, war and Kael's death, the first lament, the first temple, the fever, the trace of the Immortal, Haam's lie. | E2-M31 – M41 |
-| **6. The wider world** | 47–55 | 87–95 | The circle in the grass and the night watch. Horses, the council, Hadra's death, the daughter village, the elves go west, marks on clay. | E2-M42 – M50 |
+| **5. Promised** | 35–47 | 75–87 | Free part of the story. Liraen taken, the elders' judgement, war and Kael's death, the first lament, Liraen's wedding, the first temple, the fever, the trace of the Immortal, Haam's lie. | E2-M31 – M41 |
+| **6. The wider world** | 47–55 | 87–95 | The circle in the grass and the night watch. Horses, the council, Hadra's death, the daughter village, Iorveth-Nal's elves go west, marks on clay. | E2-M42 – M50 |
 
 Character and village missions play between the major ones in every phase (§6 and §7). The order is a reference
 path: in a real run the Mission Director reorders missions by what the simulation does (05-missions.md §6), and the
@@ -191,13 +193,38 @@ the humans forever.
 the River* (the first elf killed by a human hand: a frightened boy who thought she was the spirit that takes the
 cattle) → *The Elders' Judgement* (the elves judge the engagement; Saelith gives up her seat) → *Defend Her People*
 (the grove burns; Iorveth-Nal fights the Immortal too) → film *The Elves Go West* → *The Long Walk West* (escort
-the leaving elves past villages that remember the body in the river). At the end of Era 2 most elves are gone west;
-Liraen and a few stay. This answers the spec's open question on "how much the wars involve her people".
+the leaving elves past villages that remember the body in the river). At the end of Era 2 Iorveth-Nal and the
+elves who follow him are gone west. Saelith's own grove (Vaelor, Myrrwen) stays near the humans, and so does
+Liraen, now married to Yaro (§4.4). The great withdrawal of the elves comes later, in Era 3. This answers the spec's
+open question on "how much the wars involve her people".
 
-### 4.4 Ezer's price (chain `ezer`)
+### 4.4 Ezer's price and Liraen's wedding (chain `ezer`)
 Ezer (C084) wants Saelith as a hostage to bind the elves. *Ezer's Price* (she offers herself before the Immortal can
-answer) → if refused, *Liraen Taken* (a night rescue from his stockade; Liraen loves Ezer's son) → character
-mission *Ezer's Son* (the son asks to join the village).
+answer) opens two roads, and both lead Liraen (C051) to Ezer's village and to his son, **Yaro**:
+- if the Immortal bargains another price, Liraen goes of her own will, as an elven envoy who lives in his village;
+- if the Immortal refuses, Ezer takes Liraen by force. *Liraen Taken* is the night rescue from his stockade, where
+  she will not leave without Yaro, who protected her.
+
+Then comes the character mission *Ezer's Blessing* (E2-C53). The Immortal goes to ask Ezer to bless the marriage,
+ready for a fight, and Ezer agrees at once: an elf in his family is the bond he always wanted. It is Iorveth-Nal who
+refuses. The film *The First Joining* (E2-F09) is their wedding.
+
+**Liraen marries Yaro** (Riccardo, 2026-12-15). They are the second human–elf couple of the story, after the
+Immortal and Saelith, and the first to marry, under the oaks Liraen once marked as the border (E2-M08). The wedding
+always happens; what the player did decides what it means:
+- Liraen went as an envoy, or was rescued together with Yaro, and Ezer gave his blessing: the wedding binds Ezer's
+  village to the elves who stay, and Ezer stops raiding the valley.
+- Liraen was taken out of the stockade alone, or the blessing was not won: Yaro leaves his father's village to follow
+  her, they marry without Ezer, and Ezer stays a rival of the Immortal's village for the rest of the era.
+
+What keeps the later story intact:
+- Their wedding is a normal film (4 minutes), not a signature film: the great wedding of the story stays the
+  Immortal's and Saelith's, in Era 3.
+- Liraen and Yaro have no children. Whether an elf and a human can have a child stays the question that Era 3 asks
+  (*Can We Have a Child?*) and that the son answers in Era 4.
+- Yaro is mortal and grows old; Liraen will outlive him by thousands of years (she is still the keeper of the last
+  grove in Era 5, C207). It is the Immortal's and Saelith's story seen in a mirror, and Saelith sees it.
+- Iorveth-Nal's refusal is one more reason his elves go west (§4.3), and one reason Liraen stays.
 
 ### 4.5 The trace of the Immortal (chain `trace`)
 The village begins to notice that the stranger does not age. *Wounds That Close* (Saelith sees a spear wound close
@@ -210,8 +237,11 @@ born here; Era 3 writes it down.
 ### 4.6 The Grey Visitor (chain `grey`)
 The second sighting of the aliens after Era 1's Watcher (C050). *The Circle in the Grass* (Ilka, C099: a perfectly
 circular burn, still warm, glass at its centre) → *Night Watch* (cattle vanish; one comes back at dawn with a perfect
-circle shaved in its hide) → film *Lights over the Steppe*. Never explained in Era 2. It foreshadows the Hollow
-without showing them, and stays consistent with the invasion chronicle (the Hollow arrive in Era 5).
+circle shaved in its hide) → film *Lights over the Steppe*.
+
+**It stays a mystery until Era 5** (Riccardo, 2026-12-15). In Era 2 the Grey Visitor is never seen clearly and never
+explained, nobody gets proof, and no mission solves it. It foreshadows the Hollow without showing them; the invasion
+chronicle reveals them in Era 5, where Orm's relic is identified too (C249).
 
 ### 4.7 After the engagement: the free part
 From E2-M30 on, the era offers **no more relationship Moments** (spec §9.4). Saelith lives at the Immortal's side
@@ -222,11 +252,11 @@ son (Era 4) and the loss (Era 5) stay where the design doc puts them.
 
 ---
 
-## 5. The 50 major missions and 13 films
+## 5. The 50 major missions and 14 films
 
 **S** = story mission (30), **T** = era turning point (20). Minutes are the design budget (travel + play + talk +
 scenes), always ≤ 25 so that slower players stay under 30. Twists change the situation halfway. Totals: 1,134
-minutes of missions (average 22.7, longest 25), 47 minutes of films, 49 of 50 missions with a twist, 43 different
+minutes of missions (average 22.7, longest 25), 51 minutes of films, 49 of 50 missions with a twist, 43 different
 archetypes in 11 families.
 
 | Era h | Id | | Mission or film | Archetype · mode · lead | Min | What happens |
@@ -261,21 +291,22 @@ archetypes in 11 families.
 | 25:30 | E2-M23 | S | Wounds That Close | `heal_the_sick` · talk · Saelith (player-named) (C001) | 20 | You fell on the slope with a spear through you. Saelith tends the wound and watches it close overnight. The first time she sees what you are. *Twist: she is not afraid; she laughs: then I will be the one who grows old.* |
 | 26:00 | E2-F06 | Film | **Fire on the Hill** | — | 3 | The burned hill village at dawn. Survivors walk to your gate. For the first time the village takes in strangers who are not kin. |
 | 27:00 | E2-M24 | T | Green Stones | `experiment` · craft · Ubo (C073) | 22 | Ubo is sure the green stones hide something. Heat them hotter than any fire before, with bellows of hide, until bright metal runs. *Twist: copper first drips out of Kirra's pottery kiln, by accident.* |
-| 28:00 | E2-M25 | S | Ezer's Price | `hostage_exchange` · talk · Ezer (C084) | 23 | Ezer will stop raiding the valley if the elves give him a hostage: Saelith. Bargain for another price, or refuse and prepare for what follows. *Twist: Saelith offers herself before you can answer.* |
+| 28:00 | E2-M25 | S | Ezer's Price | `hostage_exchange` · talk · Ezer (C084) | 23 | Ezer will stop raiding the valley if the elves give him a hostage: Saelith. Bargain for another price (an elven envoy who lives in his village), or refuse and prepare for what follows. *Twist: Saelith offers herself before you can answer.* |
 | 29:30 | E2-M26 | S | The Round House | `shared_task` · action · Adu (C080) | 23 | Moment 12. With Adu, build the round house you will share: posts, wattle, the ridge pole lifted by the whole village. Build it together, let her choose the place, or build it alone. *Twist: Saelith wants a living tree to grow through the middle of the house.* |
 | 31:00 | E2-M27 | S | The Body in the River | `who_did_it` · explore · Gam (C087) | 23 | Gam the fisherman finds an elf in the river, killed by a human hand. Read the wounds and the tracks before Iorveth-Nal's people find the body. *Twist: the killer is a frightened boy who thought the elf was the spirit that takes the cattle.* |
 | 32:00 | E2-M28 | S | A Winter Together | `journey_together` · talk · Saelith (player-named) (C001) | 22 | Snowed in for days in the new round house. She tells you her people's oldest stories, and asks for yours. You have none older than the plain where you woke. *Twist: the oldest elven story speaks of a grey visitor too.* |
 | 33:00 | E2-M29 | S | Mirrin's Cords | `festival` · explore · Mirrin (C079) | 23 | Mirrin marries. Saelith sees her first human wedding and asks you, quietly, what it means. *Twist: Mirrin asks Saelith, the elf, to tie the cords: the village accepts her.* |
 | 35:00 | E2-M30 | S | The Question | `alliance_oath` · talk · Saelith (player-named) (C001) | 24 | The engagement. You stage it: the place (village, grove, sea, festival ground), the words (simple, a promise, her own language) and a gift. Too early, and she answers 'not yet', tenderly. *Offered when: festival and reconciliation lived; affection 70, trust 65, safety 60, resentment 30 or less.* |
 | 35:24 | E2-F07 | Film | **Promised** | — | 6 | Her answer, and the night after: the village fire, Mirrin's song, her people's silence at the edge of the trees. From here the story is yours. |
-| 36:30 | E2-M31 | S | Liraen Taken | `rescue_captives` · stealth · Liraen (C051) | 24 | Refused, Ezer takes Liraen instead. Get into his stockade at night and bring her out, or bring her and Ezer's son out together. *Twist: Liraen does not want to be rescued: she loves Ezer's son.* *Offered when: Ezer's Price refused or failed.* |
+| 36:30 | E2-M31 | S | Liraen Taken | `rescue_captives` · stealth · Liraen (C051) | 24 | Refused, Ezer takes Liraen instead. Get into his stockade at night and bring her home. *Twist: she will not leave without Ezer's son Yaro, who protected her.* *Offered when: Ezer's Price refused or failed.* |
 | 37:30 | E2-M32 | S | The Elders' Judgement | `trial_or_judgement` · talk · Iorveth-Nal (C088) | 24 | Iorveth-Nal calls the elven council to judge the engagement. A human may speak once. What you say decides how her people will see you for centuries. *Twist: Saelith gives up her seat among the elders before the vote.* |
 | 38:30 | E2-M33 | T | The Third Raid | `raid_defense` · action · Kael (C092) | 23 | Three raids in five years: war. Hold the gate with Kael, your brother-in-arms, through the night. *Twist: Kael opens the gate to let fleeing children in.* |
 | 39:00 | E2-F08 | Film | **Kael** | — | 3 | Morning after the battle. Kael dies in your arms, the first friend of this era. Nobody has words yet for what they feel. |
 | 39:30 | E2-M34 | S | The First Lament | `memorial` · craft · Ama-Lia (C090) | 20 | Edda raises the first tomb mound for Kael; Ama-Lia finds the first lament. Help carry the earth, and choose what the song says about him. *Twist: Saelith sings in elvish and the village learns her words.* |
 | 41:00 | E2-M35 | S | Dagny's Grandchild | `heal_the_sick` · craft · Dagny (C097) | 23 | Dagny's daughter is in a hard labour and the healer is away. Saelith knows elven ways; you know the band's. Bring the child safely into the world together. *Twist: Saelith asks, very quietly, if a child of an elf and an immortal could exist.* |
+| 41:36 | E2-F09 | Film | **The First Joining** | — | 4 | Liraen and Yaro marry under the oaks she once marked as the border, elves on one side of the stones, humans on the other. Saelith holds the Immortal's hand and asks, without words, when. |
 | 42:00 | E2-M36 | T | Haam's Shrine | `raise_a_monument` · strategy · Haam (C071) | 23 | During the festival, Haam wants a sacred place on the hill. Guide the work in compressed time; the first temple of the region rises. *Twist: Haam announces that the stranger is the god of the shrine.* |
-| 42:24 | E2-F09 | Film | **The First Temple** | — | 5 | Stone on stone on the hilltop. Inside, a figure of clay that has your face. People kneel when you walk past. |
+| 42:24 | E2-F10 | Film | **The First Temple** | — | 5 | Stone on stone on the hilltop. Inside, a figure of clay that has your face. People kneel when you walk past. |
 | 44:00 | E2-M37 | S | Why Don't You Age? | `the_immortal_trace` · explore · Saelith (player-named) (C001) | 23 | Saelith asks to understand. Take her to the overgrown camp of the first band and find what they left about you. *Twist: the carvings on Oru's grave show your face, unchanged after a hundred years.* |
 | 44:30 | E2-M38 | S | Rook and the Relic | `ruin_dive` · action · Rook (C089) | 23 | A tomb robber is digging in the oldest graves. Chase Rook through the collapsing cave where Orm hid the smooth thing no hand made. *Twist: the relic is warm, and hums when Saelith touches it.* |
 | 45:00 | E2-M39 | T | The Fever | `epidemic` · strategy · Wynna (C083) | 24 | Fever spreads from the herds. In compressed time, help Wynna find why boiled water saves people, and convince the village before it is too late. *Twist: Belu's family is already sick.* *Offered when: herding village with a death from illness.* |
@@ -285,15 +316,15 @@ archetypes in 11 families.
 | 49:00 | E2-M43 | S | Defend Her People | `her_request` · action · Saelith (player-named) (C001) | 24 | Raiders set the grove on fire. Saelith asks you to fight for her people, even though they do not want you. *Twist: Iorveth-Nal refuses human help and fights you too.* |
 | 49:30 | E2-M44 | S | Across the Water | `crossing` · action · Senna (C086) | 24 | Saelith wants to see the sea again, and beyond it. Senna's lake people lend a dugout canoe. Paddle her to the island on the horizon before the weather turns. *Twist: the storm shows that the elf who loves the sea is afraid of deep water.* |
 | 50:00 | E2-M45 | T | Council or Chief | `succession` · talk · Corrin (C070) | 23 | Hadra is dying. Omo wants to be war chief of all the villages; Corrin wants the elders to decide together. Speak at the first council. *Twist: Hadra votes for the council against her own son.* |
-| 50:24 | E2-F10 | Film | **Hadra** | — | 3 | Hadra dies the winter after the council. Her granary is full. The whole valley walks past her pyre, and Omo is the last to leave. |
+| 50:24 | E2-F11 | Film | **Hadra** | — | 3 | Hadra dies the winter after the council. Her granary is full. The whole valley walks past her pyre, and Omo is the last to leave. |
 | 51:00 | E2-M46 | S | Night Watch | `endure_the_night` · stealth · The Grey Visitor (C100) | 23 | Cattle vanish at night without a sound. Watch the high pasture until dawn. Something comes. You never see it clearly. *Twist: a cow comes back at dawn, unharmed, with a perfect circle shaved in its hide.* |
-| 51:18 | E2-F11 | Film | **Lights over the Steppe** | — | 2 | Far away, seen only by a sleepless herd boy: three slow lights in a row, then none. |
+| 51:18 | E2-F12 | Film | **Lights over the Steppe** | — | 2 | Far away, seen only by a sleepless herd boy: three slow lights in a row, then none. |
 | 51:30 | E2-M47 | T | The Daughter Village | `guide_a_migration` · strategy · Oya (C093) | 24 | The village is too big. Oya leads half of it to a new valley; guide the march, the split of the store and the first year. *Twist: Pirro is the first to claim a field in the village of shared fields.* |
 | 52:18 | E2-M48 | S | Sorrel's Story | `retell_the_myth` · talk · Sorrel (C098) | 21 | A wanderer sells a story about the stranger who never grows old. It is almost true. Correct him, or let the myth grow. *Twist: the true story bores them; they pay for the false one.* |
-| 52:48 | E2-F12 | Film | **The Elves Go West** | — | 4 | Iorveth-Nal leads most of the elves away from the human lands. Liraen and a few stay. Saelith does not turn around. |
-| 53:00 | E2-M49 | S | The Long Walk West | `escort` · talk · Iorveth-Nal (C088) | 23 | The elves are leaving. Their column must cross three human villages that remember the body in the river. Walk with them and keep the spears down. *Twist: Iorveth-Nal thanks you once, in human words.* |
+| 52:48 | E2-F13 | Film | **The Elves Go West** | — | 4 | Iorveth-Nal leads his followers west, away from the human lands. Saelith's own grove stays, and Liraen stays with Yaro. Iorveth-Nal does not look back. |
+| 53:00 | E2-M49 | S | The Long Walk West | `escort` · talk · Iorveth-Nal (C088) | 23 | Iorveth-Nal's elves are leaving. Their column must cross three human villages that remember the body in the river. Walk with them and keep the spears down. *Twist: Iorveth-Nal thanks you once, in human words.* |
 | 54:00 | E2-M50 | T | Marks on Clay | `inventor_patron` · talk · Hesta (C096) | 22 | Hesta presses signs into wet clay to show whose grain is whose. The elders say it is witchcraft. Protect her and the idea: the seed of writing, and the gate to Era 3. *Twist: the first word anyone writes is a debt.* |
-| 55:00 | E2-F13 | Film | **Clay Remembers** | — | 3 | Rows of clay tablets drying in the sun. Too many mouths, too little land. The next age is close. (Ends Era 2 once Era 3 exists.) |
+| 55:00 | E2-F14 | Film | **Clay Remembers** | — | 3 | Rows of clay tablets drying in the sun. Too many mouths, too little land. The next age is close. (Ends Era 2 once Era 3 exists.) |
 
 ---
 
@@ -358,7 +389,7 @@ about 19. The Grey Visitor (C100) has no mission of its own: it is only in the s
 | E2-C50 | Talo (C082) | The Missing Sacks | `who_did_it` · talk | The sticks say grain is missing. Who took it? |
 | E2-C51 | Wynna (C083) | The Healer's Herbs | `hunger_run` · explore | Gather the fever herbs before the first frost kills them. |
 | E2-C52 | Wynna (C083) | The Wrong Cure | `heal_the_sick` · talk | Wynna's new cure makes a child worse. She must admit it to the village. |
-| E2-C53 | Ezer (C084) | Ezer's Son | `outsider_in` · talk | After Liraen's rescue, Ezer's son asks to live in your village. |
+| E2-C53 | Ezer (C084) | Ezer's Blessing | `win_a_skeptic` · talk | Liraen and Yaro want to marry. Ask Ezer's blessing, ready for a fight. Twist: he agrees at once (an elf in his family is the bond he always wanted); it is Iorveth-Nal who refuses. |
 | E2-C54 | Quill (C085) | Run, Quill | `keep_the_flame` · action | Carry the warning of a raid to three villages before nightfall. |
 | E2-C55 | Quill (C085) | The Flooded Ford | `crossing` · action | The message must cross the river in flood. |
 | E2-C56 | Senna (C086) | Houses on Water | `found_a_place` · explore | Help the lake-dwellers raise a stilt house. **Stilt houses** (planned). |
@@ -410,7 +441,7 @@ like the others.
 
 ## 8. Films
 
-Thirteen films, 47 minutes in all (05-missions.md asks 12–16 films and about an hour per era). No signature film in
+Fourteen films, 51 minutes in all (05-missions.md asks 12–16 films and about an hour per era). No signature film in
 Era 2: the four signature films are the Meeting, the wedding, the loss and the resurrection. Every film can be paused
 and skipped, and rewatched in the Theatre.
 
@@ -424,11 +455,12 @@ and skipped, and rewatched in the Theatre.
 | E2-F06 | Fire on the Hill | 3 | after M23 | Survivors of the burned hill village walk to the gate. |
 | E2-F07 | **Promised** | 6 | after M30 | Her answer and the night after; her people's silence at the edge of the trees. |
 | E2-F08 | Kael | 3 | after M33 | Kael dies in the Immortal's arms. |
-| E2-F09 | **The First Temple** | 5 | after M36 | The shrine on the hill, a clay figure with the Immortal's face. |
-| E2-F10 | Hadra | 3 | after M45 | Hadra's pyre; the whole valley walks past. |
-| E2-F11 | Lights over the Steppe | 2 | after M46 | Three slow lights in a row, seen by a sleepless herd boy. |
-| E2-F12 | The Elves Go West | 4 | before M49 | The elves leave; Saelith does not turn around. |
-| E2-F13 | Clay Remembers | 3 | era end | Clay tablets drying; too many mouths; the next age is close. |
+| E2-F09 | The First Joining | 4 | after M35 | Liraen and Yaro marry under the border oaks; Saelith asks, without words, when. |
+| E2-F10 | **The First Temple** | 5 | after M36 | The shrine on the hill, a clay figure with the Immortal's face. |
+| E2-F11 | Hadra | 3 | after M45 | Hadra's pyre; the whole valley walks past. |
+| E2-F12 | Lights over the Steppe | 2 | after M46 | Three slow lights in a row, seen by a sleepless herd boy. |
+| E2-F13 | The Elves Go West | 4 | before M49 | Iorveth-Nal's elves leave; Saelith's grove and Liraen stay. |
+| E2-F14 | Clay Remembers | 3 | era end | Clay tablets drying; too many mouths; the next age is close. |
 
 Inside missions there are also about 100 short scenes (tier B, 30 s–3 min) and automatic stings (tier C), as in
 05-missions.md §7.
@@ -440,19 +472,20 @@ Inside missions there are also about 100 short scenes (tier B, 30 s–3 min) and
 | Character | Who they are in this era | Main missions |
 |---|---|---|
 | **Saelith** (C001) | The elf. From trusted stranger to the Immortal's betrothed; caught between her people and the village. | the courtship chain; M43, M44 |
-| **Liraen** ★ (C051) | Her cousin; tends the grove; wants a border, not a war. Stays when the elves leave. | M08, M18, M31; C01 |
+| **Liraen** ★ (C051) | Her cousin; tends the grove; wants a border, not a war. Marries Yaro, Ezer's son: the second human–elf couple. Stays when Iorveth-Nal's elves leave. | M08, M18, M31; C01; F09 |
 | **Iorveth-Nal** ★ (C088) | Elven elder; wants the elves gone from humans forever. The era's moral opponent, not a villain. | M19, M32, M43, M49; C59 |
 | **Mirrin** (C079) | Saelith's first human friend; her songs and her wedding open the village to the elf. | M03, M29; C45 |
-| **Hadra** (C052) | First chief; her granary never empties. Dies before the era ends. | M02, M05, M13; F10 |
+| **Hadra** (C052) | First chief; her granary never empties. Dies before the era ends. | M02, M05, M13; F11 |
 | **Toren** (C053) | First farmer. | M04; C03, C04 |
 | **Omo** (C057) | War chief; the first raid. Wants to rule all the villages. | M16, M45; C11, C12 |
 | **Shen-Ka** (C058) | Widow who invents the peace offering. | M17; C13, C14 |
 | **Dorrik** (C060) | Raider chief from the hills; hungry, not evil. | M22; C17, C18 |
-| **Ezer** (C084) | Chief who wants Saelith as a hostage. | M25, M31; C53 |
+| **Ezer** (C084) | Chief who wants Saelith as a hostage, and gets an elven daughter-in-law instead. | M25, M31; C53; F09 |
+| **Yaro** (not in the roster yet) | Ezer's son. Protects Liraen and marries her. The name is a proposal and can change. | M31; C53; F09 |
 | **Kael** (C092) | The Immortal's brother-in-arms; dies in the first war. | M33; C65, C66 |
 | **Haam** (C071) and **Nell** (C072) | The priest who makes the Immortal a god and sells the god's grain; the servant who tells. | M36, M40; C34, C35 |
 | **Hesta** (C096) | The first marks on clay. | M50 |
-| **Ilka** (C099) and **the Grey Visitor** ★ (C100) | The circle in the grass and the cattle taken at night. | M42, M46; F11 |
+| **Ilka** (C099) and **the Grey Visitor** ★ (C100) | The circle in the grass and the cattle taken at night. | M42, M46; F12 |
 
 ---
 
@@ -464,8 +497,8 @@ Inside missions there are also about 100 short scenes (tier B, 30 s–3 min) and
 | Era turning points (T) | 20 | ~8 h |
 | Character missions | 70 | ~22 h |
 | Village chronicle missions | 42 | ~13 h |
-| Films | 13 | ~0.8 h |
-| **Total** | **162 missions + 13 films** | **~55 h** |
+| Films | 14 | ~0.9 h |
+| **Total** | **162 missions + 14 films** | **~55 h** |
 
 Interludes between missions (1–3 minutes each) and free roam are not counted, as in 05-missions.md §1. If the
 missions thread changes Era 2's budget for the 500+ hours of story mode, §6 and §7 grow or shrink first; the major
@@ -479,9 +512,11 @@ missions in §5 stay.
   2 h 30 + winter (3 h 30 at the latest); the "Start at…" table takes the new hours of §2; §15's question on the
   elves in the wars is answered by §4.3.
 - **culture.cpp**: the 8 planned ideas of §3.2 need recipes and tests.
+- **04-characters.md**: Yaro, Ezer's son, has no roster entry. The 50 Era 2 slots are full, so he is cast onto a real
+  Life like the others, or gets an entry if the roster grows.
 - **data/missions/**: the character and village missions need their own JSON lists once the Era 2 budget is final.
 
-## 12. Open questions for Riccardo
+## 12. Open questions
 
-- Should *Liraen Taken* end with Liraen marrying Ezer's son (a second human–elf couple), or should that stay rare?
-- Should the Grey Visitor ever be seen clearly in Era 2, or only in Era 5?
+None at the moment. Riccardo answered the two questions of version 0.1 on 2026-12-15: Liraen marries Ezer's son
+(§4.4), and the Grey Visitor stays a mystery until Era 5 (§4.6).
