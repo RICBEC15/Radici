@@ -16,8 +16,13 @@ Version 0.1 · 2026-12-08 · Owner: Riccardo (RICBEC15)
 
 **Story mode (Riccardo, 2026-12-08).** The 500+ hours are story mode. Era 5 is therefore built entirely of story:
 the **spine** (Section 5: 61 missions and 16 films, about 23 hours) and the **story arcs** played between spine
-missions (Section 6: about 180 missions, about 57 hours). Nothing in Era 5 is filler or grinding. If the per-era
-hours in `05-missions.md` change, Section 6 scales; the spine does not.
+missions (Section 6: about 155 missions, about 49 hours), together about 72 of the era's 80 hours (story mode is
+~90% of each era in `05-missions.md`). Nothing in Era 5 is filler or grinding. If the per-era hours change,
+Section 6 scales; the spine does not.
+
+**The loss stays at the start of the era.** Before 17 June SR 11 only the spine is played (M01–M26 and films
+F01–F08, about 10 hours by the data's budgets). Every story arc is played after the Immortal wakes in SR 16; the
+years before the explosion come back in those arcs as **playable memories**, never as extra missions before it.
 
 ---
 
@@ -128,7 +133,7 @@ Every machine here is R1–R2 in the Spacecraft Bible: real or nearly real in 20
 | **Contact-1** (orbiter, lander, short-range rover), **Contact-2**, **Contact-3** | SR 2–10 | M04–M07 | 203-day cruise, autonomous landing, a rover with an automatic stop rule |
 | Nuclear interceptors | SR 5–6 | F05 | Fail (K4) |
 | **Shield**: nuclear interceptors in space | SR 7–11 | M22 | Built after treaty withdrawals; fails on 14 June SR 11 |
-| Shelters: tunnels, pumps, stored food, short-wave links | SR 5–11 | M22–M24, story arc 4 | How many exist depends on M22 |
+| Shelters: tunnels, pumps, stored food, short-wave links | SR 5–11 | M22–M24; arc 4 (as memories) | How many exist depends on M22 |
 | Combined air and ground assault | SR 6 | M19–M21 | The only alien craft humans destroy in Era 5 |
 | **The radio network**: short-wave stations, relays, the evening list of names | SR 17–52 | M38, M39, arc 7 | The backbone of Acts 2 and 3 |
 | Hand pumps and water plants | SR 19–42 | M36, M52 | Water is life after SR 11 |
@@ -258,7 +263,7 @@ stays fixed: the player changes how a mission goes, never whether the event happ
 
 ---
 
-## 6. The story arcs between spine missions (~57 hours)
+## 6. The story arcs between spine missions (~49 hours)
 
 Because the 500+ hours are story mode, the rest of Era 5 is not systemic filler: it is **twelve authored story
 arcs**, each a chain of short missions (≤ 25 min of design budget, never more than 3 parts in a row, rules V1–V10 of
@@ -266,21 +271,27 @@ arcs**, each a chain of short missions (≤ 25 min of design budget, never more 
 blocks or changes a chronicle event. The named characters of the era (Section 7) lead them. Counts are planned
 targets (about 3 missions per hour).
 
-| # | Arc | When (SR) | Missions | Premise | Ends with |
-|---|---|---|---|---|---|
-| 1 | **The Last Years at Home** | 0–11 | 18 | Ordinary life while the sky changes: Aren's school and his friends, Saelith's own goals (she wants contact, not war; she wants to see the sea again), the Immortal's work, neighbours, the music box, Oona Fitch (C218) and her camera. Moments the player can miss forever. | The last day (M25) |
-| 2 | **Mission Control** | 2–10 | 10 | Dr. Wren Aldous and the Contact team: rover nights, the light-delay rules, the loss of Contact-2 and Contact-3, the funding fight. | The last rover feed dies (D1) |
-| 3 | **The Red Waste** | 5–7 | 12 | The cordon from inside: Elder Marrin's people and their sites, soldiers of several nations under one command, Spring Town, journalists, a soldier who wants the craft studied, not destroyed. | Cities celebrate; the Carrier still works |
-| 4 | **Shield and Shelters** | 7–11 | 12 | The workers who build Shield and the shelters; the Highland Nation's tunnel refuge (D3); the two border-war states' ceasefire (C27) turning soldiers into shelter builders; who gets a place. | Shelter admissions (M24) |
-| 5 | **Grief** | 16–52 | 15 | Playable memories of Saelith and Aren (`family_day`, `shared_task` as memories), the photos in the relationship journal, nights the Immortal cannot sleep, Vaelor (C206) on the radio, the first steps of the hardest reconciliation of the game. Never forced; always available. | Vaelor answers once, without blame (if the player earned it) |
-| 6 | **The Delta Forty** | 16–18 | 15 | Amos Kettle's forty survivors: who they are, food that grows again, the children, the first winter, what they think of someone who walked out of the crater. | The escape to the river (M34) |
-| 7 | **The Radio Network** | 17–52 | 20 | Erik Sandvall's shows, Corin Ashe's relays, repairs by instructions, the evening reading of names, stations that join and stations that go silent. The Immortal is one of its couriers. | The last scheduled broadcast to the north (G16) |
-| 8 | **The Road North** | 18 | 15 | The walk from the Delta to the Alpine Refuge across a dead continent: ruins of the player's own earlier eras (`ruin_dive`), other small survivor groups (procedural), animals coming back, the Immortal's past cities. | The Refuge gate |
-| 9 | **Westport** | 28–29 | 15 | The Peninsula's most populated coast: its councils, night watches with the Strait Isle, families who stay because "help was coming". | Westport falls (F12) |
-| 10 | **The Islands** | 33–49 | 18 | The Strait Isle (Lio Tan's people), the Archipelago and the Far Isles: boats, canals, the last ships out, who boards. | Room for Some (M58) |
-| 11 | **The Northlands and the Lakes** | 38–47 | 15 | Radio Lake Motten, Lt-Col. Ingrid Vahl, Hollis's crew, Commander Brannock, grain roads, depots, the walkers from the Basin. | Brannock's convoy (M56) |
-| 12 | **The Last Refuge** | 47–52 | 15 | Life underground in the Alpine Refuge: Hedda Lunn's night shifts, Pia and the other children, rationing, the second light growing brighter, the night the Red World installations vanish. | The Pattern (F16) |
-| | **Total** | | **180** | about 57 hours at ~19 min each | |
+**No arc is played before 17 June SR 11.** The first four arcs are about the years SR 0–11, but they open only after
+the Immortal wakes (14 July SR 16). They are told as **playable memories**, opened by something found or someone met
+after the explosion (a photo, the music box, a survivor on the radio, a ruin). This keeps the loss about 10 hours
+into the era, as the loss spec and the chronicle require. A memory can never change a fixed event or bring anyone
+back: it shows what was, and what the Immortal chose then (as remembered from the spine missions).
+
+| # | Arc | Set in (SR) | Opens (SR) | Missions | Premise | Ends with |
+|---|---|---|---|---|---|---|
+| 1 | **Remembered Home** | 0–11 | 16–52 | 14 | Memories of ordinary life while the sky changed: Aren's school and friends, Saelith's own goals (contact, not war; the sea), the music box, Oona Fitch (C218) and her camera. Each memory is opened by an object or place found after SR 16. | The last photo, found again |
+| 2 | **The Contact Recordings** | 2–10 | 19–30 | 8 | The Immortal finds what is left of the Contact team's archive; survivors on the network (Dr. Wren Aldous, if alive in this run) remember rover nights, light delay and the losses of Contact-2 and -3. Archive rescue in the present, memories of mission control. | The last rover feed (D1), watched again |
+| 3 | **Veterans of the Red Waste** | 5–7 | 20–40 | 8 | Survivors who served in the cordon or lived near it (Elder Marrin's people, Spring Town) meet on the radio. Memories of the cordon; in the present, what they think it all meant. | Was destroying the craft right? (no answer) |
+| 4 | **The Shelter Builders** | 7–11 | 16–30 | 10 | Visiting the shelters that held (the ones M22 built, shelter 1116, the Highland Nation's tunnel), meeting who is inside; memories of building them and of the border-war ceasefire (C27). | The names of the builders read on the radio |
+| 5 | **Grief** | 16–52 | 16–52 | 13 | Nights the Immortal cannot sleep, the relationship journal's photos, Vaelor (C206) on the radio, the first steps of the hardest reconciliation of the game. Never forced; always available. | Vaelor answers once, without blame (if the player earned it) |
+| 6 | **The Delta Forty** | 16–18 | 16–18 | 14 | Amos Kettle's forty survivors: who they are, food that grows again, the children, the first winter, what they think of someone who walked out of the crater. | The escape to the river (M34) |
+| 7 | **The Radio Network** | 17–52 | 17–52 | 18 | Erik Sandvall's shows, Corin Ashe's relays, repairs by instructions, the evening reading of names, stations that join and stations that go silent. The Immortal is one of its couriers. | The last scheduled broadcast to the north (G16) |
+| 8 | **The Road North** | 18 | 18 | 14 | The walk from the Delta to the Alpine Refuge across a dead continent: ruins of the player's own earlier eras (`ruin_dive`), other small survivor groups (procedural), animals coming back, the Immortal's past cities. | The Refuge gate |
+| 9 | **Westport** | 28–29 | 28–29 | 13 | The Peninsula's most populated coast: its councils, night watches with the Strait Isle, families who stay because "help was coming". | Westport falls (F12) |
+| 10 | **The Islands** | 33–49 | 33–49 | 15 | The Strait Isle (Lio Tan's people), the Archipelago and the Far Isles: boats, canals, the last ships out, who boards. | Room for Some (M58) |
+| 11 | **The Northlands and the Lakes** | 38–47 | 38–47 | 13 | Radio Lake Motten, Lt-Col. Ingrid Vahl, Hollis's crew, Commander Brannock, grain roads, depots, the walkers from the Basin. | Brannock's convoy (M56) |
+| 12 | **The Last Refuge** | 47–52 | 47–52 | 15 | Life underground in the Alpine Refuge: Hedda Lunn's night shifts, Pia and the other children, rationing, the second light growing brighter, the night the Red World installations vanish. | The Pattern (F16) |
+| | **Total** | | | **155** | about 49 hours at ~19 min each | |
 
 Each arc gets its own mission list in `data/missions/era5-<arc>.json` when it is written in full; the spine file in
 this PR is the first.
@@ -329,7 +340,7 @@ The chronicle (§9) asks for a roster rework; until then this table is the worki
 
 | Who | Role |
 |---|---|
-| **Dr. Wren Aldous** | Contact-1 flight director (M04–M07, arc 2) |
+| **Dr. Wren Aldous** | Contact-1 flight director (M04–M07; arc 2, if alive in this run) |
 | **Elder Marrin** | Elder of the Red Waste's traditional owners (M11, arc 3). Written with care: a culture generated for this run, not a copy of a real people |
 | **Amos Kettle** | The Delta radio speaker whose broadcasts the videos show (M28, M30, arc 6) |
 | **Hedda Lunn** | The Refuge's night radio operator (M59, arc 12) |
@@ -392,7 +403,7 @@ Rule V9 asks for at least 8 mechanics not seen before. Era 5 brings:
 | Fixed (every run) | Shaped by the player |
 |---|---|
 | Every chronicle event, date and number | Where the Immortal is on 17 June SR 11 (interception watch or shelters) |
-| The explosion; Saelith and Aren at its centre | Aren's last words (from M03, M23 and arc 1); the last call |
+| The explosion; Saelith and Aren at its centre | Aren's last words (from M03 and M23); the last call |
 | The Bloom's spread; every refuge but one falls | How many shelters exist in SR 11 (M22) |
 | The plaques never work | Who stays and who boards (M54, M58); who is saved in each mission |
 | The Vharr arrive in SR 52 | Alliances made at Lake City (M02); Saelith's stance and its echo |
@@ -405,8 +416,9 @@ lead and tone (she lives elsewhere with Aren; the grief is mixed with guilt).
 
 ## 11. Open points
 
-1. **Era hours.** Era 5 is planned at 80 hours (PR #12). Riccardo clarified on 2026-12-08 that the 500+ hours are
-   story mode; when `05-missions.md` gets the new per-era budget, Section 6 scales up or down. The spine stays.
+1. **Era hours.** Era 5 is planned at 80 hours (PR #12), about 72 of them story mode (PR #11: ~90% of each era).
+   If those numbers change, Section 6 scales up or down. The spine stays, and so does the rule that only the spine
+   (~10 hours) comes before the explosion.
 2. **Roster rework.** C201–C250 need reassigning (chronicle §9); the provisional names in §7.4 can enter it.
 3. **Arc mission lists.** Each arc in Section 6 needs its own `data/missions/era5-<arc>.json`.
 4. **Depends on unmerged PRs.** Links in this file point to documents from PRs #8, #10, #11 and #12. They resolve
