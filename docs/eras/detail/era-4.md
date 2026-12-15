@@ -972,15 +972,16 @@ These are not made in this PR (other threads own those files); they are listed s
    which fits: Bond missions in Era 4 are the last ones with the family alive.
 3. **`docs/04-characters.md`**: Era 4 cast as in Section 10 (moves C208–C247 industrial characters and C277, C278,
    C293, C296, C297 into Era 4). For the roster rework thread.
-4. **Aren's age** (Riccardo, 2026-12-15: grows to 20, then stays 20 forever) must replace "ages slowly" and "a
-   child" in: design doc §3.2 (Son row) and §3.6; chronicle §4 and A7, and era-5 spec §2 (PRs #12, #8); the Era 5
-   detail (PR #14); the Era 8 detail (PR #20, where Aren "wakes as the boy he was"); and the son's inheritance in
-   the character editor (design doc §9.8: child stages, then his look at twenty). The threads that own those files
-   have been told.
+4. **Aren's age** (Riccardo, 2026-12-15: grows to 20, then stays 20 forever) is already in the design doc §3.2
+   and §3.6, the chronicle §4 and the era-5 spec §2 (PR #12), the Era 5 detail (PR #14) and the Era 8 detail
+   (PR #20). Still to do: the son's inheritance in the character editor (design doc §9.8: child stages, then his
+   look at twenty).
 5. **Mission data**: write `data/missions/era4-main.json` from Sections 7–8 and run the checker (follow-up, after
    PR #11 merges).
 6. **Era 3 detail (PR #19)** asks whether the Era 3 house becomes the family's home city in Era 5: this text says
    yes (Section 3.4).
+7. **Senna Vale's signal (S29)** is clue P3 of the Era 8 detail (PR #20, era-8.md §3.6 and the E8-M05 twist), as a
+   proposal: a message to the Watcher carrying the star map. Change them together.
 
 ---
 
