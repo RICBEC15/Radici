@@ -204,9 +204,9 @@ The "World counter" figures copy the counters shown on screen in the videos (est
 known humans).
 
 **Budgets**, checked against `docs/05-missions.md` §3 and §7 (Tier A films: 12–16 per era). Riccardo decided on
-2026-12-08 that the 500+ hours are **story mode**. So the invasion's missions are the **spine** of each era, and the
-rest of the era's hours are authored **story arcs** played between them, written in each era's detail doc
-(`docs/eras/detail/era-<N>.md`). Nothing is systemic filler.
+2026-12-08 that the 500+ hours are **story mode** (`05-missions.md` §3). The invasion's missions are the **spine**
+of Eras 5–7; the rest of each era's story-mode hours is planned in its detail doc (`docs/eras/detail/era-<N>.md`),
+always framed by the story.
 
 | Era | Hours | Beats | Missions (M) | Films (F) | Scenes (Sc) |
 |---|---|---|---|---|---|
@@ -215,12 +215,12 @@ rest of the era's hours are authored **story arcs** played between them, written
 | 7 | 80 | 80 | 50 | 16 | 4 |
 | 8 | 90 | 1 | 0 | 1 | 0 |
 
-- At about 20 minutes per mission, the spine is about 20 hours in Era 5, 12 in Era 6 and 17 in Era 7;
-  the story arcs fill the rest. An era's detail doc may add missions to its spine (Era 5 adds two for the Search) but
-  never drops or moves a beat.
+- At about 20 minutes per mission, the spine is about 20 hours in Era 5, 12 in Era 6 and 17 in Era 7; the rest of
+  each era is played between its missions. An era's detail doc may add missions to its spine (Era 5 adds two for
+  the Search) but never drops or moves a beat.
 - **The explosion comes early.** Chapters A–D hold 27 missions, 8 films, the loss film and 27 bulletins: roughly
-  **10 hours** of play. The loss stays at the start of Era 5, about 10 of its 80 hours in (loss spec §2), so story
-  arcs set before 17 June SR 11 must fit inside that.
+  **10 hours** of play. The loss stays at the start of Era 5, about 10 of its 80 hours in (loss spec §2), so
+  whatever the era's detail doc places before 17 June SR 11 must fit inside that.
 
 ---
 
