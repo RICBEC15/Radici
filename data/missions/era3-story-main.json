@@ -51,7 +51,7 @@
     "talk": 4,
     "scene": 2
    },
-   "summary": "Walk the new city with Saelith and choose where your home will stand. The house you found here persists, and changes, for the rest of the game."
+   "summary": "Walk the new city with Saelith and choose where your home will stand. The house you found here persists, and changes, for centuries: Aren will be born in it in Era 4."
   },
   {
    "id": "E3-T02",
@@ -1496,7 +1496,7 @@
     "talk": 3,
     "scene": 3
    },
-   "summary": "Go back to the ruined city to see the house. Bury the dead of your street, then begin to rebuild the home together."
+   "summary": "Go back to the ruined city to see the house. Bury the dead of your street, then begin to rebuild the home together, this time in stone."
   },
   {
    "id": "E3-S41",

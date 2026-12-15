@@ -28,7 +28,7 @@ plants. Mission data: `data/missions/era3-story-main.json`.
 | **Story-mode length** | ~75 hours: ~216 missions (each ≤ 30 minutes, design budget ≤ 25) and 14 films (~61 minutes) |
 | **In-game time** | about 1,400 years in a typical run, counted in **Kingdom Years (KY)** from the founding of the first city. The simulation decides the real length; between missions years pass in compressed time. |
 | **Themes** | Writing, law, religion, trade, great cities, empire, plague |
-| **Heart of the era** | **The wedding** of the Immortal and Saelith, and their **home**, which persists for the rest of the game |
+| **Heart of the era** | **The wedding** of the Immortal and Saelith, and their **home**, which persists for centuries, until the loss in Era 5 |
 | **Signature moments** | The wedding (signature film, 12 min); the first written myth of the Immortal |
 | **Transition crisis** | Imperial overreach, the first great plague and the sack of the capital |
 | **New verbs** | write on clay, judge in court, ride, drive a chariot, besiege, lead a caravan, raise a temple, quarantine, cast bronze, mint coin, sail a galley, plead |
@@ -203,7 +203,7 @@ where it is played.
 
 | Idea | Route(s) | Needs / prerequisites | Effect | Face · mission |
 |---|---|---|---|---|
-| Fired brick | a city that floods | pottery | houses last centuries (the home) | — |
+| Fired brick | a city that floods | pottery | houses last centuries (the first house, E3-S01) | — |
 | **City wall** | raids on a city | fired brick or stone | safety +; sieges become possible | Hamil (C108) · E3-T05 |
 | Monumental temple | temple religion + labour | fired brick | belonging +; Influence + | E3-T04 |
 | The arch | brick builders who need wide spans | fired brick | bridges, aqueducts, gates | Marek (C118) |
@@ -316,7 +316,7 @@ in `05-missions.md` §2. The source of truth is `data/missions/era3-story-main.j
 |---|---|---|---|---|
 | E3-F01 | Film: **Many Fires, One Wall** | — | 4 | The villages of Era 2 crowd onto the river terrace after the famine years. Granaries are shared, a mud-brick wall goes up, and for the first time thousands sleep inside one boundary. Saelith watches from the roof of the round house, wearing the engagement gift. |
 | E3-T01 | Signs That Speak | `experiment` · craft · Nabu-Ren (C103) | 21 | With Nabu-Ren, turn the clay tally marks of Era 2 into signs for sounds. Win when someone who was not there reads a message back aloud. Twist: the first sentence ever read back is a debt, not a prayer. |
-| E3-S01 | **A House With a Door** | `found_a_place` · explore · Saelith (C001) | 21 | Walk the new city with Saelith and choose where your home will stand. The house you found here persists, and changes, for the rest of the game. Twist: the spot she picks hides an old elven marker stone. |
+| E3-S01 | **A House With a Door** | `found_a_place` · explore · Saelith (C001) | 21 | Walk the new city with Saelith and choose where your home will stand. The house you found here persists, and changes, for centuries: Aren will be born in it in Era 4. Twist: the spot she picks hides an old elven marker stone. |
 | E3-T02 | Crowned in the Sight of the Undying | `succession` · talk · Thessaly-Anor (C101) | 21 | The clans want a king and want the Immortal to crown him. Reveal yourself, stand aside, or push for a council: the choice shapes how the kingdom remembers you for centuries. |
 | E3-S02 | **Her Name in Clay** | `apprentice` · talk · Saelith (C001) | 18 | Saelith wants to learn the new signs. Teach her to write her name on a tablet, while she teaches you how elves count. Twist: she writes it twice, once in elven signs nobody else can read. |
 | E3-T03 | The First Census | `plan_the_stores` · strategy · Nabu-Ren (C103) | 20 | Strategic, compressed time: the new scribes count every household and every jar. Decide who pays grain to the king and who is spared. Twist: the count shows the city has more mouths than the harvest can feed. |
@@ -425,7 +425,7 @@ in `05-missions.md` §2. The source of truth is `data/missions/era3-story-main.j
 | E3-F10 | Film: **The Sack** | — | 5 | Dawn over the smoking capital, seen from the far bank. Varra on the river steps where the king was crowned. The library roof falls in. |
 | E3-T26 | The Library Burns | `archive_rescue` · action · Rhoswen (C142) | 21 | Rhoswen and the keepers go back into the burning library. Choose what to carry out: the law, the chronicle, the bilingual tablet, the star records. Twist: Eskel burns it to destroy the myth of you. |
 | E3-T27 | Refugees on the Plain | `guide_a_migration` · strategy · Imra (C144) | 21 | Tens of thousands without a city. In compressed time, lead them to new land, to the merchant republic, or back into the ruins. |
-| E3-S40 | **Is the House Still Standing?** | `memorial` · craft · Saelith (C001) | 21 | Go back to the ruined city to see the house. Bury the dead of your street, then begin to rebuild the home together. Twist: the roof garden survived. |
+| E3-S40 | **Is the House Still Standing?** | `memorial` · craft · Saelith (C001) | 21 | Go back to the ruined city to see the house. Bury the dead of your street, then begin to rebuild the home together, this time in stone. Twist: the roof garden survived. |
 
 #### Chapter 7 · Ashes and Questions
 
@@ -582,11 +582,12 @@ moment change.
 - It **persists**: the garden on the roof, the tokens, the bilingual tablet, gifts and trophies stay in it. The
   player can furnish and change it between missions (free roam, never required).
 - It **changes with history**: it is flooded in a storm (E3-S20), besieged by a mob (E3-S37), burned in the sack
-  and rebuilt (E3-S40). The roof garden always survives the sack.
+  and rebuilt in stone (E3-S40). The roof garden always survives the sack.
 - It is the place of most family-day and Intimacy Moments.
-- **For later eras**: the house is the family's home in Era 4, where the son is born. The Era 4 and Era 5 specs
-  decide whether this city becomes the family's home city of Era 5 (the city the antimatter explosion is centred
-  on). This document only proposes it.
+- **In later eras** (Era 4 detail, PR #16 §3.4): this city stays the family's city until the loss. The rebuilt
+  stone house with its elven garden is where Aren is born in mid Era 4; it burns in Era 4's revolution and is
+  rebuilt again; late in Era 4 the family builds a house on the hill above the same city, now an industrial
+  metropolis. That city is **the home city of Era 5**, the one the antimatter explosion is centred on.
 
 ---
 
@@ -616,7 +617,7 @@ and *Through the Glass* move to a surviving monastery, and *The New Order* becom
 
 | Thread | In Era 3 | Pays off |
 |---|---|---|
-| The son | *Can We Have a Child?* (E3-S27): "yes, but not yet" (Liraen and Yaro, the first human–elf couple to marry, in Era 2, never had one) | The son's birth, mid Era 4 (C151) |
+| The son | *Can We Have a Child?* (E3-S27): "yes, but not yet" (Liraen and Yaro, the first human–elf couple to marry, in Era 2, never had one) | The son's birth in this house, mid Era 4 (C151), once the grove has sung again after Myrrwen's funeral (Era 4 detail, PR #16) |
 | The loss | Hesper's oracle (E3-S24): "a fire falling from the sky that takes the elf"; *The Comet Night* (E3-S25) | The antimatter explosion at the start of Era 5 (PR #8, PR #12) |
 | The watchers | The Silent Ship (E3-S21, C150) goes into the sea; the light that follows the comet and stops | The Hollow observer under the sea (C200, Era 4) |
 | The Immortal's origin | The Era 1 cave paintings (E3-S04); Myrrwen's verse names a star (E3-S26); the metal that sings (E3-S28) | The mystery of the Immortal's origin and the unknown planet (design doc §2, §3.5) |
@@ -665,7 +666,5 @@ seed: **The Wedding** (right before *A Rite for Two Peoples*), **The Ban** (righ
   have met?
 - Should *Waking to Her* (the Immortal sleeps seven years) happen in every run, as an authored beat, or only if the
   Immortal falls in battle (current proposal)?
-- Is the house the family home of Era 5 (where the antimatter explosion is centred)? To decide with the Era 4 and
-  Era 5 specs.
 - If Riccardo wants more weight on the couple, some character arcs can become main-story missions without
   changing the 75 hours.
