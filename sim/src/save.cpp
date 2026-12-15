@@ -26,10 +26,12 @@ constexpr uint32_t kChunkWorld = fourcc("WRLD");
 constexpr uint32_t kChunkLives = fourcc("LIFE");
 constexpr uint32_t kChunkMemes = fourcc("MEME");
 constexpr uint32_t kChunkEvents = fourcc("EVNT");
+constexpr uint32_t kChunkVillages = fourcc("VILL");  // era 2 state per band (optional: absent in era 1 saves)
+constexpr uint32_t kChunkStory = fourcc("STRY");     // the personal story (optional: absent in era 1 saves)
 
 // Current version of each chunk. Bump a chunk's version when its layout changes and add a migration below.
 const std::map<uint32_t, uint32_t> kChunkVersions = {
-    {kChunkWorld, 1}, {kChunkLives, 1}, {kChunkMemes, 1}, {kChunkEvents, 1}};
+    {kChunkWorld, 1}, {kChunkLives, 1}, {kChunkMemes, 1}, {kChunkEvents, 1}, {kChunkVillages, 1}, {kChunkStory, 1}};
 
 class Writer {
 public:
@@ -244,6 +246,87 @@ struct SaveCodec {
         return true;
     }
 
+    static void writeVillages(const Simulation& s, Writer& w) {
+        w.u8(s.world_.era);
+        w.str(s.lineageRoot_);
+        w.u32(static_cast<uint32_t>(s.bands_.size()));
+        for (const Band& b : s.bands_) {
+            w.u8(b.settled ? 1 : 0);
+            w.u64(b.settledAt);
+            w.fixed(b.store);
+            w.fixed(b.tension);
+            w.u16(b.enemy);
+            w.u16(b.raidCooldown);
+            w.u16(b.peaceDaysLeft);
+            w.u16(b.festivalDaysLeft);
+            w.u64(b.lastRaided);
+            w.u64(b.crisisAt);
+        }
+    }
+
+    static bool readVillages(Simulation& s, Reader& r) {
+        s.world_.era = r.u8();
+        s.lineageRoot_ = r.str();
+        const uint32_t n = r.u32();
+        if (!r.ok() || n != s.bands_.size()) return false;
+        for (Band& b : s.bands_) {
+            b.settled = r.u8() != 0;
+            b.settledAt = r.u64();
+            b.store = r.fixed();
+            b.tension = r.fixed();
+            b.enemy = r.u16();
+            b.raidCooldown = r.u16();
+            b.peaceDaysLeft = r.u16();
+            b.festivalDaysLeft = r.u16();
+            b.lastRaided = r.u64();
+            b.crisisAt = r.u64();
+        }
+        return r.ok();
+    }
+
+    static void writeStory(const Simulation& s, Writer& w) {
+        const StoryState& st = s.story_;
+        w.u8(static_cast<uint8_t>(st.stage));
+        const Bond& b = st.bond;
+        w.fixed(b.affection); w.fixed(b.trust); w.fixed(b.respect); w.fixed(b.safety); w.fixed(b.resentment);
+        w.fixed(st.sharedLanguage);
+        w.u32(st.playMinutes);
+        w.u16(static_cast<uint16_t>(st.pending));
+        w.u64(st.pendingSince); w.u64(st.lastMoment); w.u64(st.lastTogether); w.u64(st.metAt); w.u64(st.engagedAt);
+        w.u64(st.leftAt); w.u64(st.lastRefusal);
+        w.u16(st.abuses);
+        w.u8(static_cast<uint8_t>((st.immortalFromPhoto ? 1 : 0) | (st.elfFromPhoto ? 2 : 0)));
+        w.u32(static_cast<uint32_t>(st.lived.size()));
+        for (const MomentRecord& m : st.lived) { w.u16(static_cast<uint16_t>(m.moment)); w.u8(m.outcome); w.u64(m.tick); }
+    }
+
+    static bool readStory(Simulation& s, Reader& r) {
+        StoryState& st = s.story_;
+        st.stage = static_cast<StoryStage>(r.u8());
+        if (st.stage > StoryStage::Engaged) return false;
+        Bond& b = st.bond;
+        b.affection = r.fixed(); b.trust = r.fixed(); b.respect = r.fixed(); b.safety = r.fixed(); b.resentment = r.fixed();
+        st.sharedLanguage = r.fixed();
+        st.playMinutes = r.u32();
+        st.pending = static_cast<MomentId>(r.u16());
+        if (st.pending >= MomentId::kCount) return false;
+        st.pendingSince = r.u64(); st.lastMoment = r.u64(); st.lastTogether = r.u64(); st.metAt = r.u64(); st.engagedAt = r.u64();
+        st.leftAt = r.u64(); st.lastRefusal = r.u64();
+        st.abuses = r.u16();
+        const uint8_t photo = r.u8();
+        st.immortalFromPhoto = photo & 1;
+        st.elfFromPhoto = photo & 2;
+        const uint32_t n = r.u32();
+        if (!r.plausible(n, 11)) return false;
+        st.lived.resize(n);
+        for (MomentRecord& m : st.lived) {
+            m.moment = static_cast<MomentId>(r.u16());
+            m.outcome = r.u8();
+            m.tick = r.u64();
+        }
+        return r.ok();
+    }
+
     static void writeEvents(const Simulation& s, Writer& w) {
         w.u32(static_cast<uint32_t>(s.events_.size()));
         for (const Event& e : s.events_) {
@@ -282,6 +365,8 @@ std::vector<uint8_t> Simulation::save(uint32_t buildId) const {
     make(kChunkLives, [&](Writer& w) { SaveCodec::writeLives(*this, w); });
     make(kChunkMemes, [&](Writer& w) { SaveCodec::writeMemes(*this, w); });
     make(kChunkEvents, [&](Writer& w) { SaveCodec::writeEvents(*this, w); });
+    make(kChunkVillages, [&](Writer& w) { SaveCodec::writeVillages(*this, w); });
+    make(kChunkStory, [&](Writer& w) { SaveCodec::writeStory(*this, w); });
 
     Writer out;
     out.u32(kMagic);
@@ -358,6 +443,10 @@ std::optional<Simulation> Simulation::load(const std::vector<uint8_t>& bytes, st
     if (!parse(kChunkMemes, &SaveCodec::readMemes)) return fail("corrupt meme chunk");
     if (!parse(kChunkLives, &SaveCodec::readLives)) return fail("corrupt lives chunk");
     if (!parse(kChunkEvents, &SaveCodec::readEvents)) return fail("corrupt event chunk");
+    // Era 1 saves have no village or story chunk: the defaults are an era 1 world before the Meeting.
+    if (s.lineageRoot_.empty() && !s.bands_.empty()) s.lineageRoot_ = s.bands_[0].name;
+    if (payloads.count(kChunkVillages) && !parse(kChunkVillages, &SaveCodec::readVillages)) return fail("corrupt village chunk");
+    if (payloads.count(kChunkStory) && !parse(kChunkStory, &SaveCodec::readStory)) return fail("corrupt story chunk");
     s.rebuildIndex();
     return s;
 }

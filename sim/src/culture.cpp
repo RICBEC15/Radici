@@ -35,10 +35,41 @@ const std::vector<MemeSeed>& era1Memes() {
     return t;
 }
 
+// Era 2 content table (docs/eras/era-2-tribes-and-villages.md §6.3).
+const std::vector<MemeSeed>& era2Memes() {
+    static const std::vector<MemeSeed> t = {
+        {"tech.cultivation", MemeKind::Technique, 45, NeedHunger, {}},
+        {"tech.herding", MemeKind::Technique, 40, NeedHunger, {}},
+        {"tech.pottery", MemeKind::Technique, 40, NeedHunger, {"tech.fire_keeping"}},
+        {"tech.granary", MemeKind::Technique, 35, NeedHunger, {"tech.cultivation"}},
+        {"tech.weaving", MemeKind::Technique, 50, NeedWarmth, {"tech.hide_clothing"}},
+        {"tech.palisade", MemeKind::Technique, 40, NeedSafety, {"tech.knapping"}},
+        {"tech.brewing", MemeKind::Technique, 45, NeedBelonging, {"tech.cultivation", "tech.pottery"}},
+        {"tech.copper", MemeKind::Technique, 75, NeedSafety, {"tech.pottery", "tech.fire_making"}},
+        {"tech.horse_taming", MemeKind::Technique, 60, NeedSafety, {"tech.herding"}},
+        {"tech.boiled_water", MemeKind::Technique, 30, NeedHealth, {"tech.pottery"}},
+        {"tech.tally_sticks", MemeKind::Technique, 50, NeedHunger, {"tech.cultivation"}},
+        {"norm.property", MemeKind::Norm, 35, NeedHunger, {"tech.cultivation"}},
+        {"norm.shared_fields", MemeKind::Norm, 40, NeedBelonging, {"tech.cultivation"}},
+        {"norm.chiefdom", MemeKind::Norm, 35, NeedSafety, {}},
+        {"norm.council", MemeKind::Norm, 50, NeedBelonging, {"lang.pointing_grammar"}},
+        {"norm.raiding", MemeKind::Norm, 25, NeedHunger, {}},
+        {"norm.peace_offering", MemeKind::Norm, 40, NeedSafety, {"norm.gift_exchange"}},
+        {"belief.planting_festival", MemeKind::Belief, 45, NeedBelonging, {"tech.cultivation", "belief.burial"}},
+        {"belief.sacred_place", MemeKind::Belief, 50, NeedBelonging, {"belief.planting_festival"}},
+        {"belief.tomb_mound", MemeKind::Belief, 40, NeedBelonging, {"belief.burial"}},
+        {"story.lament", MemeKind::Story, 45, NeedBelonging, {"lang.proto_words"}},
+        {"lang.clay_marks", MemeKind::Word, 75, NeedHunger, {"tech.tally_sticks", "tech.pottery", "norm.property"}},
+    };
+    return t;
+}
+
 }  // namespace
 
 MemeRegistry::MemeRegistry() {
-    for (const auto& s : era1Memes()) {
+    std::vector<MemeSeed> all = era1Memes();
+    all.insert(all.end(), era2Memes().begin(), era2Memes().end());
+    for (const auto& s : all) {
         MemeDef d;
         d.key = s.key;
         d.id = contentId(d.key);
@@ -110,6 +141,74 @@ void MemeRegistry::restoreRuntime(std::vector<MemeDef> defs, uint32_t nextSerial
     }
     nextVariant_ = nextSerial;
     reindex();
+}
+
+namespace {
+
+struct DiscoveryBuilder {
+    const MemeRegistry& memes;
+    std::vector<DiscoveryDef> d;
+    MemeId m(const char* key) const { return memes.byKey(key); }
+    void add(const char* key, const char* result, uint32_t cond, uint32_t mats, uint32_t need, int needPct, int curPct,
+             int wmPct, std::vector<MemeId> req, uint32_t ppmPerDay) {
+        auto pct = [](int p) { return Fixed::ratio(p, 100); };
+        DiscoveryDef x;
+        x.key = key;
+        x.id = contentId(key);
+        x.result = m(result);
+        x.conditions = cond;
+        x.materialsAny = mats;
+        x.needBit = need;
+        x.needThreshold = pct(needPct);
+        x.minCuriosity = pct(curPct);
+        x.minWorkingMemory = pct(wmPct);
+        x.prerequisites = std::move(req);
+        x.basePpmPerDay = ppmPerDay;
+        d.push_back(std::move(x));
+    }
+};
+
+}  // namespace
+
+int contentEra(const MemeRegistry& memes, MemeId id) {
+    const MemeDef* def = memes.find(id);
+    if (!def || def->runtime) return 0;
+    for (const auto& s : era2Memes())
+        if (def->key == s.key) return 2;
+    return 1;
+}
+
+std::vector<DiscoveryDef> era2Discoveries(const MemeRegistry& memes) {
+    DiscoveryBuilder b{memes, {}};
+    auto m = [&](const char* key) { return b.m(key); };
+    const uint32_t V = CondSettled;
+    // Base chance in parts per million, per eligible person, per day (balanced with tools/headless.cpp).
+    // key                                   result                       conditions                 materials       need           need cur  wm   prerequisites                                                   ppm/day
+    b.add("disc.cultivation.wild_grain",     "tech.cultivation",          V,                         MatWildGrain,   NeedHunger,    25,  50, 45, {},                                                             400);
+    b.add("disc.cultivation.famine",         "tech.cultivation",          V | CondFamine,            MatWildGrain,   NeedHunger,    40,  40, 35, {},                                                             1500);
+    b.add("disc.herding.goats",              "tech.herding",              V,                         MatWildGoats,   NeedHunger,    25,  45, 35, {},                                                             250);
+    b.add("disc.pottery.fired_clay",         "tech.pottery",              V | CondBandFire,          MatClay,        NeedHunger,    20,  50, 45, {m("tech.fire_keeping")},                                       200);
+    b.add("disc.granary",                    "tech.granary",              V,                         0,              0,              0,  45, 45, {m("tech.cultivation")},                                        150);
+    b.add("disc.weaving.loom",               "tech.weaving",              V | CondCold,              MatFibre,       0,              0,  55, 55, {m("tech.hide_clothing")},                                      40);
+    b.add("disc.palisade",                   "tech.palisade",             V | CondRaided,            MatStraightWood,0,              0,  45, 40, {m("tech.knapping")},                                           1500);
+    b.add("disc.brewing",                    "tech.brewing",              V | CondStore,             0,              0,              0,  50, 40, {m("tech.cultivation"), m("tech.pottery")},                     60);
+    b.add("disc.copper.green_stones",        "tech.copper",               V | CondBandFire,          MatGreenStone,  0,              0,  55, 55, {m("tech.pottery"), m("tech.fire_making")},                     40);
+    b.add("disc.horse_taming",               "tech.horse_taming",         V,                         MatHorses,      0,              0,  60, 50, {m("tech.herding")},                                            30);
+    b.add("disc.boiled_water",               "tech.boiled_water",         V | CondHerds | CondRecentDeath, 0,              0,              0,  55, 45, {m("tech.pottery")},                                            600);
+    b.add("disc.tally_sticks",               "tech.tally_sticks",         V | CondStore,             0,              0,              0,  55, 65, {m("tech.cultivation"), m("lang.proto_words")},                 40);
+    b.add("disc.property",                   "norm.property",             V | CondCrowded,           0,              NeedHunger,    20,  30, 30, {m("tech.cultivation")},                                        300);
+    b.add("disc.shared_fields",              "norm.shared_fields",        V,                         0,              0,              0,  45, 40, {m("tech.cultivation")},                                        60);
+    b.add("disc.chiefdom",                   "norm.chiefdom",             V,                         0,              NeedSafety,    25,  30, 30, {},                                                             120);
+    b.add("disc.council",                    "norm.council",              V,                         0,              NeedBelonging, 25,  50, 50, {m("lang.pointing_grammar")},                                   60);
+    b.add("disc.raiding.famine",             "norm.raiding",              V | CondFamine,            0,              NeedHunger,    35,  20, 20, {},                                                             1500);
+    b.add("disc.raiding.revenge",            "norm.raiding",              V | CondRaided,            0,              0,              0,  20, 20, {},                                                             400);
+    b.add("disc.peace_offering",             "norm.peace_offering",       V | CondRaided | CondRecentDeath, 0,              0,              0,  40, 40, {m("norm.gift_exchange")},                                      800);
+    b.add("disc.planting_festival",          "belief.planting_festival",  V | CondStore,             0,              NeedBelonging, 15,  50, 45, {m("tech.cultivation"), m("belief.burial")},                    120);
+    b.add("disc.sacred_place",               "belief.sacred_place",       V | CondFestival,          0,              0,              0,  55, 50, {m("belief.planting_festival")},                                400);
+    b.add("disc.tomb_mound",                 "belief.tomb_mound",         V | CondRecentDeath,       0,              0,              0,  45, 40, {m("belief.burial")},                                           100);
+    b.add("disc.lament",                     "story.lament",              V | CondRecentDeath,       0,              0,              0,  50, 40, {m("lang.proto_words")},                                        150);
+    b.add("disc.clay_marks",                 "lang.clay_marks",           V | CondStore,             MatClay,        0,              0,  60, 70, {m("tech.tally_sticks"), m("tech.pottery"), m("norm.property")}, 30);
+    return std::move(b.d);
 }
 
 std::vector<DiscoveryDef> era1Discoveries(const MemeRegistry& memes) {

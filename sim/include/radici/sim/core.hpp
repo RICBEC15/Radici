@@ -78,6 +78,10 @@ constexpr uint32_t contentId(std::string_view key) {
     return h == 0 ? 1u : h;
 }
 
+// Compile-time id of a content meme or discovery, e.g. memeId("tech.fire_keeping"). Same value as
+// MemeRegistry::byKey for every content key (checked in the tests), with no lookup at run time.
+consteval uint32_t memeId(std::string_view key) { return contentId(key); }
+
 // ---------------------------------------------------------------------------
 // Deterministic RNG: stateless PCG32 streams keyed by
 // (world seed, system id, entity id, tick). Evaluation order never matters.
@@ -102,6 +106,9 @@ enum class SystemId : uint32_t {
     Influence = 10,
     Founding = 11,
     Taboo = 12,
+    Era = 13,      // era transitions
+    Story = 14,    // the personal story: Moments, her mood
+    War = 15,      // raids, wars, peace
 };
 
 class Pcg32 {

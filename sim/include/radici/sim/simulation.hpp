@@ -1,9 +1,10 @@
-// Era 1 simulation: bands of hominins at full detail (LOD tiers T0/T1).
+// Era 1–2 simulation: bands of hominins, then villages, at full detail (LOD tiers T0/T1).
 #pragma once
 
 #include "radici/sim/core.hpp"
 #include "radici/sim/culture.hpp"
 #include "radici/sim/genome.hpp"
+#include "radici/sim/story.hpp"
 
 #include <optional>
 #include <unordered_map>
@@ -17,10 +18,11 @@ enum class Sex : uint8_t { Female = 0, Male = 1 };
 
 enum Need : uint8_t { Hunger = 0, Warmth, Safety, Belonging, kNeedCount };
 
-enum class DeathCause : uint8_t { Age, Starvation, Cold, Predator, Poison, Illness };
+// Values are stored in events: append only.
+enum class DeathCause : uint8_t { Age, Starvation, Cold, Predator, Poison, Illness, Violence };
 
 // Values are stored in saves: append only.
-enum class MemoryKind : uint8_t { None, DeathOfKin, Poisoned, StrangerFire, StrangerTeaching, Birth, Inspired };
+enum class MemoryKind : uint8_t { None, DeathOfKin, Poisoned, StrangerFire, StrangerTeaching, Birth, Inspired, Raided, Famine };
 
 struct Memory {
     Tick tick = 0;
@@ -77,6 +79,20 @@ struct Band {
     Fixed resistance;                      // grows when the Immortal pushes too hard; high values split the band
     bool isPlayerBand = false;
     std::vector<MemeId> knownMemes;        // sorted; memes with >=1 carrier yesterday
+
+    // --- Era 2: villages (saved in the VILL chunk) ---
+    bool settled = false;
+    Tick settledAt = 0;
+    Fixed store;                 // food in store: 1.0 feeds the whole village through winter and spring
+    Fixed tension;               // 0..1: pressure toward raiding a neighbour
+    uint16_t enemy = kNoBand;    // the band it wants revenge on
+    uint16_t raidCooldown = 0;   // days
+    uint16_t peaceDaysLeft = 0;
+    uint16_t festivalDaysLeft = 0;
+    Tick lastRaided = 0;
+    Tick crisisAt = 0;           // the Transition crisis began (era 1 → 2); 0 = not yet
+
+    static constexpr uint16_t kNoBand = 0xFFFF;
 };
 
 struct WorldState {
@@ -86,12 +102,32 @@ struct WorldState {
     uint16_t naturalFireDaysLeft = 0;
     Fixed climateOffset;        // slow glacial drift, -1 (cold) .. +1 (warm)
     uint32_t influenceSerial = 0;  // keys RNG streams of player actions within a tick
+    uint8_t era = 1;               // the Immortal's era: 2 once their band settles
 };
 
 // Values are stored in saves: append only.
 enum class EventKind : uint8_t {
     Birth, Death, Discovery, MemeLost, FireGained, FireLost, TabooFormed, BandSplit, Paired, Contact,
     Taught, Inspired, Calmed, FireGifted,   // the Immortal's actions
+    // Era 2
+    TransitionCrisis,  // a = 0 (the climate shift that ends era 1)
+    Settled,           // a band founds a village; a = 1 if it is the Immortal's band
+    Raid,              // band = attacker, a = target | (attacker won ? 0x10000 : 0)
+    WarBegan,          // band, a = other band
+    PeaceMade,         // band, a = other band
+    Festival,          // band, a = 0 planting festival, 1 harvest feast
+    Famine,            // band: stores ran out in winter
+    Mediated,          // the Immortal's action; band, a = other band
+    // The personal story
+    MomentOffered,     // a = MomentId
+    MomentLived,       // a = MomentId | (choice << 16)
+    MomentMissed,      // a = MomentId
+    Engaged,           // a = place | words << 8 | gift << 16
+    ElfLeft,
+    ElfReturned,
+    ElfInitiates,      // she proposes closeness herself
+    ElfDeclined,       // "not tonight"
+    Harmed,            // a = Harm
 };
 
 struct Event {
@@ -106,6 +142,18 @@ struct WorldConfig {
     uint64_t seed = 1;
     int bands = 3;
     int foundersPerBand = 24;
+};
+
+// Era 2 → era 3 readiness (era 2 spec §10). Era 3 is not built yet: after the engagement the game stays free.
+struct Era2Progress {
+    int villages = 0;            // villages of the lineage
+    int largestVillage = 0;
+    int clayMarksCarriers = 0;   // the seed of writing
+    int governanceCarriers = 0;  // chiefdom or council
+    int sacredPlaceCarriers = 0;
+    bool ready() const {
+        return largestVillage >= 120 && clayMarksCarriers >= 10 && governanceCarriers >= 10 && sacredPlaceCarriers >= 10;
+    }
 };
 
 // Era 1 → era 2 readiness (design doc §10).
@@ -136,6 +184,23 @@ public:
     bool inspire(LifeId life);                // plant a vision in one receptive person
     bool calm(uint16_t band);                 // soothe the band: lowers Resistance
     bool giftFire(uint16_t band);             // personal act: hand the band a burning branch
+    // Era 2. The Transition crisis asks the Immortal's band to settle; without an answer it decides alone.
+    bool settle(uint16_t band);               // found the village (era 2 begins for the Immortal)
+    bool mediate(uint16_t a, uint16_t b);     // stand between two feuding bands: peace for a while
+
+    // --- The personal story (story.hpp) --------------------------------
+    const StoryState& story() const { return story_; }
+    void setPhotoCharacters(bool immortalFromPhoto, bool elfFromPhoto);
+    void addPlayTime(uint32_t minutes);       // the game reports real play time
+    void spendTimeTogether();                 // a day at her side: language, affection, no neglect
+    bool answerMoment(int choice);            // live the pending Moment with one of its choices
+    bool postponeMoment();                    // not now: it comes back later (or is missed if its window ends)
+    bool canPropose() const;                  // the engagement is open to the player
+    ProposalAnswer propose(ProposalPlace place, ProposalWords words, ProposalGift gift);
+    IntimacyAnswer askForIntimacy();          // only after the engagement; she can say no and the game accepts it
+    void harm(Harm kind);                     // abuse: never rewarded, always remembered
+    bool atone();                             // after she left: a long, hard way back
+    void setStoryForTesting(const StoryState& s) { story_ = s; }  // tests and tools only, never the game
 
     // --- Read access ------------------------------------------------------
     const WorldState& world() const { return world_; }
@@ -147,6 +212,10 @@ public:
     size_t bandSize(uint16_t band) const;
     int carriers(uint16_t band, MemeId meme, Fixed minFidelity = Fixed::ratio(3, 10)) const;
     Era1Progress era1Progress(uint16_t band) const;
+    Era2Progress era2Progress() const;
+    int playerBand() const;                   // the band the Immortal walks with (-1 if the lineage died out)
+    bool inPlayerLineage(uint16_t band) const;
+    int transitionPending() const;            // band whose Transition crisis waits for an answer, or -1
     Fixed ageYears(size_t i) const;
 
     // --- Persistence (see save.cpp) --------------------------------------
@@ -168,6 +237,15 @@ private:
     void mortality();
     void fission();
     void trackMemes();
+    void eraTransitions();
+    void villages();
+    void raids();
+    void updateStory();
+    void offerMoments();
+    void founderVillage(uint16_t band, bool player);
+    void applyBond(const MomentChoice& c);
+    void endMoment(uint8_t outcome);
+    int governance(uint16_t band) const;      // 0 none, 1 chiefdom, 2 council
     void kill(size_t i, DeathCause cause);
     size_t spawn(uint16_t band, Sex sex, Tick born, const Genome& g, LifeId mother, LifeId father);
     Fixed bandBonus(uint16_t band, uint32_t needBit) const;
@@ -189,12 +267,15 @@ private:
     std::vector<DiscoveryDef> discoveries_;
     std::vector<Event> events_;
     std::vector<size_t> deadToday_;
+    StoryState story_;
+    std::string lineageRoot_;   // name of the Immortal's first band; its splinters are "<root>-N"
 
     // Derived caches, rebuilt every day and after load. Never saved.
     std::unordered_map<LifeId, size_t> index_;
     std::vector<std::vector<size_t>> members_;                       // per band
     std::vector<Fixed> density_;                                     // per band: people / carrying capacity
     std::vector<std::vector<std::pair<MemeId, int>>> carrierCache_;  // per band: root meme -> functional carriers
+    int playerBand_ = 0;                                             // largest band of the Immortal's lineage
 
     friend struct SaveCodec;
 };
