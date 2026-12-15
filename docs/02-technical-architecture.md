@@ -22,6 +22,8 @@ Alternatives considered: Unity (good, weaker out-of-the-box photorealism and mor
 
 ### What Riccardo must install (Windows PC)
 
+The exact, current list with versions and install order is in [tools-list.md](tools-list.md). The table below is the overview.
+
 | Software | Why | Cost |
 |---|---|---|
 | **Epic Games Launcher** → **Unreal Engine 5 (latest 5.x)** | The engine | Free |

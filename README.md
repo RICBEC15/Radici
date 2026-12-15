@@ -18,8 +18,10 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 | [Technical architecture](docs/02-technical-architecture.md) | Engine choice and what to install, simulation LOD tiers, culture and discovery engines, galaxy scale, LLM use, saves |
 | [Roadmap](docs/03-roadmap.md) | Phases from the character editors to 1.0 |
 | [Characters](docs/04-characters.md) | The 400 authored characters, 50 per era |
-| [Era 1: the Band](docs/eras/era-1-band.md) | Fire, tools, language, taboos; the first ~10 hours and the Meeting |
+| [Era 1: the Band](docs/eras/era-1-band.md) | Fire, tools, language, taboos; the first ~10 hours, with the Meeting at ~hour 3 |
 | [Era 2: Tribes & Villages](docs/eras/era-2-tribes-and-villages.md) | Farming, property, rites, raids; the courtship, the engagement, then free play; "Start at…" |
+| [Tools list](docs/tools-list.md) | Every program needed to make the game, with versions, cost, and what to install now vs later |
+| `docs/eras/` | Detailed per-era specs |
 
 ## Status
 
