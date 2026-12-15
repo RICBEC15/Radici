@@ -12,7 +12,7 @@ namespace radici::sim {
 
 // Values are stored in saves: append only.
 enum class StoryStage : uint8_t {
-    NotMet,     // she is hidden in the world until the Meeting (~hour 10, era 1)
+    NotMet,     // she is hidden in the world until the Meeting (~hour 3, era 1)
     Trust,      // era 1–2: first contact, a shared language, protecting her people
     Courtship,  // era 2, once the band lives in a village
     Engaged,    // the proposal was accepted: the story is free from here on
@@ -21,7 +21,7 @@ enum class StoryStage : uint8_t {
 // Authored Moments up to the engagement. Values are stored in saves: append only.
 enum class MomentId : uint16_t {
     None = 0,
-    TheMeeting,          // era 1, fixed, ~hour 10, a winter hunt: she is wounded
+    TheMeeting,          // era 1, fixed, ~hour 3, a winter hunt: she is wounded
     SharedFood,          // trust
     FirstCommonWord,     // trust: the first word the two of them both use
     HerPeople,           // trust: she shows the hidden grove of her people
@@ -67,7 +67,7 @@ struct StoryState {
     StoryStage stage = StoryStage::NotMet;
     Bond bond;
     Fixed sharedLanguage;            // 0..1: how well they understand each other
-    uint32_t playMinutes = 0;        // real play time, fed by the game (the Meeting is at ~10 h)
+    uint32_t playMinutes = 0;        // real play time, fed by the game (the Meeting is at ~3 h)
     MomentId pending = MomentId::None;
     Tick pendingSince = 0;
     Tick lastMoment = 0;             // when the last Moment ended

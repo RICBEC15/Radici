@@ -15,8 +15,8 @@ Fixed clampPoints(Fixed v) {
 }
 Fixed pts(int v) { return Fixed::fromInt(v); }
 
-constexpr uint32_t kMeetingMinutes = 570;        // 9 h 30: the Meeting waits for a winter after this
-constexpr uint32_t kMeetingLatestMinutes = 720;  // 12 h: it happens whatever the season
+constexpr uint32_t kMeetingMinutes = 170;        // 2 h 50: the Meeting waits for a winter after this
+constexpr uint32_t kMeetingLatestMinutes = 240;  // 4 h: it happens whatever the season
 constexpr Tick kNeglectAfter = 30 * kTicksPerDay;
 
 }  // namespace

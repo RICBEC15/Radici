@@ -321,7 +321,7 @@ TEST(the_meeting_waits_for_play_time_and_winter) {
     Simulation s(cfg);
     s.runYears(2);
     CHECK(s.story().pending == MomentId::None);  // no play time yet
-    s.addPlayTime(600);
+    s.addPlayTime(200);  // past the earliest Meeting time (2 h 50), before the latest (4 h)
     bool offered = false;
     for (int d = 0; d < 400 && !offered; ++d) {
         s.runDays(1);
@@ -454,7 +454,7 @@ TEST(chapter_start_before_the_meeting) {
     CHECK(atChapter(*a, Chapter::TheMeeting));
     CHECK(a->story().stage == StoryStage::NotMet);
     CHECK(a->pop().size() > 20);
-    CHECK(report.yearsSimulated >= 15);
+    CHECK(report.yearsSimulated >= 5);
     // Same seed, same chapter: the same world.
     auto b = startAtChapter(start);
     CHECK(b && b->stateHash() == a->stateHash());

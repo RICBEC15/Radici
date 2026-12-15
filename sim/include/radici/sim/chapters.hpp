@@ -15,7 +15,7 @@ namespace radici::sim {
 // Values are shown in the menu and stored in settings: append only.
 enum class Chapter : uint8_t {
     Beginning,         // era 1, day 1: the Immortal wakes alone
-    TheMeeting,        // era 1, ~hour 10: the winter hunt where the Immortal finds her
+    TheMeeting,        // era 1, ~hour 3: the winter hunt where the Immortal finds her
     TheSettlement,     // end of era 1: the climate shift; settle (era 2 begins)
     PlantingFestival,  // era 2: the festival of the courtship
     TheEngagement,     // era 2: she is ready; the player stages the proposal

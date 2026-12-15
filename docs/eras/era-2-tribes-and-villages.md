@@ -225,7 +225,7 @@ Choice 1 is always the warmest answer. Deltas are affection / trust / respect / 
 
 | # | Moment | When (simulation and story) | Window | Answers |
 |---|---|---|---|---|
-| 1 | **The Meeting** (Era 1, fixed) | 9 h 30 of play and a winter; at 12 h whatever the season | waits | tend her wound (+8/+10/+5/+10/0) · leave food and step back (+4/+12/+8/+12/0) · call the band (−2/−5/0/−10/+3) |
+| 1 | **The Meeting** (Era 1, fixed) | 2 h 50 of play and a winter; at 4 h whatever the season (moved from ~hour 10 to ~hour 3 by Riccardo, 2026-12-08) | waits | tend her wound (+8/+10/+5/+10/0) · leave food and step back (+4/+12/+8/+12/0) · call the band (−2/−5/0/−10/+3) |
 | 2 | **Shared Food** | 20 days after the Meeting | 40 days | cook for her · let her choose first · eat apart |
 | 3 | **The First Common Word** | 30 days later, trust ≥ 20, shared language ≥ 30% | 60 days | say her name · teach her the band's word · laugh at her accent |
 | 4 | **Her People** | 60 days later, affection ≥ 30, trust ≥ 35 | 90 days | bow to her elders · bring a gift · ask about their magic |
@@ -294,7 +294,7 @@ creates the Immortal and the elf first (or picks saved presets), then chooses wh
 | Chapter | Starts right before | Typical point in a story run |
 |---|---|---|
 | The Beginning | Day 1: the Immortal wakes alone | 0 h |
-| A Winter Hunt | **The Meeting**: winter is coming, and something is wounded in the snow | ~10 h |
+| A Winter Hunt | **The Meeting**: winter is coming, and something is wounded in the snow | ~3 h |
 | The Shifting Sky | **The Settlement**: the Transition crisis asks to stay or go | ~22 h |
 | The Planting Festival | **The festival** of the courtship | ~40 h |
 | A Question to Ask | **The engagement**: she is ready, the proposal is up to the player | ~55 h |
@@ -329,7 +329,7 @@ Targets are in in-game years. They are checked with the headless runner (`radici
 | Measure (12 worlds × 250 years) | Result |
 |---|---|
 | Era 1 key ideas | identical to the Era 1 spec (Era 1 is untouched) |
-| The Meeting | 100% of worlds, median year 29 |
+| The Meeting | 100% of worlds, median year 9 (re-measured 2026-12-15 after the move to ~hour 3: 12 worlds × 40 years) |
 | Era 2 conditions ready (village-sized band) | 50% of worlds, median year 110 |
 | The Immortal's village founded | 50% of worlds, median year 112 |
 | Engaged | 50% of worlds (every world with a village), median year 115, **3 years after the village** |
