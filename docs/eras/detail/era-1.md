@@ -25,9 +25,9 @@ data are updated to match (see §11).
 
 - **The Meeting with the elf is at about hour 3 of play** (Riccardo, 2026-12-08). It was about hour 10. The first
   three hours are now the shortest possible road from waking alone to her (§5.1).
-- **The 500+ hours are story mode** (Riccardo, 2026-12-08): every mission in this text is part of the story,
-  not optional side content. There is no "short story run" that skips most of the era. Free roam stays possible
-  and is never needed.
+- **The 500+ hours are story mode** (Riccardo, 2026-12-08): a run in story mode is about 90% of each era
+  (`05-missions.md` §3: ~36 of Era 1's 40 hours); the rest are missions the player skips or lets expire. There is
+  no "short story run" that skips most of the era. Free roam stays possible  and is never needed.
 - **Missions last at most 30 minutes** (design budget ≤ 25), almost never repeat, with films between them
   (Riccardo, 2026-12-07; `05-missions.md`).
 
@@ -37,7 +37,7 @@ data are updated to match (see §11).
 
 | | |
 |---|---|
-| **Play time** | ~40 hours (`05-missions.md` §3), all story mode. If the per-era budget changes with the new 500+ h story target, missions are added in the same four groups below and in the same acts. |
+| **Play time** | ~40 hours planned, of which **~36 h in a story-mode run** (`05-missions.md` §3); the other ~4 h are missions a run skips or lets expire. |
 | **Missions** | ~117 of at most 30 minutes: **30 spine** (the Immortal, Saelith, the elves, the mystery), **20 turning points** (discoveries, crises, the Transition), **55 character** missions (the Era 1 roster), **~12 systemic** (built by the Mission Director from the simulation) |
 | **Films** | 14 films, ~60 minutes (§9) |
 | **In-game time** | ~100–250 years, 4–10 generations of humans. The Immortal and the elves do not age. |
@@ -49,7 +49,7 @@ data are updated to match (see §11).
 
 1. **You do not command, you influence.** Teach, Inspire, Calm, gifts, protection, withholding. Every push
    raises Resistance (`era-1-band.md` §4.2).
-2. **Ideas live in people.** A technique with one carrier can die with him (mission E1-M11 *Ideas Die*).
+2. **Ideas live in people.** A technique with one carrier can die with him (mission E1-M15 *Ideas Die*).
 3. **Time moves on without you.** Between missions years pass. Children you saved grow old. The Immortal and
    Saelith stay the same, and the band notices.
 4. **She is a person, not a reward.** Saelith arrives early, wounded and armed, with no shared word. Everything
@@ -69,7 +69,7 @@ in another, and its turning-point mission moves with it.
 | Act | Play hours | In-game years | What it is about | Main beats |
 |---|---|---|---|---|
 | **I. Alone** | 0:15–2:30 | year 0 (one autumn) | survive, find the band, be taken in | Waking · The Cold Night · Tracks · Oru's Judgement · first Teach |
-| **II. The Meeting** | 2:30–4:30 | year 0–1 (first winter) | the elf, before the band knows | The White Hunt · **The Meeting** · No Shared Words · Tiv's Secret · Where She Goes at Dawn |
+| **II. The Meeting** | 2:30–5:00 | year 0–9 (the first winters) | the elf, before the band knows | The White Hunt · **The Meeting** · No Shared Words · Tiv's Secret · Where She Goes at Dawn |
 | **III. Stone and Fire** | 4:30–13 | years 1–15 | the first discoveries, the first deaths, fire | Sharp Edge · Ideas Die · The First Grave · The Burning Hill · Grath's Fire · Stolen Fire · Shared Food |
 | **IV. Words** | 13–21 | years 15–50 | language, names, rules, the first story | Tomorrow · A Sound for the Stranger · The First Common Word · the first taboo · Words That Join |
 | **V. Her People** | 21–30 | years 50–90 | the elves, the wider land, the northern raiders | Her People · The Silent Hunt · Defending the Grove · Shaak · the coast · Wenn |
@@ -81,8 +81,8 @@ in another, and its turning-point mission moves with it.
 - Inside a personal mission time runs at ×1 (one in-game day ≈ 20 real minutes).
 - Strategic missions and Interludes run compressed: in Acts I–II days pass between missions, in Act III months
   to a few years, from Act IV on years to decades.
-- The Meeting is fixed in **play time**, not in in-game time: it is offered at about 2 h 30 of play in winter,
-  and at 3 h 30 whatever the season. The Interlude before *The White Hunt* runs time forward to the first winter
+- The Meeting is fixed in **play time**, not in in-game time: it is offered after about 2 h 50 of play in winter,
+  and at 4 h whatever the season (`story.cpp`, PR #7; median in-game year 9). The Interlude before *The White Hunt* runs time forward to the first winter
   if needed.
 - From Act IV on, every Interlude shows what time did: who was born, who died, which idea spread or was lost.
   The **Years Turn** film (E1-F06) shows the first big jump the first time.
@@ -95,10 +95,10 @@ The rules are in `era-1-band.md` §3; this is what the player sees.
 
 | Place | What it gives | Where it is used |
 |---|---|---|
-| River valley and ford | herds crossing, flood risk, meetings with other bands | E1-M10, E1-M13, E1-M22, E1-T07 |
-| Steppe and plain | lightning fires in the dry season, herds, hyenas | E1-M01–M03, E1-M18 |
-| Forest edge and old forest | wood for spears and fire, the elves' land | E1-M26–M29, E1-M34, E1-M35 |
-| Karst hills and caves | shelter, cave lion and cave bear, walls to paint | E1-M12, E1-C19, E1-C29, E1-T10 |
+| River valley and ford | herds crossing, flood risk, meetings with other bands | E1-M14, E1-M17, E1-M26, E1-T07 |
+| Steppe and plain | lightning fires in the dry season, herds, hyenas | E1-M01–M03, E1-M22 |
+| Forest edge and old forest | wood for spears and fire, the elves' land | E1-M09–M12, E1-M34, E1-M35 |
+| Karst hills and caves | shelter, cave lion and cave bear, walls to paint | E1-M16, E1-C19, E1-C29, E1-T10 |
 | Coast and shellfish beaches | food in famines, Yara's band | E1-T12, E1-T13 |
 | Volcanic field | obsidian, warm ground, vents that keep fire | E1-C44 |
 | Wetland and reed marsh | reeds, birds, children who hide | E1-M05 |
@@ -126,8 +126,8 @@ the simulation · **Mission** = where the player lives it.
 
 | Idea | Status | Route | Pre | Need | Effect | Face | Mission |
 |---|---|---|---|---|---|---|---|
-| Sharp flake | in sim | struck flint · found obsidian | — | hunger | hunger −10% | Iyo (C011) | E1-M09 *Sharp Edge* |
-| Knapping | in sim | practice on flint or obsidian | sharp flake | hunger | hunger −10%, safety −5% | Iyo, Bram (C028) | E1-M07, E1-M11 |
+| Sharp flake | in sim | struck flint · found obsidian | — | hunger | hunger −10% | Iyo (C011) | E1-M13 *Sharp Edge* |
+| Knapping | in sim | practice on flint or obsidian | sharp flake | hunger | hunger −10%, safety −5% | Iyo, Bram (C028) | E1-M07, E1-M15 |
 | Obsidian blade | planned | obsidian in range, a master knapper | knapping | hunger | hunger −5%, hide work faster (clothing +20% learning) | Iyo (C011) | E1-C44 *Black Glass* |
 | Cord | planned | fibre plants, idle hands in winter | mimicry | — | prerequisite of hafting, raft and nets; carrying sling: child deaths on the march −20% | Silu (C030) | E1-C21 *Twisted Fibres* |
 | Spear | in sim | straight wood | knapping | safety | hunger −15%, safety −25% | Kesh (C007) | E1-T05 *Reach* |
@@ -138,9 +138,9 @@ the simulation · **Mission** = where the player lives it.
 
 | Idea | Status | Route | Pre | Need | Effect | Face | Mission |
 |---|---|---|---|---|---|---|---|
-| Fire keeping | in sim | lightning fire nearby · the Immortal's gift of fire | — | safety (lightning route) | with a living fire: warmth −45%, safety −20% | Grath (C010) | E1-M18 *The Burning Hill*, E1-M19 *The Ember* |
+| Fire keeping | in sim | lightning fire nearby · the Immortal's gift of fire | — | safety (lightning route) | with a living fire: warmth −45%, safety −20% | Grath (C010) | E1-M22 *The Burning Hill*, E1-M23 *The Ember* |
 | Fire making | in sim | friction (dry wood) · sparks (pyrite) | fire keeping + knapping or sharp flake | warmth | relights the fire whenever it goes out | Mika (C038) | E1-T04 *Fire from Nothing* |
-| Cooking | in sim | meat dropped in the band's fire | fire keeping | hunger | hunger −15% while the band has fire | — | inside E1-M19 (a sting) |
+| Cooking | in sim | meat dropped in the band's fire | fire keeping | hunger | hunger −15% while the band has fire | — | inside E1-M23 (a sting) |
 | Roasted roots | planned | a hungry spring, roots that are bitter raw | fire keeping | hunger | hunger −10% in spring, region feeds +10% | Varu (C033) | E1-C25 *Bitter Roots* |
 | Burn lore | planned | a burn in the band after fire is kept | fire keeping | — | burn and wound deaths −30% | Nembe (C009) | E1-C07 *Burns* |
 | Night watch (norm) | planned | a predator attack at night | fire keeping, mimicry | safety | safety −10% | Hollo (C026) | E1-C18 *The First Night Watch* |
@@ -160,27 +160,27 @@ the simulation · **Mission** = where the player lives it.
 | Idea | Status | Route | Pre | Need | Effect | Face | Mission |
 |---|---|---|---|---|---|---|---|
 | Mimicry | in sim | — | — | belonging | belonging −10% | the band | E1-M07 (the first Teach is mimicry) |
-| Proto-words | in sim | — | mimicry | belonging | belonging −15%, everyone learns 1.5× faster | Ama-Tu (C008) | E1-M24 *Tomorrow* |
+| Proto-words | in sim | — | mimicry | belonging | belonging −15%, everyone learns 1.5× faster | Ama-Tu (C008) | E1-M28 *Tomorrow* |
 | Pointing grammar | in sim | — | proto-words | — | belonging −10%, everyone learns 2× faster | Ama-Tu (grown) | E1-T08 *Words That Join* |
 | Rhythm | planned | bones and a fire night | mimicry | belonging | belonging −5%, festivals possible | Kemi (C034) | E1-C26 *Bone Drum* |
-| Games | planned | children with free time | mimicry | belonging | belonging −3%, children learn 1.2× faster | Tiku (C029) | E1-M14 *Pebbles* |
+| Games | planned | children with free time | mimicry | belonging | belonging −3%, children learn 1.2× faster | Tiku (C029) | E1-M18 *Pebbles* |
 | Route lore | planned | a long journey survived and told | proto-words | — | Migrate reaches far regions; the pass is known | Ondo (C031) | E1-C22 *The Pass* |
 
 ### 4.5 Death, belief and story
 
 | Idea | Status | Route | Pre | Need | Effect | Face | Mission |
 |---|---|---|---|---|---|---|---|
-| Burial | in sim | a death in the band | mimicry | belonging (grief) | belonging −10% | Sura (C013) | E1-M15 *The First Grave* |
+| Burial | in sim | a death in the band | mimicry | belonging (grief) | belonging −10% | Sura (C013) | E1-M19 *The First Grave* |
 | Ochre symbol | in sim | a death, ochre in range | — | belonging | belonging −5% | Muun (C017) | E1-T10 *Hands on the Wall* |
 | Cave painting | planned | a cave, ochre and charcoal | ochre symbol | belonging | belonging −5%; stories painted are forgotten 50% slower | Muun (C017) | E1-T10 |
 | Origin story | in sim | told around the fire after a death | pointing grammar + burial | — | belonging −10%; prerequisite of Era 2 ritual | Dhaan (C014), Ewa (C027) | E1-T09 *The Night of the First Story* |
-| Myth of the stranger | planned (generated) | memories of the Immortal's acts held by 5+ Lives | proto-words | — | belief with 3 variants: **spirit** (Resistance −10%), **ghost** (no effect), **demon** (Resistance +20%, Zhul's variant). Feeds Era 3 religions | Ewa, Zhul (C023) | E1-M25, E1-M33 |
+| Myth of the stranger | planned (generated) | memories of the Immortal's acts held by 5+ Lives | proto-words | — | belief with 3 variants: **spirit** (Resistance −10%), **ghost** (no effect), **demon** (Resistance +20%, Zhul's variant). Feeds Era 3 religions | Ewa, Zhul (C023) | E1-M29, E1-M33 |
 
 ### 4.6 Society and norms
 
 | Idea | Status | Route | Pre | Need | Effect | Face | Mission |
 |---|---|---|---|---|---|---|---|
-| Gift exchange | in sim | contact with neighbours | — | belonging | hunger −5% | Hasi (C040) | E1-M22 *Strangers at the Ford* |
+| Gift exchange | in sim | contact with neighbours | — | belonging | hunger −5% | Hasi (C040) | E1-M26 *Strangers at the Ford* |
 | Taboos (generated) | in sim | a shared poisoning remembered by 4+ survivors | — | — | holders avoid that food; ~30% blame the wrong food | Isk (C048) | E1-T03 *The Poisoning* |
 | Kin law (norm) | planned (generated) | a killing inside the band remembered by 4+ | proto-words | safety | killings inside the band −80%; exile becomes possible | Ka (C020) | E1-T07 *The First Law* |
 | Exile (norm) | planned | kin law + a broken taboo | kin law | — | the band can cast out; the exiled may join raiders | Taav (C035) | E1-C27 *The Exile* |
@@ -219,8 +219,10 @@ templates, **E1-F** = films. "Min" is the design budget (≤ 25; the rule is 30 
 
 ### 5.1 The first ~5 hours: reference order with the Meeting at hour 3
 
-The opening of `era1-opening.json` (PR #11) keeps its 29 missions and 4 films; only the **order** changes so the
-Meeting comes at about hour 3. Ten missions that came before the Meeting now come after it.
+The opening (`data/missions/era1-opening.json` and `era-1-band.md` §9, PR #11) keeps its 29 missions and 4
+films. The missions thread reordered and renumbered it on 2026-12-08 so the Meeting comes after ten missions, at
+about **3:08**; this text uses those ids. In the simulation (`sim/src/story.cpp`, PR #7) the Meeting waits for a
+winter after **2 h 50** of play and happens at **4 h** whatever the season.
 
 | Start | Id | Mission or film | Archetype · mode · lead | Min | What happens |
 |---|---|---|---|---|---|
@@ -233,24 +235,24 @@ Meeting comes at about hour 3. Ten missions that came before the Meeting now com
 | 1:51 | E1-M06 | Oru's Judgement | `trial_or_judgement` · talk · Oru | 15 | The band argues about the stranger. Oru decides you stay. |
 | 2:08 | E1-F02 | Film: **Taken In** | — | 3 | The first night at their fire. A child touches your hand. Kesh watches from the dark. |
 | 2:11 | E1-M07 | Show, Don't Tell | `apprentice` · craft · Bram (C028) | 17 | The influence radial opens. Teach Bram a better grip on a stone. |
-| 2:30 | E1-M26 | The White Hunt | `scout_unknown_land` · explore · Tiv (C044) | 20 | First snow. A winter hunt with the child Tiv, a blizzard, a trail of blood. *Twist: the blood is not from the deer.* |
-| 2:52 | E1-F04 | Film: **The Meeting** (signature) | — | 6 | Saelith, wounded behind a fallen tree, bow drawn at you. Neither of you has a word the other knows. |
-| **2:58** | E1-M27 | No Shared Words | `shared_task` · talk · Saelith (C001) | 19 | Make fire for her, clean her wound, share food, all without language. She sleeps only when you do. |
-| 3:19 | E1-M08 | Kesh's Challenge | `duel` · action · Kesh (C007) | 14 | Kesh smelled smoke on you that is not the band's. A wrestle in front of everyone. *Twist: winning too easily frightens the band.* |
-| 3:35 | E1-M28 | Tiv's Secret | `outsider_in` · stealth · Tiv | 19 | Bring food and herbs to her hiding place unseen. Tiv covers for you. *Twist: Kesh finds the arrows.* |
-| 3:56 | E1-M09 | Sharp Edge | `experiment` · craft · Iyo (C011) | 19 | The band's first discovery, struck with Iyo. *Twist: the best flake is in the stone Iyo threw away.* |
-| 4:17 | E1-M29 | Where She Goes at Dawn | `her_request` · explore · Saelith | 21 | Healed enough to walk, she asks you to follow her to the edge of her people's forest. *Twist: a grave with elven signs.* |
-| 4:40 | E1-M10 | The Herd Crossing | `hunt` · action · Kesh | 22 | A coordinated ambush at the river. |
+| 2:30 | E1-M08 | Kesh's Challenge | `duel` · action · Kesh (C007) | 14 | Combat tutorial: a wrestle in front of everyone. *Twist: winning too easily frightens the band.* |
+| 2:46 | E1-M09 | The White Hunt | `scout_unknown_land` · explore · Tiv (C044) | 20 | First snow. A winter hunt with the child Tiv, a blizzard, a trail of blood. *Twist: the blood is not from the deer.* |
+| **3:08** | E1-F03 | Film: **The Meeting** (signature) | — | 6 | Saelith, wounded behind a fallen tree, bow drawn at you. Neither of you has a word the other knows. |
+| 3:14 | E1-M10 | No Shared Words | `shared_task` · talk · Saelith (C001) | 19 | Make fire for her, clean her wound, share food, all without language. She sleeps only when you do. |
+| 3:35 | E1-M11 | Tiv's Secret | `outsider_in` · stealth · Tiv | 19 | Bring food and herbs to her hiding place unseen. Tiv covers for you. *Twist: Kesh finds the arrows.* |
+| 3:56 | E1-M12 | Where She Goes at Dawn | `her_request` · explore · Saelith | 21 | Healed enough to walk, she asks you to follow her to the edge of her people's forest. *Twist: a grave with elven signs.* |
+| 4:19 | E1-M13 | Sharp Edge | `experiment` · craft · Iyo (C011) | 19 | The band's first discovery. *Twist: the best flake is in the stone Iyo threw away.* |
+| 4:40 | E1-M14 | The Herd Crossing | `hunt` · action · Kesh | 22 | A coordinated ambush at the river. |
 | 5:04 | E1-M30 | Shared Food | `gift` · craft · Saelith | 18 | (Moment 2, §5.2) |
 
-The rest of the opening follows in the same order as before (E1-M11 *Ideas Die* … E1-M25 *A Sound for the
-Stranger*, with E1-F03 *Dry Lightning*), now between hours 5 and 13 and mixed with the missions below. What
+The rest of the opening follows in order (E1-M15 *Ideas Die* … E1-M29 *A Sound for the Stranger*, with E1-F04
+*Dry Lightning*), between hours 5 and 13 and mixed with the missions below. What
 changes in them because Saelith is already met:
 
-- **E1-M12 The Lion in the Cave, E1-M17 Kesh Leads:** if her trust is ≥ 30 she may appear on a ridge and shoot
+- **E1-M16 The Lion in the Cave, E1-M21 Kesh Leads:** if her trust is ≥ 30 she may appear on a ridge and shoot
   once. The band sees an arrow and no archer: the first rumour of "the forest people".
-- **E1-M21 Grath's Fire:** at dawn the Immortal finds a bundle of dry elven tinder by the camp.
-- **E1-M25 A Sound for the Stranger:** Tiv dances the "woman in the snow"; the band laughs, Kesh does not.
+- **E1-M25 Grath's Fire:** at dawn the Immortal finds a bundle of dry elven tinder by the camp.
+- **E1-M29 A Sound for the Stranger:** Tiv dances the "woman in the snow"; the band laughs, Kesh does not.
 
 ### 5.2 Spine missions after the opening (12)
 
@@ -276,8 +278,8 @@ reference path.
 
 ### 5.3 Turning points after the opening (15)
 
-The opening already holds five turning points (E1-M13 *High Water*, E1-M19 *The Ember*, E1-M20 *Before the
-Snow*, E1-M22 *Strangers at the Ford*, E1-M23 *Stolen Fire*). These fifteen complete the twenty of the era.
+The opening already holds five turning points (E1-M17 *High Water*, E1-M23 *The Ember*, E1-M24 *Before the
+Snow*, E1-M26 *Strangers at the Ford*, E1-M27 *Stolen Fire*). These fifteen complete the twenty of the era.
 Most are offered **when the simulation produces the discovery or the event**, so their hour moves from run to
 run; "When" is the condition.
 
@@ -302,7 +304,7 @@ run; "When" is the condition.
 ### 5.4 Character missions after the opening (49)
 
 Each named character of the Era 1 roster gets 1–3 missions over the era (`05-missions.md` §3). The opening
-already holds six (E1-M05 Hollo, E1-M10 Kesh, E1-M12 Ruk, E1-M14 Tiku, E1-M16 Nembe, E1-M17 Kesh). Characters
+already holds six (E1-M05 Hollo, E1-M14 Kesh, E1-M16 Ruk, E1-M18 Tiku, E1-M20 Nembe, E1-M21 Kesh). Characters
 are **conditional**: a character mission is offered only when its character exists in this run and its condition
 is met; if a character never appears, the Mission Director gives its slot to a systemic mission.
 
@@ -318,7 +320,7 @@ is met; if a character never appears, the Mission Director gives its slot to a s
 | E1-C08 | A Land Without Snow | Bek (C012) | `outsider_in` · talk | 17 | Bek, a runaway from another band, begs to stay. Win the band over. | The land he describes is beyond a pass nobody has found yet. |
 | E1-C09 | Dhaan's Dream | Dhaan (C014) | `strange_sign` · explore | 18 | Follow the places of Dhaan's dream through the hills. | In the dream he describes a woman with pointed ears, before anyone but you has seen her. |
 | E1-C10 | Waiting for Lio | Lan (C016) | `first_contact` · talk | 18 | Old Lan still waits at the ford. A strange band arrives. | Their young leader has Lio's face: his grandson. |
-| E1-C11 | The Thief's Child | Arrak (C024) | `heal_the_sick` · talk | 17 | *After E1-M23 with mercy:* Arrak brings his sick child to your band's healer. | The child lives, and Red Ochre now owes you. |
+| E1-C11 | The Thief's Child | Arrak (C024) | `heal_the_sick` · talk | 17 | *After E1-M27 with mercy:* Arrak brings his sick child to your band's healer. | The child lives, and Red Ochre now owes you. |
 | E1-C12 | Marrow | Ruk (C018) | `field_observation` · stealth | 18 | Follow the hyenas to their kills and learn what Ruk knows: the bones are food. | The hyenas lead you to the lion's old den, and the lioness's grown cubs. |
 | E1-C13 | The Wolf Pup | Tesh (C019) | `win_a_skeptic` · talk | 17 | Tesh has a wolf pup. The band wants it dead. Convince them. | At night the pup warns the camp of the hyenas. |
 | E1-C14 | Tesh's Pack | Tesh (C019) | `hunt` · stealth | 20 | Hunt with Tesh and three grown wolves. | The wolves will not attack a deer the band does not want: they follow Tesh, not you. |
@@ -360,7 +362,7 @@ is met; if a character never appears, the Mission Director gives its slot to a s
 
 Count: 6 in the opening + 49 here = **55 character missions**. Every character of C003–C049 has at least one
 mission in the era (C015 Lio and C016 Lan through E1-T06 and E1-C10, C017 Muun through E1-T10, C021 Phae
-through E1-T12, C027 Ewa through E1-M25 and E1-T09, C031 Ondo also through E1-T15, C048 Isk through E1-T03,
+through E1-T12, C027 Ewa through E1-M29 and E1-T09, C031 Ondo also through E1-T15, C048 Isk through E1-T03,
 C010 Grath through the opening). C050 the Watcher is a spine mystery (E1-M40), not a character mission.
 
 ### 5.5 Systemic missions (~12): templates for the Mission Director
@@ -412,7 +414,7 @@ The reference order of all ~117 missions goes into `data/missions/era1-*.json` a
 | | In Era 1 |
 |---|---|
 | **The Immortal** (player) | Wakes alone with no memory and a modern mind. Influences, never commands. Can fall and sleep for years. The band's memory of them becomes the **myth of the stranger** (spirit, ghost or demon). The handprint in Orm's cave (E1-M39) is the first trace of their own origin, not explained in Era 1. |
-| **Saelith** (C001) | Met at ~hour 3, wounded during a winter hunt; bow and blade; no shared language. Her AI is devoted, not a doll (design doc §3.3). In Era 1 she moves from **Not met** to **Trust**: Moments 1–5 (E1-F04/E1-M27, E1-M30, E1-M32, E1-M34, E1-M36). She hides from the band until E1-M31, then lives between her grove and the Immortal's fire. Her own goals seeded here: protect her people (E1-M36), understand why the Immortal does not age (E1-M41), see the sea (lived in Era 2). |
+| **Saelith** (C001) | Met at ~hour 3, wounded during a winter hunt; bow and blade; no shared language. Her AI is devoted, not a doll (design doc §3.3). In Era 1 she moves from **Not met** to **Trust**: Moments 1–5 (E1-F03/E1-M10, E1-M30, E1-M32, E1-M34, E1-M36). She hides from the band until E1-M31, then lives between her grove and the Immortal's fire. Her own goals seeded here: protect her people (E1-M36), understand why the Immortal does not age (E1-M41), see the sea (lived in Era 2). |
 
 ### 7.2 The elves of the old forest
 
@@ -459,7 +461,7 @@ generations; conditional characters move between them by run.
 ## 8. Combat in Era 1 (as played in missions)
 
 Visible 3D combat with weight and fear (`era-1-band.md` §8). Combat missions in the era: the wrestle with Kesh
-(E1-M08, the tutorial), hunts (E1-M10, E1-M17, E1-T05, E1-C14, E1-C29), predators (E1-M12, E1-S03), and people
+(E1-M08, the tutorial), hunts (E1-M14, E1-M21, E1-T05, E1-C14, E1-C29), predators (E1-M16, E1-S03), and people
 (E1-M36 the grove, E1-T11 Shaak, E1-C28 Taav, E1-C48 Arrak's son). Fights between people are rare, short and
 remembered; the dead get a grave and a name in the Chronicle. Saelith fights beside the Immortal from E1-M36 on
 (and once, unseen, from a ridge before that, §5.1).
@@ -475,9 +477,9 @@ rewatched in the Theatre.
 |---|---|---|---|---|
 | E1-F01 | Waking | 2 | start | Darkness, breath, cold grass, an empty plain. |
 | E1-F02 | Taken In | 3 | after E1-M06 | The first night at the band's fire. A child's hand. Kesh in the dark. |
-| E1-F04 | **The Meeting** (signature) | 6 | ~2:52 | Saelith behind a fallen tree in the snow, wounded, bow drawn. No shared word. |
-| E1-F03 | Dry Lightning | 2 | before E1-M18 | A storm with no rain. Lightning on the hill. The grass burns. |
-| E1-F05 | The First Grave | 3 | after E1-M15 | Sura covers her child with earth and flowers; the band copies her, one by one. |
+| E1-F03 | **The Meeting** (signature) | 6 | ~3:08 | Saelith behind a fallen tree in the snow, wounded, bow drawn. No shared word. |
+| E1-F04 | Dry Lightning | 2 | before E1-M22 | A storm with no rain. Lightning on the hill. The grass burns. |
+| E1-F05 | The First Grave | 3 | after E1-M19 | Sura covers her child with earth and flowers; the band copies her, one by one. |
 | E1-F06 | The Years Turn | 4 | first long jump (Act IV) | Seasons pass over the camp. Children grow, Oru greys, Kesh limps. The Immortal and Saelith, unchanged, at the edge of the frame. |
 | E1-F07 | The Grove | 5 | after E1-M34 | The elves' hidden grove at night: lights in the trees, Myrrwen's voice, Vaelor's sword. |
 | E1-F08 | Red Ochre | 3 | first contact with Red Ochre | Gorru's band painted red, Zhul's dance, the stolen ember glowing in a horn. |
@@ -499,8 +501,8 @@ carriers at fidelity ≥ 0.4: **fire making**, **pointing grammar**, **a burial 
 norms** (gift exchange or taboos), and has a **food surplus** (`era-1-band.md` §10, computed by
 `Simulation::era1Progress()`). Then the next climate shift triggers the Transition crisis.
 
-- The turning points that build these conditions are E1-T04 (fire making), E1-T08 (grammar), E1-M15 / E1-T09
-  (burial, origin story), E1-M22 / E1-T03 / E1-T07 (norms) and E1-T14 (the surplus).
+- The turning points that build these conditions are E1-T04 (fire making), E1-T08 (grammar), E1-M19 / E1-T09
+  (burial, origin story), E1-M26 / E1-T03 / E1-T07 (norms) and E1-T14 (the surplus).
 - The film **The Sky Turns** (E1-F14) closes Era 1. The decision mission **The Shifting Sky** is E2-M01, the
   first mission of Era 2 (`docs/eras/detail/era-2.md`).
 - **Settle** → Era 2 begins at the band's best site. **Migrate** → Era 1 continues in a new region with
@@ -508,7 +510,7 @@ norms** (gift exchange or taboos), and has a **food surplus** (`era-1-band.md` �
 - If the conditions never align, the era continues and the Discoveries screen shows what is missing; the
   Mission Director offers turning points and systemic missions aimed at the missing idea (E1-S01, E1-S11).
 - **"Start at…"** (`era-2-tribes-and-villages.md` §11): the chapter **A Winter Hunt** now starts right before
-  E1-M26 at about 2 h 30, not ~10 h.
+  E1-M09 at about 2 h 46, not ~10 h.
 
 ---
 
@@ -516,11 +518,9 @@ norms** (gift exchange or taboos), and has a **food surplus** (`era-1-band.md` �
 
 | File | Change | Who |
 |---|---|---|
-| `data/missions/era1-opening.json` and `era-1-band.md` §9 (PR #11) | New order of §5.1 (Meeting at ~2:52); M08 and M25 summaries as in §5.1; mark E1-M30–M41 as Era 1 story | missions thread, or this thread after PR #11 merges |
-| `era-1-band.md` header, §7 and §9 | "meeting the elf (~hour 10)" → ~hour 3; "~10–12 h focused story run" → removed (all play is story mode) | same |
-| `sim/src/story.cpp` and `era-2-tribes-and-villages.md` §9.2 (PR #7) | Meeting trigger "9 h 30 of play and a winter; at 12 h whatever the season" → 2 h 30 and a winter; at 3 h 30 whatever the season. "Start at… A Winter Hunt" → ~2 h 30. | era 2 thread (told on 2026-12-08) |
-| `docs/01-design-document.md` §3.1, §3.2, §7 | "meet her until roughly hour 10" → hour 3 | the next PR that edits the design doc |
-| `docs/04-characters.md` C001, C044 | "met … around hour 10" → hour 3 | same |
+| `data/missions/era1-opening.json` and `era-1-band.md` §9 (PR #11) | Reorder with the Meeting at 3:08 and new ids: **done** in PR #11 (2026-12-08). Still to add: the small changes to E1-M16, M21, M25, M29 in §5.1 | after PR #11 merges |
+| `sim/src/story.cpp` (PR #7) | Meeting trigger → winter after 2 h 50, at 4 h whatever the season: **done** in PR #7 (commit 9929ccd) | — |
+| `docs/01-design-document.md`, roadmap, roster C001 | "hour 10" → hour 3: **done** in PR #11 | — |
 | `data/missions/era1-*.json` | the ~88 missions after the opening in a checked reference order | follow-up, after PR #11 |
 | `sim/src/culture.cpp` | the 18 planned ideas of §4 | follow-up with the region map (`era-1-band.md` §13) |
 
@@ -528,9 +528,7 @@ norms** (gift exchange or taboos), and has a **food surplus** (`era-1-band.md` �
 
 ## 12. Open questions
 
-1. **Hours per era.** With the 500+ hours now all story mode, the missions thread may raise the Era 1 budget
-   above ~40 h. If it does, the added missions go into the same groups, mainly character and systemic missions in
-   Acts III–VI.
+1. **Hours per era.** Era 1 is ~40 h planned, ~36 h in story mode (`05-missions.md` §3). If that budget grows, the added missions go into the same groups, mainly character and systemic missions in Acts III–VI.
 2. **How much the band sees of Saelith before E1-M31.** Proposed: rumours only (an arrow, tinder, Tiv's dance).
 3. **Should Oru live long enough for E1-M38?** In most runs she dies 30–60 years in. Proposed: the mission
    follows whoever leads the band when Oru dies, and becomes *Oru's Last Fire* only when she dies of old age.
