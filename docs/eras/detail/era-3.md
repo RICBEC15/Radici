@@ -332,7 +332,7 @@ in `05-missions.md` §2. The source of truth is `data/missions/era3-story-main.j
 | E3-S05 | **The Elf at Court** | `peace_talks` · talk · Elaris (C114) | 21 | Elaris, Saelith's old rival, arrives as the first elven ambassador. Broker the first treaty between the grove and the king: hunting rights, the forest line, safe passage. Twist: Elaris came to take Saelith home. |
 | E3-F03 | Film: **Elaris** | — | 3 | Two elves face each other across a human throne room. One wears city clothes. Nobody in the room understands what they say to each other. |
 | E3-T05 | The Wall of Hamil | `raise_defenses` · craft · Hamil (C108) | 21 | Mountain raiders test the city. Help Hamil lay out the first great wall, choose stone or brick, and finish the gate before the first snow. |
-| E3-S06 | **A Rite for Two Peoples** | `trial_or_judgement` · talk · Seraphine of the Wells (C105) | 20 | Can a human rite marry an elf? The temple court debates. Plead your case before Seraphine and the judges; the rite they allow becomes the shape of your wedding. Twist: the law has no word for elf; you must write one. |
+| E3-S06 | **A Rite for Two Peoples** | `trial_or_judgement` · talk · Seraphine of the Wells (C105) | 20 | Can a human rite marry an elf? Liraen and Yaro married under the oaks in Era 2, but the new temple does not recognise a village rite. Plead your case before Seraphine and the judges; the rite they allow becomes the shape of your wedding. Twist: the law has no word for elf; you must write one. |
 | E3-T07 | The Queen of the Coast | `alliance_oath` · talk · Queen Ishara (C102) | 22 | Queen Ishara of the coast offers alliance or war. Travel to her palace with the king's seal and decide what the river kingdom will promise. |
 | E3-S07 | **Her Brother's Silence** | `pilgrimage` · explore · Vaelor (C145) | 24 | Walk with Saelith to the grove to invite Vaelor. He will not answer her. Find him in the forest before nightfall. Twist: Vaelor has watched the city for years from the trees. |
 | E3-S08 | **Tokens of Bronze** | `gift` · craft · — | 20 | Bronze is new and precious. Cast two wedding tokens yourself in the smith's shop: copper, tin, fire and a clay mould. Twist: the mould cracks; the flaw becomes the design she loves. |
@@ -352,7 +352,7 @@ in `05-missions.md` §2. The source of truth is `data/missions/era3-story-main.j
 | E3-S14 | **Words Between Us** | `decode` · craft · Nabu-Ren (C103) | 21 | With Saelith and Nabu-Ren, write the first tablet in both human and elven signs. It becomes the key that lets later eras read elven writing. Twist: Nabu-Ren copies the tablet in secret for the temple. |
 | E3-T09 | Silk From the Edge of the World | `first_contact` · talk · Kesra (C127) | 22 | A caravan arrives from a distant branch of humanity with a cloth no one has seen. Make the first contact with Kesra: gestures, gifts, a price. Twist: Kesra's people also tell of a man who does not age. |
 | E3-F05 | Film: **The Far Empire** | — | 3 | Kesra's caravan comes home across mountains and deserts to a city of a million people, and the emperor Ambrel hears about the river kingdom for the first time. |
-| E3-S16 | **Hunting With the Kin** | `hunt` · stealth · Liraen (C051) | 22 | Saelith and her cousin Liraen take you on an elven hunt: no dogs, no noise, one arrow. Keep up without shaming her in front of her people. |
+| E3-S16 | **Hunting With the Kin** | `hunt` · stealth · Liraen (C051) | 22 | Saelith and her cousin Liraen, long a widow since Yaro grew old and died, take you on an elven hunt: no dogs, no noise, one arrow. Keep up without shaming her in front of her people. |
 | E3-S15 | **The Garden on the Roof** | `her_request` · explore · Ottoline (C129) | 21 | Saelith misses the forest. With Ottoline, gardener of the palace terraces, find soil, seeds and water for a garden on your own roof. Twist: the seeds she wants come from her grove, which is being cut. |
 | E3-T10 | Chariots at the Ford | `battle_from_the_front` · action · Teodric (C109) | 23 | General Teodric meets the hill kingdom at the ford. Drive a chariot in the first battle of wheels, at the front with Saelith's bow beside you, or hold the reserve. |
 | E3-S17 | **Waking to Her** | `lost_person` · explore · Saelith (C001) | 22 | You fell at the ford and slept for seven years. You wake in a city you no longer know. Find Saelith, who never stopped looking for you. Twist: she kept the house exactly as it was. *Offered when: the Immortal falls in a battle.* |
@@ -380,7 +380,7 @@ in `05-missions.md` §2. The source of truth is `data/missions/era3-story-main.j
 | E3-T17 | Hostages of the Mountain | `hostage_exchange` · talk · Urgal (C136) | 22 | Urgal's tribes hold imperial soldiers in the passes. Exchange hostages in the snow without anyone drawing a blade. Twist: Urgal's hostage is his own daughter, who wants to stay. |
 | E3-S26 | **Myrrwen's Verse** | `the_immortal_trace` · explore · Myrrwen (C004) | 23 | Myrrwen sings a verse of the song of the man who does not age that she has never sung before. Follow it with Saelith to ruins older than the elves. Twist: the verse names a star, not a place. |
 | E3-T18 | The Prince's Choice | `succession` · strategy · Prince Caelum (C111) | 21 | The old emperor dies. Caelum or his brother? In compressed time, back one heir; Caelum becomes a good king or a tyrant by what he learned from you. |
-| E3-S27 | **Can We Have a Child?** | `her_request` · talk · Saelith (C001) | 22 | Saelith asks the question she has carried for years. Go together to the elders: can an elf and a human have a child? The answer prepares the son of Era 4. Twist: Myrrwen says yes, but not yet: the child will come when the grove sings again. |
+| E3-S27 | **Can We Have a Child?** | `her_request` · talk · Saelith (C001) | 22 | Saelith asks the question she has carried for years: Liraen and Yaro never had a child. Go together to the elders: can an elf and a human have a child? The answer prepares the son of Era 4. Twist: Myrrwen says yes, but not yet: the child will come when the grove sings again. |
 | E3-T19 | The Overreach | `collapse_watch` · strategy · Teodric (C109) | 23 | The empire is larger than its roads, its grain and its letters. Watch the provinces in compressed time and choose which to keep and which to let go. Twist: the provinces that rebel first are the ones you helped. |
 | E3-S28 | **The Metal That Sings** | `recover_lost_tech` · explore · Doran (C149) | 23 | Doran's miners hit a metal that should not exist, deep in the mountain. Go down with him and bring a piece back up. Its meaning stays open for later eras. Twist: the metal hums the note of Myrrwen's verse. |
 
@@ -396,7 +396,7 @@ in `05-missions.md` §2. The source of truth is `data/missions/era3-story-main.j
 | E3-S31 | **Saelith on Trial** | `trial_or_judgement` · talk · Cassien (C131) | 22 | Cassien takes Saelith before a tribunal as a witch. Defend her in court: witnesses, the bilingual tablet, the chronicle, or the truth about yourself. Twist: Saelith refuses your defence and speaks for herself. |
 | E3-S32 | **The Heretic's Knife** | `ambush` · action · Dariun (C106) | 22 | Dariun teaches that the Immortal must be killed to free humanity. His men wait on the pilgrim road. Turn the ambush around. Twist: the knife is meant for Saelith; Dariun thinks her death will make you mortal. |
 | E3-S33 | **Across the River by Night** | `crossing` · action · Hollan (C124) | 22 | Leave the capital with Saelith before the guards close the river. Hollan the ferryman takes you across in the dark, past the patrol boats. Twist: Hollan asks no fee: you saved his grandfather's grandfather. |
-| E3-S34 | **The Last Elven Feast** | `festival` · explore · Liraen (C051) | 22 | In hiding, the grove takes you in. A feast under the trees with music no human has heard; Saelith dances with her people for perhaps the last time. |
+| E3-S34 | **The Last Elven Feast** | `festival` · explore · Liraen (C051) | 22 | In hiding, the grove takes you in. A feast under the trees with music no human has heard; Liraen keeps an empty place for Yaro, and Saelith dances with her people for perhaps the last time. |
 
 #### Chapter 6 · Plague and Fall
 
@@ -545,7 +545,9 @@ wait any longer".
 
 **What the player decides, and where**
 - *The rite*: in **A Rite for Two Peoples** (E3-S06) the temple court decides whether a human rite can marry an
-  elf. The rite comes from the city's own culture in this run (design doc §3.2): a temple of the Undying gives a
+  elf. The only precedent is Liraen and Yaro's wedding under the border oaks in Era 2, a village rite the new
+  temple does not recognise. Theirs was a small wedding; the great wedding of the story is this one.
+  The rite comes from the city's own culture in this run (design doc §3.2): a temple of the Undying gives a
   rite before Seraphine; a council city gives a civic oath before the elders; a kingdom with a strong king gives
   a royal blessing. If the court refuses, the couple can marry in the elven rite in the grove, or in a small rite
   of the Immortal's own devising; the film changes accordingly.
@@ -614,14 +616,15 @@ and *Through the Glass* move to a surviving monastery, and *The New Order* becom
 
 | Thread | In Era 3 | Pays off |
 |---|---|---|
-| The son | *Can We Have a Child?* (E3-S27): "yes, but not yet" | The son's birth, mid Era 4 (C151) |
+| The son | *Can We Have a Child?* (E3-S27): "yes, but not yet" (Liraen and Yaro, the first human–elf couple to marry, in Era 2, never had one) | The son's birth, mid Era 4 (C151) |
 | The loss | Hesper's oracle (E3-S24): "a fire falling from the sky that takes the elf"; *The Comet Night* (E3-S25) | The antimatter explosion at the start of Era 5 (PR #8, PR #12) |
 | The watchers | The Silent Ship (E3-S21, C150) goes into the sea; the light that follows the comet and stops | The Hollow observer under the sea (C200, Era 4) |
 | The Immortal's origin | The Era 1 cave paintings (E3-S04); Myrrwen's verse names a star (E3-S26); the metal that sings (E3-S28) | The mystery of the Immortal's origin and the unknown planet (design doc §2, §3.5) |
 | The elves dying | The elves' withdrawal (E3-S35), Elaris's warning | Elaris's return and Myrrwen's death (Era 4, C180, C181) |
 | Written memory | The bilingual tablet, the chronicle, Saelith's sealed tablet (E3-S43) | Archaeology in later eras; the sealed tablet is a Moment for after the loss |
 
-The player never learns in Era 3 what the Silent Ship is. Nothing in this era contradicts the invasion chronicle:
+The player never learns in Era 3 what the Silent Ship is, just as the Grey Visitor of Era 2 stays unexplained
+until Era 5 (Riccardo, 2026-12-15). Nothing in this era contradicts the invasion chronicle:
 the population of Era 3 only sees lights in the sky.
 
 ---
@@ -632,6 +635,9 @@ the population of Era 3 only sees lights in the sky.
   of forest on the roof, protect her people while they withdraw, have a child, understand why the Immortal does
   not age. She fights beside the Immortal and disagrees with them in public when the empire cuts her forests.
 - **Myrrwen** (C004 ★): comes to the city for the wedding; gives the verse that names a star.
+- **Liraen** (C051 ★): Saelith's cousin. She married Yaro, Ezer's human son, in Era 2 (Era 2 detail, PR #18) and
+  is his widow by Chapter 3: the Immortal's and Saelith's marriage seen in a mirror. Leads *Hunting With the Kin*
+  and *The Last Elven Feast*, and stays near the humans until the elves' withdrawal.
 - **Vaelor** (C145 ★) and **Elaris** (C114 ★): the elven side: refusal and the elves' farewell.
 - **Thessaly-Anor** (C101), **Seraphine** (C105), **Ishmar** (C126): the king, the priestess and the historian
   who turn the Immortal into a crowned legend, a religion and a written myth.
