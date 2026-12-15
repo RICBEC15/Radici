@@ -203,21 +203,24 @@ repetitive, plus films). Every beat in Section 6 is one or more of these:
 The "World counter" figures copy the counters shown on screen in the videos (estimated deaths, known survivors,
 known humans).
 
-**Budgets**, checked against `docs/05-missions.md` §3 and §7 (Tier A films: 12–16 per era):
+**Budgets**, checked against `docs/05-missions.md` §3 and §7 (Tier A films: 12–16 per era). Riccardo decided on
+2026-12-08 that the 500+ hours are **story mode**. So the invasion's missions are the **spine** of each era, and the
+rest of the era's hours are authored **story arcs** played between them, written in each era's detail doc
+(`docs/eras/detail/era-<N>.md`). Nothing is systemic filler.
 
-| Era | Hours | Beats | Missions (M) | Films (F) | Scenes (Sc) | Story + turning-point missions the era has |
-|---|---|---|---|---|---|---|
-| 5 | 80 | 133 | 59 | 15 + the loss (F★) | 17 | 30 + 20 = 50: the 9 extra come out of the era's ~112 systemic missions |
-| 6 | 60 | 45 | 36 | 12 | 0 | 30 + 20 = 50 |
-| 7 | 80 | 80 | 50 | 16 | 4 | 30 + 20 = 50 |
-| 8 | 90 | 1 | 0 | 1 | 0 | — (the epilogue film opens the era) |
+| Era | Hours | Beats | Missions (M) | Films (F) | Scenes (Sc) |
+|---|---|---|---|---|---|
+| 5 | 80 | 133 | 59 | 15 + the loss (F★) | 17 |
+| 6 | 60 | 45 | 36 | 12 | 0 |
+| 7 | 80 | 80 | 50 | 16 | 4 |
+| 8 | 90 | 1 | 0 | 1 | 0 |
 
-- Invasion missions count as the era's story missions and era turning points. Character and systemic missions are
-  played between them.
+- At about 20 minutes per mission, the spine is about 20 hours in Era 5, 12 in Era 6 and 17 in Era 7;
+  the story arcs fill the rest. An era's detail doc may add missions to its spine (Era 5 adds two for the Search) but
+  never drops or moves a beat.
 - **The explosion comes early.** Chapters A–D hold 27 missions, 8 films, the loss film and 27 bulletins: roughly
-  **10 hours** of play. Before 17 June SR 11 the Mission Director offers almost only invasion and family missions
-  (the era's named characters are survivors, and their missions come after the explosion), so the loss stays at
-  the start of Era 5, about 10 of its 80 hours in.
+  **10 hours** of play. The loss stays at the start of Era 5, about 10 of its 80 hours in (loss spec §2), so story
+  arcs set before 17 June SR 11 must fit inside that.
 
 ---
 
