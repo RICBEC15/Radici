@@ -540,8 +540,8 @@ SR 55, when they volunteered at the first chambers. The man behind glass was a c
 Watching the camera footage (L2) with Eia, the Immortal sees their own face among the workers, many times, at
 different ages. The copies **age**. Whatever keeps the Immortal from ageing is not in their genes: the first
 scientific hint (design doc §2) that their origin is elsewhere. Eia translates the Vharr label on the sample: a
-word the Cloudborn use only for something the Hollow hunt. (Era 8 explains it: the Hollow strike every world where a
-walker lives.)
+word the Cloudborn use only for something the Hollow collect. (Era 8 explains it: the Hollow are collectors of
+what outlasts them, and the Immortal carries an Ember of the Loom.)
 
 **7.I06 · The crater, a century on** · SR 111 · `pilgrimage` · explore · 20 min
 A walk to the crater of the home city, now inside cleared Bloom land, for the hundredth year since Saelith and Aren
@@ -754,20 +754,23 @@ held captive all their lives.
   Chronicle keeps.
 - **Never:** saving Saelith and Aren; stopping a fixed loss; giving the Vharr a face.
 
-### 12.1 Where the immortality comes from (decided, Era 8)
+### 12.1 Where the immortality comes from (Era 8)
 
-Decided by Riccardo on 2026-12-16 and written in the Era 8 detail (`docs/eras/detail/era-8.md` §4.2, PR #20):
-the Immortal is a **walker**. The unknown planet's makers, now gone, built them with **the Loom** and sent walkers to
-young worlds as immortal witnesses who live beside a species for as long as it lives, so that it is remembered. The
-Hollow strike every world where a walker lives, because a species that can remake its dead cannot be conquered by
-killing; the Watcher showed them one on Home, and that is the reason for the antimatter bomb of Era 5.
+On 2026-12-16 Riccardo removed the "walker made by the planet" origin and ruled that **every living being except
+the Immortal lives at most 500 years** (Saelith is the one exception; design doc §2, "Lifespans"). The Era 8 detail
+(`docs/eras/detail/era-8.md` §4.2, PR #20) now says: the Immortal carries an **Ember**, a seed of the unknown
+planet's **Loom** that its dead makers cast into the dark as a gift to no one. It fell on Home long before Era 1,
+and a dying human who touched it was woven into it: it rebuilds their body whenever it is hurt or ages. The
+**Hollow** are collectors of what outlasts them; their probe took Aren's stopped growth (Era 4) for the gift
+passing to a son, and that is why the Visitor came and the bomb fell. This origin was chosen by Claude to fit;
+Riccardo can swap it.
 
 Era 7 never says this. It only leaves three clues the player can put together later:
 
 | Clue | Mission | What the player sees | What Era 8 reveals |
 |---|---|---|---|
-| The copies age | 7.I04, 7.I05, 7.I15 | Clones grown from the Immortal's blood grow old and die like anyone. | The Immortal does not age because the Loom made them, not because of their genes. |
-| The Vharr's word | 7.I05 | The Vharr label the Immortal's sample with a word for "what the Hollow hunt". | The Hollow strike walkers' worlds. |
+| The copies age | 7.I04, 7.I05, 7.I15 | Clones grown from the Immortal's blood grow old and die like anyone. | The Immortal does not age because of the Ember, not because of their genes. |
+| The Vharr's word | 7.I05 | The Vharr label the Immortal's sample with a word for "what the Hollow collect". | The Hollow came to collect the undying family. |
 | The star record | 7.I12, 7.I29 | A Hollow chart marks one star in the Twin Sun's direction, and the Vharr fear it. | It agrees with the fragment's map (Era 8, clue P1) and leads to the planet. |
 
 ---
@@ -775,7 +778,9 @@ Era 7 never says this. It only leaves three clues the player can put together la
 ## 13. Open points
 
 1. **Decided (Riccardo, 2026-12-16):** the Immortal's ageing copies (7.I04, 7.I05, 7.I15) and the Hollow star
-   record (D7.48, 7.I12, 7.I29) are canon. The origin of the immortality is Era 8's (Section 12.1).
+   record (D7.48, 7.I12, 7.I29) are canon. The origin of the immortality is Era 8's (Section 12.1), rewritten on
+   2026-12-16 without the "walker". The 500-year rule holds in Era 7 too: the Vharr and Hollow seen here live less
+   than that, and the copies of the Immortal age and die like anyone.
 2. **Era 6 link.** The "naked man behind glass" of Era 6 (chronicle I18) is now a copy of the Immortal; the Era 6
    detail (PR #13) can point to 7.I04.
 3. **Spacecraft Bible §5.4–5.7** still list Moon base, space elevator, Ceres, warp tests and the generation ship as
