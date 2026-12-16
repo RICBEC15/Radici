@@ -14,7 +14,8 @@ Checks every era*.json sequence file in the folder against archetypes.json:
       (archetype, verb, place, stakes, lead, twist); empty lead/twist never count
   V4  every 5 consecutive missions use at least 3 different primary modes
   V5  at least 1 mission in 3 has a twist
-  V6  the archetype exists and is allowed in the file's era
+  V6  the archetype exists and is allowed in the file's era (an archetype's eras are one span
+      [lo, hi] or a list of spans, e.g. Bond archetypes in eras 1-4 and again in 9)
   V7  ids are unique and required fields are present
 Exits with status 1 if any rule fails.
 """
@@ -29,10 +30,24 @@ WINDOW_MIN = 600
 MAX_SHARED_AXES = 2
 MODE_WINDOW, MODE_MIN = 5, 3
 CHAIN_MAX = 3
+MAX_ERA = 9
 TWIST_RATIO = 1 / 3
 AXES = ("archetype", "verb", "place", "stakes", "lead", "twist")
 REQUIRED = ("id", "title", "archetype", "mode", "verb", "place", "stakes", "budget", "summary")
 BUDGET_KEYS = ("travel", "play", "talk", "scene")
+
+
+def era_spans(eras):
+    """An archetype's eras: one span [lo, hi] or a list of spans [[lo, hi], ...]."""
+    return [eras] if eras and isinstance(eras[0], int) else eras
+
+
+def era_allowed(eras, era):
+    return any(lo <= era <= hi for lo, hi in era_spans(eras))
+
+
+def format_eras(eras):
+    return ", ".join(f"{lo}-{hi}" if lo != hi else f"{lo}" for lo, hi in era_spans(eras))
 
 
 def check_file(path, archetypes, errors):
@@ -74,9 +89,8 @@ def check_file(path, archetypes, errors):
         if arch is None:
             errors.append(f"{name}: V6 {iid} unknown archetype {item['archetype']}")
             continue
-        lo, hi = arch["eras"]
-        if not lo <= era <= hi:
-            errors.append(f"{name}: V6 {iid} archetype {item['archetype']} is for eras {lo}-{hi}")
+        if not era_allowed(arch["eras"], era):
+            errors.append(f"{name}: V6 {iid} archetype {item['archetype']} is for eras {format_eras(arch['eras'])}")
         if item["mode"] not in arch["modes"]:
             errors.append(f"{name}: V6 {iid} mode {item['mode']} is not one of {arch['modes']}")
         item["_family"] = arch["family"]
@@ -130,6 +144,9 @@ def main():
             errors.append(f"archetypes.json: duplicate {a['id']}")
         if a["family"] not in catalog["families"]:
             errors.append(f"archetypes.json: {a['id']} has unknown family {a['family']}")
+        spans = era_spans(a.get("eras") or [])
+        if not spans or any(len(sp) != 2 or not 1 <= sp[0] <= sp[1] <= MAX_ERA for sp in spans):
+            errors.append(f"archetypes.json: {a['id']} has bad eras {a.get('eras')} (1-{MAX_ERA})")
         archetypes[a["id"]] = a
     print(f"archetypes.json: {len(archetypes)} archetypes in {len(catalog['families'])} families")
     files = sorted(root.glob("era*.json"))

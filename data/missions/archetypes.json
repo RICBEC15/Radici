@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "doc": "Mission archetypes: the reusable shapes every mission is built on. See docs/05-missions.md. Eras are inclusive (1-8). Modes: action, talk, explore, stealth, strategy, craft.",
+  "doc": "Mission archetypes: the reusable shapes every mission is built on. See docs/05-missions.md. Eras are inclusive (1-9); a list of spans such as [[1, 4], [9, 9]] allows each span. Modes: action, talk, explore, stealth, strategy, craft.",
   "families": {
     "SURV": "Survival",
     "DISC": "Discovery",
@@ -72,10 +72,10 @@
     {"id": "the_immortal_trace", "family": "MYST", "eras": [1, 9], "modes": ["explore"], "summary": "Follow a trace of the Immortal's own origin."},
 
     {"id": "shared_task", "family": "BOND", "eras": [1, 9], "modes": ["action", "talk"], "summary": "Do something side by side with her, and talk while doing it. In eras 5-8, before the resurrection, only as a playable memory."},
-    {"id": "gift", "family": "BOND", "eras": [1, 4], "modes": ["explore", "craft"], "summary": "Find or make a gift that fits what you know about her."},
-    {"id": "her_request", "family": "BOND", "eras": [1, 4], "modes": ["explore", "action", "talk"], "summary": "She asks for help with one of her own goals."},
-    {"id": "quarrel_and_repair", "family": "BOND", "eras": [1, 4], "modes": ["talk"], "summary": "A disagreement, then the choice of how to come back together."},
-    {"id": "journey_together", "family": "BOND", "eras": [1, 4], "modes": ["explore", "talk"], "summary": "A trip, just the two (or three) of you, to a place that matters."},
+    {"id": "gift", "family": "BOND", "eras": [[1, 4], [9, 9]], "modes": ["explore", "craft"], "summary": "Find or make a gift that fits what you know about her."},
+    {"id": "her_request", "family": "BOND", "eras": [[1, 4], [9, 9]], "modes": ["explore", "action", "talk"], "summary": "She asks for help with one of her own goals."},
+    {"id": "quarrel_and_repair", "family": "BOND", "eras": [[1, 4], [9, 9]], "modes": ["talk"], "summary": "A disagreement, then the choice of how to come back together."},
+    {"id": "journey_together", "family": "BOND", "eras": [[1, 4], [9, 9]], "modes": ["explore", "talk"], "summary": "A trip, just the two (or three) of you, to a place that matters."},
     {"id": "family_day", "family": "BOND", "eras": [3, 9], "modes": ["talk", "explore"], "summary": "Ordinary life at home; small games. In eras 5-8, before the resurrection, only as a playable memory."},
 
     {"id": "famine_winter", "family": "CRIS", "eras": [1, 9], "modes": ["strategy"], "summary": "Guide a community through a hunger season in compressed time."},

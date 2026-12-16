@@ -2,10 +2,12 @@
 
 Version 0.1 · 2026-12-07 · Owner: Riccardo (RICBEC15)
 
-> **Decision (Riccardo, 2026-12-07 and 2026-12-08).** **Story mode lasts 500+ hours**, in a game of about 575
-> hours in all (the target was 1,000+ until Riccardo lowered it). Those hours are not made of very long missions. They are made of **missions that last at most 30 minutes**,
-> that are **almost never repetitive**, plus the game's **films** (cutscenes). This document turns that decision into rules, numbers and tools. Where another document
-> disagrees, this one wins for mission length, variety and films.
+> **Decision (Riccardo, 2026-12-07 and 2026-12-08).** **Story mode lasts 500+ hours** (the target was 1,000+
+> until Riccardo lowered it). Those hours are not made of very long missions. They are made of **missions that
+> last at most 30 minutes**, that are **almost never repetitive**, plus the game's **films** (cutscenes). With Era 9
+> (added 2026-12-16) story mode is about 574 hours in a game of about 635 (§3). This document turns that decision
+> into rules, numbers and tools. Where another document disagrees, this one wins for mission length, variety and
+> films.
 
 Related: design document §4 (loops), §7 (eras), §11 (duration); roadmap; `docs/eras/`; mission data in
 `data/missions/`; the checker in `tools/missions/`.
@@ -14,14 +16,14 @@ Related: design document §4 (loops), §7 (eras), §11 (duration); roadmap; `doc
 
 ## 1. What counts as what
 
-| Piece | What it is | Length | Counts toward the ~575 h |
+| Piece | What it is | Length | Counts toward the game's hours |
 |---|---|---|---|
 | **Mission** | A self-contained piece of play with a goal, a place, people, stakes and an ending. Personal (walking, talking, fighting, crafting) or strategic (compressed time on the map). | **≤ 30 min**, target 15–22 | Yes |
 | **Film** | An authored cutscene between missions (fully animated, voiced). | ≤ 6 min; ≤ 12 min for a few signature films | Yes |
 | **Interlude** | The short pause between missions: see what changed, read the Chronicle, let time run, pick the next mission. | usually 1–3 min | No |
 | **Free roam** | Walking the world or running the simulation with no mission. Always allowed, never required. | any | No |
 
-Every one of the ~575 hours is a mission or a film. Nothing in the game requires free roam, grinding or waiting.
+Every one of the game's hours (~635 with Era 9, §3) is a mission or a film. Nothing in the game requires free roam, grinding or waiting.
 
 ---
 
@@ -82,7 +84,8 @@ the "Story mode" column (≈ 90% of the era's hours).
 The Mortal Years, to win it back (`docs/eras/detail/era-9.md`, proposed at 60 hours, ~54 in story mode: open
 point for Riccardo). The 520 hours above are Eras 1–8; with Era 9 story mode is about **574 hours** and the game
 about **635**. Era 9 is almost all main story (the Immortal's own life), so its row has more main-story missions
-and fewer character missions than the others.
+and fewer character missions than the others. Its 46 major missions average 24 minutes, so ~169 missions fill
+its 60 hours (`docs/eras/detail/era-9.md` §7).
 
 Where the missions come from:
 
@@ -113,19 +116,20 @@ list, with the eras where each is allowed and its play modes, is in `data/missio
 | Family | # | Archetypes (eras if not all) |
 |---|---|---|
 | Survival | 6 | `shelter_before_dark`, `endure_the_night`, `hunger_run` (1–6), `escape_the_hazard`, `heal_the_sick`, `keep_the_flame` |
-| Discovery | 6 | `experiment`, `apprentice`, `save_the_lost_idea`, `inventor_patron` (2–8), `field_observation`, `first_demonstration` |
+| Discovery | 6 | `experiment`, `apprentice`, `save_the_lost_idea`, `inventor_patron` (2–9), `field_observation`, `first_demonstration` |
 | Social | 6 | `settle_a_quarrel`, `win_a_skeptic`, `festival`, `trial_or_judgement`, `succession`, `outsider_in` |
-| Diplomacy | 5 | `first_contact`, `trade_deal`, `peace_talks` (2–8), `hostage_exchange` (2–8), `alliance_oath` (2–8) |
-| Conflict | 6 | `hunt` (1–5), `duel`, `raid_defense`, `ambush`, `rescue_captives`, `battle_from_the_front` (2–8) |
-| Journey | 6 | `follow_the_tracks`, `crossing`, `guide_a_migration`, `scout_unknown_land`, `pilgrimage` (2–8), `escort` |
-| Shaping | 6 | `found_a_place`, `raise_a_monument` (2–8), `plan_the_stores`, `shape_a_law`, `reroute_water` (2–8), `raise_defenses` |
-| Mystery | 6 | `who_did_it`, `strange_sign`, `lost_person`, `hidden_enemy` (2–8), `decode` (3–8), `the_immortal_trace` |
-| Bond | 6 | `shared_task`, `gift` (1–4), `her_request` (1–4), `quarrel_and_repair` (1–4), `journey_together` (1–4), `family_day` (3–8) |
-| Crisis | 6 | `famine_winter`, `epidemic` (2–8), `revolt` (2–8), `disaster_relief`, `schism`, `collapse_watch` (3–8) |
-| Heritage | 6 | `ruin_dive` (2–8), `retell_the_myth` (2–8), `memorial`, `recover_lost_tech` (2–8), `archive_rescue` (3–8), `fossil_echo` (3–8) |
-| Space | 6 | `launch_window` (6–8), `orbital_rendezvous` (7–8), `colony_charter` (7–8), `lightlag_crisis` (7–8), `derelict` (7–8), `alien_contact` (8) |
+| Diplomacy | 5 | `first_contact`, `trade_deal`, `peace_talks` (2–9), `hostage_exchange` (2–9), `alliance_oath` (2–9) |
+| Conflict | 6 | `hunt` (1–5), `duel`, `raid_defense`, `ambush`, `rescue_captives`, `battle_from_the_front` (2–9) |
+| Journey | 6 | `follow_the_tracks`, `crossing`, `guide_a_migration`, `scout_unknown_land`, `pilgrimage` (2–9), `escort` |
+| Shaping | 6 | `found_a_place`, `raise_a_monument` (2–9), `plan_the_stores`, `shape_a_law`, `reroute_water` (2–9), `raise_defenses` |
+| Mystery | 6 | `who_did_it`, `strange_sign`, `lost_person`, `hidden_enemy` (2–9), `decode` (3–9), `the_immortal_trace` |
+| Bond | 6 | `shared_task`, `gift` (1–4, 9), `her_request` (1–4, 9), `quarrel_and_repair` (1–4, 9), `journey_together` (1–4, 9), `family_day` (3–9) |
+| Crisis | 6 | `famine_winter`, `epidemic` (2–9), `revolt` (2–9), `disaster_relief`, `schism`, `collapse_watch` (3–9) |
+| Heritage | 6 | `ruin_dive` (2–9), `retell_the_myth` (2–9), `memorial`, `recover_lost_tech` (2–9), `archive_rescue` (3–9), `fossil_echo` (3–9) |
+| Space | 6 | `launch_window` (6–9), `orbital_rendezvous` (7–9), `colony_charter` (7–9), `lightlag_crisis` (7–9), `derelict` (7–9), `alien_contact` (8–9) |
 
-Bond missions in eras 5–8 before the resurrection are playable memories only (the family is dead by story).
+Bond missions in eras 5–8 before the resurrection are playable memories only (the family is dead by story). In
+Era 9 Saelith and Aren are alive again, so every Bond archetype is allowed there.
 
 **Play modes.** Each mission has one primary mode: `action` (fighting, chasing, escaping), `talk`
 (conversation, persuasion, gestures), `explore` (searching, tracking, scouting), `stealth`, `strategy`
@@ -172,7 +176,7 @@ Each mission is described on **six variety axes**:
 ### Why this is enough
 
 71 archetypes × 6 modes × hundreds of places × the 400 characters and thousands of generated Lives × dozens of
-twists, across 9 eras with new verbs in each, gives far more combinations than the ~1,700 missions needed. The
+twists, across 9 eras with new verbs in each, gives far more combinations than the ~1,870 missions needed. The
 risk of repetition is not the numbers but lazy templates, which is why V7 and V10 exist and why playtests
 include a **"felt repetition"** question after every session (target: fewer than 1 player in 10 says a mission
 felt like one they had already played).
