@@ -185,8 +185,8 @@ different missions, but the chain always reaches the planet.
 | # | Clue | Where | What it tells |
 |---|---|---|---|
 | P1 | **The map was drawn from the Twin Sun** | E8-M03 | Whoever made the fragment's map lived at, or went to, the Twin Sun. It agrees with the Hollow star record of Era 7 (D7.48, 7.I12, proposed in PR #17), whose marked star lies in the Twin Sun's direction. |
-| P2 | **The Watcher's log** | E8-M05 | The Hollow watched the Immortal since the first fire. |
-| P3 | **The message from elsewhere** | E8-M05 | In SR −120 someone else sent the probe the same map, with one star marked. It was the regular signal that Senna Vale heard on the receiver Aren built for her (Era 4, S29, PR #16): a message to the Watcher, not to humans. |
+| P2 | **The Watcher's log** | E8-M05 | The Hollow watched the Immortal since the first fire. The probe sent one report, on the night of Aren's twentieth birthday (SR −310), and the Visitor was the answer (Era 4 detail §5.1, PR #16). |
+| P3 | **The message from elsewhere** | E8-M05 | In SR −120 the probe received the same map, with one star marked. It was the regular signal that Senna Vale heard on the receiver Aren built for her (Era 4, S29, PR #16): traffic to the Watcher, not to humans. Its sender is never named. |
 | P4 | **The Loom** | E8-M23 | The Archivists' word for the machinery on the marked world. |
 | P5 | **The refused region** | E8-M28 | The Gardener's network goes everywhere except there. |
 | P6 | **The song's direction** | E8-M36 | The Drowned Choir died singing toward it. |
@@ -222,8 +222,12 @@ the run's leading science is one of four **paths**, read from the simulation whe
   copies grew old), this is the answer: the Immortal does not age because the Loom made them, not because of their
   genes.
 - **Why the Hollow struck Home.** A species that can remake its dead cannot be conquered by killing. The Hollow
-  strike every world where a walker lives. The Watcher showed them one on Home. This gives the antimatter bomb of
-  Era 5 a reason without changing a single event of the videos (the chronicle's events and dates stay fixed).
+  strike every world where a walker lives, but only when the Watcher is sure. It became sure on Aren's twentieth
+  birthday (SR −310, Era 4 S19), when the walker's son stopped ageing too: its report went out that night, and the
+  Visitor of SR 0 was the Hollow's answer (Era 4 detail §5.1, PR #16, at Riccardo's request of 2026-12-16 for a
+  reason). The bomb of SR 11 was centred on the family's city because the walker and the walker's family were the
+  target. By killing Saelith and Aren the Hollow gave the Immortal the reason to look for the Loom, the thing they
+  feared most. None of this changes an event of the videos (the chronicle's events and dates stay fixed).
 - **Honesty.** The encyclopedia marks the Loom "unknown: not explained by any human science". It is the game's one
   mystery technology outside the four FTL routes, and the game says so.
 
@@ -305,7 +309,7 @@ The Watcher of Era 1 is found: a small probe parked for hundreds of thousands of
 **E8-F02 · Film · The Watcher Opens Its Eye** (2 min, SR 582). In the lab the probe wakes for a few seconds and replays its first stored image: a firelight, a band of hominids, and among them one figure that never appears older in any later image.
 
 **E8-M05 · What the Watcher Saw ★** · SR 582 · `the_immortal_trace` / explore · 23 min · lead: the Watcher (C386)  
-Walk through the probe's log as a gallery of moments: the Immortal at the first fire, at the wedding, holding Aren, in the crater. It reported everything to the Hollow. The Immortal learns that the Hollow knew about them from the beginning.  
+Walk through the probe's log as a gallery of moments: the Immortal at the first fire, at the wedding, holding Aren, Aren's twentieth birthday on the island, the crater. It watched for hundreds of thousands of years and sent one report to the Hollow, on the night of that birthday, when Aren stopped ageing too (Era 4). Three centuries later the Visitor came.  
 *Twist:* The log holds a message the probe received from elsewhere in SR −120: the regular signal Aren helped Senna Vale hear (Era 4). It carries the same star map, with one star marked.
 
 **E8-M06 · Quiet Home** · SR 583 · `collapse_watch` / strategy · 24 min · lead: the Steward of Home (C378)  
@@ -479,8 +483,8 @@ A Hollow station keeps everything the Hollow found strange: objects, animals, pe
 **E8-F12 · Film · The Hollow Home** (3 min, SR 825). For the first time, the Hollow seen at home: cold halls, endless collections, a species that keeps everything and loves nothing it keeps. The Matriarch agrees to meet.
 
 **E8-M41 · The Matriarch ★** · SR 830 · `peace_talks` / talk · 25 min · lead: the Hollow Matriarch (C357)  
-Face the ruler of the Hollow, who ordered the antimatter bomb. Vengeance, mercy or a truce: the player's choice, and it decides who fights in the last battle.  
-*Twist:* She explains why Home was struck: the Watcher had shown a walker there, and the Hollow strike every world where a walker lives.
+Face the ruler of the Hollow, who ordered the antimatter bomb. She knows what it cost them: killing the family sent the walker looking for the Loom, the thing the Hollow fear most. Vengeance, mercy or a truce: the player's choice, and it decides who fights in the last battle.  
+*Twist:* She explains why Home was struck: the Hollow strike every world where a walker lives, the Watcher was sure the night Aren stopped ageing, and the bomb fell on the family's city because the family was the target.
 
 **E8-M42 · The Nameless Fleet** · SR 840 · `ambush` / stealth · 24 min · lead: the Immortal  
 A dead empire's self-repairing war machines block the last lane. Coast through cold and dark, set the ambush, and break their picket.  
@@ -703,7 +707,8 @@ Still open:
 2. **How the letter survived the bomb.** The Fens lived in the home city (Era 4). Proposed, for the Era 5–7 docs: a
    Fen survived 17 June SR 11 in a deep shelter with the letter (deep shelters survive, era-5 spec §5), and the line
    later settled on the Red World. Nothing in the videos changes.
-3. **Ties to other eras (proposals).** Senna Vale's regular signal (Era 4, S29) was the message to the Watcher
+3. **Ties to other eras (proposals).** The Watcher's one report on Aren's twentieth birthday is why the Visitor
+   comes (Era 4 detail §5.1; P2, E8-M05, E8-M41); Senna Vale's regular signal (Era 4, S29) was traffic to the Watcher
    (P3); the Hollow star record (Era 7, D7.48) agrees with the fragment's map (P1); the Immortal's ageing copies
    (Era 7, 7.I04–7.I05) are explained by the Loom (Section 4.2). If those Era 4 and Era 7 proposals change, only
    these lines change here.

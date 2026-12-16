@@ -122,7 +122,7 @@
     "talk": 4,
     "scene": 4
    },
-   "summary": "Walk through the probe's log as a gallery of moments: the Immortal at the first fire, at the wedding, holding Aren, in the crater. It reported everything to the Hollow. The Immortal learns that the Hollow knew about them from the beginning."
+   "summary": "Walk through the probe's log as a gallery of moments: the Immortal at the first fire, at the wedding, holding Aren, Aren's twentieth birthday on the island, the crater. It watched for hundreds of thousands of years and sent one report to the Hollow, on the night of that birthday, when Aren stopped ageing too (Era 4). Three centuries later the Visitor came."
   },
   {
    "id": "E8-M06",
@@ -950,7 +950,7 @@
    "place": "hollow_matriarch_hall",
    "stakes": "vengeance_or_peace",
    "lead": "C357",
-   "twist": "she explains why Home was struck: the Watcher had shown a walker there, and the Hollow strike every world where a walker lives",
+   "twist": "she explains why Home was struck: the Hollow strike every world where a walker lives, the Watcher was sure the night Aren stopped ageing, and the bomb fell on the family's city because the family was the target",
    "spine": true,
    "budget": {
     "travel": 2,
@@ -958,7 +958,7 @@
     "talk": 16,
     "scene": 3
    },
-   "summary": "Face the ruler of the Hollow, who ordered the antimatter bomb. Vengeance, mercy or a truce: the player's choice, and it decides who fights in the last battle."
+   "summary": "Face the ruler of the Hollow, who ordered the antimatter bomb. She knows what it cost them: killing the family sent the walker looking for the Loom, the thing the Hollow fear most. Vengeance, mercy or a truce: the player's choice, and it decides who fights in the last battle."
   },
   {
    "id": "E8-M42",
