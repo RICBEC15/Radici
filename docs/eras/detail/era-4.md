@@ -12,7 +12,11 @@ Version 0.3 · 2026-12-16 · Owner: Riccardo (RICBEC15)
 >   mode: there is no "short story path plus optional content" split. Section 6 says how.
 > - **Aren is born mid Era 4** (design doc §3.2, §3.6) and dies with Saelith at the start of Era 5
 >   (`docs/eras/era-5-the-loss.md`).
-> - **Aren grows until he is 20, then stays 20 forever** (Riccardo, 2026-12-15; Section 3.2).
+> - **Aren grows until he is 20, then keeps the look of 20** (Riccardo, 2026-12-15; Section 3.2).
+> - **Only the Immortal is immortal** (Riccardo, 2026-12-16): every other living being lives at most 500 years,
+>   with Saelith as the one exception (design doc §2, "Lifespans"). For Era 4: Aren is mortal and ages out by 500
+>   (he is 341 at the loss); the Myrrwen, Elaris, Tahl and Vaelor of this era are the heirs of those names
+>   (Section 3.3); the Watcher and the Man in Grey are machines. No "walker" origin: Section 5.1 was rewritten.
 >
 > Where this text and `05-missions.md` disagree on mission length, variety or film rules, `05-missions.md` wins.
 > Era hours follow `05-missions.md` §3 if it changes them.
@@ -53,7 +57,7 @@ Related: design document §3, §5.5, §7 · `docs/04-characters.md` (C151–C200
 | **Calendar** | The invasion's Sighting Reckoning counted backwards: the reference run covers **SR −600 to SR 0**. Real-world equivalent ≈ 1430–2032 (year = SR + 2032). Every run is different: dates here are those of the reference run |
 | **Population** | ~0.5 billion → ~9.2 billion (the number the antimatter explosion later kills: era-5 spec §1.8) |
 | **Core themes** | The printed word; faith split; the open ocean and other continents; reason and science; the son; revolutions; steam, iron and coal; electricity and the wire; flight; world wars and the bomb; computers, orbit and the network; a warming planet |
-| **The two hearts** | Civilization: ideas that move faster than the Immortal can walk. Love story: Saelith's pregnancy, Aren's birth and childhood, and a son who stops ageing at twenty, like his mother |
+| **The two hearts** | Civilization: ideas that move faster than the Immortal can walk. Love story: Saelith's pregnancy, Aren's birth and childhood, and a son who stops ageing at twenty, like his mother, though unlike her his life will still end by 500 |
 | **Signature moments** | The first printed book of the Immortal · Myrrwen's last verse · circumnavigation · **Aren's birth** · the barricades · the first train · the city lit by electricity · the first flight across the sea · the bomb · the first satellite · the whole world online |
 | **Transition crises** | Revolution / reformation (first half) and climate and resource crisis (second half) |
 | **Mystery thread** | The Watcher's glint, the flash on Aren's twentieth birthday, the Silent Ship in the telescope, the regular signal nobody believes, the Man in Grey, the empty thing under the sea. Nothing becomes public proof: the world learns it is not alone only on SR 0. Why the Hollow come: Section 5.1 |
@@ -64,9 +68,9 @@ Related: design document §3, §5.5, §7 · `docs/04-characters.md` (C151–C200
    then wire, then radio, then the network carry ideas everywhere at once. The Influence radius grows with media
    (Section 12), and so does the risk: a pamphlet against the Immortal also travels.
 2. **A son who stops at twenty.** Aren grows up like any child; at twenty he stops ageing, like his mother, and
-   stays twenty forever (Section 3.2). His human friends grow old and die while he does not change. The era's
-   emotional line is a family of three who never age and keep losing everyone except each other, which is
-   exactly what Era 5 takes away.
+   keeps that look for the rest of his life (Section 3.2). His human friends grow old and die while he does not
+   change. The era's emotional line is a family of three who do not grow old and keep losing everyone except each
+   other, which is exactly what Era 5 takes away.
 3. **Acceleration you can feel.** The first chapter covers 80 years; the last 85. In between, each new verb
    arrives faster than the one before: the player sails for months in Chapter 2 and crosses the ocean in a day
    by air in Chapter 7.
@@ -116,11 +120,18 @@ months. The Mission Director (05-missions §6) spaces missions so that each chap
   happen as written: Aren is still born mid Era 4 (fixed), Saelith raises him apart, and the Immortal must earn
   the right to see their son through a chain of redemption missions (Section 7, alternates S10a–S12a).
 
-### 3.2 Aren: grows to twenty, then never ages
+### 3.2 Aren: grows to twenty, then keeps that look
 
 **Decided by Riccardo (2026-12-15): Aren's growth stops at 20 and he stays like that forever.** This text reads it
-as: he grows at a normal human pace from birth to 20, then his body stops ageing, as his mother's never did. It
-holds to the end: he dies on 17 June SR 11 looking twenty, and returns at the resurrection looking twenty (Era 8).
+as: he grows at a normal human pace from birth to 20, then his body keeps the look of twenty, as his mother's
+does. It holds to the end: he dies on 17 June SR 11 looking twenty, and returns at the resurrection looking twenty
+(Era 8).
+
+**The 500-year rule (Riccardo, 2026-12-16)** sets the limit of "forever": every living being except the Immortal
+and Saelith lives at most 500 years. Aren keeps the look of twenty, but his life ends by 500 lived years, like an
+elf's: an elf's body does not show age, and then it simply stops (Section 3.3). He has lived 341 when he dies in
+SR 11; after the resurrection he has at most 159 more (Era 8 §4.4). He does not carry his father's gift: the
+Immortal's Ember is not inherited (Era 8 §4.2).
 
 - Born **SR −330** (around hour 41 of 95, the middle of the era). Twenty at **SR −310**. On 17 June SR 11 he is
   twenty in body and 341 years old.
@@ -129,8 +140,9 @@ holds to the end: he dies on 17 June SR 11 looking twenty, and returns at the re
 - **From Chapter 5 he is a young man who never changes.** He travels, works and can fight at his parents' side
   (Section 12.1). Every human he grew up with grows old and dies.
 - His mind keeps maturing: by Chapter 9 he has the memory and patience of someone who has lived three centuries,
-  in a face of twenty. Hiding three people who never age becomes a thread of the era (S20, S25, S35).
-- He is ageless, not immortal: he can be wounded and he can die, which is why Era 5 can take him.
+  in a face of twenty. Hiding three people who do not grow old becomes a thread of the era (S20, S25, S35).
+- He does not look older, but he is not immortal: he can be wounded and he can die, which is why Era 5 can take
+  him, and his life has an end even if nobody takes it.
 
 His Moments on the timeline:
 
@@ -157,6 +169,14 @@ At the start of Era 4 a few hundred elves live in hidden groves. By SR 0 there a
 not a war: their groves die as forests are cut and cities grow, and few children are born. The Era 4 Kin beats:
 **Myrrwen's death** (C181, Ch1), **Elaris's warning** (C180, Ch2), **Tahl's farewell to Saelith** (C196, Ch4),
 **Vaelor accepts Aren** (Ch8). The last grove (C207 Liraen, Era 5) survives into the invasion.
+
+**Elves live at most 500 years** (design doc §2, "Lifespans"; Saelith alone is the exception). Their bodies do not
+show age; when the time comes they fade in a season. An elf's name, place in the family and songs pass to an heir,
+usually the nearest kin of the next generation, in the name-song rite. So the Myrrwen who dies in Chapter 1, the
+Elaris of Chapter 2, the Tahl of Chapter 4 and the Vaelor of Chapter 8 are heirs of the Era 1–3 elves of those
+names. They carry the old ones' songs and quarrels as their own, and Saelith calls them by the old kin words
+(grandmother, brother, friend). Myrrwen's "last verse" in S03 is the last verse of the song as handed down from
+heir to heir since Era 1.
 
 ### 3.4 The house
 
@@ -528,26 +548,32 @@ By then the world must have crossed four thresholds (design doc §4.3); the floo
 | World forum | an international body where the powers meet (Lake City) | −85 |
 
 **Why the Visitor comes, and why then.** The videos never say. On 2026-12-16 Riccardo asked for a reason other
-than the first proposal (that launching toward the Red World draws the Hollow). This is the reason, built on what
-Era 8 already fixes (PR #20, §4.2: the Hollow strike every world where a walker lives, and the Watcher showed them
-one on Home):
+than the first proposal (that launching toward the Red World draws the Hollow), and later the same day removed the
+"walker made by the planet" origin the first answer was built on. This is the reason now, matching Era 8 (PR #20,
+§4.2: the Immortal carries an **Ember** of the Loom, a gift that fell on Home by accident; the Hollow are
+**collectors**):
 
-- **The Watcher** (C050 in Era 1, C386 when it is found in Era 8) has watched the Immortal since the first fire.
-  For thousands of years it saw a being who does not age, alone, watching. Walkers are rare, and the Hollow strike
-  only when the Watcher is sure.
-- **What made it sure was Aren.** On his twentieth birthday (S19, SR −310) the walker's son stopped ageing too.
-  That night a moving star above the island flashes once and goes dark: the Watcher sending its report.
+- **The Hollow collect.** Their own lives are short (about two centuries), and every life they know ends before
+  five; they keep what outlasts them (roster C201: "collectors of anomalies").
+- **The Watcher** (C050 in Era 1, C386 when it is found in Era 8), their scout probe, has watched the Immortal since
+  the first fire. For thousands of years it logged a being who does not age as one curiosity among thousands, not
+  worth a voyage.
+- **What changed was Aren.** On his twentieth birthday (S19, SR −310) the undying one's son stopped growing. The
+  Watcher took it for the gift passing to a child: a line of undying beings, the greatest prize a collector could
+  want. That night a moving star above the island flashes once and goes dark: its report. It was wrong. Aren looks
+  twenty because of his mother's blood; he is mortal and his life ends by 500 years.
 - **Three centuries to answer.** A report at the speed of light, then a machine crossing the dark between the
   stars: the Hollow's answer is the Visitor, seen on SR 0. The regular signal Senna Vale hears in SR −120 (S29) is
   traffic to the Watcher on the way (Era 8, clue P3).
-- **Why the bomb falls on the family's city.** The antimatter device of SR 11 is centred on the home city because
-  the target was the walker and the walker's family. The Immortal survives because walkers cannot die; Saelith and
-  Aren do not.
+- **Why the bomb falls on the family's city.** A body that cannot be held or killed cannot be collected. The
+  antimatter device of SR 11 is centred on the home city to take everything around the undying one that could die,
+  so that, with nothing left on Home, it would come to the Hollow. The Immortal survives because the Ember rebuilds
+  them; Saelith and Aren do not.
 - **The Hollow's own tragedy.** By killing Saelith and Aren they give the Immortal the reason to look for the Loom,
-  the very thing they feared (Era 8).
+  the one machine that gives back what the Hollow take (Era 8).
 - **Who knows.** Nobody on Home, in Eras 4–5. The player only feels it in the mystery thread (the flash on Aren's
-  birthday; the Man in Grey asking him "when did you stop growing?" in S22) and learns it in Era 8 from the
-  Watcher's log (E8-M05).
+  birthday; the Man in Grey, a machine walking for the Watcher, asking him "when did you stop growing?" in S22)
+  and learns it in Era 8 from the Watcher's log (E8-M05) and the Matriarch (E8-M41).
 
 ### 5.2 Transition crises
 
@@ -644,7 +670,7 @@ that cannot fail (fixed story): how it is played changes what follows, never tha
 | S16 | **The Sea** ★ | −324 | C195 | journey_together · explore · sail | 21 | at night the water glows in one spot, far out, and does not move with the waves | The family buys a summer house on Ines Faro's lighthouse island, away from the capital and its spies. Aren sees the sea for the first time and old Jory teaches him to sail. Saelith wanted to see the sea in Era 1: now she watches her son see it. The glow far out is the thing under the sea (C200). |
 | S17 | **Overboard** | −321 | C187 | lost_person · explore · search at sea | 23 | Tamsin Grey, the pirate captain, found him first and wants to bargain | A squall off the island; nine-year-old Aren's little boat is gone. Search the reefs and the sea lanes by sail. He is aboard a pirate ship, safe and delighted. Bargain, fight, or let Saelith charm the captain. |
 | S18 | **Where Did Pim Go?** ★ | −318 | C170 | memorial · talk · bury | 18 | Aren asks whether his mother and father will die too, and waits for the truth | Pim, the dog who grew up with him, dies old. Aren's first question about death. What the Immortal answers is kept and can come back in Aren's last words (era-5 spec §4). Film F06 follows. |
-| S19 | **Twenty** ★ | −310 | C002 | festival · explore · celebrate | 18 | Saelith marks his height on the door frame, as on every birthday: the new mark lies exactly on last year's | Aren's twentieth birthday on the island, with Oskar and half the village. Saelith and the Immortal understand before he does: he has stopped growing and will look twenty forever, like her. That night he asks his mother what it is like to watch everyone else grow old. Above the island a moving star flashes once and goes dark: the Watcher's report (Section 5.1). |
+| S19 | **Twenty** ★ | −310 | C002 | festival · explore · celebrate | 18 | Saelith marks his height on the door frame, as on every birthday: the new mark lies exactly on last year's | Aren's twentieth birthday on the island, with Oskar and half the village. Saelith and the Immortal understand before he does: he has stopped growing and will look twenty for the rest of his life, like her. That night he asks his mother what it is like to watch everyone else grow old. Above the island a moving star flashes once and goes dark: the Watcher's report, a collector's mistake (Section 5.1). |
 
 ### Chapter 5 — Barricades
 
@@ -659,7 +685,7 @@ that cannot fail (fixed story): how it is played changes what follows, never tha
 
 | Id | Title | SR | Lead | Shape | Min | Twist | What happens |
 |---|---|---|---|---|---|---|---|
-| S24 | **A Trade for Ever** | −190 | C002 | apprentice · talk · try a trade | 21 | after the shipyard, the railway works and the telegraph office, Aren picks none of them: he wants the observatory | Forever twenty, Aren needs a life's work. Spend a day trying trades with him: Agatha Strand's shipyard, the first railway, Joaquín Ruiz's telegraph office. The player can push him toward any of them; the sky stays his passion either way. From now on he is an astronomer and instrument maker. |
+| S24 | **A Trade for Ever** | −190 | C002 | apprentice · talk · try a trade | 21 | after the shipyard, the railway works and the telegraph office, Aren picks none of them: he wants the observatory | Twenty in body for centuries to come, Aren needs a life's work. Spend a day trying trades with him: Agatha Strand's shipyard, the first railway, Joaquín Ruiz's telegraph office. The player can push him toward any of them; the sky stays his passion either way. From now on he is an astronomer and instrument maker. |
 | S25 | **Papers** | −175 | C001 | outsider_in · stealth · forge papers | 20 | the clerk who catches the forgery offers to help: his great-grandmother was Ilse Marrow's apprentice and told him about the baby born in the storm | The first full census records everyone's age, and three people who never age cannot appear on it as they are. Forge papers so that Aren becomes "his own son" and the Immortal "his own grandson", and get them past the census office. |
 
 ### Chapter 7 — Lightning in the Wires
@@ -930,7 +956,8 @@ templates (each with ≥ 4 options per slot, ≥ 2 twists, ≥ 2 endings, used a
 Saelith fights at the Immortal's side through Chapter 7 (bow, then rifle); from Chapter 8 she chooses to heal, not
 fight. Aren never fights as a child (Chapter 4), though he can be in danger (S12, S17). From Chapter 5 he is a
 young man and can join missions as a companion: a good sailor and a good shot, later a field engineer if he goes
-to war (S30). He is ageless but mortal: before Era 5 the story never lets him die, but he can be wounded.
+to war (S30). He does not look older but he is mortal: before Era 5 the story never lets him die, but he can be
+wounded.
 
 ### 12.2 Interface that follows the era (05-missions §6.4)
 
@@ -970,7 +997,7 @@ world-generator role (chronicle §1.3). The simulation must produce them; the st
 | Amateur radio networks | D10, Chapter E (survivor radio) | amateur radio row (I) |
 | The word and idea of "antimatter" | era-5 spec §1.8 ("we believe it was an antimatter device") | antimatter row (J) |
 | The family's house on the hill in the home city (their city since Era 3) | era-5 spec beat 1 | S26 |
-| Aren twenty in body (and forever), ~330 years old, an astronomer with a telescope; his last words can draw on the music box, Pim, Oskar and his Era 5 choices | chronicle A7, era-5 spec §4 (last words) | Section 3.2 |
+| Aren twenty in body (for the rest of his life, which ends by 500), ~330 years old, an astronomer with a telescope; his last words can draw on the music box, Pim, Oskar and his Era 5 choices | chronicle A7, era-5 spec §4 (last words) | Section 3.2 |
 | Map roles: the Red Continent with its desert and Spring Town, the Archipelago, the Alpine Refuge, the Northlands, the Peninsula, the Lakes Country, the Far Isles… | Chapters C–N | world generator + Era 4 politics |
 
 ---
@@ -988,7 +1015,8 @@ These are not made in this PR (other threads own those files); they are listed s
    which fits: Bond missions in Era 4 are the last ones with the family alive.
 3. **`docs/04-characters.md`**: Era 4 cast as in Section 10 (moves C208–C247 industrial characters and C277, C278,
    C293, C296, C297 into Era 4). For the roster rework thread.
-4. **Aren's age** (Riccardo, 2026-12-15: grows to 20, then stays 20 forever) is already in the design doc §3.2
+4. **Aren's age** (Riccardo, 2026-12-15: grows to 20, then stays 20; 2026-12-16: every life but the Immortal's
+   and Saelith's ends by 500 years) is already in the design doc §3.2
    and §3.6, the chronicle §4 and the era-5 spec §2 (PR #12), the Era 5 detail (PR #14) and the Era 8 detail
    (PR #20). Still to do: the son's inheritance in the character editor (design doc §9.8: child stages, then his
    look at twenty).
@@ -998,8 +1026,11 @@ These are not made in this PR (other threads own those files); they are listed s
    yes (Section 3.4).
 7. **Senna Vale's signal (S29)** is clue P3 of the Era 8 detail (PR #20, era-8.md §3.6 and the E8-M05 twist), as a
    proposal: a message to the Watcher carrying the star map. Change them together.
-8. **Why the Hollow come** (Section 5.1): the Watcher's report on Aren's twentieth birthday. Era 8's Watcher's log
-   (E8-M05) can show that night; Era 5 needs no change (its events and dates stay the videos').
+8. **Why the Hollow come** (Section 5.1): the Hollow collect; the Watcher's report on Aren's twentieth birthday was
+   a collector's mistake. Era 8's Watcher's log (E8-M05) and the Matriarch (E8-M41) show it (PR #20, updated
+   2026-12-16); Era 5 needs no change (its events and dates stay the videos').
+9. **The 500-year rule and the elves' heirs** (Section 3.3): the design doc and the roster (`04-characters.md`)
+   say it in the canon PR of 2026-12-16.
 
 ---
 
@@ -1007,7 +1038,11 @@ These are not made in this PR (other threads own those files); they are listed s
 
 None open. Answered:
 
-- **Aren's age** (2026-12-15): his growth stops at 20 and he stays twenty forever (Section 3.2).
-- **Why the Visitor comes** (2026-12-16): Riccardo asked for a reason other than the Red World launches. The one
-  written here: the Hollow come for the walker and the walker's family, after the Watcher's report on Aren's
-  twentieth birthday (Section 5.1).
+- **Aren's age** (2026-12-15): his growth stops at 20 and he stays twenty (Section 3.2). On 2026-12-16 the
+  500-year rule set the limit: his life ends by 500 lived years.
+- **Why the Visitor comes** (2026-12-16): Riccardo asked for a reason other than the Red World launches, then
+  removed the "walker" origin. The one written here: the Hollow are collectors, and the Watcher reported on Aren's
+  twentieth birthday because it took the son's stopped growth for the father's gift passing on (Section 5.1).
+  Chosen by Claude to fit; Riccardo can swap it.
+- **Only the Immortal is immortal** (2026-12-16): every other living being lives at most 500 years, Saelith
+  excepted (Sections 3.2, 3.3).
