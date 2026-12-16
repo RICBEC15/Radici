@@ -15,8 +15,9 @@ Version 0.1 · 2026-12-08 · Owner: Riccardo (RICBEC15)
 >   story plus free play. Era 7's **80 hours are all story mode** (Section 5).
 > - Every machine is **really buildable** (Spacecraft Bible, `docs/spacecraft.md`, PR #10). Era 7 has **no FTL**:
 >   neither humans nor the story need it (Section 4.9).
-> - Items marked **[PROPOSAL]** are new story ideas that wait for Riccardo's yes. They add to the videos' story and
->   never change it.
+> - Two new story ideas, the Immortal's ageing copies and the Hollow star record, were **approved by Riccardo on
+>   2026-12-16**. They add to the videos' story and never change it. Where the immortality comes from is the canon
+>   of Era 8 (Section 12.1).
 
 ---
 
@@ -530,15 +531,17 @@ first. The game remembers which way the Immortal leans and Saelith's memory comm
 The Immortal shows the antimatter containment fragment (Era 5) to the Vharr's speaking machine. It goes silent for
 a long time, then: "Hollow. Old design." The first proof that the Vharr have met the Hollow before.
 
-**7.I04 · Behind the glass** [PROPOSAL] · SR 115 · `the_immortal_trace` · explore · 22 min
+**7.I04 · Behind the glass** · SR 115 · `the_immortal_trace` · explore · 22 min
 The Immortal follows the K12 rumours and the Era 6 report of "a naked man behind glass" on the Red World (I18).
 They find an empty chamber room and a Vharr record with a sample code that matches blood the Immortal gave in
 SR 55, when they volunteered at the first chambers. The man behind glass was a copy of the Immortal.
 
-**7.I05 · Row after row** [PROPOSAL] · SR 119 · `the_immortal_trace` · explore · 15 min
+**7.I05 · Row after row** · SR 119 · `the_immortal_trace` · explore · 15 min
 Watching the camera footage (L2) with Eia, the Immortal sees their own face among the workers, many times, at
 different ages. The copies **age**. Whatever keeps the Immortal from ageing is not in their genes: the first
-scientific hint (design doc §2) that their origin is elsewhere.
+scientific hint (design doc §2) that their origin is elsewhere. Eia translates the Vharr label on the sample: a
+word the Cloudborn use only for something the Hollow hunt. (Era 8 explains it: the Hollow strike every world where a
+walker lives.)
 
 **7.I06 · The crater, a century on** · SR 111 · `pilgrimage` · explore · 20 min
 A walk to the crater of the home city, now inside cleared Bloom land, for the hundredth year since Saelith and Aren
@@ -575,7 +578,7 @@ After the test disaster (film M11), the Immortal works in the field hospital: bu
 Before 7.S38, the Immortal chooses: go with Tamsin Vey to the Cloud World, or stay and lead on Home. Each choice
 opens different missions for Act IV (7.I15–7.I16 below), never different events.
 
-**7.I15 · The old man in the capsule** [PROPOSAL] · SR 176 · `rescue_captives` · action · 20 min
+**7.I15 · The old man in the capsule** · SR 176 · `rescue_captives` · action · 20 min
 (If on the Cloud World.) During the halls (7.S44), a capsule opens and an old man with the Immortal's face climbs
 out. He dies in the Immortal's arms on the docking ring, having never known what he was. The Immortal gives him a
 name.
@@ -751,19 +754,33 @@ held captive all their lives.
   Chronicle keeps.
 - **Never:** saving Saelith and Aren; stopping a fixed loss; giving the Vharr a face.
 
+### 12.1 Where the immortality comes from (decided, Era 8)
+
+Decided by Riccardo on 2026-12-16 and written in the Era 8 detail (`docs/eras/detail/era-8.md` §4.2, PR #20):
+the Immortal is a **walker**. The unknown planet's makers, now gone, built them with **the Loom** and sent walkers to
+young worlds as immortal witnesses who live beside a species for as long as it lives, so that it is remembered. The
+Hollow strike every world where a walker lives, because a species that can remake its dead cannot be conquered by
+killing; the Watcher showed them one on Home, and that is the reason for the antimatter bomb of Era 5.
+
+Era 7 never says this. It only leaves three clues the player can put together later:
+
+| Clue | Mission | What the player sees | What Era 8 reveals |
+|---|---|---|---|
+| The copies age | 7.I04, 7.I05, 7.I15 | Clones grown from the Immortal's blood grow old and die like anyone. | The Immortal does not age because the Loom made them, not because of their genes. |
+| The Vharr's word | 7.I05 | The Vharr label the Immortal's sample with a word for "what the Hollow hunt". | The Hollow strike walkers' worlds. |
+| The star record | 7.I12, 7.I29 | A Hollow chart marks one star in the Twin Sun's direction, and the Vharr fear it. | It agrees with the fragment's map (Era 8, clue P1) and leads to the planet. |
+
 ---
 
 ## 13. Open points
 
-1. **[PROPOSAL] The Immortal's copies** (7.I04, 7.I05, 7.I15). The Vharr cloned the Immortal too; the copies age,
-   which proves the Immortal's nature is not in their genes. It explains the Era 6 "man behind glass" (I18) and
-   adds the "scientific study of their cells" of design doc §2. If Riccardo says no, these three missions are
-   replaced by others of the same length and nothing else changes.
-2. **[PROPOSAL] The Hollow star record** (D7.48, 7.I12, 7.I29): a first hint toward the Twin Sun, which the
-   epilogue Z1 then confirms 400 years later. Does not change Z1.
+1. **Decided (Riccardo, 2026-12-16):** the Immortal's ageing copies (7.I04, 7.I05, 7.I15) and the Hollow star
+   record (D7.48, 7.I12, 7.I29) are canon. The origin of the immortality is Era 8's (Section 12.1).
+2. **Era 6 link.** The "naked man behind glass" of Era 6 (chronicle I18) is now a copy of the Immortal; the Era 6
+   detail (PR #13) can point to 7.I04.
 3. **Spacecraft Bible §5.4–5.7** still list Moon base, space elevator, Ceres, warp tests and the generation ship as
-   "Era 7" from before the reshape. Proposed: move them to Era 8 (or the 400-year gap). To be done in PR #10 or
-   by the Era 8 thread.
+   "Era 7" from before the reshape. The Era 8 detail (PR #20, §10.1) already places them, mostly in the 400
+   years between Era 7 and Era 8; the Bible's labels still need the same fix in PR #10.
 4. **Mission numbers** follow the story-mode rule of 2026-12-08; when the missions thread updates
    `docs/05-missions.md` §3, Era 7's row should read 80 h, ~237 missions, 16 films. The mission list will then be
    written as `data/missions/era7-*.json` and checked by `tools/missions/check_missions.py`.
