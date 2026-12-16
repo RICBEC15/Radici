@@ -1043,6 +1043,6 @@ None open. Answered:
 - **Why the Visitor comes** (2026-12-16): Riccardo asked for a reason other than the Red World launches, then
   removed the "walker" origin. The one written here: the Hollow are collectors, and the Watcher reported on Aren's
   twentieth birthday because it took the son's stopped growth for the father's gift passing on (Section 5.1).
-  Chosen by Claude to fit; Riccardo can swap it.
+  Approved by Riccardo on 2026-12-16 ("okk").
 - **Only the Immortal is immortal** (2026-12-16): every other living being lives at most 500 years, Saelith
   excepted (Sections 3.2, 3.3).
