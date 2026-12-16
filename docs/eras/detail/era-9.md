@@ -67,7 +67,8 @@ every person they ever walked beside.
 
 **How it ends.** Always the same way: the Immortal is immortal again (Riccardo, 2026-12-16). What changes from run to
 run is the Engine's road, what the Ever became, the face the Immortal keeps, what Saelith said, and the world of the
-Destiny. **What happens to the family after the story is Riccardo's open question 1** (Section 12).
+Destiny. After the story, Aren's last day is a Moment he spends with his father (Section 4.6, decided by Riccardo
+on 2026-12-16).
 
 ---
 
@@ -226,6 +227,24 @@ If the origin changes, only E9-M02's twist, E9-M26's twist, E9-M27 and E9-M28 (t
 - The thread holds one: E9-M38 shows a volunteer's test fail ("a species remembers one witness").
 - The other bearer's Ember is burned out and cannot be relit (E9-M28): the Ever's hope of a second Ember ends there.
 - The Wall is never broken in the game, for anyone, by any science.
+
+### 4.6 Aren's last day (decided by Riccardo, 2026-12-16)
+
+Riccardo: "fai che lo passa insieme al padre". Aren reaches the Wall around SR 1040, about a century after the
+story ends, and **he spends his last day with his father**.
+
+- It is a Moment of the post-story sandbox, **"The Last Night Sky"**, and it always happens in a run that keeps
+  playing that long. The game tells the player it is coming (the Body panel shows Aren's years) and never hides it.
+- Aren and the Immortal spend the day together, just the two of them: the places of his life the player chooses
+  (the island of Era 4, the ridge observatory of Era 9), then the night under the stars, as on the hill in E9-F02.
+  He dies at dawn, at twenty in body, with his father beside him.
+- Saelith says goodbye to him in the morning and leaves the day to the two of them; she waits for the Immortal at
+  home. After it, the Immortal and Saelith carry him in memory, and Aren becomes part of the Chronicle, the thread
+  of the Immortal's Ember.
+- Era 9 prepares it: E9-F02 *Twenty Forever* (father and son under the stars), E9-M20 *The Fall* (the son carries
+  the father), E9-M37 *The Second Letter* (the son at the father's bedside). On the last day it is the other way
+  round: the father at the son's side.
+- The Loom never brings Aren back a second time.
 
 ---
 
@@ -473,7 +492,7 @@ The morning after, at the same stream as the first mission of the era. Wash, cli
 
 **E9-M45 · The Promise ★** · SR 935 · `retell_the_myth` / talk · 25 min · lead: Saelith (C394)  
 On the shore at sunset, with Saelith, Aren, Vaelor, ARIA and Tamsin, the Immortal makes a promise about the centuries ahead: to remember every person they met, and what they will do when the Wall comes for Aren.  
-*Twist:* The ending follows Riccardo's decision on how the story ends (Section 12, question 1).
+*Twist:* Aren asks his father for one thing: when his own day comes, around SR 1040, to spend it together, just the two of them. The Immortal promises (Section 4.6).
 
 **E9-M46 · The Witness ★** · SR 935 · `shape_a_law` / strategy · 24 min · lead: the Last Chronicler (C399)  
 The last mission of the story: with the council, set the course of the civilization for the centuries the Immortal will now see, and choose where the Destiny leads. The Destiny film follows.  
@@ -599,8 +618,9 @@ These are listed here and **not** made in this PR, because other open PRs own th
 
 ## 12. Open points for Riccardo
 
-1. **How the story ends.** The Immortal is immortal again, Saelith is the one exception to the Wall, and Aren will
-   reach it around SR 1040. What does the end say about Aren's day? (Asked in the project thread with options.)
+**Decided (Riccardo, 2026-12-16):** Aren spends his last day with his father (Section 4.6).
+
+1. *(answered: Section 4.6)*
 2. **Era length.** Proposed 60 hours, ~54 in story mode. With it, story mode becomes ~574 hours and the whole game
    ~635 hours.
 3. **The face at the reweaving** (E9-M43). Proposed: the player chooses between the editor's face and the face of
