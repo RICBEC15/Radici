@@ -78,7 +78,7 @@ The relationship is told through **Moments**: authored, voiced, cinematic or pla
 | Intimacy | from the engagement on | Intimacy Moments that both must want (Section 3.7) |
 | Marriage | Era 3 | A wedding in a culture of the player's species; the culture's rites shape the ceremony |
 | Life together | Era 3–4 | A home that persists across centuries, daily-life moments, travel |
-| Son | mid Era 4 | Pregnancy, birth, the son's childhood and youth (he grows like a human until 20, then never ages again) |
+| Son | mid Era 4 | Pregnancy, birth, the son's childhood and youth (he grows like a human until 20, then keeps the look of 20; his life ends by 500 years) |
 | Loss | start of Era 5 | The Hollow attack and the antimatter bomb (Section 3.4) |
 | Search | Era 5–8 | The resurrection quest (Section 3.5) |
 
@@ -110,7 +110,7 @@ Moments can be **chosen, missed, postponed or answered badly**. Failure is real 
 
 ### 3.6 The son
 - Born mid Era 4. The player names him. His appearance is inherited from both characters (Section 9.8).
-- He grows like a human until his body is 20, then stops ageing and stays 20 forever (Riccardo, 2026-12-15). When the Visitor appears at the start of Era 5 he looks 20 and is already centuries old.
+- He grows like a human until his body is 20, then stops ageing and stays 20 (Riccardo, 2026-12-15). He is still mortal: like every living being except the Immortal and Saelith, his life ends by 500 years (Riccardo, 2026-12-16; Section 2, "Lifespans", PR #21). When the Visitor appears at the start of Era 5 he looks 20 and is already centuries old (330).
 - Child years are a series of Moments (first word, first fall, first question about death, first time he sees the sea). He is the emotional peak before the loss.
 - Dies with his mother in the antimatter bomb at the start of Era 5; returns with her at the end.
 

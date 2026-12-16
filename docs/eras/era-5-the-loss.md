@@ -37,7 +37,8 @@ document is the single source of truth for the family's death; the invasion arou
 - **17 June SR 11**, after eleven in-game years of contact (chronicle Chapters A–D). In play it is the end of
   the first chapter of Era 5: about 10 of its 80 hours (chronicle Section 5).
 - Aren was born mid Era 4. He grew like a human until 20 and then stopped ageing (Riccardo, 2026-12-15), so in
-  SR 11 he looks 20 and is centuries old. He has followed the Visitor since the first night.
+  SR 11 he looks 20 and is 341 years old (still mortal: every life but the Immortal's and Saelith's ends by 500,
+  Riccardo, 2026-12-16). He has followed the Visitor since the first night.
 
 ## 3. Sequence of the event
 

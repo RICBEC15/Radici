@@ -167,7 +167,7 @@ The videos are told from the outside. The family is placed inside them without c
 
 | When | Family thread |
 |---|---|
-| SR 0–11 | Home life in the home city. Aren (20 in body and centuries old: he stopped ageing at 20) follows the Visitor from the first night. Moments: greetings to send, the first Red World images, the night the light answers. |
+| SR 0–11 | Home life in the home city. Aren (20 in body and about 330 years old: he stopped ageing at 20, but his life still ends by 500) follows the Visitor from the first night. Moments: greetings to send, the first Red World images, the night the light answers. |
 | SR 6 | The Immortal volunteers for the Red Continent cordon and fights in the combined assault (Chapter C). Saelith disagrees: she wanted contact, not war. Her line is set by the player's choices. |
 | 17 Jun SR 11 | Shelter admissions in the home city. The Immortal is across the city at the interception watch; Saelith takes Aren to the central shelter. The explosion is centred over the home city (Chapter D). Nothing of them is left. |
 | SR 11 → 14 Jul SR 16 | The Immortal "falls" (design doc §2) and sleeps in the crater for five years. They wake on the day of the "years later" broadcast. |
