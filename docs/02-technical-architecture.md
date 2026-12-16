@@ -54,8 +54,8 @@ radici/
 │   ├── include/radici/sim/
 │   ├── src/
 │   └── tests/
-├── data/                   content tables: memes, discoveries, characters, moments (JSON/CSV → baked)
-├── tools/                  Node.js / Python content pipeline scripts
+├── data/                   content tables: memes, discoveries, characters, moments, missions (JSON/CSV → baked)
+├── tools/                  Node.js / Python content pipeline scripts (tools/missions: mission rule checker)
 └── Radici/                 Unreal project (Radici.uproject)
     └── Source/
         ├── Radici/         game module (gameplay, UI, camera, combat)
@@ -176,6 +176,7 @@ Players won't have Ollama installed, and consoles can't run it. For shipping:
 - **Determinism test**: run the same seed twice, on Windows and macOS, compare state hashes.
 - Debug views in Unreal: tier map overlay, meme spread heatmap, discovery candidate list per settlement.
 - CI: GitHub Actions builds and tests `sim/` on Windows, macOS and Linux on every PR. Full Unreal builds run locally (they are too heavy for free CI).
+- **Missions** (`docs/05-missions.md`): `tools/missions/check_missions.py` checks every mission list in `data/missions/` (each mission's budget ≤ 25 minutes under the 30-minute cap, film lengths, variety rules V1–V6) and `.github/workflows/missions.yml` runs it on every PR. At runtime the **Mission Director** lives in the `Radici` game module: it reads simulation hooks from `RadiciSim`, fills mission templates with real Lives and places, applies the variety rules, and saves its history (missions played, templates used) in the save file and, for rule V8, in a small per-machine record. Mission length telemetry is local and opt-in.
 
 ## 12. Character editor (first feature)
 

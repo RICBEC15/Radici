@@ -1,0 +1,24 @@
+name: missions
+
+# Checks mission data against the rules in docs/05-missions.md:
+# every mission fits in 30 minutes, and missions do not repeat.
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/missions/**", "tools/missions/**", ".github/workflows/missions.yml"]
+  pull_request:
+    paths: ["data/missions/**", "tools/missions/**", ".github/workflows/missions.yml"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check mission rules
+        run: python3 tools/missions/check_missions.py data/missions
+      - name: Prove the checker catches every rule
+        run: python3 tools/missions/test_check_missions.py
