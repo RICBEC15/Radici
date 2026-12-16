@@ -95,12 +95,19 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 
 ## Phase 11 — EA 0.8: "Galactic Era" (Era 8) · ~14–18 months
 - Procedural galaxy, FTL routes (warp, portals, jump, ancient nodes), alien civilizations.
-- The unknown planet and **the resurrection**; all five Destinies.
+- The unknown planet and **the resurrection**; the Price: the Immortal loses their immortality.
 - Cultural Fossils (local).
 - **Characters**: C351–C400.
 
+## Phase 11b — EA 0.9: "The Mortal Years" (Era 9) · ~10–12 months
+Added 2026-12-16 (Riccardo): after the resurrection the Immortal is mortal and must find how to recover their immortality (`docs/eras/detail/era-9.md`).
+- Ageing for the player character: the body changes through the era (model, voice, movement, combat), lasting injuries, playing from a sickbed.
+- The Pattern hunt, the Wall (every life but Saelith's ends by 500 years), the Ever, the Engine (one of four roads), the new Ember.
+- All five Destinies (moved here from Era 8 if Riccardo agrees); the post-story sandbox opens after Era 9.
+- **Characters**: Era 9's cast (new IDs from the roster rework; meanwhile it reuses C351–C400).
+
 ## Phase 12 — 1.0 full release · ~6 months
-- Balancing across the full ~1,150 hours, performance passes, bug fixing, localization-ready text (English only at launch).
+- Balancing across all 9 eras (~1,150 hours of the original estimate; story mode ~520 hours plus Era 9), performance passes, bug fixing, localization-ready text (English only at launch).
 - Steam 1.0 (Windows + macOS), still free.
 
 ## Phase 13 — Consoles (deferred) · ~6–9 months, only if added later
@@ -127,7 +134,8 @@ Steam only for now (decided 2026-11-28). If consoles are added later:
 | EA 0.1 (Era 1) | ~1.5–2 years |
 | EA 0.4 (Era 4) | ~4.5 years |
 | EA 0.8 (Era 8) | ~9 years |
-| 1.0 | ~9.5 years |
+| EA 0.9 (Era 9) | ~10 years |
+| 1.0 | ~10.5 years |
 | Consoles | deferred (Steam only for now) |
 
 These numbers are long because the scope is very large. Ways to shorten them:
