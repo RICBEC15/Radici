@@ -31,6 +31,12 @@ data are updated to match (see §11).
 - **Missions last at most 30 minutes** (design budget ≤ 25), almost never repeat, with films between them
   (Riccardo, 2026-12-07; `05-missions.md`).
 
+> **Only the Immortal is immortal (Riccardo, 2026-12-16).** Every other living being lives at most 500 years;
+> Saelith is the one exception (design doc §2, "Lifespans", PR #21). Elves' bodies show no age and then fade in a
+> season, and an elf's name, kin-place and songs pass to an heir. So Vaelor, Myrrwen and Tahl in this era are
+> members of lines of heirs: when the same name returns in a later era, more than 500 years on, it is an heir, not
+> the same elf (`docs/story/lifespans.md`).
+
 ---
 
 ## 1. The era at a glance
