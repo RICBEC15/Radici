@@ -14,6 +14,13 @@ Version 0.1 · 2026-12-08 · Owner: Riccardo (RICBEC15)
 > The mission list in Section 5 is also in [`data/missions/era5-story-spine.json`](../../../data/missions/era5-story-spine.json)
 > and passes `tools/missions/check_missions.py` (PR #11).
 
+**Only the Immortal is immortal (Riccardo, 2026-12-16).** Every other living being lives at most 500 years; Saelith
+is the one exception (design doc §2, "Lifespans"). In Era 5: Aren is mortal and would age out by 500 (he is 341
+when he dies); Vaelor (C206) and Liraen (C207) are the heirs of those elven names (elves pass their name,
+kin-place and songs to an heir; Era 4 detail §3.3); the Hollow live about two centuries. There is no "walker":
+the Immortal carries an Ember of the Loom, and the Hollow came as collectors (Era 8 detail §4.2, PR #20; Era 4
+detail §5.1, PR #16). Nothing in Era 5 shows the reason: its events stay the videos'.
+
 **Story mode (Riccardo, 2026-12-08).** The 500+ hours are story mode. Era 5 is therefore built entirely of story:
 the **spine** (Section 5: 61 missions and 16 films, about 23 hours) and the **story arcs** played between spine
 missions (Section 6: about 155 missions, about 49 hours), together about 72 of the era's 80 hours (story mode is
@@ -312,8 +319,8 @@ The chronicle (§9) asks for a roster rework; until then this table is the worki
 |---|---|
 | **The Immortal** (player) | Parent and spouse until SR 11; then the one who wakes in the crater, holds the proof, and carries the Search |
 | **Saelith** (elf; renameable) | Wants contact, not war. Volunteers (C6), may come to Spring Town (C18). Dies at the centre of the explosion |
-| **Aren** (son; renameable) | Grew like any child to twenty, then stopped ageing (Riccardo, 2026-12-15; Era 4 detail §3.2). In SR 0–11 he is twenty in body and about 330 years old: an astronomer and instrument maker with his own telescope, who tracks the Visitor longer and closer than anyone in the family. His last words can draw on his greeting (M03), his plan (M23) and his childhood: the music box (age 10), the death of his dog Pim (his first question about death), the sealed letter he left with the Fen family |
-| **C206 Vaelor** | Saelith's brother. Blames the Immortal over the radio (M29). His reconciliation starts here and is the hardest arc of the game |
+| **Aren** (son; renameable) | Grew like any child to twenty, then stopped ageing (Riccardo, 2026-12-15; Era 4 detail §3.2), though his life still ends by 500 years (Riccardo, 2026-12-16). In SR 0–11 he is twenty in body and about 330 years old: an astronomer and instrument maker with his own telescope, who tracks the Visitor longer and closer than anyone in the family. His last words can draw on his greeting (M03), his plan (M23) and his childhood: the music box (age 10), the death of his dog Pim (his first question about death), the sealed letter he left with the Fen family |
+| **C206 Vaelor** | Saelith's brother by the elves' heir rite (the heir of the name; elves live at most 500 years). Blames the Immortal over the radio (M29). His reconciliation starts here and is the hardest arc of the game |
 | **C218 Oona Fitch** | Photographer and family friend; takes the last photo of Saelith (M25) |
 | **C249 Orm's Relic** | The Era 1 relic; matched to the fragment (M37) |
 | **C250 The First Clue** | The star map in the fragment (M40) |
@@ -322,7 +329,7 @@ The chronicle (§9) asks for a roster rework; until then this table is the worki
 
 | Who | Role |
 |---|---|
-| **C201 The Hollow** | The makers; never seen in Era 5. They send machines decades ahead of themselves |
+| **C201 The Hollow** | The makers; never seen in Era 5. Collectors with lives of about two centuries (Era 8 §4.2). They send machines decades ahead of themselves |
 | **C202 Hollow Harvester** | The mind of the Carrier parked over the Red World; directs everything |
 | **The Bloom** | The growth and its machines; a living computer preparing Home for the Hollow |
 | **The new arrivals** | The different craft that lands at the Refuge in SR 52 (they are the Vharr: revealed in Era 6) |
