@@ -18,6 +18,12 @@ at most 30 minutes, variety rules, films); Era 2 spec (PR #7: the engagement, wh
 `docs/04-characters.md` C101–C150; invasion chronicle and Era 5 spec (PR #12, PR #8) for the threads this era
 plants. Mission data: `data/missions/era3-story-main.json`.
 
+> **Only the Immortal is immortal (Riccardo, 2026-12-16).** Every other living being lives at most 500 years;
+> Saelith is the one exception (design doc §2, "Lifespans", PR #21). Elves' bodies show no age and then fade in a
+> season, and an elf's name, kin-place and songs pass to an heir. So Vaelor, Myrrwen, Elaris and Liraen in this era are
+> members of lines of heirs: when the same name returns in a later era, more than 500 years on, it is an heir, not
+> the same elf (`docs/story/lifespans.md`).
+
 ---
 
 ## 0. At a glance
