@@ -18,13 +18,13 @@ Version 0.1 · 2026-11-28 · Owner: Riccardo (RICBEC15)
 | **Language** | English only |
 | **Rating target** | Adults only (18+). On Steam the game carries the "Adult Only Sexual Content" flag: violence, mature themes, death of a child, and explicit sex between the two adult main characters, with Fade to black and Off options (Sections 3.7 and 12.1). |
 | **Business** | Free Early Access on Steam → free full release. Nothing is ever sold inside the game. |
-| **Length** | ~1,150 hours of content across 8 eras for a completionist; ~120 hours for a single "story" run |
+| **Length** | ~1,150 hours of content across 9 eras for a completionist; ~120 hours for a single "story" run (see `05-missions.md` §3 for the current story-mode hours) |
 | **Multiplayer** | Not in scope. Architecture keeps the door open (Section 13). |
 
 ### The two hearts of the game
 
 1. **The species.** Thousands of simulated individuals with genes, personality, memories, relationships and beliefs. Culture and biology co-evolve. Every run produces a different humanity.
-2. **The immortal and the elf.** A fixed, authored emotional arc: you meet her, you fall in love, you have a son, you lose them both, and across the remaining four eras you search for the way to bring them back. You always succeed, on an unknown planet, at the very end.
+2. **The immortal and the elf.** A fixed, authored emotional arc: you meet her, you fall in love, you have a son, you lose them both, and across the next four eras you search for the way to bring them back. You always succeed, on an unknown planet, at the end of Era 8, and the price is your own immortality: in Era 9 you grow old and must find the way to get it back.
 
 The simulation gives the game its length; the love story gives it its meaning. Every system should, at some point, touch the story.
 
@@ -103,8 +103,9 @@ Moments can be **chosen, missed, postponed or answered badly**. Failure is real 
 ### 3.5 The resurrection (fixed outcome, emergent path)
 - From Era 5 onward a personal goal runs alongside the civilization: **find a way to bring them back**.
 - The *outcome* is guaranteed: at the end of Era 8 the Immortal reaches an **unknown planet** where resurrection is possible, and the elf and the son return.
+- **The price is the Immortal's immortality** (Riccardo, 2026-12-16). From the resurrection the Immortal ages like a human. **Era 9** is the search to recover it, and it always succeeds (`docs/eras/detail/era-9.md`).
 - The *path* is emergent: which sciences your civilization develops (genetics, mind upload, physics of time, xeno-technology) changes the clues you can read, the route to the planet and the price paid on the way. Every route converges on the planet.
-- After the resurrection the player can keep playing in a **post-story sandbox** with the family alive.
+- After Era 9 the player can keep playing in a **post-story sandbox** with the family alive and the Immortal immortal again.
 
 ### 3.6 The son
 - Born mid Era 4. The player names him. His appearance is inherited from both characters (Section 9.8).
@@ -229,7 +230,7 @@ A discovery is a **recipe** of conditions:
 - *prior ideas* known (you can't get bronze without fire and ore knowledge),
 - *chance*.
 
-Each simulation tick, settlements roll against recipes whose conditions are partly met. Discoveries become memes and must spread or they vanish. Some discoveries **close** others (a culture that sacralizes iron may forbid steel; a civilization that picks a warp drive may never research portals). Total content target: ~1,800 discovery recipes across 8 eras, of which a given run sees roughly 40–60%.
+Each simulation tick, settlements roll against recipes whose conditions are partly met. Discoveries become memes and must spread or they vanish. Some discoveries **close** others (a culture that sacralizes iron may forbid steel; a civilization that picks a warp drive may never research portals). Total content target: ~1,800 discovery recipes across 9 eras, of which a given run sees roughly 40–60%.
 
 ### 5.6 Conflict and combat
 - **Personal combat** (third/first person): melee, ranged, later firearms and energy weapons. Weight, stamina, wounds. The elf fights at your side until Era 5.
@@ -271,7 +272,7 @@ Everything else (food, ore, energy, money) is the civilization's economy, visibl
 
 ---
 
-## 7. The eight eras
+## 7. The nine eras
 
 Durations are for a completionist run (exploring most content, side stories and characters). A focused story run is ~120 hours.
 
@@ -284,8 +285,9 @@ Durations are for a completionist run (exploring most content, side stories and 
 | 5 | **Industry & Network** | 160 | Machines, energy, communication, environmental crisis | **The alien attack** (start); the first clue | Climate / resource crisis |
 | 6 | **Global Era** | 160 | AI, biotech, ethics, risk of collapse | First AI person; first human genome edit; decoding the alien signal | Existential risk event (AI, war, pandemic, collapse) |
 | 7 | **Planetary Expansion** | 160 | Orbit, Moon, Mars, terraforming, autonomous colonies | First child born off-world; first colony to secede | Interplanetary schism |
-| 8 | **Galactic Era** | 180 | Interstellar travel, FTL, thousands of systems, alien contact | Arrival at the unknown planet; **the resurrection** | Destiny |
-| | **Total** | **~1,150** | | | |
+| 8 | **Galactic Era** | 180 | Interstellar travel, FTL, thousands of systems, alien contact | Arrival at the unknown planet; **the resurrection**; the Immortal becomes mortal | The Price |
+| 9 | **The Mortal Years** | 60 | Ageing, longevity science and its 500-year Wall, memory, the Engine | The first grey hair; the Pattern; the new Ember; **immortality recovered** | Destiny |
+| | **Total** | **~1,210** | | | |
 
 Collapse is possible: a civilization can fall back an era (dark ages). This is not game over; it is a story, and the Immortal remains.
 
