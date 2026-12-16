@@ -54,7 +54,7 @@ How the rule is kept:
 
 ---
 
-## 3. How the ~575 hours add up
+## 3. How the ~635 hours add up
 
 Average mission ≈ 20 minutes, so one hour ≈ 3 missions. Each era keeps about one hour for films.
 
@@ -68,7 +68,8 @@ Average mission ≈ 20 minutes, so one hour ≈ 3 missions. Each era keeps about
 | 6 Global Era | 80 | ~72 | ~1 h | ~237 | 30 | 75 | 20 | ~112 |
 | 7 Planetary Expansion | 80 | ~72 | ~1 h | ~237 | 30 | 75 | 20 | ~112 |
 | 8 Galactic Era | 90 | ~82 | ~1 h | ~267 | 30 | 75 | 20 | ~142 |
-| **Total** | **~575** | **~520** | **~8 h** | **~1,700** | **240** | **575** | **160** | **~726** |
+| 9 The Mortal Years | 60 | ~54 | ~0.6 h | ~169 | 38 | 30 | 20 | ~81 |
+| **Total** | **~635** | **~574** | **~8.6 h** | **~1,869** | **278** | **605** | **180** | **~807** |
 
 **Story mode is the game** (decided by Riccardo on 2026-12-08, option "story 500+, total ~575"). A run in story
 mode lasts about **520 hours**: about 90% of each era's hours, about 1,540 missions plus all the films. The other
@@ -76,6 +77,12 @@ mode lasts about **520 hours**: about 90% of each era's hours, about 1,540 missi
 missions that only exist in runs where the simulation produces their conditions. 520 is above the promised 500
 so that cuts during production cannot break the promise. Per-era detail specs plan their story-mode hours from
 the "Story mode" column (≈ 90% of the era's hours).
+
+**Era 9 (added 2026-12-16).** Riccardo made the resurrection's price the Immortal's immortality and added Era 9,
+The Mortal Years, to win it back (`docs/eras/detail/era-9.md`, proposed at 60 hours, ~54 in story mode: open
+point for Riccardo). The 520 hours above are Eras 1–8; with Era 9 story mode is about **574 hours** and the game
+about **635**. Era 9 is almost all main story (the Immortal's own life), so its row has more main-story missions
+and fewer character missions than the others.
 
 Where the missions come from:
 
@@ -165,7 +172,7 @@ Each mission is described on **six variety axes**:
 ### Why this is enough
 
 71 archetypes × 6 modes × hundreds of places × the 400 characters and thousands of generated Lives × dozens of
-twists, across 8 eras with new verbs in each, gives far more combinations than the ~1,700 missions needed. The
+twists, across 9 eras with new verbs in each, gives far more combinations than the ~1,700 missions needed. The
 risk of repetition is not the numbers but lazy templates, which is why V7 and V10 exist and why playtests
 include a **"felt repetition"** question after every session (target: fewer than 1 player in 10 says a mission
 felt like one they had already played).
@@ -231,6 +238,7 @@ are the minimum for rule V9; the era specs can add more.
 | 6 Global Era | ~237 | hack, fly drones, edit genes in a lab, run a media campaign, talk with an AI person, prepare a launch | The first AI person · the signal decoded |
 | 7 Planetary Expansion | ~237 | spacewalk, drive a rover, repair a habitat, plan terraforming, mine an asteroid, write a colony charter | The first child born off-world · a colony secedes |
 | 8 Galactic Era | ~267 | steer an interstellar ship, learn an alien language, board derelicts, wake an ancient node, galactic diplomacy | Arrival at the unknown planet · **the resurrection** |
+| 9 The Mortal Years | ~169 | live in an ageing body, be wounded for real, play from a sickbed, fight old, assemble a pattern, build the Engine, gather memories, choose a face | The first grey hair · the reweaving · Destiny |
 
 The detailed Era 1 opening (the first ~9 hours as 29 missions and 4 films) is in
 `docs/eras/era-1-band.md` §9 and `data/missions/era1-opening.json`.
