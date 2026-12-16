@@ -1,6 +1,6 @@
 # Radici — Era 4 in detail: Ideas & Industry
 
-Version 0.2 · 2026-12-15 · Owner: Riccardo (RICBEC15)
+Version 0.3 · 2026-12-16 · Owner: Riccardo (RICBEC15)
 
 > **What this is.** Riccardo asked (2026-12-08) for a detailed text of every era: its timeline, every discovery,
 > the major missions. This is Era 4. It follows the decisions already taken:
@@ -56,7 +56,7 @@ Related: design document §3, §5.5, §7 · `docs/04-characters.md` (C151–C200
 | **The two hearts** | Civilization: ideas that move faster than the Immortal can walk. Love story: Saelith's pregnancy, Aren's birth and childhood, and a son who stops ageing at twenty, like his mother |
 | **Signature moments** | The first printed book of the Immortal · Myrrwen's last verse · circumnavigation · **Aren's birth** · the barricades · the first train · the city lit by electricity · the first flight across the sea · the bomb · the first satellite · the whole world online |
 | **Transition crises** | Revolution / reformation (first half) and climate and resource crisis (second half) |
-| **Mystery thread** | The Watcher's glint, the Silent Ship in the telescope, the regular signal nobody believes, the Man in Grey, the empty thing under the sea. Nothing becomes public proof: the world learns it is not alone only on SR 0 |
+| **Mystery thread** | The Watcher's glint, the flash on Aren's twentieth birthday, the Silent Ship in the telescope, the regular signal nobody believes, the Man in Grey, the empty thing under the sea. Nothing becomes public proof: the world learns it is not alone only on SR 0. Why the Hollow come: Section 5.1 |
 
 **Design pillars of this era**
 
@@ -114,7 +114,7 @@ months. The Mission Director (05-missions §6) spaces missions so that each chap
   by the network ("finally, a way for a song to never die").
 - If she has left the Immortal because of abuse (design doc §3.3), Chapter 3's quarrel and Chapter 4 do not
   happen as written: Aren is still born mid Era 4 (fixed), Saelith raises him apart, and the Immortal must earn
-  the right to see his son through a chain of redemption missions (Section 7, alternates S10a–S12a).
+  the right to see their son through a chain of redemption missions (Section 7, alternates S10a–S12a).
 
 ### 3.2 Aren: grows to twenty, then never ages
 
@@ -514,9 +514,11 @@ Chapter 7 gets cheap Inspire but slow science (scepticism and secularism recipes
 
 ## 5. Thresholds, crises and the end of the era
 
-### 5.1 Era thresholds (design doc §4.3)
+### 5.1 The end of the era: when and why the Visitor comes
 
-Era 4 ends when **all four** are crossed and the date reaches the next 15 September:
+Era 4 ends on **15 September SR 0**, the night the Visitor is first seen. That date is set by the story, not by
+technology: **SR 0 comes 310 years after Aren stops ageing** (SR −310 in the reference run; the reason is below).
+By then the world must have crossed four thresholds (design doc §4.3); the floor (Section 5.3) makes sure it does.
 
 | Threshold | Value | Typical SR |
 |---|---|---|
@@ -525,13 +527,27 @@ Era 4 ends when **all four** are crossed and the date reaches the next 15 Septem
 | Energy per person | ~20× the Era 3 value | −40 |
 | World forum | an international body where the powers meet (Lake City) | −85 |
 
-The Visitor is first seen on **15 September SR 0**: the first 15 September after the four thresholds, plus a
-pause of 2 to 5 years chosen by the simulation so the run's world has time to settle (and so the Contact-1
-programme of chronicle A9 has started).
+**Why the Visitor comes, and why then.** The videos never say. On 2026-12-16 Riccardo asked for a reason other
+than the first proposal (that launching toward the Red World draws the Hollow). This is the reason, built on what
+Era 8 already fixes (PR #20, §4.2: the Hollow strike every world where a walker lives, and the Watcher showed them
+one on Home):
 
-**Story glue (our addition, not in the videos):** the Hollow's Watcher (C386) has been watching since Era 1. The
-Visitor comes when the species becomes visible: when it launches to the Red World. Nobody on Home knows this
-during Eras 4–5; the Immortal can suspect it from the mystery thread.
+- **The Watcher** (C050 in Era 1, C386 when it is found in Era 8) has watched the Immortal since the first fire.
+  For thousands of years it saw a being who does not age, alone, watching. Walkers are rare, and the Hollow strike
+  only when the Watcher is sure.
+- **What made it sure was Aren.** On his twentieth birthday (S19, SR −310) the walker's son stopped ageing too.
+  That night a moving star above the island flashes once and goes dark: the Watcher sending its report.
+- **Three centuries to answer.** A report at the speed of light, then a machine crossing the dark between the
+  stars: the Hollow's answer is the Visitor, seen on SR 0. The regular signal Senna Vale hears in SR −120 (S29) is
+  traffic to the Watcher on the way (Era 8, clue P3).
+- **Why the bomb falls on the family's city.** The antimatter device of SR 11 is centred on the home city because
+  the target was the walker and the walker's family. The Immortal survives because walkers cannot die; Saelith and
+  Aren do not.
+- **The Hollow's own tragedy.** By killing Saelith and Aren they give the Immortal the reason to look for the Loom,
+  the very thing they feared (Era 8).
+- **Who knows.** Nobody on Home, in Eras 4–5. The player only feels it in the mystery thread (the flash on Aren's
+  birthday; the Man in Grey asking him "when did you stop growing?" in S22) and learns it in Era 8 from the
+  Watcher's log (E8-M05).
 
 ### 5.2 Transition crises
 
@@ -550,8 +566,8 @@ Era 4 has two, because it holds two old eras:
 Design doc §7 allows a civilization to fall back an era. In Era 4 that becomes a **dark age chapter**, not a fall
 to Era 3: a war or a plague can throw a region back decades. Because Era 5 is a fixed story spine with 2030s
 technology, the run has a **floor**: if by play hour 85 any ⚑ idea is missing, its recipe odds rise each year and
-the Mission Director offers missions that lead to it. The player can delay but not prevent the floor. In practice
-a very slow run reaches SR 0 about 20–40 in-game years later than the reference run, never with less technology.
+the Mission Director offers missions that lead to it. The player can delay but not prevent the floor. SR 0 never
+moves (Section 5.1): a very slow run gets its last ⚑ ideas in a rush in the final decades, never less technology.
 
 ### 5.4 Going faster
 
@@ -628,7 +644,7 @@ that cannot fail (fixed story): how it is played changes what follows, never tha
 | S16 | **The Sea** ★ | −324 | C195 | journey_together · explore · sail | 21 | at night the water glows in one spot, far out, and does not move with the waves | The family buys a summer house on Ines Faro's lighthouse island, away from the capital and its spies. Aren sees the sea for the first time and old Jory teaches him to sail. Saelith wanted to see the sea in Era 1: now she watches her son see it. The glow far out is the thing under the sea (C200). |
 | S17 | **Overboard** | −321 | C187 | lost_person · explore · search at sea | 23 | Tamsin Grey, the pirate captain, found him first and wants to bargain | A squall off the island; nine-year-old Aren's little boat is gone. Search the reefs and the sea lanes by sail. He is aboard a pirate ship, safe and delighted. Bargain, fight, or let Saelith charm the captain. |
 | S18 | **Where Did Pim Go?** ★ | −318 | C170 | memorial · talk · bury | 18 | Aren asks whether his mother and father will die too, and waits for the truth | Pim, the dog who grew up with him, dies old. Aren's first question about death. What the Immortal answers is kept and can come back in Aren's last words (era-5 spec §4). Film F06 follows. |
-| S19 | **Twenty** ★ | −310 | C002 | festival · explore · celebrate | 18 | Saelith marks his height on the door frame, as on every birthday: the new mark lies exactly on last year's | Aren's twentieth birthday on the island, with Oskar and half the village. Saelith and the Immortal understand before he does: he has stopped growing and will look twenty forever, like her. That night he asks his mother what it is like to watch everyone else grow old. |
+| S19 | **Twenty** ★ | −310 | C002 | festival · explore · celebrate | 18 | Saelith marks his height on the door frame, as on every birthday: the new mark lies exactly on last year's | Aren's twentieth birthday on the island, with Oskar and half the village. Saelith and the Immortal understand before he does: he has stopped growing and will look twenty forever, like her. That night he asks his mother what it is like to watch everyone else grow old. Above the island a moving star flashes once and goes dark: the Watcher's report (Section 5.1). |
 
 ### Chapter 5 — Barricades
 
@@ -982,12 +998,16 @@ These are not made in this PR (other threads own those files); they are listed s
    yes (Section 3.4).
 7. **Senna Vale's signal (S29)** is clue P3 of the Era 8 detail (PR #20, era-8.md §3.6 and the E8-M05 twist), as a
    proposal: a message to the Watcher carrying the star map. Change them together.
+8. **Why the Hollow come** (Section 5.1): the Watcher's report on Aren's twentieth birthday. Era 8's Watcher's log
+   (E8-M05) can show that night; Era 5 needs no change (its events and dates stay the videos').
 
 ---
 
-## 15. Open questions for Riccardo
+## 15. Questions for Riccardo
 
-1. **The Visitor's trigger** (Section 5.1): the Hollow come when the species launches toward the Red World. It is
-   our addition (the videos never say why they come). Keep it, or leave the reason unknown?
+None open. Answered:
 
-Answered on 2026-12-15: **Aren's age**. His growth stops at 20 and he stays twenty forever (Section 3.2).
+- **Aren's age** (2026-12-15): his growth stops at 20 and he stays twenty forever (Section 3.2).
+- **Why the Visitor comes** (2026-12-16): Riccardo asked for a reason other than the Red World launches. The one
+  written here: the Hollow come for the walker and the walker's family, after the Watcher's report on Aren's
+  twentieth birthday (Section 5.1).
