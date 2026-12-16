@@ -15,9 +15,20 @@ Version 0.1 · 2026-12-15 · Owner: Riccardo (RICBEC15)
 > below are the spine, and the story arcs of Section 7 fill the rest of the story-mode hours with authored story
 > missions; the last ~8 hours are optional missions. If the hours change, only the arcs change (Section 7.3).
 >
-> **Aren stops growing at twenty (Riccardo, 2026-12-15).** Aren grows like any child until he is twenty, then stays
-> twenty forever, like his mother (Era 4 detail §3.2, PR #16). He dies on 17 June SR 11 twenty in body and 341
-> years old, and in this era he **returns as he was: twenty** (Section 4.4).
+> **Aren stops growing at twenty (Riccardo, 2026-12-15).** Aren grows like any child until he is twenty, then keeps
+> the look of twenty for the rest of his life, like his mother (Era 4 detail §3.2, PR #16). He dies on 17 June SR 11
+> twenty in body and 341 years old, and in this era he **returns as he was: twenty** (Section 4.4).
+>
+> **Only the Immortal is immortal (Riccardo, 2026-12-16).** Every other living being in the game lives at most 500
+> years; the one exception is Saelith (design doc §2, "Lifespans"). In this era that means: Aren's whole life, before and
+> after the resurrection, ends by 500 lived years; the Keepers, the Archivists, the Gardener and the Watcher are
+> machines, not living beings; the Hollow Matriarch of SR 830 is the granddaughter of the one who sent the Visitor;
+> Vaelor is the heir of the name (Section 8). Machine cold sleep stops the body's clock, so years in a torpor pod
+> do not count.
+>
+> **Changed on 2026-12-16 (Riccardo).** The "walker made by the planet" origin and the idea that the Hollow strike
+> every world where one lives are gone. The new origin is **the Ember** and the Hollow's reason is **collection**
+> (Section 4.2). **The Price is always the Immortal's immortality** (Section 4.3); recovering it is Era 9.
 >
 > The mission list is also in data form, `data/missions/era8-major.json`, and passes the mission checker
 > (`tools/missions/check_missions.py`, from PR #11): 53 missions, 15 films, every mission 25 minutes or less by
@@ -57,13 +68,13 @@ Twin Sun**.
 6. **Hollow Space.** A Hollow defector, a Hollow "collection" holding Mireille's portrait of the family, the
    **Hollow Matriarch** who ordered the antimatter bomb (vengeance, mercy or truce), and the last battle at the
    **Narrows**, the dust lane every route to the planet must cross.
-7. **The Unknown Planet.** The Keepers, the truth of the Immortal's origin, **the Loom**, **the Price** and
-   **the resurrection**. Saelith wakes and asks how long she was gone; Aren wakes as he was, twenty. Aren's letter
+7. **The Unknown Planet.** The Keepers, the truth of the Immortal's origin (**the Ember**), **the Loom**,
+   **the Price** (the Immortal's immortality) and **the resurrection**. Saelith wakes and asks how long she was gone; Aren wakes as he was, twenty. Aren's letter
    is read aloud at last. The run's **Destiny** closes the game and the post-story sandbox opens.
 
 **How it ends.** Always the same way: the family returns (design doc §3.5: fixed outcome, emergent path). What
-changes from run to run is the route, the clues read on the way, who fought at the Narrows, the price paid, and the
-world they wake into (the Destiny, design doc §8.1).
+changes from run to run is the route, the clues read on the way, who fought at the Narrows, and the
+world they wake into. The price is always the same: the Immortal leaves the planet mortal, and Era 9 begins (the Destiny, design doc §8.1).
 
 ---
 
@@ -185,14 +196,14 @@ different missions, but the chain always reaches the planet.
 | # | Clue | Where | What it tells |
 |---|---|---|---|
 | P1 | **The map was drawn from the Twin Sun** | E8-M03 | Whoever made the fragment's map lived at, or went to, the Twin Sun. It agrees with the Hollow star record of Era 7 (D7.48, 7.I12, proposed in PR #17), whose marked star lies in the Twin Sun's direction. |
-| P2 | **The Watcher's log** | E8-M05 | The Hollow watched the Immortal since the first fire. The probe sent one report, on the night of Aren's twentieth birthday (SR −310), and the Visitor was the answer (Era 4 detail §5.1, PR #16). |
+| P2 | **The Watcher's log** | E8-M05 | The Hollow watched the Immortal since the first fire, as one curiosity among thousands. The probe sent one report, on the night of Aren's twentieth birthday (SR −310), when it saw the son stop growing and took it for the father's gift passing to a child; the Visitor was the answer (Era 4 detail §5.1, PR #16). |
 | P3 | **The message from elsewhere** | E8-M05 | In SR −120 the probe received the same map, with one star marked. It was the regular signal that Senna Vale heard on the receiver Aren built for her (Era 4, S29, PR #16): traffic to the Watcher, not to humans. Its sender is never named. |
 | P4 | **The Loom** | E8-M23 | The Archivists' word for the machinery on the marked world. |
 | P5 | **The refused region** | E8-M28 | The Gardener's network goes everywhere except there. |
 | P6 | **The song's direction** | E8-M36 | The Drowned Choir died singing toward it. |
 | P7 | **The Hollow's fear** | E8-M38 | The Hollow fear the planet. |
-| P8 | **The Matriarch's reason** | E8-M41 | The Hollow strike every world where a "walker" lives. |
-| P9 | **The Origin** | E8-M49 | The planet made the Immortal (Section 4.2). |
+| P8 | **The Matriarch's reason** | E8-M41 | The Hollow are collectors: they came to collect the undying family, and took what could die. |
+| P9 | **The Origin** | E8-M49 | The Immortal carries an Ember of the Loom (Section 4.2). |
 
 ---
 
@@ -200,46 +211,63 @@ different missions, but the chain always reaches the planet.
 
 ### 4.1 The paths
 
-Design doc §3.5 says the sciences a civilization develops change the clues, the route and the price. In Era 8
+Design doc §3.5 says the sciences a civilization develops change the clues, the route and the price. In Era 8 the price is fixed (Section 4.3), so the path changes only the clues and how the price is shown. In Era 8
 the run's leading science is one of four **paths**, read from the simulation when Chapter 7 begins:
 
-| Path | Comes from | Clues read differently | The two prices offered (E8-M51) |
+| Path | Comes from | Clues read differently | How the Price is shown (E8-M51) |
 |---|---|---|---|
-| **Genetics** | D17, D19, gene work since Era 6's chambers | The Loom reads bodies; Aren's pattern is drawn from both parents' genomes. | The Immortal's immortality, or one era of memories |
-| **Mind upload** | D31, D32 | The Loom reads minds; Saelith's seed-memory is a mind pattern. | ARIA's mind, or the Immortal's immortality |
-| **Physics of time** | D20–D23, D33 | The Loom reads what *was*; the planet is reached a little before it should be. | One era of memories, or ARIA's mind |
-| **Xeno-technology** | D24–D30 | The Loom is read through the Archivists' and the Gardener's knowledge. | The Immortal's immortality, or ARIA's mind |
+| **Genetics** | D17, D19, gene work since Era 6's chambers | The Loom reads bodies; Aren's pattern is drawn from both parents' genomes. | The first grey hair, seen in a lab mirror the next morning |
+| **Mind upload** | D31, D32 | The Loom reads minds; Saelith's seed-memory is a mind pattern. | ARIA measures the Immortal's cells and finds them counting down, like everyone's |
+| **Physics of time** | D20–D23, D33 | The Loom reads what *was*; the planet is reached a little before it should be. | The Immortal's clock, which never moved, starts |
+| **Xeno-technology** | D24–D30 | The Loom is read through the Archivists' and the Gardener's knowledge. | The Keepers show the Ember's thread leaving the Immortal's hand and entering the weave |
 
-### 4.2 What the Loom is (decided by Riccardo, 2026-12-16)
+The price itself never changes (Section 4.3).
 
-- **The Origin (C390).** The planet's makers are gone; the Keepers remain. They sent **walkers** to young worlds:
-  immortal witnesses who live beside a species for as long as it lives, so that it is remembered. The Immortal is
-  one of them. Their first waking (Era 1, on the empty plain) was the second time they woke.
-- **The Loom (C391)** is the machinery that made the walkers, and it can weave a life again from memory and seed.
-  It needs a true pattern: Saelith's seed-memory (kept by Liraen's line since Era 6), the Immortal's memories (tested
-  by Keeper Thol), and for Aren everything that remembers him (both parents, Mireille's portrait, Oskar Fen's letter).
-- **Why the copies aged.** If Era 7's proposal is kept (PR #17, 7.I04–7.I05: the Vharr cloned the Immortal, and the
-  copies grew old), this is the answer: the Immortal does not age because the Loom made them, not because of their
-  genes.
-- **Why the Hollow struck Home.** A species that can remake its dead cannot be conquered by killing. The Hollow
-  strike every world where a walker lives, but only when the Watcher is sure. It became sure on Aren's twentieth
-  birthday (SR −310, Era 4 S19), when the walker's son stopped ageing too: its report went out that night, and the
-  Visitor of SR 0 was the Hollow's answer (Era 4 detail §5.1, PR #16, at Riccardo's request of 2026-12-16 for a
-  reason). The bomb of SR 11 was centred on the family's city because the walker and the walker's family were the
-  target. By killing Saelith and Aren the Hollow gave the Immortal the reason to look for the Loom, the thing they
-  feared most. None of this changes an event of the videos (the chronicle's events and dates stay fixed).
-- **Honesty.** The encyclopedia marks the Loom "unknown: not explained by any human science". It is the game's one
-  mystery technology outside the four FTL routes, and the game says so.
+### 4.2 The Ember, the Loom and the Hollow (rewritten 2026-12-16)
+
+Riccardo removed the "walker made by the planet" origin on 2026-12-16 ("no, tutte le altre forme di vita nel
+gioco devono avere non più di 500 anni"). This is the replacement. It keeps every event of Eras 1–8, the Loom, the
+Watcher and Era 7's ageing copies. Riccardo can still swap it.
+
+- **The Keepers and the Loom (C388, C389, C391).** The planet's makers died out long ago (nothing alive outlasts
+  five centuries, and no species outlasts the stars forever). Their machines remain: the **Keepers**, guardians
+  who are machines, not living beings, and **the Loom**, the machinery that weaves a living body from a true
+  pattern of memory and seed.
+- **The Ember (C390, the Origin).** Before the makers were gone they cast **Embers** into the dark: small woven
+  seeds of the Loom, each able to reweave one living body without end. They had no target; they were a last gift to
+  whoever found one. One fell on Home's empty plain long before Era 1. A dying human touched it, and the Ember wove
+  itself into them: since then their body is rewoven whenever it is hurt or grows old. That human is the Immortal.
+  Nobody chose them and nobody sent them: they are the accident of a gift. Their first waking was at the crater
+  where the Ember fell; the waking on the empty plain of Era 1, after a long fall, was the second.
+- **What the Ember is not.** It is not in the genes: the Vharr's copies of the Immortal grow old (Era 7, 7.I04–7.I05),
+  and Aren did not inherit it (he looked twenty because of his mother's blood, and his life still ends by 500
+  years). There is only one Ember on Home. The Archivists hold the image of another bearer, from another world,
+  long gone (E8-F08): so Embers can be lost.
+- **Why only the Immortal can use the Loom.** The Loom answers its own weave: only an Ember-bearer can open it.
+- **Why the Hollow came.** The Hollow are collectors of anomalies (roster C201). Their own lives are short (about
+  two centuries) and every life they know ends before five; they keep what outlasts them. The **Watcher** (C386),
+  their scout probe, logged the being who does not age as one curiosity among thousands. On Aren's twentieth
+  birthday (SR −310, Era 4 S19) it saw the son stop growing and took it for the father's gift passing to a child: a
+  line of undying beings, the greatest prize a collector could want. Its one report went out that night, and the
+  Visitor of SR 0 was the answer (Era 4 detail §5.1, PR #16). The Watcher was wrong: Aren was mortal.
+- **Why the bomb fell on the family's city.** A body that cannot be held or killed cannot be collected. The
+  Harvester's commander (C202) took everything else instead: the city, the people who could die, the family's
+  portrait (found in the Collection, E8-M40). The Hollow believed that the undying one, with nothing left on Home,
+  would come to them. The Immortal did leave Home, but for the Loom: the one machine that gives back what the Hollow
+  take, and the one the Hollow fear most (P7). None of this changes an event of the videos.
+- **Honesty.** The encyclopedia marks the Ember and the Loom "unknown: not explained by any human science". They
+  are the game's one mystery technology outside the four FTL routes, and the game says so.
 
 ### 4.3 The Price (C392, decided by Riccardo, 2026-12-16)
 
-- The Loom always works. The price changes what comes after, never whether they return.
-- **Immortality:** the Immortal becomes mortal and ages with their family from now on. The post-story sandbox shows
-  them growing old.
-- **One era of memories:** the player picks one era from 5 to 7 (never the Meeting, the wedding or Aren's birth).
-  The Immortal forgets those years; the Chronicle still remembers them.
-- **ARIA's mind:** ARIA becomes the bridge the Loom weaves through, and ends (ARIA's Farewell, C393). She chooses it
-  herself before the Immortal does.
+- **The Price is always the Immortal's immortality** ("lui che perde l'immortalità", Riccardo, 2026-12-16). The two
+  other options (one era of memories, ARIA's mind) are gone, and no path changes it.
+- The Loom always works. To weave two lives it needs thread, and the only thread of its own weave on the planet is
+  the Ember inside the Immortal. It unwinds the Ember into Saelith and Aren's patterns; they do not become immortal
+  (the thread is spent in the weaving), and the Immortal becomes mortal.
+- From SR 881 the Immortal ages like a human. The rest of the game is **Era 9**: how to recover immortality
+  (docs/eras/detail/era-9.md, written in its own thread). Era 8 does not say how; it only shows that it is gone.
+- ARIA does not pay. She is with the Immortal at the Loom and is the first to measure the change.
 
 ### 4.4 After they return
 
@@ -247,10 +275,12 @@ the run's leading science is one of four **paths**, read from the simulation whe
   everything the Immortal tells (or hides) about the nine centuries she missed.
 - Aren is as he was on the last day: **twenty in body**, as he has been since his twentieth birthday (SR −310),
   with all his memories up to SR 11: the boy on the island, Oskar, the observatory, the Visitor he tracked through
-  his own telescope. He stays twenty (Riccardo, 2026-12-15). Bond missions (`family_day`, `shared_task`) become
+  his own telescope. He keeps the look of twenty (Riccardo, 2026-12-15) for the rest of his life, which like
+  every life but the Immortal's and Saelith's ends by 500 lived years: he has lived 341, so he has at most 159 more. Bond missions (`family_day`, `shared_task`) become
   live again instead of memories.
 - Design doc §3.7 applies again for the couple in the post-story sandbox, with the same settings and rules.
 - Vaelor wakes (C379, C397); the first elf born on the planet (C398) shows the elves will survive.
+- The Immortal is mortal now (Section 4.3): the post-story sandbox and Era 9 start from there.
 
 ---
 ## 5. Films
@@ -309,7 +339,7 @@ The Watcher of Era 1 is found: a small probe parked for hundreds of thousands of
 **E8-F02 · Film · The Watcher Opens Its Eye** (2 min, SR 582). In the lab the probe wakes for a few seconds and replays its first stored image: a firelight, a band of hominids, and among them one figure that never appears older in any later image.
 
 **E8-M05 · What the Watcher Saw ★** · SR 582 · `the_immortal_trace` / explore · 23 min · lead: the Watcher (C386)  
-Walk through the probe's log as a gallery of moments: the Immortal at the first fire, at the wedding, holding Aren, Aren's twentieth birthday on the island, the crater. It watched for hundreds of thousands of years and sent one report to the Hollow, on the night of that birthday, when Aren stopped ageing too (Era 4). Three centuries later the Visitor came.  
+Walk through the probe's log as a gallery of moments: the Immortal at the first fire, at the wedding, holding Aren, Aren's twentieth birthday on the island, the crater. It watched for hundreds of thousands of years and sent one report to the Hollow, on the night of that birthday: it saw the son stop growing and took it for the father's gift passing to a child (Era 4). It was wrong, and three centuries later the Visitor came anyway.  
 *Twist:* The log holds a message the probe received from elsewhere in SR −120: the regular signal Aren helped Senna Vale hear (Era 4). It carries the same star map, with one star marked.
 
 **E8-M06 · Quiet Home** · SR 583 · `collapse_watch` / strategy · 24 min · lead: the Steward of Home (C378)  
@@ -345,7 +375,7 @@ Torpor trials: cool volunteers into months-long sleep, read their hearts, bones 
 *Twist:* The volunteer who sleeps best is the one who has nobody left on Home.
 
 **E8-M13 · Vaelor's Pod ★** · SR 619 · `escort` / talk · 25 min · lead: Vaelor (C379)  
-Vaelor, the last elf of Home, has slept for centuries waiting for his sister. Bring his sleeping pod from the last grove to the shuttle, through people who think the elves should stay on Home.  
+Vaelor, the last elf of Home and heir of the name, has slept in his pod since Era 7 waiting for the sister of his line. Bring his sleeping pod from the last grove to the shuttle, through people who think the elves should stay on Home.  
 *Twist:* Liraen's line gives the Immortal Saelith's seed-memory to carry, wrapped in grove bark.
 
 **E8-M14 · A Grain at a Tenth of Light** · SR 619 · `first_demonstration` / action · 23 min · lead: the Immortal  
@@ -421,7 +451,7 @@ The first crewed test flight comes back with one person missing. Search the ship
 *Twist:* The missing navigator is there, but nine days older than the rest of the crew.
 
 **E8-M28 · The Gardener ★** · SR 710 · `alien_contact` / talk · 25 min · lead: Quorra Ven (C370)  
-At the edge of the node network lives the being that maintains it. With the xenolinguist Quorra Ven, make the first exchange. The Gardener shows where the network goes, and the one place it refuses to go: the unknown planet's region.  
+At the edge of the node network works the machine that maintains it. With the xenolinguist Quorra Ven, make the first exchange. The Gardener shows where the network goes, and the one place it refuses to go: the unknown planet's region.  
 *Twist:* The Gardener already knows the Immortal's name: an old name from Era 1.
 
 **E8-M29 · The Closed Roads** · SR 712 · `schism` / strategy · 23 min · lead: the Immortal  
@@ -483,8 +513,8 @@ A Hollow station keeps everything the Hollow found strange: objects, animals, pe
 **E8-F12 · Film · The Hollow Home** (3 min, SR 825). For the first time, the Hollow seen at home: cold halls, endless collections, a species that keeps everything and loves nothing it keeps. The Matriarch agrees to meet.
 
 **E8-M41 · The Matriarch ★** · SR 830 · `peace_talks` / talk · 25 min · lead: the Hollow Matriarch (C357)  
-Face the ruler of the Hollow, who ordered the antimatter bomb. She knows what it cost them: killing the family sent the walker looking for the Loom, the thing the Hollow fear most. Vengeance, mercy or a truce: the player's choice, and it decides who fights in the last battle.  
-*Twist:* She explains why Home was struck: the Hollow strike every world where a walker lives, the Watcher was sure the night Aren stopped ageing, and the bomb fell on the family's city because the family was the target.
+Face the ruler of the Hollow, granddaughter of the Matriarch who sent the Visitor and the bomb. She inherited the order, the Collection and its cost: killing the family sent the undying one looking for the Loom, the thing the Hollow fear most. Vengeance, mercy or a truce: the player's choice, and it decides who fights in the last battle.  
+*Twist:* She explains why Home was struck: the Hollow collect what outlasts them, the Watcher took Aren's twentieth birthday for the father's gift passing to a son, and the bomb fell on the family's city to take everything that could die and leave the undying one nothing to stay for.
 
 **E8-M42 · The Nameless Fleet** · SR 840 · `ambush` / stealth · 24 min · lead: the Immortal  
 A dead empire's self-repairing war machines block the last lane. Coast through cold and dark, set the ambush, and break their picket.  
@@ -511,7 +541,7 @@ Phase 3. Hold the exit of the Narrows until the refugee fleet and the expedition
 ### Chapter 7 — The Unknown Planet (SR ~880)
 
 **E8-M47 · Keeper Ansa ★** · SR 880 · `scout_unknown_land` / explore · 25 min · lead: Keeper Ansa (C388)  
-Land on the unknown planet and cross it to the first guardian, Keeper Ansa, who has been waiting for the Immortal for longer than humans have existed.  
+Land on the unknown planet and cross it to the first guardian, Keeper Ansa, a machine that has been waiting for an Ember-bearer for longer than humans have existed.  
 *Twist:* The landscape is Home's, as it was in Era 1, down to the first fire's hill.
 
 **E8-M48 · What You Remember ★** · SR 880 · `trial_or_judgement` / talk · 24 min · lead: Keeper Thol (C389)  
@@ -519,16 +549,16 @@ Keeper Thol tests the Immortal's memories of Saelith and Aren: the Meeting, the 
 *Twist:* Thol keeps the memories of cruelty too: honesty, not perfection, is what the Loom needs.
 
 **E8-M49 · The Origin ★** · SR 881 · `the_immortal_trace` / explore · 24 min · lead: the Origin (C390)  
-The truth of the Immortal: the planet made them. Its makers sent walkers to young worlds to remember a species for as long as it lives. The Hollow strike walkers' worlds because a species that can remake its dead cannot be conquered by killing.  
-*Twist:* The Immortal's own first memory is here: waking on the empty plain of Era 1 was the second time they woke.
+The truth of the Immortal: an Ember of the Loom, cast into the dark by the planet's dead makers as a gift to no one, fell on Home's plain, and a dying human who touched it was woven into it. Nobody sent the Immortal; the Ember rebuilds their body whenever it is hurt or ages, and only an Ember-bearer can open the Loom.  
+*Twist:* The Immortal's own first memory is here, at the crater where the Ember fell: waking on the empty plain of Era 1 was the second time they woke.
 
 **E8-M50 · The Loom ★** · SR 881 · `experiment` / craft · 25 min · lead: the Loom (C391)  
-Bring together everything carried through four eras: Saelith's seed-memory, the name-song (if Vaelor gave it), the portrait, the letter, the Immortal's memories. Every missing piece makes the price different; none can make the Loom fail.  
+Bring together everything carried through four eras: Saelith's seed-memory, the name-song (if Vaelor gave it), the portrait, the letter, the Immortal's memories. Every missing piece makes the weaving harder; none can make the Loom fail.  
 *Twist:* Aren's pattern is the hardest: it is woven from the Immortal's memories, Saelith's seed-memory and Oskar Fen's letter.
 
 **E8-M51 · The Price ★** · SR 881 · `memorial` / talk · 23 min · lead: the Price (C392)  
-The Loom asks for something in return. Depending on the path, two of these are offered: the Immortal's immortality, one era of their memories, or ARIA's mind. The player chooses one. The resurrection always happens.  
-*Twist:* ARIA has already chosen her answer and waits for the Immortal to choose theirs.
+The Loom asks for its thread back. To weave Saelith and Aren it unwinds the Ember inside the Immortal: the resurrection always happens, and the Immortal will leave the planet mortal. The player can only choose how to face it: alone, with ARIA, or with Saelith's hand already warm in theirs.  
+*Twist:* ARIA, who had readied her own mind as a bridge, is told the Loom wants nothing from her: only the Immortal's forever.
 
 **E8-F14 · Film · The Resurrection** (12 min ★ signature film, SR 881). Signature film. Light, breath, a hand. Saelith wakes with her memories and asks how long she was gone. Aren wakes as he always was after his twentieth birthday, twenty in body, and the first thing he looks for is the sky: an astronomer under stars nobody has charted. The Immortal's theme and Saelith's theme play together for the first time since Era 5.
 
@@ -537,7 +567,7 @@ The first day back. Tell Saelith what happened in nine hundred years, as much or
 *Twist:* Saelith already knows: the Keepers let her hear one voice while she slept, and it was the Immortal's.
 
 **E8-M53 · The Letter ★** · SR 882 · `festival` / explore · 22 min · lead: Oskar Fen's letter (C396)  
-Vaelor wakes; the crew, the Keepers and the first elf born on the planet gather on the shore. Aren's letter to his father, written at old Oskar Fen's bedside in Era 4, kept by the Fen family for eight centuries and by the Immortal ever since, is finally read aloud.  
+Vaelor wakes from his pod; the crew, the Keepers and the first elf born on the planet gather on the shore. Aren's letter to his father, written at old Oskar Fen's bedside in Era 4, kept by the Fen family for eight centuries and by the Immortal ever since, is finally read aloud.  
 *Twist:* Aren asks to read it himself: he wrote it for the day he would not be there, and now he is. Halfway through, a girl in the crowd says her name is Fen: Maren's descendant, born at Second Hearth. She asks Aren what Oskar was like.
 
 **E8-F15 · Film · Destiny** (5 min, SR 882). Five versions, one per Destiny (design doc 8.1). The run's civilization as it is now, and the world the family wakes into. The Last Chronicler closes the History Book. In the dark beyond the galaxy, something new turns its lens.
@@ -597,13 +627,13 @@ story-critical (always appears).
 
 | Character | Who they are | In Era 8 |
 |---|---|---|
-| **The Immortal** | The player | Last witness of the Reclamation; the one who never sleeps on the crossing; a walker (Section 4.2). |
-| **ARIA ★ (C351, C393)** | The AI person who shares the search | Reads the candidate with the Immortal, flies with them, may pay the Price. |
+| **The Immortal** | The player | Last witness of the Reclamation; the one who never sleeps on the crossing; carries the Ember (Section 4.2) and loses it at the Loom (Section 4.3). |
+| **ARIA ★ (C351, C393)** | The AI person who shares the search | Reads the candidate with the Immortal, flies with them, offers her mind at the Loom and is refused (E8-M51). |
 | **Governor Ilyan (C352)** | First extrasolar governor | Second Hearth's founding and charter. |
 | **The Vashari, Speaker Thrum (C353, C354)** | A gentle sea people; their elder | First peaceful contact; the grief rite. |
 | **The Kesh-Nu, Unit 1 (C355, C356)** | A hive mind; one who broke away | The merger offer. |
-| **The Hollow Matriarch ★ (C357)** | Ruler of the Hollow | Ordered the antimatter bomb; vengeance, mercy or truce. |
-| **The Hollow Defector ★ (C358)** | A Hollow who left | Tells the truth about the planet; stands trial. |
+| **The Hollow Matriarch ★ (C357)** | Ruler of the Hollow; granddaughter of the Matriarch who sent the Visitor (Hollow live about two centuries) | Inherited the order of the bomb; vengeance, mercy or truce. |
+| **The Hollow Defector ★ (C358)** | A Hollow who left (not the same individual as Era 7's defector, C338: it carries that one's testimony) | Tells the truth about the planet; stands trial. |
 | **New Radix (C359)**, **Prefect Vane (C360)** | A colony-species; a rebel prefect | Speciation and secession. |
 | **Selka (C361)** | Born on the crossing | Grows up on *Threshold*; navigator; flies at the Narrows. |
 | **Dr. Talin Rhee (C362)** | Physicist | Stabilises the run's FTL route. |
@@ -611,18 +641,18 @@ story-critical (always appears).
 | **Captain Orin Vasquez (C365)** | Captain of *Threshold* | Descendant of one of the forty humans flown to the Red World in Era 6. Holds the Narrows' exit. |
 | **Kestrel (C366)** | First officer | Leads the waking watch. |
 | **The Echo of Saelith, the Echo of Aren ★ (C367, C368)** | An illusion | The key emotional refusal of the era. |
-| **The Gardener, Quorra Ven (C369, C370)** | Keeper of the nodes; xenolinguist | The refused region. |
+| **The Gardener, Quorra Ven (C369, C370)** | Machine keeper of the nodes; xenolinguist | The refused region. |
 | **Admiral Rhian Kade III (C371)**, **Pilot Darrow (C376)** | The last fleet | The Narrows. |
 | **Merchant-Queen Ysolde (C372)** | Trade-league ruler | Passage at a price. |
 | **The Steward of Home (C378)** | Caretaker of a quiet Home | Quiet Home. |
-| **Vaelor ★ (C379, C397)** | Saelith's brother, the last elf of Home | Sleeps through the era in his pod; wakes at the end; brothers at last. |
+| **Vaelor ★ (C379, C397)** | Heir of the name Vaelor and of the kin-place of Saelith's brother (elves live at most 500 years; the name, the place and the songs pass to an heir), the last elf of Home | Sleeps through the era in his pod (torpor years do not count); wakes at the end; brothers at last. |
 | **Liraen's line ★ (C380)** | Seed-keepers | Saelith's seed-memory goes to the stars. |
 | **Shaak's Heir (C383)**, **Commander Yara Solis (C385)** | A warlord; a refugee leader | Echoes of Era 1's Shaak, Nura and Yara. |
 | **The Watcher ★ (C386)** | Hollow scout probe since Era 1 | Recovered in Chapter 1; its log. |
 | **Mireille's portrait ★ (C387)** | The Era 4 painting | Found in the Hollow Collection; part of Aren's pattern. |
-| **Keeper Ansa, Keeper Thol ★ (C388, C389)** | Guardians of the planet | The arrival; the memory test. |
+| **Keeper Ansa, Keeper Thol ★ (C388, C389)** | Machine guardians of the planet, left by its dead makers | The arrival; the memory test. |
 | **Saelith ★ (C394)** | Wife | Returns with her memories and asks how long she was gone. |
-| **Aren ★ (C395)** | Son; stopped ageing at twenty (Riccardo, 2026-12-15) | Returns as he was: twenty in body, an astronomer with all his memories up to SR 11. |
+| **Aren ★ (C395)** | Son; stopped ageing at twenty (Riccardo, 2026-12-15); mortal, his life ends by 500 lived years | Returns as he was: twenty in body, an astronomer with all his memories up to SR 11 and at most 159 years still to live. |
 | **Oskar Fen's letter ★ (C396)** | Aren's sealed letter "for the day I am not there", written at old Oskar Fen's bedside (Era 4, S23, SR −250) | Brought back to the Immortal at the anniversary (E8-M01); read aloud by Aren himself at last (E8-M53). |
 | **Maren Fen** (*new*, no roster ID yet) | Descendant of Oskar Fen's family, from the Red World | Brings the letter (E8-M01), sails on *Threshold* as a sleeper and settles at Second Hearth; her descendant is on the shore when Aren reads it (E8-M53). |
 | **The First Elf Born Free (C398)**, **the Last Chronicler (C399)**, **the Next Watcher (C400)** | | Epilogue and post-story hook. |
@@ -687,16 +717,19 @@ The Spacecraft Bible §5.4–5.7 still labels some machines "Era 7" from before 
 - **Player-shaped:** what the young are told about the past, who sleeps and who wakes, domes or reshaping, the
   charters, the FTL route (from the simulation) and which routes close, how each alien people is treated, whether
   the Kesh-Nu merger is accepted, whether the Immortal stays in the Echo for a while, vengeance or mercy for the
-  Matriarch (and so who fights at the Narrows), which pieces of the pattern were kept, the Price, the Destiny.
-- **Never:** the player cannot lose the family again, cannot fail the Loom, cannot bring them back before the planet.
+  Matriarch (and so who fights at the Narrows), which pieces of the pattern were kept, how the Immortal faces the Price, the Destiny.
+- **Never:** the player cannot lose the family again, cannot fail the Loom, cannot bring them back before the planet,
+  cannot keep their immortality at the Loom.
 
 ---
 
 ## 12. Open points for Riccardo
 
-**Decided (Riccardo, 2026-12-16):** the Immortal is a "walker" made by the planet, and the Hollow strike every
-world where a walker lives (Section 4.2); the Price is one of three, immortality, one era of memories or ARIA's
-mind, and the path decides which two are offered (Section 4.3).
+**Decided (Riccardo, 2026-12-16, second answer of the day):** no "walker" origin and no "Hollow strike every world
+where a walker lives"; every living being except the Immortal (and Saelith, the one exception) lives at most 500
+years; the Price is always the Immortal's immortality, and Era 9 is about recovering it. The replacement origin
+(the Ember) and the Hollow's reason (collection) in Section 4.2 were chosen by Claude to fit: Riccardo can swap
+them.
 
 Still open:
 
@@ -707,10 +740,10 @@ Still open:
 2. **How the letter survived the bomb.** The Fens lived in the home city (Era 4). Proposed, for the Era 5–7 docs: a
    Fen survived 17 June SR 11 in a deep shelter with the letter (deep shelters survive, era-5 spec §5), and the line
    later settled on the Red World. Nothing in the videos changes.
-3. **Ties to other eras (proposals).** The Watcher's one report on Aren's twentieth birthday is why the Visitor
-   comes (Era 4 detail §5.1; P2, E8-M05, E8-M41); Senna Vale's regular signal (Era 4, S29) was traffic to the Watcher
+3. **Ties to other eras (proposals).** The Watcher's one report on Aren's twentieth birthday, a collector's
+   mistake, is why the Visitor comes (Era 4 detail §5.1; P2, E8-M05, E8-M41); Senna Vale's regular signal (Era 4, S29) was traffic to the Watcher
    (P3); the Hollow star record (Era 7, D7.48) agrees with the fragment's map (P1); the Immortal's ageing copies
-   (Era 7, 7.I04–7.I05) are explained by the Loom (Section 4.2). If those Era 4 and Era 7 proposals change, only
+   (Era 7, 7.I04–7.I05) are explained by the Ember (Section 4.2). If those Era 4 and Era 7 proposals change, only
    these lines change here.
 4. **Spacecraft Bible.** Three new entries (Section 10) and the magnetic sail on *Threshold*; the old "Era 7" labels
    in §5.4–5.7 should follow Section 10.1.

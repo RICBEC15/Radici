@@ -122,7 +122,7 @@
     "talk": 4,
     "scene": 4
    },
-   "summary": "Walk through the probe's log as a gallery of moments: the Immortal at the first fire, at the wedding, holding Aren, Aren's twentieth birthday on the island, the crater. It watched for hundreds of thousands of years and sent one report to the Hollow, on the night of that birthday, when Aren stopped ageing too (Era 4). Three centuries later the Visitor came."
+   "summary": "Walk through the probe's log as a gallery of moments: the Immortal at the first fire, at the wedding, holding Aren, Aren's twentieth birthday on the island, the crater. It watched for hundreds of thousands of years and sent one report to the Hollow, on the night of that birthday: it saw the son stop growing and took it for the father's gift passing to a child (Era 4). It was wrong, and three centuries later the Visitor came anyway."
   },
   {
    "id": "E8-M06",
@@ -306,7 +306,7 @@
     "talk": 8,
     "scene": 3
    },
-   "summary": "Vaelor, the last elf of Home, has slept for centuries waiting for his sister. Bring his sleeping pod from the last grove to the shuttle, through people who think the elves should stay on Home."
+   "summary": "Vaelor, the last elf of Home and heir of the name, has slept in his pod since Era 7 waiting for the sister of his line. Bring his sleeping pod from the last grove to the shuttle, through people who think the elves should stay on Home."
   },
   {
    "id": "E8-M14",
@@ -661,7 +661,7 @@
     "talk": 12,
     "scene": 3
    },
-   "summary": "At the edge of the node network lives the being that maintains it. With the xenolinguist Quorra Ven, make the first exchange. The Gardener shows where the network goes, and the one place it refuses to go: the unknown planet's region."
+   "summary": "At the edge of the node network works the machine that maintains it. With the xenolinguist Quorra Ven, make the first exchange. The Gardener shows where the network goes, and the one place it refuses to go: the unknown planet's region."
   },
   {
    "id": "E8-M29",
@@ -950,7 +950,7 @@
    "place": "hollow_matriarch_hall",
    "stakes": "vengeance_or_peace",
    "lead": "C357",
-   "twist": "she explains why Home was struck: the Hollow strike every world where a walker lives, the Watcher was sure the night Aren stopped ageing, and the bomb fell on the family's city because the family was the target",
+   "twist": "she explains why Home was struck: the Hollow collect what outlasts them, the Watcher took Aren's twentieth birthday for the father's gift passing to a son, and the bomb fell on the family's city to take everything that could die and leave the undying one nothing to stay for",
    "spine": true,
    "budget": {
     "travel": 2,
@@ -958,7 +958,7 @@
     "talk": 16,
     "scene": 3
    },
-   "summary": "Face the ruler of the Hollow, who ordered the antimatter bomb. She knows what it cost them: killing the family sent the walker looking for the Loom, the thing the Hollow fear most. Vengeance, mercy or a truce: the player's choice, and it decides who fights in the last battle."
+   "summary": "Face the ruler of the Hollow, granddaughter of the Matriarch who sent the Visitor and the bomb. She inherited the order, the Collection and its cost: killing the family sent the undying one looking for the Loom, the thing the Hollow fear most. Vengeance, mercy or a truce: the player's choice, and it decides who fights in the last battle."
   },
   {
    "id": "E8-M42",
@@ -1095,7 +1095,7 @@
     "talk": 3,
     "scene": 3
    },
-   "summary": "Land on the unknown planet and cross it to the first guardian, Keeper Ansa, who has been waiting for the Immortal for longer than humans have existed."
+   "summary": "Land on the unknown planet and cross it to the first guardian, Keeper Ansa, a machine that has been waiting for an Ember-bearer for longer than humans have existed."
   },
   {
    "id": "E8-M48",
@@ -1129,7 +1129,7 @@
    "place": "origin_halls",
    "stakes": "the_origin",
    "lead": "C390",
-   "twist": "the Immortal's own first memory is here: waking on the empty plain of Era 1 was the second time they woke",
+   "twist": "the Immortal's own first memory is here, at the crater where the Ember fell: waking on the empty plain of Era 1 was the second time they woke",
    "spine": true,
    "budget": {
     "travel": 2,
@@ -1137,7 +1137,7 @@
     "talk": 3,
     "scene": 4
    },
-   "summary": "The truth of the Immortal: the planet made them. Its makers sent walkers to young worlds to remember a species for as long as it lives. The Hollow strike walkers' worlds because a species that can remake its dead cannot be conquered by killing."
+   "summary": "The truth of the Immortal: an Ember of the Loom, cast into the dark by the planet's dead makers as a gift to no one, fell on Home's plain, and a dying human who touched it was woven into it. Nobody sent the Immortal; the Ember rebuilds their body whenever it is hurt or ages, and only an Ember-bearer can open the Loom."
   },
   {
    "id": "E8-M50",
@@ -1158,7 +1158,7 @@
     "talk": 4,
     "scene": 4
    },
-   "summary": "Bring together everything carried through four eras: Saelith's seed-memory, the name-song (if Vaelor gave it), the portrait, the letter, the Immortal's memories. Every missing piece makes the price different; none can make the Loom fail."
+   "summary": "Bring together everything carried through four eras: Saelith's seed-memory, the name-song (if Vaelor gave it), the portrait, the letter, the Immortal's memories. Every missing piece makes the weaving harder; none can make the Loom fail."
   },
   {
    "id": "E8-M51",
@@ -1171,7 +1171,7 @@
    "place": "loom_threshold",
    "stakes": "the_price",
    "lead": "C392",
-   "twist": "ARIA has already chosen her answer and waits for the Immortal to choose theirs",
+   "twist": "ARIA, who had readied her own mind as a bridge, is told the Loom wants nothing from her: only the Immortal's forever",
    "spine": true,
    "budget": {
     "travel": 0,
@@ -1179,7 +1179,7 @@
     "talk": 15,
     "scene": 4
    },
-   "summary": "The Loom asks for something in return. Depending on the path, two of these are offered: the Immortal's immortality, one era of their memories, or ARIA's mind. The player chooses one. The resurrection always happens."
+   "summary": "The Loom asks for its thread back. To weave Saelith and Aren it unwinds the Ember inside the Immortal: the resurrection always happens, and the Immortal will leave the planet mortal. The player can only choose how to face it: alone, with ARIA, or with Saelith's hand already warm in theirs."
   },
   {
    "id": "E8-F14",
@@ -1230,7 +1230,7 @@
     "talk": 8,
     "scene": 4
    },
-   "summary": "Vaelor wakes; the crew, the Keepers and the first elf born on the planet gather on the shore. Aren's letter to his father, written at old Oskar Fen's bedside in Era 4, kept by the Fen family for eight centuries and by the Immortal ever since, is finally read aloud."
+   "summary": "Vaelor wakes from his pod; the crew, the Keepers and the first elf born on the planet gather on the shore. Aren's letter to his father, written at old Oskar Fen's bedside in Era 4, kept by the Fen family for eight centuries and by the Immortal ever since, is finally read aloud."
   },
   {
    "id": "E8-F15",
