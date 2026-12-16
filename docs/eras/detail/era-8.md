@@ -727,9 +727,10 @@ The Spacecraft Bible §5.4–5.7 still labels some machines "Era 7" from before 
 
 **Decided (Riccardo, 2026-12-16, second answer of the day):** no "walker" origin and no "Hollow strike every world
 where a walker lives"; every living being except the Immortal (and Saelith, the one exception) lives at most 500
-years; the Price is always the Immortal's immortality, and Era 9 is about recovering it. The replacement origin
-(the Ember) and the Hollow's reason (collection) in Section 4.2 were chosen by Claude to fit: Riccardo can swap
-them.
+years; the Price is always the Immortal's immortality, and Era 9 is about recovering it. The Hollow's reason
+in Section 4.2 (collectors; the Watcher's mistake on Aren's twentieth birthday; the SR 830 Matriarch is the
+granddaughter) was approved by Riccardo on 2026-12-16 ("okk"). The Ember origin was chosen by Claude to fit:
+Riccardo can still swap it.
 
 Still open:
 
