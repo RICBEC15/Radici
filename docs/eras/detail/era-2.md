@@ -30,6 +30,12 @@ Machine-readable list of the 50 major missions and 14 films:
 | 2026-12-15 | Liraen marries Ezer's son. | §4.4: Liraen and Yaro, Ezer's son, are the second human–elf couple of the story. Their wedding (film E2-F09) always happens; they have no children, so Era 3's question about a child stays open. |
 | 2026-12-15 | The Grey Visitor stays a mystery until Era 5. | §4.6: in Era 2 it is never seen clearly and never explained. |
 
+> **Only the Immortal is immortal (Riccardo, 2026-12-16).** Every other living being lives at most 500 years;
+> Saelith is the one exception (design doc §2, "Lifespans", PR #21). Elves' bodies show no age and then fade in a
+> season, and an elf's name, kin-place and songs pass to an heir. So Liraen, Iorveth-Nal and Vaelor in this era are
+> members of lines of heirs: when the same name returns in a later era, more than 500 years on, it is an heir, not
+> the same elf (`docs/story/lifespans.md`).
+
 ---
 
 ## 1. Overview
@@ -222,8 +228,8 @@ What keeps the later story intact:
   Immortal's and Saelith's, in Era 3.
 - Liraen and Yaro have no children. Whether an elf and a human can have a child stays the question that Era 3 asks
   (*Can We Have a Child?*) and that the son answers in Era 4.
-- Yaro is mortal and grows old; Liraen will outlive him by thousands of years (she is still the keeper of the last
-  grove in Era 5, C207). It is the Immortal's and Saelith's story seen in a mirror, and Saelith sees it.
+- Yaro is mortal and grows old; Liraen will outlive him by centuries, and her line of heirs keeps her name (the
+  Liraen of Era 5, C207, keeper of the last grove, is one of them). It is the Immortal's and Saelith's story seen in a mirror, and Saelith sees it.
 - Iorveth-Nal's refusal is one more reason his elves go west (§4.3), and one reason Liraen stays.
 
 ### 4.5 The trace of the Immortal (chain `trace`)
