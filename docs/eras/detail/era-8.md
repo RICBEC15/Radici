@@ -210,7 +210,7 @@ the run's leading science is one of four **paths**, read from the simulation whe
 | **Physics of time** | D20–D23, D33 | The Loom reads what *was*; the planet is reached a little before it should be. | One era of memories, or ARIA's mind |
 | **Xeno-technology** | D24–D30 | The Loom is read through the Archivists' and the Gardener's knowledge. | The Immortal's immortality, or ARIA's mind |
 
-### 4.2 What the Loom is (proposed canon)
+### 4.2 What the Loom is (decided by Riccardo, 2026-12-16)
 
 - **The Origin (C390).** The planet's makers are gone; the Keepers remain. They sent **walkers** to young worlds:
   immortal witnesses who live beside a species for as long as it lives, so that it is remembered. The Immortal is
@@ -227,7 +227,7 @@ the run's leading science is one of four **paths**, read from the simulation whe
 - **Honesty.** The encyclopedia marks the Loom "unknown: not explained by any human science". It is the game's one
   mystery technology outside the four FTL routes, and the game says so.
 
-### 4.3 The Price (C392)
+### 4.3 The Price (C392, decided by Riccardo, 2026-12-16)
 
 - The Loom always works. The price changes what comes after, never whether they return.
 - **Immortality:** the Immortal becomes mortal and ages with their family from now on. The post-story sandbox shows
@@ -690,20 +690,23 @@ The Spacecraft Bible §5.4–5.7 still labels some machines "Era 7" from before 
 
 ## 12. Open points for Riccardo
 
-1. **The Origin and the Hollow's reason (Section 4.2).** Proposed: the Immortal is a "walker" made by the planet,
-   and the Hollow strike walkers' worlds. It explains the bomb without changing the videos. Confirm or change.
-2. **The three prices (Section 4.3).** Immortality, one era of memories, or ARIA's mind. Confirm the list.
-3. **Roster fixes for C351–C400.** Small changes from the reshape: C365 descends from one of the forty humans on the
+**Decided (Riccardo, 2026-12-16):** the Immortal is a "walker" made by the planet, and the Hollow strike every
+world where a walker lives (Section 4.2); the Price is one of three, immortality, one era of memories or ARIA's
+mind, and the path decides which two are offered (Section 4.3).
+
+Still open:
+
+1. **Roster fixes for C351–C400.** Small changes from the reshape: C365 descends from one of the forty humans on the
    Red World (not "the first Martian"); C378 is the Steward of *Home*; **C395 Aren returns as he was, twenty (not
    "as the boy he was")**; Maren Fen needs an ID; ARIA's and Kestrel's origins depend on the roster rework of
    C201–C350 (chronicle §9).
-4. **How the letter survived the bomb.** The Fens lived in the home city (Era 4). Proposed, for the Era 5–7 docs: a
+2. **How the letter survived the bomb.** The Fens lived in the home city (Era 4). Proposed, for the Era 5–7 docs: a
    Fen survived 17 June SR 11 in a deep shelter with the letter (deep shelters survive, era-5 spec §5), and the line
    later settled on the Red World. Nothing in the videos changes.
-5. **Ties to other eras (proposals).** Senna Vale's regular signal (Era 4, S29) was the message to the Watcher
+3. **Ties to other eras (proposals).** Senna Vale's regular signal (Era 4, S29) was the message to the Watcher
    (P3); the Hollow star record (Era 7, D7.48) agrees with the fragment's map (P1); the Immortal's ageing copies
    (Era 7, 7.I04–7.I05) are explained by the Loom (Section 4.2). If those Era 4 and Era 7 proposals change, only
    these lines change here.
-6. **Spacecraft Bible.** Three new entries (Section 10) and the magnetic sail on *Threshold*; the old "Era 7" labels
+4. **Spacecraft Bible.** Three new entries (Section 10) and the magnetic sail on *Threshold*; the old "Era 7" labels
    in §5.4–5.7 should follow Section 10.1.
-7. **Hours.** 90 hours, ~82 in story mode (`05-missions.md` §3); only the arcs change if that changes (Section 7.3).
+5. **Hours.** 90 hours, ~82 in story mode (`05-missions.md` §3); only the arcs change if that changes (Section 7.3).
