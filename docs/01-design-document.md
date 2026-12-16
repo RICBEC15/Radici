@@ -44,7 +44,7 @@ The simulation gives the game its length; the love story gives it its meaning. E
 ## 2. Player character: the Immortal
 
 - An **immortal human**, fully customizable before the run (see Section 9). Does not age. Can be wounded and "fall"; falling sends them into a long sleep (in-game years) rather than killing them, so mistakes cost *time* and *presence*, not the save.
-- **Why immortal?** Never explained at first. Fragments of the answer appear across the eras (cave paintings of "the one who does not grow old", later scripture, later scientific study of their cells). The final era reveals that the unknown planet where the resurrection happens is connected to the Immortal's origin. This is the backbone of the late-game mystery.
+- **Why immortal?** Never explained at first. Fragments of the answer appear across the eras (cave paintings of "the one who does not grow old", later scripture, later scientific study of their cells, clones that grow old). The final era reveals that the unknown planet where the resurrection happens is connected to the Immortal's origin: they carry an **Ember** of the planet's Loom, a gift that fell on Home by accident (Era 8 detail §4.2). This is the backbone of the late-game mystery. The resurrection costs the Immortal their immortality, and Era 9 is about recovering it (Riccardo, 2026-12-16).
 - **Presence**: the Immortal has a physical location. Influence is strongest where they are and weaker far away (until communication technology spreads their reach). This makes "where do I stand" a strategic choice in every era.
 - **Reputation per culture**: god, prophet, demon, legend, myth, or forgotten. Cultures remember (and distort) what the Immortal did.
 
@@ -57,12 +57,22 @@ The simulation gives the game its length; the love story gives it its meaning. E
 ### Time
 Real time with pause. Speeds: pause, ×1 (personal scale, one in-game day ≈ 20 real minutes), and accelerated speeds up to centuries per minute in the strategic view. Story moments and combat force ×1.
 
+### Lifespans: only the Immortal is immortal
+**Rule (Riccardo, 2026-12-16): every life form in the game other than the Immortal lives at most 500 years.** The one exception is the elf (Saelith), by Riccardo's choice the same day: she lives from Era 1 to her death in Era 5 and returns in Era 8.
+- **Who it covers**: every living being: humans, elves, half-elves, clones, every alien species and individual (the Vharr, the Hollow, the Cloudborn, the Vashari, the Kesh-Nu units), animals. The simulation enforces it as a hard cap on every Life's age (genome longevity can shorten a life, never lengthen it past 500).
+- **How age is counted**: years lived. Machine cold sleep (torpor pods, suspended animation) stops the body's clock and does not count. A body rebuilt by the Loom keeps the years its owner had lived.
+- **Machines are not life forms**: AIs (ARIA), probes (the Watcher), and alien machines (the Keepers, the Archivists, the Gardener, the Nameless Fleet) can be as old as the story needs.
+- **Elves**: live up to 500 years; their bodies do not show age, then fade in a season. An elf's name, kin-place and songs pass to an heir in the name-song rite, so an elf name that returns across eras (Vaelor, Myrrwen, Tahl, Liraen, Elaris, Iorveth-Nal) belongs to a line of heirs, not to one person. Saelith calls each heir by the old kin word.
+- **Aren**: grows like a human to 20, then keeps the look of 20 (Riccardo, 2026-12-15), but his life ends by 500 lived years. He is 341 when he dies in Era 5, so after the resurrection he has at most 159 more.
+- **Peoples and lines** (a nation, a hive, a family carrying a letter) can last as long as the story needs; their members cannot.
+- The full audit of characters and fixes is in `docs/story/lifespans.md`.
+
 ---
 
 ## 3. The companion: the Elf
 
 ### 3.1 Who she is
-- An **elf**: a long-lived, non-human but humanoid being. She is not part of the species you guide, which is the point: she is the other outsider. She has her own small, dying people hidden in the world. Their fate is part of her story.
+- An **elf**: a long-lived, non-human but humanoid being, and the only being besides the Immortal allowed to live past 500 years (Section 2, "Lifespans"). She is not part of the species you guide, which is the point: she is the other outsider. She has her own small, dying people hidden in the world. Their fate is part of her story.
 - She is **customized by the player before the run starts** (body, face, voice, temperament; Section 9, including creation from a photo), but the player does **not meet her until roughly hour 10**, late in Era 1. The editor gives anticipation; the meeting pays it off.
 - She has a name the player chooses, and a default name if they don't.
 
