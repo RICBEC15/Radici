@@ -16,8 +16,8 @@ Version 0.2 · 2026-12-17 · Owner: Riccardo (RICBEC15)
 
 **Era 5 opens with the bomb (Riccardo, 2026-12-16).** The bomb falls during Era 5's opening films. The eleven years
 before it (the Visitor, the Red World, the Red Continent landing, Shield, the shelters, the family's last years
-together: chronicle A1–D8) are the **last chapter of Era 4**, called *The Visitor* (see the Era 4 detail,
-`docs/eras/detail/era-4.md`, PR #16). Era 5 starts on **17 June SR 11** with four films and the first play is the
+together: chronicle A1–D8) are the **last chapter of Era 4**, called *The Visitor* (Era 4 detail §7, Chapter 10:
+missions E4-V01–V25 in `docs/eras/detail/era-4.md` and `data/missions/era4-the-visitor.json`, PR #16). Era 5 starts on **17 June SR 11** with four films and the first play is the
 crater, five years later.
 
 **Only the Immortal is immortal (Riccardo, 2026-12-16).** Every other living being lives at most 500 years; Saelith
