@@ -1,81 +1,8 @@
 {
   "version": 1,
   "era": 5,
-  "doc": "Era 5 (The Loss): moments of life of every tone, played between the spine missions and the story arcs. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is in SR (SR 0 = the year the Visitor is seen). Saelith and Aren die on 17 Jun SR 11; after that they appear only in memories, recordings and objects. Full text: docs/story/moments-of-life.md, section Era 5. Checked by tools/missions/check_missions.py.",
+  "doc": "Era 5 (The Loss): moments of life of every tone, played between the spine missions and the story arcs. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is in SR (SR 0 = the year the Visitor is seen). Saelith and Aren die in the bomb of SR 11 (opening films of the era); after that they appear only in memories, recordings and objects. The moments of SR 0-11 are played in Era 4's last chapter (The Visitor) and are in era4-moments.json. Full text: docs/story/moments-of-life.md, section Era 5. Checked by tools/missions/check_missions.py.",
   "sequence": [
-    {
-      "id": "E5-MO01",
-      "kind": "mission",
-      "title": "Telescope Party",
-      "when": "SR 1",
-      "tones": [
-        "funny"
-      ],
-      "archetype": "family_day",
-      "mode": "talk",
-      "verb": "host_the_neighbours",
-      "place": "family_house_roof",
-      "stakes": "a_good_evening",
-      "lead": "Aren",
-      "twist": "A neighbour is convinced the Visitor is a satellite that will start showing adverts. By the end of the night Aren has half the building arguing about orbital mechanics, and the snacks are gone anyway",
-      "budget": {
-        "travel": 1,
-        "play": 7,
-        "talk": 12,
-        "scene": 3
-      },
-      "summary": "Aren invites the whole building to the roof to see the Visitor through his telescope. The Immortal and Saelith are in charge of snacks. Neither of them has cooked anything modern successfully in three hundred years.",
-      "moment": true
-    },
-    {
-      "id": "E5-MO02",
-      "kind": "mission",
-      "title": "The Shelter Queue",
-      "when": "SR 6",
-      "tones": [
-        "tense"
-      ],
-      "archetype": "settle_a_quarrel",
-      "mode": "talk",
-      "verb": "calm_the_queue",
-      "place": "civic_centre_queue",
-      "stakes": "order_in_the_city",
-      "lead": "Oona Fitch",
-      "twist": "The man who started it is registering his late wife's elderly mother, who is not on any list. Oona puts the camera down and takes the old woman's place in the queue herself",
-      "budget": {
-        "travel": 2,
-        "play": 5,
-        "talk": 13,
-        "scene": 2
-      },
-      "summary": "Shelter registration opens and the queue at the civic centre is six hours long. A man pushes, another falls, fists come out. Oona Fitch, the family friend with the camera, is in the middle of it.",
-      "moment": true
-    },
-    {
-      "id": "E5-MO03",
-      "kind": "mission",
-      "title": "Dancing in the Kitchen",
-      "when": "SR 9",
-      "tones": [
-        "romantic",
-        "tender"
-      ],
-      "archetype": "shared_task",
-      "mode": "action",
-      "verb": "cook_and_dance",
-      "place": "family_house_kitchen",
-      "stakes": "an_ordinary_night",
-      "lead": "Saelith",
-      "twist": "Aren films them from the doorway without telling them. Years later, in the crater, the Immortal finds the recording on a cracked phone: the only moving picture left of the three of them",
-      "budget": {
-        "travel": 0,
-        "play": 10,
-        "talk": 7,
-        "scene": 3
-      },
-      "summary": "The sirens are being tested outside again. Inside, a dinner to cook together, with the radio on. Burn nothing, drop nothing, and when Saelith's song comes on, dance between the stove and the table.",
-      "moment": true
-    },
     {
       "id": "E5-MOF01",
       "kind": "film",
@@ -89,7 +16,7 @@
       "moment": true
     },
     {
-      "id": "E5-MO04",
+      "id": "E5-MO01",
       "kind": "mission",
       "title": "Quiz Night on the Delta",
       "when": "SR 19",
@@ -113,7 +40,7 @@
       "moment": true
     },
     {
-      "id": "E5-MO05",
+      "id": "E5-MO02",
       "kind": "mission",
       "title": "It Grows Toward You",
       "when": "SR 22",
@@ -137,7 +64,7 @@
       "moment": true
     },
     {
-      "id": "E5-MO06",
+      "id": "E5-MO03",
       "kind": "mission",
       "title": "The Dog at the Grave",
       "when": "SR 24",
@@ -162,7 +89,7 @@
       "moment": true
     },
     {
-      "id": "E5-MO07",
+      "id": "E5-MO04",
       "kind": "mission",
       "title": "Take Half",
       "when": "SR 26",
@@ -187,7 +114,7 @@
       "moment": true
     },
     {
-      "id": "E5-MO08",
+      "id": "E5-MO05",
       "kind": "mission",
       "title": "A Wedding by Radio",
       "when": "SR 30",
@@ -224,7 +151,7 @@
       "moment": true
     },
     {
-      "id": "E5-MO09",
+      "id": "E5-MO06",
       "kind": "mission",
       "title": "Her Coat",
       "when": "SR 35",
@@ -248,7 +175,7 @@
       "moment": true
     },
     {
-      "id": "E5-MO10",
+      "id": "E5-MO07",
       "kind": "mission",
       "title": "The Lake Motten Signal",
       "when": "SR 38",
@@ -273,7 +200,7 @@
       "moment": true
     },
     {
-      "id": "E5-MO11",
+      "id": "E5-MO08",
       "kind": "mission",
       "title": "The Children's Wall",
       "when": "SR 46",

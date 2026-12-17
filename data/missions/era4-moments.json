@@ -1,7 +1,7 @@
 {
   "version": 1,
   "era": 4,
-  "doc": "Era 4 (Ideas & Industry): moments of life of every tone, played between the story, turning-point and character missions. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is in SR of the reference run (year = SR + 2032); Aren (C002) is born in SR -330 and stops ageing at twenty in SR -310. Full text: docs/story/moments-of-life.md, section Era 4. Checked by tools/missions/check_missions.py.",
+  "doc": "Era 4 (Ideas & Industry): moments of life of every tone, played between the story, turning-point and character missions. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is in SR of the reference run (year = SR + 2032); Aren (C002) is born in SR -330 and stops ageing at twenty in SR -310. The last three moments (SR 1-9) belong to the chapter The Visitor, the years before the bomb. Full text: docs/story/moments-of-life.md, section Era 4. Checked by tools/missions/check_missions.py.",
   "sequence": [
     {
       "id": "E4-MO01",
@@ -307,6 +307,79 @@
         "scene": 3
       },
       "summary": "The first ball in the city lit entirely by electric light. Saelith wants to go, after centuries of refusing balls. Dress, dance, endure the gossip about the couple who never age.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO12",
+      "kind": "mission",
+      "title": "Telescope Party",
+      "when": "SR 1",
+      "tones": [
+        "funny"
+      ],
+      "archetype": "first_demonstration",
+      "mode": "action",
+      "verb": "host_the_neighbours",
+      "place": "family_house_roof",
+      "stakes": "a_good_evening",
+      "lead": "Aren",
+      "twist": "A neighbour is convinced the Visitor is a satellite that will start showing adverts. By the end of the night Aren has half the building arguing about orbital mechanics, and the snacks are gone anyway",
+      "budget": {
+        "travel": 1,
+        "play": 7,
+        "talk": 12,
+        "scene": 3
+      },
+      "summary": "Aren invites the whole building to the roof to see the Visitor through his telescope. The Immortal and Saelith are in charge of snacks. Neither of them has cooked anything modern successfully in three hundred years.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO13",
+      "kind": "mission",
+      "title": "The Shelter Queue",
+      "when": "SR 6",
+      "tones": [
+        "tense"
+      ],
+      "archetype": "settle_a_quarrel",
+      "mode": "talk",
+      "verb": "calm_the_queue",
+      "place": "civic_centre_queue",
+      "stakes": "order_in_the_city",
+      "lead": "Oona Fitch",
+      "twist": "The man who started it is registering his late wife's elderly mother, who is not on any list. Oona puts the camera down and takes the old woman's place in the queue herself",
+      "budget": {
+        "travel": 2,
+        "play": 5,
+        "talk": 13,
+        "scene": 2
+      },
+      "summary": "Shelter registration opens and the queue at the civic centre is six hours long. A man pushes, another falls, fists come out. Oona Fitch, the family friend with the camera, is in the middle of it.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO14",
+      "kind": "mission",
+      "title": "Dancing in the Kitchen",
+      "when": "SR 9",
+      "tones": [
+        "romantic",
+        "tender"
+      ],
+      "archetype": "shared_task",
+      "mode": "action",
+      "verb": "cook_and_dance",
+      "place": "family_house_kitchen",
+      "stakes": "an_ordinary_night",
+      "lead": "Saelith",
+      "twist": "Aren films them from the doorway without telling them. Years later, in the crater, the Immortal finds the recording on a cracked phone: the only moving picture left of the three of them",
+      "budget": {
+        "travel": 0,
+        "play": 10,
+        "talk": 7,
+        "scene": 3
+      },
+      "summary": "The sirens are being tested outside again. Inside, a dinner to cook together, with the radio on. Burn nothing, drop nothing, and when Saelith's song comes on, dance between the stove and the table.",
       "moment": true
     }
   ]
