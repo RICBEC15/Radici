@@ -1,16 +1,22 @@
 # Radici — Era 4 in detail: Ideas & Industry
 
-Version 0.3 · 2026-12-16 · Owner: Riccardo (RICBEC15)
+Version 0.4 · 2026-12-17 · Owner: Riccardo (RICBEC15)
 
 > **What this is.** Riccardo asked (2026-12-08) for a detailed text of every era: its timeline, every discovery,
 > the major missions. This is Era 4. It follows the decisions already taken:
 >
-> - **Era 4 = "Ideas & Industry", 95 hours** (PR #12, 2026-12-07): from printing and the age of sail to the
->   2030s-level world that meets the Visitor at the start of Era 5 (`docs/story/invasion-chronicle.md` §3).
+> - **Era 4 = "Ideas & Industry", 105 hours** (PR #12; 95 until 2026-12-16): from printing and the age of sail to
+>   the 2030s-level world that meets the Visitor, and then the Visitor's first eleven years
+>   (`docs/story/invasion-chronicle.md` §3).
+> - **The eleven years before the explosion are Era 4's last chapter** (Riccardo, 2026-12-16: the bomb falls
+>   during Era 5's opening films, and on the decision card he chose to play those years at the end of Era 4).
+>   Chapter 10, "The Visitor", plays the chronicle's Chapters A1–D8, from 15 September SR 0 to the last ordinary
+>   day of 14 June SR 11 (Section 7). Era 5 opens on 17 June SR 11 with the films of the explosion.
 > - **Missions of at most 30 minutes, almost never repetitive, plus films** (PR #11, `docs/05-missions.md`).
-> - **The 500+ hours are story mode** (Riccardo, 2026-12-08). So the whole 95 hours of Era 4 are played in story
->   mode: there is no "short story path plus optional content" split. Section 6 says how.
-> - **Aren is born mid Era 4** (design doc §3.2, §3.6) and dies with Saelith at the start of Era 5
+> - **The 500+ hours are story mode** (Riccardo, 2026-12-08). Following `05-missions.md` §3 (story mode is about
+>   90% of each era), about 95 of Era 4's 105 hours are the story-mode path; the rest are missions a run may not
+>   offer. There is no "short story path plus side content" split. Section 6 says how.
+> - **Aren is born mid Era 4** (design doc §3.2, §3.6) and dies with Saelith in the explosion that opens Era 5
 >   (`docs/eras/era-5-the-loss.md`).
 > - **Aren grows until he is 20, then keeps the look of 20** (Riccardo, 2026-12-15; Section 3.2).
 > - **Only the Immortal is immortal** (Riccardo, 2026-12-16): every other living being lives at most 500 years,
@@ -29,18 +35,18 @@ Related: design document §3, §5.5, §7 · `docs/04-characters.md` (C151–C200
 ## Contents
 
 1. The era at a glance
-2. Timeline of a reference run (9 chapters)
+2. Timeline of a reference run (10 chapters)
 3. The family in Era 4 (Saelith, Aren, the elves, the house)
 4. Discoveries (every idea of the era, by field)
 5. Thresholds, crises and the end of the era
 6. Missions in story mode: budget and structure
-7. Main story missions (38)
+7. Main story missions (38) and Chapter 10, The Visitor (25)
 8. Era turning points (34)
-9. Films (14)
+9. Films (16)
 10. Characters and their missions
 11. Chapter missions from the simulation (templates)
 12. Combat, interface and new verbs
-13. What Era 4 must hand to Era 5
+13. What must exist when the Visitor comes, and what Era 5 inherits
 14. Changes this needs in other documents
 15. Open questions for Riccardo
 
@@ -51,16 +57,16 @@ Related: design document §3, §5.5, §7 · `docs/04-characters.md` (C151–C200
 | | |
 |---|---|
 | **Name** | Ideas & Industry |
-| **Length** | 95 hours of story mode: ~280 missions (≤ 30 min each, ~20 min average) and ~1 hour of films |
+| **Length** | 105 hours: ~308 missions (≤ 30 min each, ~20 min average) and ~1 hour of films; the story-mode path is ~95 hours (Section 6) |
 | **Starts** | When Era 3's transition ends (a literate, urban world of kingdoms and faiths, writing on paper, ocean-going ships about to appear) |
-| **Ends** | On **15 September SR 0**, the night the Visitor is seen (Era 5 opening film) — reached only after the world has a planet-wide network and orbital launch (Section 5) |
-| **Calendar** | The invasion's Sighting Reckoning counted backwards: the reference run covers **SR −600 to SR 0**. Real-world equivalent ≈ 1430–2032 (year = SR + 2032). Every run is different: dates here are those of the reference run |
-| **Population** | ~0.5 billion → ~9.2 billion (the number the antimatter explosion later kills: era-5 spec §1.8) |
-| **Core themes** | The printed word; faith split; the open ocean and other continents; reason and science; the son; revolutions; steam, iron and coal; electricity and the wire; flight; world wars and the bomb; computers, orbit and the network; a warming planet |
+| **Ends** | On **16 June SR 11**. The last mission is the last ordinary day (V25, 14 June, the day the interceptor fails: chronicle D8); Era 5 opens on 17 June with the films of the explosion. The last chapter, "The Visitor", begins on **15 September SR 0**, the night the Visitor is seen, which comes only after the world has a planet-wide network and orbital launch (Section 5) |
+| **Calendar** | The invasion's Sighting Reckoning, counted backwards from SR 0: the reference run covers **SR −600 to SR 11**. Real-world equivalent ≈ 1430–2043 (year = SR + 2032). Before SR 0 every run is different and the dates here are those of the reference run; from SR 0 the dates are the chronicle's, the same in every run |
+| **Population** | ~0.5 billion → ~9.2 billion (the number the antimatter explosion kills in Era 5's opening films: era-5 spec §1.8) |
+| **Core themes** | The printed word; faith split; the open ocean and other continents; reason and science; the son; revolutions; steam, iron and coal; electricity and the wire; flight; world wars and the bomb; computers, orbit and the network; a warming planet; first contact |
 | **The two hearts** | Civilization: ideas that move faster than the Immortal can walk. Love story: Saelith's pregnancy, Aren's birth and childhood, and a son who stops ageing at twenty, like his mother, though unlike her his life will still end by 500 |
-| **Signature moments** | The first printed book of the Immortal · Myrrwen's last verse · circumnavigation · **Aren's birth** · the barricades · the first train · the city lit by electricity · the first flight across the sea · the bomb · the first satellite · the whole world online |
-| **Transition crises** | Revolution / reformation (first half) and climate and resource crisis (second half) |
-| **Mystery thread** | The Watcher's glint, the flash on Aren's twentieth birthday, the Silent Ship in the telescope, the regular signal nobody believes, the Man in Grey, the empty thing under the sea. Nothing becomes public proof: the world learns it is not alone only on SR 0. Why the Hollow come: Section 5.1 |
+| **Signature moments** | The first printed book of the Immortal · Myrrwen's last verse · circumnavigation · **Aren's birth** · the barricades · the first train · the city lit by electricity · the first flight across the sea · the bomb · the first satellite · the whole world online · **the Visitor seen** · the light that answers · the landing in the Red Waste · **the last ordinary day** |
+| **Transition crises** | Revolution / reformation (first half), climate and resource crisis (second half), and first contact (Chapter 10), which ends in the explosion |
+| **Mystery thread** | The Watcher's glint, the flash on Aren's twentieth birthday, the Silent Ship in the telescope, the regular signal nobody believes, the Man in Grey, the empty thing under the sea. Nothing becomes public proof: the world learns it is not alone only on SR 0 (Chapter 10). Why the Hollow come: Section 5.1 |
 
 **Design pillars of this era**
 
@@ -71,15 +77,16 @@ Related: design document §3, §5.5, §7 · `docs/04-characters.md` (C151–C200
    keeps that look for the rest of his life (Section 3.2). His human friends grow old and die while he does not
    change. The era's emotional line is a family of three who do not grow old and keep losing everyone except each
    other, which is exactly what Era 5 takes away.
-3. **Acceleration you can feel.** The first chapter covers 80 years; the last 85. In between, each new verb
-   arrives faster than the one before: the player sails for months in Chapter 2 and crosses the ocean in a day
-   by air in Chapter 7.
-4. **Everything is set up for Era 5.** Every institution, machine and place the invasion needs exists by SR 0
-   (Section 13). The player decides *how* the world gets there, not *whether*.
+3. **Acceleration you can feel.** The first chapter covers 80 years, Chapter 9 covers 85 and the last chapter
+   eleven. In between, each new verb arrives faster than the one before: the player sails for months in Chapter 2
+   and crosses the ocean in a day by air in Chapter 7.
+4. **Everything leads to the Visitor.** Every institution, machine and place the invasion needs exists by SR 0
+   (Section 13). The player decides *how* the world gets there, not *whether*. Chapter 10 is a fixed story spine
+   (the chronicle's events and dates); the player shapes how the family and the world live through it.
 
 ---
 
-## 2. Timeline of a reference run (9 chapters)
+## 2. Timeline of a reference run (10 chapters)
 
 Hours are play hours in story mode. SR dates are the reference run's. "≈" gives the real-world decade the chapter
 feels like; the game never names real countries or people.
@@ -95,10 +102,12 @@ feels like; the game never names real countries or people.
 | 7 | **Lightning in the Wires** | −160 → −118 (≈1870–1914) | 65–72 | Generators and electric light, the war of currents, the telephone, radio, the analytic engine, the first films, the first powered flight and the first flight across the sea; relativity | The family builds the house on the hill above their old city, now an industrial metropolis: **the home city of SR 11**. Saelith's songs recorded; Mireille's portrait; the regular signal from the sky | dynamo, electric grid, telephone, radio, combustion engine, aeroplane, relativity, film |
 | 8 | **The World Wars** | −118 → −85 (≈1914–1947) | 72–80 | The first mechanized war, trenches and field hospitals, a dictator from the economic collapse, the resistance, cipher rooms, the second world war, the bomb | Aren wants to go to war and Saelith forbids it; air raids and the shelter under the hill; Saelith takes Aren to the last grove | tank, radar, penicillin, rocket (V-2 class), cipher machines, electronic computer, nuclear fission |
 | 9 | **Orbit and the Network** | −85 → 0 (≈1947–2032) | 80–95 | The nuclear standoff, satellites, people on the Moon, transistors and personal computers, the network, the treaty in Lake City, a warming planet, robotic probes around the Red World, reusable rockets, a Red World lander being built | Aren, an astronomer who looks twenty, wants to fly to space and must hide his genome; the family archive goes online; the empty thing under the sea; the last summer before SR 0 | transistor, satellite, Moon landing, internet, mobile phone, genome reading, reusable booster, Red World orbiters and rovers, deep shelters |
+| 10 | **The Visitor** | 15 Sep SR 0 → 16 Jun SR 11 (≈2032–2043) | 95–105 | The chronicle's Chapters A1–D8: the Visitor is seen, proved engineered and shared in Lake City; Contact-1 lands on the Red World and a machine answers its light; a craft heads for Home, survives the nuclear interception and lands in the Red Waste; the combined assault destroys it; Shield or shelters; Contact-1, -2 and -3 destroyed on the Red World; a new craft turns toward Home; shelter admissions; the interceptor fails | Aren follows the Visitor first and writes his greeting; purchase limits and Saelith's door-to-door register; "strike first?" at the family table; Saelith's clinic in Spring Town; Aren's own shelter plan; two places, not three; the last ordinary day in the house on the hill | nothing new from the simulation: the 2030s technology of SR 0 at work (field Q: tracking, Contact-1, the contact array, Shield, the shelters) |
 
 **Speed of time.** At ×1 a day lasts ~20 minutes, as in every era. Between missions the Interlude lets time run:
 in Chapter 1 a few years pass between missions; in Chapter 4 (Aren's childhood) about one; in Chapter 9 a few
-months. The Mission Director (05-missions §6) spaces missions so that each chapter's history fits its hours.
+months; in Chapter 10 weeks to months, on the chronicle's dates. The Mission Director (05-missions §6) spaces
+missions so that each chapter's history fits its hours.
 
 ---
 
@@ -109,16 +118,19 @@ months. The Mission Director (05-missions §6) spaces missions so that each chap
 - She has been the Immortal's wife since Era 3. She does not age. She is now one of the very last elves.
 - Her goals this era (design doc §3.3): **find other elves** (Chapter 2), **have a child before her people are
   gone** (Chapter 3), **keep Aren safe from people who want to study or use him** (Chapters 5–8), **teach Aren the
-  elven songs** so that something survives (Chapters 4–9).
+  elven songs** so that something survives (Chapters 4–10), and **contact, not war** with the visitors
+  (Chapter 10).
 - She fights with bow and blade in Chapters 1–2 and learns firearms in Chapter 3; from Chapter 5 she is a
   sharpshooter with rifles (her "own style later", design doc §3.3). From Chapter 8 she fights only to protect
   Aren and the wounded; she is a field nurse in the World Wars by her own choice.
 - Her opinions on the era's big questions are written lines with real consequences on her Bond: she is for
-  abolition, for the public school, against the conquest of Ixchela's continent, against the bomb, and fascinated
-  by the network ("finally, a way for a song to never die").
+  abolition, for the public school, against the conquest of Ixchela's continent, against the bomb, fascinated
+  by the network ("finally, a way for a song to never die"), and against the nuclear interception and the
+  assault on the landed craft (V10).
 - If she has left the Immortal because of abuse (design doc §3.3), Chapter 3's quarrel and Chapter 4 do not
   happen as written: Aren is still born mid Era 4 (fixed), Saelith raises him apart, and the Immortal must earn
-  the right to see their son through a chain of redemption missions (Section 7, alternates S10a–S12a).
+  the right to see their son through a chain of redemption missions (Section 7, alternates S10a–S12a). In
+  Chapter 10 her missions are played with her in her own home: the events stay, the lines change.
 
 ### 3.2 Aren: grows to twenty, then keeps that look
 
@@ -133,7 +145,7 @@ elf's: an elf's body does not show age, and then it simply stops (Section 3.3). 
 SR 11; after the resurrection he has at most 159 more (Era 8 §4.4). He does not carry his father's gift: the
 Immortal's Ember is not inherited (Era 8 §4.2).
 
-- Born **SR −330** (around hour 41 of 95, the middle of the era). Twenty at **SR −310**. On 17 June SR 11 he is
+- Born **SR −330** (around hour 41 of 105). Twenty at **SR −310**. On 17 June SR 11 he is
   twenty in body and 341 years old.
 - **His whole childhood is in Chapter 4.** The chapter runs slowly in calendar time (about a year between
   missions), so every childhood Moment of design doc §3.6 gets its own mission.
@@ -161,7 +173,12 @@ His Moments on the timeline:
 | Chooses the sky as his life's work | −190 | 6 | S24 |
 | Wants to go to war | −115 | 8 | S30 |
 | Wants to fly to space; the medical that could expose him | −75 / −30 | 9 | S33, S35 |
-| Sees the Visitor first, at his telescope | SR 0 | 9 | S38, film F14 |
+| Sees the Visitor first, at his telescope | SR 0 | 9–10 | S38, film F14 (opens Chapter 10) |
+| Follows the Visitor night after night and plots its path | SR 0–1 | 10 | V01 |
+| Writes his own greeting to the Visitor (it can become one of his last words) | SR 1 | 10 | V03 |
+| Measures the Visitor's course changes himself: careful, not hostile | SR 5–6 | 10 | V10 |
+| Makes his own shelter plan, with a map | SR 10 | 10 | V23 |
+| The last ordinary day | 14 Jun SR 11 | 10 | V25 |
 
 ### 3.3 The elves fade
 
@@ -187,10 +204,11 @@ Era 3 (the house of E3-S01 in the Era 3 detail, PR #19). It stays their city unt
    the revolution (S21) and is rebuilt.
 2. **The summer island** with Ines Faro's lighthouse (C194, Chapters 4–9): where Aren sees the sea and learns to
    sail.
-3. **The house on the hill** (Chapters 7–9): built above the same city, now an industrial metropolis (S26). This
-   is **the home city of Era 5**, over which the antimatter explosion is centred on 17 June SR 11; Era 5's beat 1
-   happens in this house. The world generator places the Delta coast relative to it (chronicle §1.3: on the east
-   coast of the same continent, ~1,000 km away).
+3. **The house on the hill** (Chapters 7–10): built above the same city, now an industrial metropolis (S26). This
+   is **the home city of Era 5**, over which the antimatter explosion is centred on 17 June SR 11. In Chapter 10
+   the family watches the Visitor from its roof (V01), writes greetings and argues at its kitchen table (V03, V10),
+   and spends the last ordinary day here and on the shore (V25, era-5 spec beat 1). The world generator places the
+   Delta coast relative to it (chronicle §1.3: on the east coast of the same continent, ~1,000 km away).
 
 ---
 
@@ -212,13 +230,15 @@ conditions, materials, needs, minds, prior ideas and chance. What changes in Era
 - **Closures** (an idea that closes another): examples in Section 4.4.
 - **Money is a need.** From Chapter 3 "profit" joins hunger, safety and belonging as a pressure that makes
   recipes fire.
-- **The floor.** Era 5 needs certain things to exist by SR 0 (marked ⚑ below). If a run is far behind, the
+- **The floor.** Chapter 10 needs certain things to exist by SR 0 (marked ⚑ below). If a run is far behind, the
   simulation raises the odds of the missing recipes and the Mission Director offers missions that help them
   (Section 5.3). The player can slow them, never stop them.
 
-**Count.** The catalogue below lists **202 entries** in 16 fields (ideas, plus a few milestones and events such as the climate crisis). With alternative routes (different materials,
-needs or cultures reaching the same idea) they make **~380 recipes**, which is Era 4's share of the design doc's
-~1,800 (Era 4 now holds two old eras). A run sees about half of the routes and nearly all ⚑ ideas.
+**Count.** The catalogue below lists **218 entries** in 17 fields (ideas, plus a few milestones and events such as
+the climate crisis). Fields A–P are found by the simulation: their 202 entries, with alternative routes (different
+materials, needs or cultures reaching the same idea), make **~380 recipes**, which is Era 4's share of the design
+doc's ~1,800 (Era 4 now holds two old eras). A run sees about half of the routes and nearly all ⚑ ideas. Field Q
+(16 entries) is what the world learns and builds in Chapter 10: the story spine fixes it, so it has no recipes.
 
 Columns: **SR** = when the reference run finds it · **Recipe** = typical conditions and needs · **Needs** = prior
 ideas · **Effect** = what changes in the game (verbs, missions, systems).
@@ -507,8 +527,32 @@ ideas · **Effect** = what changes in the game (verbs, missions, systems).
 | Cinema as art | −120 | motion pictures | motion pictures | — |
 | Network culture | −20 | internet | internet | memes mutate fastest in history |
 
-**Total: 16 + 12 + 10 + 14 + 16 + 18 + 16 + 12 + 14 + 12 + 10 + 12 + 14 + 12 + 6 + 8 = 202 entries.** The ⚑ rows
-are the Era 5 floor (Section 13).
+#### Q. The Visitor years (16, fixed by the story spine)
+
+Not recipes: each is learned or built in every run, on the chronicle's date, and written into the Chronicle that
+Era 5 carries on. *SR* is the chronicle's date; *Recipe* says which beats bring it.
+
+| Idea | SR | Recipe | Needs | Effect |
+|---|---|---|---|---|
+| The Visitor's track: an interstellar object whose brightness is its braking fusion plume pointing at Home (Spacecraft Bible §5.8) | 0 | chronicle A1–A4 | infrared and space telescopes, internet | F14, V01; opens the sky layer on the strategic map |
+| Engineered: controlled, repeated course changes | 1 | A5 | the Visitor's track | V02's opening scene; the Lake City talks |
+| Shared tracking and disclosure (nobody may speak for Home) | 1 | A6 | international forum in Lake City | V02; the alliances the Immortal builds there |
+| **Contact-1**: the qualified orbiter, lander and short-range rover reused | 2–3 | A9, B4, B5 | Contact-1 in development, spaceport on the Launch Coast, Red World survey orbiter | V04, V05 |
+| Autonomous landing under light delay | 4 | B8 | Contact-1 | V06: the landing can only be watched |
+| The rover's automatic stop rule | 3–4 | B6, B10 | Contact-1 | V07: the stop fires before Home's approval arrives |
+| A machine on the Red World repeats a light sequence: interaction, no meaning | 4 | B9 | Contact-1 | F15; the light-signal verb, used again with Era 5's plaques |
+| Purchase limits on water, fuel and long-life food | 5 | C4 | — | V08 |
+| Nuclear interception fails in vacuum: no blast wave, and a craft that turns in the last hours escapes | 6, 11 | C7, C8, D8 | nuclear weapon, ballistic missile | V10's closing scene; the interceptor's failure in V25 |
+| Exclusion zone and escorted access | 6 | C9–C12 | — | V11 |
+| The contact array: lights, loudspeakers and transmitters repeating radio sequences | 6 | C13 | — | V12; nothing answers |
+| Landed craft have striking limbs and can be destroyed by conventional force | 6 | C15–C17 | — | V13–V15 |
+| Combined air and ground assault | 6 | C22 | — | V19–V21: the only alien craft humans destroy before the explosion |
+| Surface machines destroy anything that approaches: the rovers and landers of Contact-1, -2 and -3 | 7–10 | C23, C26, D1 | Contact-1 | V22's and V23's opening scenes; no human instrument is left near the Carrier |
+| **Shield**: nuclear interceptors in space, after treaty withdrawals | 7–11 | C24, C28 | nuclear weapon, satellite | V22; fails on 14 June SR 11 (V25) |
+| The shelter programme: tunnels, pumps, stored food, short-wave links, admissions | 5–11 | C5, C24, D3, D6 | civil defence and deep shelters, amateur radio networks | V22–V24; how many shelters exist depends on V22 |
+
+**Total: 16 + 12 + 10 + 14 + 16 + 18 + 16 + 12 + 14 + 12 + 10 + 12 + 14 + 12 + 6 + 8 = 202 entries found by the
+simulation, plus the 16 of field Q = 218.** The ⚑ rows are the floor that Chapter 10 needs on SR 0 (Section 13).
 
 ### 4.3 Recipes that come from the player
 
@@ -528,7 +572,7 @@ Chapter 7 gets cheap Inspire but slow science (scepticism and secularism recipes
 | picks direct current in the war of currents | grids stay local longer; radio and electronics unaffected |
 | keeps the analytic engine secret (C211 lost) | the electronic computer arrives only with war ciphers |
 | a great power wins the bomb race alone | no standoff (T30 replaced by an occupation chain); the Lake City forum is weaker |
-| locks the network behind patents (T32 lost) | the internet is several company networks; social media later; Era 5 bulletins come by television instead |
+| locks the network behind patents (T32 lost) | the internet is several company networks; social media later; Chapter 10's bulletins come by television instead |
 
 ---
 
@@ -536,9 +580,11 @@ Chapter 7 gets cheap Inspire but slow science (scepticism and secularism recipes
 
 ### 5.1 The end of the era: when and why the Visitor comes
 
-Era 4 ends on **15 September SR 0**, the night the Visitor is first seen. That date is set by the story, not by
-technology: **SR 0 comes 310 years after Aren stops ageing** (SR −310 in the reference run; the reason is below).
-By then the world must have crossed four thresholds (design doc §4.3); the floor (Section 5.3) makes sure it does.
+Era 4 ends on **16 June SR 11**, after the last ordinary day. Its last chapter, "The Visitor", begins on
+**15 September SR 0**, the night the Visitor is first seen, and plays the chronicle's eleven years before the
+explosion (Section 7, Chapter 10). That date is set by the story, not by technology: **SR 0 comes 310 years after
+Aren stops ageing** (SR −310 in the reference run; the reason is below). By SR 0 the world must have crossed four
+thresholds (design doc §4.3); the floor (Section 5.3) makes sure it does.
 
 | Threshold | Value | Typical SR |
 |---|---|---|
@@ -577,7 +623,7 @@ than the first proposal (that launching toward the Red World draws the Hollow), 
 
 ### 5.2 Transition crises
 
-Era 4 has two, because it holds two old eras:
+Era 4 has two, because it holds two old eras, and then the Visitor:
 
 1. **Revolution / reformation (Chapters 1 and 5).** The printed scripture splits the faith (T02), then the
    social contract splits the crown (T13–T14). The player chooses where to stand. Possible outcomes: a reformed
@@ -586,40 +632,51 @@ Era 4 has two, because it holds two old eras:
 2. **Climate and resource crisis (Chapter 9).** Warming, oil peaking, cities on the sea threatened (C247).
    Outcomes: a managed transition (T33 won), a chaotic one (climate refugees, wars), or denial (C237 wins). The
    crisis is still running on SR 0; the invasion overtakes it.
+3. **First contact (Chapter 10).** Not a crisis the player can win: its events and dates are the chronicle's, and
+   it ends with the interceptor's failure and, in Era 5's opening films, the explosion. The player shapes how it
+   is lived: who speaks in Lake City (V02), the family's line on striking first (V10), the homesteads near the zone
+   (V17–V18), where the workers go between Shield and the shelters (V22), and where the Immortal stands on 17 June
+   (V25).
 
 ### 5.3 Falling behind and dark ages
 
 Design doc §7 allows a civilization to fall back an era. In Era 4 that becomes a **dark age chapter**, not a fall
-to Era 3: a war or a plague can throw a region back decades. Because Era 5 is a fixed story spine with 2030s
-technology, the run has a **floor**: if by play hour 85 any ⚑ idea is missing, its recipe odds rise each year and
+to Era 3: a war or a plague can throw a region back decades. Because Chapter 10 is a fixed story spine with
+2030s technology, the run has a **floor**: if by play hour 85 any ⚑ idea is missing, its recipe odds rise each year and
 the Mission Director offers missions that lead to it. The player can delay but not prevent the floor. SR 0 never
 moves (Section 5.1): a very slow run gets its last ⚑ ideas in a rush in the final decades, never less technology.
 
 ### 5.4 Going faster
 
-A player who pushes science hard reaches the thresholds earlier. Then Era 4's last chapter is longer in calendar
-time (the simulation spends the spare years in the network age), never shorter in play hours: story mode keeps
-its 95 hours of missions.
+A player who pushes science hard reaches the thresholds earlier. Then Chapter 9 is longer in calendar time (the
+simulation spends the spare years in the network age), never shorter in play hours, and Chapter 10 does not move:
+the era keeps its 105 hours.
 
 ---
 
 ## 6. Missions in story mode: budget and structure
 
-**Riccardo, 2026-12-08: the 500+ hours are story mode.** For Era 4 this means: every one of its ~280 missions is
-played in story mode, in an order the Mission Director chooses from the simulation (05-missions §6). Nothing is
-"side content" you need a second run for. What differs between missions is only *where they come from*:
+**Riccardo, 2026-12-08: the 500+ hours are story mode.** For Era 4 this means: its ~308 missions are played in
+story mode, in an order the Mission Director chooses from the simulation (05-missions §6); Chapter 10 follows the
+chronicle's order. Nothing is "side content" you need a second run for. What differs between missions is only
+*where they come from*:
 
 | Kind | Count | What | Detailed in |
 |---|---|---|---|
 | **Main story** | 38 | The Immortal, Saelith, Aren, the elves, the mystery. Always offered, in a fixed order within the era | §7 |
 | **Era turning points** | 34 | Discoveries, wonders, revolutions, wars, the crises. Always offered; their order follows the simulation | §8 |
+| **The Visitor (Chapter 10)** | 25 | The chronicle's spine A1–D8: 9 family missions (♥) and 16 invasion turning points, in the chronicle's order | §7, Chapter 10 |
 | **Character missions** | ~80 | One per named character in Era 4's cast (Section 10). Most cast members always appear in story mode; ~15 are conditional and are replaced by a twin character when their conditions fail | §10 |
-| **Chapter missions** | ~128 | Built from the simulation by the Mission Director with Era 4 templates, set in the real places and people of the run | §11 |
-| **Films** | 14 | ~55 minutes in total | §9 |
-| **Total** | **~280 missions + 14 films ≈ 95 hours** | average ~20 minutes per mission | |
+| **Chapter missions** | ~131 | Built from the simulation by the Mission Director with Era 4 templates, set in the real places and people of the run (~3 of them in Chapter 10) | §11 |
+| **Films** | 16 | ~66 minutes in total | §9 |
+| **Total** | **~308 missions + 16 films ≈ 105 hours** | average ~20 minutes per mission | |
+
+**How much is story mode.** `05-missions.md` §3 counts story mode as about 90% of each era: here about 95 of the
+105 hours. The other ~30 missions are ones a run may not offer: conditional character missions whose twin is not
+used, chapter missions the run's situations do not produce, and V02 if the Immortal skips the talks.
 
 Missions are about 3 per play hour, so each chapter of Section 2 holds roughly: Ch1 33 · Ch2 39 · Ch3 42 ·
-Ch4 36 · Ch5 21 · Ch6 24 · Ch7 21 · Ch8 24 · Ch9 45 (≈ 285, rounded to ~280 after films).
+Ch4 36 · Ch5 21 · Ch6 24 · Ch7 21 · Ch8 24 · Ch9 45 · Ch10 28 (≈ 313, rounded to ~308 after films).
 
 Counts above replace the old Era 4 row of 05-missions §3 (story 30 · characters 75 · turning points 20 ·
 systemic ~97). If the missions thread changes the per-era budget for the new story-mode rule, the counts here
@@ -627,11 +684,12 @@ scale with it; the lists in §7–§8 stay the same.
 
 **Notation in the tables below.** *Shape* = archetype · mode · verb (05-missions §4, `data/missions/archetypes.json`).
 *Min* = design budget in minutes (travel + play + talk + scene), always ≤ 25. *Lead* = character id. ★ = a mission
-that cannot fail (fixed story): how it is played changes what follows, never that it happens.
+that cannot fail (fixed story): how it is played changes what follows, never that it happens. ♥ (Chapter 10) = a
+family mission of the main story; Chapter 10's other missions are invasion turning points.
 
 ---
 
-## 7. Main story missions (38)
+## 7. Main story missions (38) and Chapter 10, The Visitor (25)
 
 ### Chapter 1 — The Printed Word
 
@@ -714,16 +772,63 @@ that cannot fail (fixed story): how it is played changes what follows, never tha
 | S35 | **Read Me** | −30 | C002 | hidden_enemy · stealth · erase records | 22 | Cora Lindqvist's notes from S07 were in an archive all along | Aren applies to the astronaut corps. The medical now includes genome reading, and a half-elf genome would expose him and his mother. Erase the family's traces from hospital and school archives before the result is read, or help Aren withdraw. |
 | S36 | **The Archive of Us** | −20 | C001 | archive_rescue · strategy · upload | 19 | Aren uploads the elven songs publicly: the elves' secret is out, and Saelith is glad | The family decides what of their centuries goes into the network: letters, photos, the portrait, the song recording. What is saved becomes the archive Hana Weiss (C267) keeps in later eras. |
 | S37 | **Under the Sea Light** | −8 | C200 | ruin_dive · explore · dive | 24 | it is empty, its ports open toward the sky, and the mud says it left very recently | With a research submersible, the Immortal and Aren reach the glow Aren first saw from the island as a boy (S16). A hollow craft, not made by any people of Home, abandoned. Nobody will believe the footage. |
-| S38 | **The Last Summer** ★ | SR 0 | C002 | journey_together · explore · sail | 20 | on the night of 15 September Aren, at his telescope, sees a bright new star first | A summer on the island, the three of them, sailing and swimming. The era's last mission ends on the night the Visitor is seen; the Era 5 opening film (chronicle A1) begins. |
+| S38 | **The Last Summer** ★ | SR 0 | C002 | journey_together · explore · sail | 20 | on the night of 15 September Aren, at his telescope, sees a bright new star first | A summer on the island, the three of them, sailing and swimming. Chapter 9's last mission ends on the night the Visitor is seen; film F14 (chronicle A1) opens Chapter 10. |
+
+### Chapter 10 — The Visitor
+
+Riccardo, 2026-12-16: the eleven years before the explosion are played at the end of Era 4. This chapter is the
+invasion chronicle's spine A1–D8 (`docs/story/invasion-chronicle.md`, Chapters A–D), from 15 September SR 0 to
+14 June SR 11, with 2030s technology. Its events and dates are fixed, so nothing is marked ★: every mission
+happens, and how it is played changes what follows (alliances, who is helped, the shelters, the last call and
+Aren's last words in Era 5's film F02). ♥ = a family mission of the main story; the others are invasion turning
+points. Film F14 opens the chapter, F15 follows V06 and F16 follows V10 (Section 9). The chronicle's scenes are
+played inside missions: A5, B1, B5, C2, C8, C22, C23, D1 and D5 open or close one (column *Beat* gives the
+mission's own beat), and C7 is V10 itself. The other beats of Chapters A–D are news bulletins and world events
+between missions.
+
+The data is in `data/missions/era4-the-visitor.json` (ids E4-V01–E4-V25, films E4-F14–E4-F16), checked with
+`tools/missions/check_missions.py`: 25 missions and 3 films, ~9.6 hours, every rule passes. These missions were
+first written for the Era 5 detail (PR #14) and moved here; Lead names without an id are provisional (Section 10).
+
+| Id | Beat | Title | Date | Lead | Shape | Min | Twist | What happens |
+|---|---|---|---|---|---|---|---|---|
+| V01 | A4 | **Brighter Than It Should Be** ♥ | Oct SR 0 – Jun SR 1 | C002 | field_observation · explore · plot a track | 20 | the dot leaves the line Aren drew: it has changed course | Aren is an astronomer and instrument maker. With him, follow the Visitor night after night on the telescope he built and on the live feeds, and plot its path on paper. Teaches the era's screens, feeds and the strategic map. |
+| V02 | A6 | **Who Speaks for Home** | 12 Jul SR 1 | — | peace_talks · talk · broker | 24 | the deal holds only because nobody is allowed to speak for Home | Opens with a scene (chronicle A5): repeated, controlled course changes prove the Visitor is engineered; crowds outside the southern observatories. In Lake City the governments agree to share tracking and to disclose any reply, but not on who speaks. The Immortal can attend as an adviser, a journalist or a volunteer translator; the outcome is fixed, the alliances it builds are not. *Optional: the Immortal can skip the talks.* |
+| V03 | A7 | **A Greeting from Aren** ♥ | Aug–Nov SR 1 | C002 | family_day · talk · write a greeting | 19 | Saelith adds a line in her own language that nobody else can read | Schools and groups send thousands of greetings to the Visitor. Aren, who has lived three centuries in a body of twenty, helps a class write theirs and then writes his own. What he writes is stored and can become one of his last words on 17 June SR 11. |
+| V04 | A9 | **Contact-1** | Mar–Jun SR 2 | Dr. Wren Aldous | inventor_patron · strategy · fund | 21 | to launch next year the rover's range is cut and instruments are removed | Compressed time: help the consortium turn the Red World mission in development since SR -2 (T34) into Contact-1 (reuse the qualified orbiter, lander and short-range rover). The choice is fixed; how many allies and engineers the Immortal brings is not. |
+| V05 | B4 | **Outside the Working Area** | May–Jun SR 3 | Dr. Wren Aldous | scout_unknown_land · explore · survey images | 24 | the ridge you reject is the one where fresh tracks appear a month later | Opens with a scene (B1): the Visitor's arrival burn binds it to the Red World and a survey orbiter returns close images. Study orbiter images of the Red World with the team and pick Contact-1's landing site outside the visitors' working area. Scientists want closer, engineers want room to stop. Closes with a scene (B5): Contact-1 launches from the Launch Coast. |
+| V06 | B8 | **Seven Minutes Late** | 21–25 Jan SR 4 | — | keep_the_flame · explore · monitor telemetry | 21 | you can only watch: the landing ran by itself minutes before the signal reached you | The landing night at mission control. Light delay makes live control impossible: read the telemetry as it arrives, then release the rover on 25 Jan SR 4. |
+| V07 | B10 | **The Machine Moves** | 23 Jul SR 4 | Dr. Wren Aldous | decode · craft · compare frames | 21 | the automatic stop fires before Home's approval arrives | Frame by frame, work out whether the surface machine followed the rover or something else. The rover withdraws; there is no collision and no answer. |
+| V08 | C4 | **Purchase Limits** ♥ | Sep–Oct SR 5 | C001 | hunger_run · explore · queue and barter | 23 | a neighbour without a car asks for your place in the line | Opens with a scene (C2): a new craft from the Carrier is heading for Home, encounter expected in January. Shortages in the home city. With Saelith, gather water, fuel and long-life food under the new purchase limits, and decide what to share. |
+| V09 | C6 | **Those Who Stay at Home** ♥ | 26 Nov SR 5 | C001 | shared_task · talk · register | 22 | an old man refuses to be registered: he will not leave his garden | Saelith volunteers to register people who need help and are left out of hospital transport. Work beside her, door to door. |
+| V10 | C7 | **Strike First?** ♥ | Dec SR 5 – Jan SR 6 | C001 | schism · talk · argue | 22 | Aren has measured its course changes himself: they are careful, not hostile | Two great powers back nuclear interception; two refuse. The argument reaches the family table. Saelith wants contact, not war. The player's line here colours the rest of the chapter and the last call. Closes with a scene (C8): the craft changes course in the last hours and survives the nuclear detonations. |
+| V11 | C11 | **Escorted Access** | 26 Feb SR 6 | Elder Marrin | escort · action · escort | 23 | the elder stops at a site that is not on the permit | Traditional owners and local councils have won escorted access to essential sites inside the exclusion zone. Escort Elder Marrin's party in and out while the cordon watches. |
+| V12 | C13 | **Lights and Loudspeakers** | Mar SR 6 | — | first_contact · stealth · deploy array | 23 | nothing answers; a technician starts singing into the speakers | Drive robotic vehicles past the cordon to place lights, loudspeakers and transmitters that repeat radio sequences. There is no response. |
+| V13 | C15 | **Hold the Cordon** | Apr SR 6 | — | raid_defense · strategy · hold the line | 23 | the damaged section keeps working inside | The first conventional strike on the landed vessel. The Immortal holds a cordon sector while the strike goes in, then reports what the damage images show. |
+| V14 | C16 | **The Second Camera** | May SR 6 | — | archive_rescue · action · recover footage | 23 | the footage shows the striking limb, frame by frame | A remote inspection vehicle was destroyed near the damaged section. Get to the second camera and bring its recording out before the craft moves again. |
+| V15 | C17 | **Marked for the Aircraft** | Jun–Jul SR 6 | — | ambush · stealth · designate targets | 23 | the panels come off, but the fires go out on their own | The second assault, with aircraft. Crawl close enough to mark the hull panels for the strike, and get out before it lands. |
+| V16 | C18 | **Spring Town Clinic** ♥ | 11 Jul SR 6 | C001 | heal_the_sick · craft · triage | 23 | Saelith is treating a soldier who fired on the craft, and tells you why she came anyway | Medical teams treat people hurt in the operation. If Saelith came to Spring Town she leads the triage; if not, a local nurse does and Saelith calls in the evening. |
+| V17 | C20 | **The Family Who Stays** | Sep–Oct SR 6 | — | win_a_skeptic · talk · persuade | 22 | respecting their choice to stay is a valid ending | The combined assault divides families near the zone. Persuade one homestead to leave, or respect their reasons and help them prepare. |
+| V18 | C21 | **Last Households Out** | Oct–Nov SR 6 | — | guide_a_migration · explore · check lists | 23 | a household listed as gone is still there: a child hid | Compressed time: move residents and non-essential staff out, checking transport lists against the households still waiting. |
+| V19 | C22 | **Break the Perimeter** | Nov SR 6 | — | hunt · action · flank | 23 | the limbs strike at what moves, not at what shoots | Combined assault, phase 1 of 3: move with the ground teams to pin down the craft's striking limbs. |
+| V20 | C22 | **Into the Breach** | Nov–Dec SR 6 | — | battle_from_the_front · action · advance under fire | 23 | — | Phase 2 of 3: a visible 3D battle with hundreds of soldiers and aircraft; take and hold the breach. |
+| V21 | C22 | **The Last Limb** | Dec SR 6 | — | duel · action · close combat | 22 | it stops mid-strike: the craft is dead | Phase 3 of 3: inside the broken hull, one striking limb still works. The craft lies dead at the end. Closes with a scene (C22): cities celebrate, but observatories report the Carrier and the Red World machines still working. |
+| V22 | C24 | **Shield or Shelters** | Jun–Aug SR 7 | — | plan_the_stores · strategy · allocate workers | 24 | every crew you give Shield is a shelter that opens late in SR 11 | Opens with a scene (C23): a surface machine destroys Contact-1's rover. Shield (nuclear interceptors in space) and the shelter projects need the same skilled workers. Compressed time: decide where the home continent's crews go. Shield is built either way; the shelters that exist on 17 June SR 11 depend on this. |
+| V23 | D2 | **Where Do We Go?** ♥ | Sep–Oct SR 10 | C002 | shelter_before_dark · explore · choose shelter | 24 | Aren has already made his own plan, with a map | Opens with a scene (D1): Contact-3's lander video, the last feed from near the visitors, dies. Three rovers and the Red Continent craft destroyed; no reply to any call. Emergency lines are jammed. Walk the city with Aren and choose the family's shelter. |
+| V24 | D6 | **Two Places** ♥ | 10 May SR 11 | C001 | trial_or_judgement · talk · plead | 23 | the board gives two places, not three, and the Immortal knows they do not need one | Opens with a scene (D5): the new craft passes inside the innermost planet's orbit and turns toward Home. Shelter admissions begin. Make the case before the admissions board for Saelith and Aren's places in the central shelter. |
+| V25 | D8 | **The Last Ordinary Day** ♥ | 14 Jun SR 11 | C001 | family_day · explore · spend the day | 24 | the interceptor fails during dinner: the radio says it | The last mission of Era 4 (era-5 spec beat 1). A day at home with Saelith and Aren, in the house on the hill and on the shore. Oona Fitch (C218) can take the last photo. Choose where the Immortal will be on 17 June: the interception watch or the shelters. Era 5 opens on 17 June with the films of the explosion. |
 
 **Alternates when Saelith has left** (design doc §3.3): S09 becomes **S09a "The Letter"** (she writes that she will
 have the child alone), S10–S12 become **S10a–S12a**, a redemption chain where the Immortal is allowed to be present
 at the birth only through Vaelor's mediation. From S13 the missions play with the Immortal as a visiting father;
-their emotional lines change, their events do not.
+their emotional lines change, their events do not. The same holds in Chapter 10: its family missions (♥) are played
+in Saelith's own home.
 
 ---
 
 ## 8. Era turning points (34)
+
+Chapter 10's 16 turning points are listed with it in Section 7, in the chronicle's order.
 
 | Id | Title | Ch | SR | Lead | Shape | Min | Twist | What happens |
 |---|---|---|---|---|---|---|---|---|
@@ -760,17 +865,18 @@ their emotional lines change, their events do not.
 | T31 | **Countdown** | 9 | −75 | C296 | launch_window · strategy · launch | 20 | the launch window closes in 14 minutes and a valve is frozen | The first satellite from the Launch Coast, with Talia Brooks's team (and old Hiro Tanabe's rockets). The verb **launch** is learned. |
 | T32 | **The Open Network** | 9 | −42 | C238 | save_the_lost_idea · talk · persuade | 21 | Siddharth Rao's company is the one that wants to lock it | Keep the network's protocols open, or let companies lock them (closure, Section 4.4). |
 | T33 | **Too Hot** | 9 | −25 | C236 | collapse_watch · strategy · balance energy | 23 | the island Kai Moana lives on floods during the summit | Transition crisis 2: warming, oil, and the summit. Steer the energy mix with Clara Dunn against Magnus Reyes. |
-| T34 | **Eyes on the Red World** | 9 | −12 | C293 | launch_window · craft · guide a probe | 20 | the orbiter's images show a strange regular pattern of dust on the Red World's south pole (wind, probably) | The high-resolution survey orbiter to the Red World and the decision to build the Contact-1 lander and rover (chronicle A9 heritage). Ends Era 4's space programme. |
+| T34 | **Eyes on the Red World** | 9 | −12 | C293 | launch_window · craft · guide a probe | 20 | the orbiter's images show a strange regular pattern of dust on the Red World's south pole (wind, probably) | The high-resolution survey orbiter to the Red World and the decision to build the Contact-1 lander and rover (chronicle A9 heritage). Ends Chapter 9's space programme and sets up Contact-1 (V04). |
 
-**On variety** (05-missions §5): the 72 main and turning-point missions use 47 different archetypes, all 6 modes
-and 66 different verbs, each within the 25-minute budget. Turning points and main story missions alternate in the
-reference order, with character and chapter missions in between, which is how V1 (no archetype twice in 8) and V2
-are meant to hold; the checker will confirm it when the list becomes `data/missions/era4-*.json`. T31 and T34 use
-`launch_window`, which needs the archetype change in Section 14.
+**On variety** (05-missions §5): the 97 main, turning-point and Chapter 10 missions use 53 different archetypes,
+all 6 modes and 89 different verbs, each within the 25-minute budget. Turning points and main story missions
+alternate in the reference order, with character and chapter missions in between, which is how V1 (no archetype
+twice in 8) and V2 are meant to hold. Chapter 10 is already data (`data/missions/era4-the-visitor.json`) and passes
+the checker; the checker will confirm the rest when Sections 7–8 become `data/missions/era4-main.json`. T31 and
+T34 use `launch_window`, which needs the archetype change in Section 14.
 
 ---
 
-## 9. Films (14)
+## 9. Films (16)
 
 | Id | Title | After | Min | What we see |
 |---|---|---|---|---|
@@ -787,9 +893,13 @@ are meant to hold; the checker will confirm it when the list becomes `data/missi
 | F11 | **Brighter Than Noon** | T29 | 3 | The atomic test seen from far away; the city's celebrations; Saelith not celebrating. |
 | F12 | **The First Satellite** | T31 | 3 | The beep heard on the family radio; the world looking up. |
 | F13 | **Everyone, Everywhere** | T32 | 3 | The network's growth on the strategic map like rivers of light; Aren posts the elven song. |
-| F14 | **Fifteen September** (era close) | S38 | 3 | The island at night; Aren at the telescope; "Dad, there's a new star." The image cuts to a bulletin. The Era 5 opening film follows directly. |
+| F14 | **Fifteen September** (opens Chapter 10; chronicle A1) | S38 | 6 | The island at night; Aren at the telescope he built: "Dad, there's a new star." Then the world: observatories race to fix the path of a bright object crossing the outer system, the first images spread across the network, astronomers ask for patience. |
+| F15 | **The Light Answers** (chronicle B9) | V06 | 5 | A machine on the Red World repeats the rover's light sequence after several trials. The mission room erupts; at home the family watches. Interaction, but no meaning. |
+| F16 | **Landing in the Red Waste** (chronicle C9) | V10 | 4 | The craft comes down intact in the Red Waste, the Red Continent's northern territory. Aircraft are ordered away; a perimeter is set. The vessel does not move. |
 
-**Total ≈ 54 minutes**, within 05-missions §7 (12–16 Tier A films per era, ≤ 6 min each; no signature film in Era 4).
+**Total ≈ 66 minutes** in 16 films, the most 05-missions §7 allows (12–16 Tier A films per era, ≤ 6 min each).
+There is no signature film in Era 4: the loss film, the explosion, opens Era 5. F14 joins the old era-closing film
+to chronicle A1, so Chapter 10 adds two films, not three.
 
 ---
 
@@ -902,9 +1012,12 @@ when the simulation produces the situation; if not, a twin character with the sa
 | C296 | Talia Brooks | (T31) **"Capsule"**: test the crew capsule's heat shield |
 | C297 | Marcus Webb | **"The Catch"**: the first booster caught on the tower (Bible §5.3) |
 
-**Not moved:** C218 Oona Fitch stays in Era 5 (era-5 spec beat 1 uses her for the last photo on SR 11; she becomes a
-modern photographer). C203–C207, C226–C227, C232–C235, C241–C244, C248–C250 belong to the invasion and the grief
-and stay with Era 5's roster rework.
+**Chapter 10's people.** Dr. Wren Aldous (the Contact-1 consortium: V04, V05, V07) and Elder Marrin (V11) are
+provisional names from the Era 5 detail (the videos leave them unnamed); in Era 5 they are voices on the radio, if
+they live. C218 Oona Fitch, a modern photographer and family friend, can take the family's last photo in V25
+(era-5 spec beat 1); her roster entry stays with Era 5, where the photo is found again (arc 1, Remembered Home).
+C203–C207, C226–C227, C232–C235, C241–C244 and C248–C250 belong to the invasion and the grief and stay with Era 5's
+roster rework.
 
 **Count:** 50 + 29 + 5 = 84 characters; 6 of them (C169, C181, C196, C200, C222 and Aren's main missions) have only
 main or turning-point missions, so **~80 character missions**.
@@ -913,7 +1026,8 @@ main or turning-point missions, so **~80 character missions**.
 
 ## 11. Chapter missions from the simulation (templates)
 
-About 130 missions are built by the Mission Director from the run's real situations (05-missions §6). Era 4's
+About 131 missions (~3 of them in Chapter 10) are built by the Mission Director from the run's real situations
+(05-missions §6). Era 4's
 templates (each with ≥ 4 options per slot, ≥ 2 twists, ≥ 2 endings, used at most 3 times per run: rule V7, V10):
 
 | Template | Chapters | Hook from the simulation | Shape | Example twist |
@@ -926,18 +1040,20 @@ templates (each with ≥ 4 options per slot, ≥ 2 twists, ≥ 2 endings, used a
 | **Factory fire** | 6–8 | unsafe factory + crowding | escape_the_hazard · action | the exit doors were locked by the owner |
 | **Strike-breakers** | 6–8 | a strike + an owner's militia | raid_defense · strategy | the militia's captain is a striker's brother |
 | **Train robbery** | 6–7 | gold shipment + bandits | ambush · action | the robbers are the railway's own guards |
-| **Bank run** | 5–9 | a crash rumour | collapse_watch · strategy | the rumour was started by a rival bank |
+| **Bank run** | 5–10 | a crash rumour | collapse_watch · strategy | the rumour was started by a rival bank |
 | **Spy in the salon** | 3–8 | a foreign power's interest in a project | hidden_enemy · talk | the spy is protecting, not stealing |
 | **Flood of the river city** | 3–9 | rains + a dammed river | disaster_relief · action | the new dam holds; the old levee doesn't |
 | **Exhibition of wonders** | 3–9 | a fair or world exhibition | festival · explore | the star exhibit is a fake |
-| **Election night** | 7–9 | an election with the Immortal's allies | succession · strategy | the count is being altered by telegraph |
-| **Radio panic** | 7–9 | a broadcast misheard as real | settle_a_quarrel · talk | the panic is about the Immortal |
+| **Election night** | 7–10 | an election with the Immortal's allies | succession · strategy | the count is being altered by telegraph |
+| **Radio panic** | 7–10 | a broadcast misheard as real | settle_a_quarrel · talk | the panic is about the Immortal |
 | **Smugglers' cove** | 2–8 | contraband + a blockade | crossing · explore | the contraband is medicine |
 | **Mine collapse** | 6–8 | a mine + a quake or gas | heal_the_sick · craft | the trapped miners found something old down there |
 | **Air race** | 7–9 | aviation + rivalry | crossing · action | the rival sabotaged their own plane for insurance |
-| **Climate refugees** | 9 | a flood or drought abroad | guide_a_migration · strategy | the border town wants them, the capital doesn't |
-| **Hacked** | 9 | the network + a criminal group | who_did_it · explore | the hacker is a 12-year-old in body (not Aren) |
+| **Climate refugees** | 9–10 | a flood or drought abroad | guide_a_migration · strategy | the border town wants them, the capital doesn't |
+| **Hacked** | 9–10 | the network + a criminal group | who_did_it · explore | the hacker is a 12-year-old in body (not Aren) |
 | **Recover the lost machine** | 6–9 | an invention lost in a war or fire | recover_lost_tech · explore | it was never lost, only hidden by its inventor |
+| **Visitor prophets** | 10 | a sect or a swindle grows around the Visitor | hidden_enemy · talk | they sell places in shelters that do not exist |
+| **Hoarders** | 10 | purchase limits + a shortage in the run's city | who_did_it · stealth | the hoarder is the shelter's quartermaster |
 
 ---
 
@@ -952,9 +1068,10 @@ templates (each with ≥ 4 options per slot, ≥ 2 twists, ≥ 2 endings, used a
 | 6–7 | rifles, revolvers | cover and distance matter | small colonial and civil wars |
 | 8 | machine guns, tanks, aircraft | survival more than fighting; trenches, raids, sabotage | the first battles fought by machines; the player is a soldier, a medic or a saboteur, never a general alone |
 | 9 | modern firearms (rare) | combat is rare and serious | none by default (the standoff stays cold unless the run fails T30) |
+| 10 | modern firearms, aircraft, drones | against machines, never against people: crawling close, marking targets, holding a sector | the cordon and the strikes on the landed craft (V13–V15) and the combined assault (V19–V21), the only alien craft humans destroy before the explosion |
 
 Saelith fights at the Immortal's side through Chapter 7 (bow, then rifle); from Chapter 8 she chooses to heal, not
-fight. Aren never fights as a child (Chapter 4), though he can be in danger (S12, S17). From Chapter 5 he is a
+fight (in Chapter 10 she runs the triage in Spring Town, V16). Aren never fights as a child (Chapter 4), though he can be in danger (S12, S17). From Chapter 5 he is a
 young man and can join missions as a companion: a good sailor and a good shot, later a field engineer if he goes
 to war (S30). He does not look older but he is mortal: before Era 5 the story never lets him die, but he can be
 wounded.
@@ -962,7 +1079,7 @@ wounded.
 ### 12.2 Interface that follows the era (05-missions §6.4)
 
 The Interlude's mission offers appear as: a printed broadsheet (Ch1–4) → a newspaper (Ch5–6) → a telegraph tape
-(Ch6–7) → a radio bulletin (Ch7–8) → a television news ticker (Ch8–9) → a phone feed (late Ch9). The Chronicle
+(Ch6–7) → a radio bulletin (Ch7–8) → a television news ticker (Ch8–9) → a phone feed (late Ch9 and Ch10, with the chronicle's bulletins). The Chronicle
 becomes the "History Book" printed in Ch1 and digitised in Ch9.
 
 **Influence radius by media** (pillar 1): the Immortal's Presence still matters, but Inspire, Legislate, Calm and
@@ -971,34 +1088,49 @@ Provoke reach as far as the strongest medium the region has: a city (print), a n
 
 ### 12.3 New verbs of Era 4 (rule V9: at least 8)
 
-Era 4 has **20 new verbs**: print · sail by the stars · map · dissect · duel with firearms · man a barricade ·
+Era 4 has **29 new verbs**: print · sail by the stars · map · dissect · duel with firearms · man a barricade ·
 play with your son · run an engine · drive a train · send a telegraph · take photographs · record · fly an early
-aircraft · broadcast · break a cipher · program · launch · guide a probe · post to the network · dive (submersible).
-Over a third of Era 4's missions use one of them.
+aircraft · broadcast · break a cipher · program · launch · guide a probe · post to the network · dive (submersible),
+and in Chapter 10: plot a track · monitor telemetry (under light delay) · compare frames · deploy a contact array ·
+hold the line · designate targets · triage · allocate workers · choose a shelter. Over a third of Era 4's missions
+use one of them.
 
 ---
 
-## 13. What Era 4 must hand to Era 5
+## 13. What must exist when the Visitor comes (SR 0), and what Era 5 inherits (17 June SR 11)
 
-The invasion chronicle (Chapters A–D) needs these on **15 September SR 0**. Each is a ⚑ row in Section 4 or a
-world-generator role (chronicle §1.3). The simulation must produce them; the story spine depends on them.
+The invasion chronicle (Chapters A–D, played as Chapter 10) needs these on **15 September SR 0**. Each is a ⚑ row
+in Section 4 or a world-generator role (chronicle §1.3). The simulation must produce them; the story spine depends
+on them.
 
-| Needed on SR 0 | Where Era 5 uses it | Era 4 source |
+| Needed on SR 0 | Where it is used | Era 4 source |
 |---|---|---|
 | ~9.2 billion people | the death counter of SR 11 | population growth (Ch6–9) |
-| A planet-wide network with live public screenings | A1–A2: millions watch online | internet (I), television |
-| Two southern observatories on two continents, with infrared time | A2, A4 | infrared and space telescopes (D) |
-| Probes orbiting the Red World; a survey orbiter able to image the Visitor | A8, B1 | Red World orbiters, survey orbiter (M) |
-| A Red World orbiter/lander/rover mission in development since SR −2, led by a consortium from the western continent | A9 (Contact-1) | Contact-1 row (M), T34 |
-| A spaceport on a low-latitude coast | B5 (Contact-1 launch) | spaceport row (M) |
-| An international forum in Lake City, two great powers + two others + a regional bloc | A6 | forum and blocs rows (F), C246 |
-| Nuclear-armed states and an outer-space treaty forbidding nuclear weapons in space | C24 (Shield) | nuclear weapon, ballistic missile (L), T30 |
-| Deep civil-defence shelters in big cities, with admissions | D6, era-5 spec beat 1 | civil defence row (F), S31 |
-| Amateur radio networks | D10, Chapter E (survivor radio) | amateur radio row (I) |
+| A planet-wide network with live public screenings | F14, V01 (chronicle A1–A2): millions watch online | internet (I), television |
+| Two southern observatories on two continents, with infrared time | A2, A4 (F14, V01) | infrared and space telescopes (D) |
+| Probes orbiting the Red World; a survey orbiter able to image the Visitor | A8, B1 (V05) | Red World orbiters, survey orbiter (M) |
+| A Red World orbiter/lander/rover mission in development since SR −2, led by a consortium from the western continent | A9 (Contact-1, V04) | Contact-1 row (M), T34 |
+| A spaceport on a low-latitude coast | B5 (Contact-1 launch, V05) | spaceport row (M) |
+| An international forum in Lake City, two great powers + two others + a regional bloc | A6 (V02) | forum and blocs rows (F), C246 |
+| Nuclear-armed states and an outer-space treaty forbidding nuclear weapons in space | C24 (Shield, V22) | nuclear weapon, ballistic missile (L), T30 |
+| Deep civil-defence shelters in big cities, with admissions | V22–V24 (C24, D2, D6), era-5 spec beat 1 | civil defence row (F), S31 |
+| Amateur radio networks | D10, Chapter E (survivor radio, Era 5) | amateur radio row (I) |
 | The word and idea of "antimatter" | era-5 spec §1.8 ("we believe it was an antimatter device") | antimatter row (J) |
-| The family's house on the hill in the home city (their city since Era 3) | era-5 spec beat 1 | S26 |
-| Aren twenty in body (for the rest of his life, which ends by 500), ~330 years old, an astronomer with a telescope; his last words can draw on the music box, Pim, Oskar and his Era 5 choices | chronicle A7, era-5 spec §4 (last words) | Section 3.2 |
-| Map roles: the Red Continent with its desert and Spring Town, the Archipelago, the Alpine Refuge, the Northlands, the Peninsula, the Lakes Country, the Far Isles… | Chapters C–N | world generator + Era 4 politics |
+| The family's house on the hill in the home city (their city since Era 3) | V01, V03, V10, V25 (era-5 spec beat 1) | S26 |
+| Aren twenty in body (for the rest of his life, which ends by 500), ~330 years old, an astronomer with a telescope; his last words can draw on the music box, Pim, Oskar and his Chapter 10 choices | V01, V03 (chronicle A7), V23, era-5 spec §4 (last words) | Section 3.2 |
+| Map roles: the Red Continent with its desert and Spring Town, the Archipelago, the Alpine Refuge, the Northlands, the Peninsula, the Lakes Country, the Far Isles… | Chapter 10 (C–D), then Eras 5–7 (E–N) | world generator + Era 4 politics |
+
+**What Era 5 inherits on 17 June SR 11.** Era 5 opens with its films and no play before the crater (Era 5 detail,
+PR #14). What Chapter 10 decides is what those films and Era 5's memory arcs show:
+
+| Inherited | Set in | Used by Era 5 |
+|---|---|---|
+| Where the Immortal is on 17 June: the interception watch or the shelters | V25 | film F02 "Separated" (the last call) |
+| Aren's possible last words: his greeting to the Visitor, his shelter map, the music box, Pim, Oskar | V03, V23, C151's mission, S18, S23 | film F02 (the last call) |
+| Saelith's line on striking first, and the people she helped | V09, V10, V16 | film F02; arc 1 (Remembered Home), arc 3 (Veterans of the Red Waste) |
+| Which shelters exist and who got places | V22, V24 | arc 4 (The Shelter Builders) |
+| The alliances of Lake City and the Contact consortium | V02, V04–V07 | arc 2 (The Contact Recordings): Dr. Wren Aldous on the radio |
+| The family's last photo, if Oona Fitch took it | V25 | arc 1 (Remembered Home) |
 
 ---
 
@@ -1006,10 +1138,10 @@ world-generator role (chronicle §1.3). The simulation must produce them; the st
 
 These are not made in this PR (other threads own those files); they are listed so they are not forgotten.
 
-1. **`docs/05-missions.md` §3 and §8, row 4**: name "Ideas & Industry", 95 h; mission split as in Section 6 here
-   (main 38, turning points 34, characters ~80, chapter missions ~128, films 14); new verbs as in §12.3; film
-   highlights "The son's birth · circumnavigation · the first satellite". To be aligned with the new story-mode
-   rule the missions thread is writing.
+1. **`docs/05-missions.md` §3 and §8, row 4**: name "Ideas & Industry", 105 h (PR #12 sets it after PR #11
+   merges); mission split as in Section 6 here (main 38, turning points 34, Chapter 10 25, characters ~80, chapter
+   missions ~131, films 16); new verbs as in §12.3; film highlights "The son's birth · circumnavigation · the
+   first satellite · the Visitor".
 2. **`data/missions/archetypes.json`**: `launch_window` is allowed only in Eras 6–8; after the reshape it must
    open from Era 4 (used by T31, T34). `gift`, `her_request`, `quarrel_and_repair`, `journey_together` stay 1–4,
    which fits: Bond missions in Era 4 are the last ones with the family alive.
@@ -1020,8 +1152,8 @@ These are not made in this PR (other threads own those files); they are listed s
    and §3.6, the chronicle §4 and the era-5 spec §2 (PR #12), the Era 5 detail (PR #14) and the Era 8 detail
    (PR #20). Still to do: the son's inheritance in the character editor (design doc §9.8: child stages, then his
    look at twenty).
-5. **Mission data**: write `data/missions/era4-main.json` from Sections 7–8 and run the checker (follow-up, after
-   PR #11 merges).
+5. **Mission data**: Chapter 10 is done (`data/missions/era4-the-visitor.json`, passes the checker). Still to
+   write: `data/missions/era4-main.json` from Sections 7–8 (follow-up, after PR #11 merges).
 6. **Era 3 detail (PR #19)** asks whether the Era 3 house becomes the family's home city in Era 5: this text says
    yes (Section 3.4).
 7. **Senna Vale's signal (S29)** is clue P3 of the Era 8 detail (PR #20, era-8.md §3.6 and the E8-M05 twist), as a
@@ -1031,6 +1163,9 @@ These are not made in this PR (other threads own those files); they are listed s
    2026-12-16); Era 5 needs no change (its events and dates stay the videos').
 9. **The 500-year rule and the elves' heirs** (Section 3.3): the design doc and the roster (`04-characters.md`)
    say it in the canon PR of 2026-12-16.
+10. **The Era 5 detail (PR #14)** no longer plays SR 0–11: its 25 missions and 3 films for those years are now
+    Chapter 10 here (E4-V01–E4-V25, E4-F14–E4-F16), and Era 5 renumbered its own ids. Era 5 opens with its films
+    on 17 June SR 11 and play resumes in the crater on 14 July SR 16. Done in PR #14 (2026-12-17).
 
 ---
 
@@ -1044,5 +1179,8 @@ None open. Answered:
   removed the "walker" origin. The one written here: the Hollow are collectors, and the Watcher reported on Aren's
   twentieth birthday because it took the son's stopped growth for the father's gift passing on (Section 5.1).
   Approved by Riccardo on 2026-12-16 ("okk").
+- **When the bomb falls, and where the eleven years before it are played** (2026-12-16): during Era 5's opening
+  films; on the decision card Riccardo chose to play the eleven years before it at the end of Era 4. They are
+  Chapter 10, "The Visitor" (Section 7), and Era 4 grows to 105 hours.
 - **Only the Immortal is immortal** (2026-12-16): every other living being lives at most 500 years, Saelith
   excepted (Sections 3.2, 3.3).
