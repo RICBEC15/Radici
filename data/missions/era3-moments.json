@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "era": 3,
+  "doc": "Era 3 (Cities, Kingdoms and Empires): moments of life of every tone, played between the story, turning-point and character missions. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is the chapter of docs/eras/detail/era-3.md. Full text: docs/story/moments-of-life.md, section Era 3. Checked by tools/missions/check_missions.py.",
+  "sequence": [
+    {
+      "id": "E3-MOF01",
+      "kind": "film",
+      "title": "The First Night Indoors",
+      "when": "Ch 1 (after E3-S01)",
+      "tones": [
+        "funny",
+        "romantic"
+      ],
+      "minutes": 1,
+      "summary": "The house with a door is finished. Saelith lies down inside, gets up, lies down again, and finally climbs the ladder and sleeps on the roof under the sky. The Immortal brings two blankets up. The neighbours decide it must be a holy rite and, for a few years, half the street sleeps on its roofs.",
+      "moment": true
+    },
+    {
+      "id": "E3-MO01",
+      "kind": "mission",
+      "title": "Lost in the First City",
+      "when": "Ch 2 (before the wedding)",
+      "tones": [
+        "funny"
+      ],
+      "archetype": "lost_person",
+      "mode": "explore",
+      "verb": "search_the_alleys",
+      "place": "first_city_alleys",
+      "stakes": "the_wedding_day",
+      "lead": "C001",
+      "twist": "She was never lost. She went alone to the market to buy her first thing with human money, haggled for an hour, and comes back with a copper ring for the Immortal and the proud face of a great hunter",
+      "budget": {
+        "travel": 2,
+        "play": 12,
+        "talk": 4,
+        "scene": 2
+      },
+      "summary": "The day before the wedding Saelith is missing. An elf who can track a deer through any forest, lost in a maze of mud-brick alleys? Search the markets, the wells and the temple steps before the guests notice.",
+      "moment": true
+    },
+    {
+      "id": "E3-MO02",
+      "kind": "mission",
+      "title": "Blue Glass",
+      "when": "Ch 3",
+      "tones": [
+        "romantic"
+      ],
+      "archetype": "gift",
+      "mode": "craft",
+      "verb": "blow_a_glass_bead",
+      "place": "glassmakers_quarter",
+      "stakes": "a_promise",
+      "lead": "C001",
+      "twist": "She drops it the first evening and it breaks. She does not cry: she sews the pieces into the hem of her sleeve and wears them there, dress after dress, for the rest of the era",
+      "budget": {
+        "travel": 2,
+        "play": 12,
+        "talk": 3,
+        "scene": 3
+      },
+      "summary": "The glassmakers have learned to make glass the colour of the sky. Learn to blow a bead in the exact blue of the sky above the old grove, the one Saelith left behind.",
+      "moment": true
+    },
+    {
+      "id": "E3-MO03",
+      "kind": "mission",
+      "title": "Back Taxes on Eternity",
+      "when": "Ch 3",
+      "tones": [
+        "absurd",
+        "funny"
+      ],
+      "archetype": "trial_or_judgement",
+      "mode": "talk",
+      "verb": "argue_the_tax_case",
+      "place": "royal_tax_court",
+      "stakes": "the_household",
+      "lead": "C115",
+      "twist": "Saelith stands up and points out that by the scribe's logic the king owes the Immortal four hundred years of rent for the river they taught the first villages to use. The judge laughs and the case is lost in the archive on purpose",
+      "budget": {
+        "travel": 2,
+        "play": 4,
+        "talk": 14,
+        "scene": 2
+      },
+      "summary": "A zealous royal scribe has done his sums: the Immortal has lived in the kingdom's land for four hundred years and never paid. Benno (C115) comes running with the bill. Defend the household in the tax court.",
+      "moment": true
+    },
+    {
+      "id": "E3-MO04",
+      "kind": "mission",
+      "title": "Fire in the Scriptorium",
+      "when": "Ch 3",
+      "tones": [
+        "risky"
+      ],
+      "archetype": "archive_rescue",
+      "mode": "action",
+      "verb": "carry_scrolls_through_fire",
+      "place": "scriptorium_hall",
+      "stakes": "written_memory",
+      "lead": "C126",
+      "twist": "Ishmar, with an armful of choices, saves one tablet only: the one about Saelith. 'The world always forgets the elves first,' he says",
+      "budget": {
+        "travel": 2,
+        "play": 14,
+        "talk": 2,
+        "scene": 3
+      },
+      "summary": "An oil lamp falls in Ishmar's scriptorium. Smoke, burning shelves, two apprentices trapped upstairs. Save people first, then what can be carried.",
+      "moment": true
+    },
+    {
+      "id": "E3-MO05",
+      "kind": "mission",
+      "title": "Yaro's Last Request",
+      "when": "Ch 3",
+      "tones": [
+        "sad"
+      ],
+      "archetype": "heal_the_sick",
+      "mode": "talk",
+      "verb": "sit_with_the_dying",
+      "place": "liraen_house",
+      "stakes": "a_widow_s_future",
+      "lead": "C051",
+      "twist": "Yaro asks the Immortal to promise that Liraen will not stay alone among humans after him. Liraen was not asleep. In the morning she tells the Immortal: 'Now you know what Saelith will ask you one day'",
+      "budget": {
+        "travel": 2,
+        "play": 6,
+        "talk": 12,
+        "scene": 3
+      },
+      "summary": "Yaro, Liraen's human husband, is dying of old age while Liraen has not changed a day. Sit with him through the night while she sleeps for the first time in a week.",
+      "moment": true
+    },
+    {
+      "id": "E3-MO06",
+      "kind": "mission",
+      "title": "The Lake of Lanterns",
+      "when": "Ch 4 (before E3-S27)",
+      "tones": [
+        "tender"
+      ],
+      "archetype": "journey_together",
+      "mode": "explore",
+      "verb": "float_a_lantern",
+      "place": "lake_city_shore",
+      "stakes": "the_question_of_a_child",
+      "lead": "C001",
+      "twist": "A fisher family's toddler adopts the two of them for an afternoon. Saelith falls asleep on the shore with the child asleep on her chest, and on the way home she is very quiet. A season later she asks the question of E3-S27",
+      "budget": {
+        "travel": 6,
+        "play": 8,
+        "talk": 6,
+        "scene": 3
+      },
+      "summary": "A journey to a far lake city for its festival of floating lanterns. A free day with nothing to save: rent a boat, eat strange food, get lost on purpose.",
+      "moment": true
+    },
+    {
+      "id": "E3-MO07",
+      "kind": "mission",
+      "title": "The Undying Lookalike Contest",
+      "when": "Ch 4",
+      "tones": [
+        "funny",
+        "absurd"
+      ],
+      "archetype": "festival",
+      "mode": "explore",
+      "verb": "enter_in_disguise",
+      "place": "temple_festival_square",
+      "stakes": "anonymity",
+      "lead": "C105",
+      "twist": "They come third. The winner is a baker with a fake beard of goat hair. Saelith voted for the baker",
+      "budget": {
+        "travel": 2,
+        "play": 9,
+        "talk": 8,
+        "scene": 3
+      },
+      "summary": "Seraphine's temple holds a festival where everyone dresses as 'the Undying'. The Immortal goes in disguise as themself and, egged on by Saelith, enters the lookalike contest.",
+      "moment": true
+    },
+    {
+      "id": "E3-MOF02",
+      "kind": "film",
+      "title": "Snow on the City",
+      "when": "Ch 4",
+      "tones": [
+        "romantic",
+        "peaceful"
+      ],
+      "minutes": 1,
+      "summary": "The first snow anyone in the city has seen. The streets are silent. On the roof, among the covered plants, Saelith teaches the Immortal an elven dance done in the snow, very slowly, so the footprints make a pattern. In the morning children try to read it.",
+      "moment": true
+    },
+    {
+      "id": "E3-MO08",
+      "kind": "mission",
+      "title": "The Inquisitor's Knock",
+      "when": "Ch 5",
+      "tones": [
+        "scary"
+      ],
+      "archetype": "endure_the_night",
+      "mode": "stealth",
+      "verb": "hide_the_elf",
+      "place": "family_house_cellar",
+      "stakes": "her_freedom",
+      "lead": "C131",
+      "twist": "Ruth-Anya (C116), the neighbour who always complained about the noise from the roof, tells the inquisitor she has lived next door for forty years and never seen an elf. She is lying with her life",
+      "budget": {
+        "travel": 1,
+        "play": 12,
+        "talk": 4,
+        "scene": 3
+      },
+      "summary": "Cassien's men search the street house by house for 'the elf-witch'. Hide Saelith, hide the elven things, hide your fear. Every knock is closer.",
+      "moment": true
+    },
+    {
+      "id": "E3-MO09",
+      "kind": "mission",
+      "title": "Letters in the Potters' Quarter",
+      "when": "Ch 5",
+      "tones": [
+        "triumphant",
+        "tender"
+      ],
+      "archetype": "apprentice",
+      "mode": "talk",
+      "verb": "teach_children_letters",
+      "place": "potters_quarter_yard",
+      "stakes": "who_can_read",
+      "lead": "C116",
+      "twist": "Thirty years later one of those children is a copyist who carried a basket of tablets out of the capital the night before the library burned. The Immortal only learns it in Ch 6, from the tablets",
+      "budget": {
+        "travel": 1,
+        "play": 8,
+        "talk": 11,
+        "scene": 2
+      },
+      "summary": "Writing is for priests and scribes. Ruth-Anya's grandchildren and the potters' children want to learn it anyway. Teach them in a yard, with a stick in the dust, while the temple disapproves.",
+      "moment": true
+    },
+    {
+      "id": "E3-MO10",
+      "kind": "mission",
+      "title": "A Martyr's Wish",
+      "when": "Ch 5",
+      "tones": [
+        "tense"
+      ],
+      "archetype": "duel",
+      "mode": "action",
+      "verb": "refuse_the_killing_blow",
+      "place": "bridge_market",
+      "stakes": "a_life",
+      "lead": "C106",
+      "twist": "Dariun wants to die by the Undying's hand to become a martyr of his faith. If he lives, he hates the Immortal more; if he dies, his followers double",
+      "budget": {
+        "travel": 1,
+        "play": 11,
+        "talk": 6,
+        "scene": 3
+      },
+      "summary": "Dariun the heretic challenges the Immortal to fight on the market bridge, in front of a crowd. He fights to be killed. Disarm him, survive him, keep him alive.",
+      "moment": true
+    },
+    {
+      "id": "E3-MO11",
+      "kind": "mission",
+      "title": "Bread in the Ruins",
+      "when": "Ch 7",
+      "tones": [
+        "bittersweet",
+        "hopeful"
+      ],
+      "archetype": "plan_the_stores",
+      "mode": "strategy",
+      "verb": "share_the_last_flour",
+      "place": "ruined_street_bakery",
+      "stakes": "the_street",
+      "lead": "C132",
+      "twist": "Children come back from the fields with seeds hidden from the soldiers in their hair and clothes. Bake less, sow more",
+      "budget": {
+        "travel": 1,
+        "play": 13,
+        "talk": 5,
+        "scene": 3
+      },
+      "summary": "After the sack, one bakery on the street still has an oven and four sacks of flour. Forty families. Dalmar asks the Immortal to decide who eats and how the flour lasts to the harvest.",
+      "moment": true
+    },
+    {
+      "id": "E3-MOF03",
+      "kind": "film",
+      "title": "Ottoline's Ninetieth",
+      "when": "Ch 7",
+      "tones": [
+        "bittersweet",
+        "funny"
+      ],
+      "minutes": 1,
+      "summary": "Ottoline, the gardener of the roof, is ninety. She has outlived two kings and a plague. She makes everyone laugh with stories of the Immortal's first terrible attempts at gardening, then falls asleep in her chair with the cake still in her hand.",
+      "moment": true
+    }
+  ]
+}

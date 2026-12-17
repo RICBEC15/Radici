@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "era": 4,
+  "doc": "Era 4 (Ideas & Industry): moments of life of every tone, played between the story, turning-point and character missions. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is in SR of the reference run (year = SR + 2032); Aren (C002) is born in SR -330 and stops ageing at twenty in SR -310. The last three moments (SR 1-9) belong to the chapter The Visitor, the years before the bomb. Full text: docs/story/moments-of-life.md, section Era 4. Checked by tools/missions/check_missions.py.",
+  "sequence": [
+    {
+      "id": "E4-MO01",
+      "kind": "mission",
+      "title": "Two in the Morning",
+      "when": "SR -333",
+      "tones": [
+        "funny",
+        "romantic"
+      ],
+      "archetype": "her_request",
+      "mode": "explore",
+      "verb": "find_the_fruit_at_night",
+      "place": "night_market_docks",
+      "stakes": "her_comfort",
+      "lead": "C001",
+      "twist": "When the Immortal comes home with the fruit she is asleep. In the morning she takes one bite and says she has always hated it. She wants pickled fish",
+      "budget": {
+        "travel": 6,
+        "play": 9,
+        "talk": 5,
+        "scene": 2
+      },
+      "summary": "Month eleven of fourteen. At two in the morning Saelith wants one thing in the world: a yellow fruit that only the ships from the south bring. Cross the sleeping city, wake a sailor, bargain at the docks.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO02",
+      "kind": "mission",
+      "title": "The Fever Winter",
+      "when": "SR -328",
+      "tones": [
+        "scary",
+        "tender"
+      ],
+      "archetype": "heal_the_sick",
+      "mode": "craft",
+      "verb": "brew_the_fever_remedy",
+      "place": "old_house_nursery",
+      "stakes": "aren_s_life",
+      "lead": "C002",
+      "twist": "What saves him is Saelith singing her elven lullaby all night, so softly he stays half awake and keeps drinking. She loses her voice for a week. Aren will ask for that song for the rest of his life",
+      "budget": {
+        "travel": 1,
+        "play": 11,
+        "talk": 7,
+        "scene": 3
+      },
+      "summary": "Baby Aren has a fever that will not break, in a winter when the town's babies are dying. Mix the elven willow bark with the new doctor's advice, keep him drinking, keep him warm, keep watch.",
+      "moment": true
+    },
+    {
+      "id": "E4-MOF01",
+      "kind": "film",
+      "title": "Bath Time",
+      "when": "SR -328",
+      "tones": [
+        "funny"
+      ],
+      "minutes": 1,
+      "summary": "Two-year-old Aren escapes the bath and runs, naked and shrieking with joy, through Saelith's herb garden, into the street and around the fountain, chased by the Immortal and the dog. The neighbours applaud. The Immortal, who has outrun wolves and armies, loses.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO03",
+      "kind": "mission",
+      "title": "Show and Tell",
+      "when": "SR -324",
+      "tones": [
+        "funny"
+      ],
+      "archetype": "retell_the_myth",
+      "mode": "talk",
+      "verb": "answer_the_children",
+      "place": "clemence_classroom",
+      "stakes": "the_family_secret",
+      "lead": "C190",
+      "twist": "A girl asks if the Immortal ever met the first people who made fire, then corrects the Immortal's answer using her schoolbook. The schoolbook is right, and the Immortal remembered wrong",
+      "budget": {
+        "travel": 2,
+        "play": 4,
+        "talk": 13,
+        "scene": 2
+      },
+      "summary": "Clémence (C190) invites the parents to tell the class about their work. The Immortal must talk to thirty six-year-olds without saying they are older than the kingdom. Aren is in the front row, watching closely.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO04",
+      "kind": "mission",
+      "title": "My Father Is 900 Years Old",
+      "when": "SR -323",
+      "tones": [
+        "funny",
+        "mischievous"
+      ],
+      "archetype": "who_did_it",
+      "mode": "explore",
+      "verb": "trace_the_broadsheets",
+      "place": "print_street",
+      "stakes": "the_family_name",
+      "lead": "C002",
+      "twist": "It was seven-year-old Aren, who learned typesetting by watching through the shop window. The town thinks it is a joke; the printer offers him an apprenticeship",
+      "budget": {
+        "travel": 5,
+        "play": 10,
+        "talk": 5,
+        "scene": 2
+      },
+      "summary": "Posters appear all over town overnight: 'MY FATHER IS 900 YEARS OLD. ASK HIM.' Someone used a print shop press after hours. Find out who before the town takes it seriously.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO05",
+      "kind": "mission",
+      "title": "Through the Ice",
+      "when": "SR -320",
+      "tones": [
+        "risky"
+      ],
+      "archetype": "escape_the_hazard",
+      "mode": "action",
+      "verb": "pull_from_the_ice",
+      "place": "frozen_canal",
+      "stakes": "a_child_on_the_ice",
+      "lead": "C170",
+      "twist": "Pim gets there first and holds Aren's collar in his teeth until the Immortal arrives. Pim never goes near ice again, and Aren never goes anywhere without Pim, until Pim's last day (S18)",
+      "budget": {
+        "travel": 2,
+        "play": 13,
+        "talk": 2,
+        "scene": 3
+      },
+      "summary": "Aren and Pim are skating on the canal when the ice breaks. Get across the cracking ice to the hole, without going through yourself, and get the boy out of the black water.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO06",
+      "kind": "mission",
+      "title": "The Clock That Klee Left",
+      "when": "SR -315",
+      "tones": [
+        "sad"
+      ],
+      "archetype": "memorial",
+      "mode": "craft",
+      "verb": "finish_the_clock",
+      "place": "klee_workshop",
+      "stakes": "a_teacher_s_memory",
+      "lead": "C167",
+      "twist": "Inside the case Klee left a note for Aren: 'For when you outlive us all. Time is not your enemy, it is your teacher.' Klee guessed, years before anyone else, that the boy would stop ageing",
+      "budget": {
+        "travel": 1,
+        "play": 12,
+        "talk": 5,
+        "scene": 3
+      },
+      "summary": "Old Mattias Klee, Aren's tutor, dies with their great clock half built. Fifteen-year-old Aren wants to finish it alone. Help without taking it over.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO07",
+      "kind": "mission",
+      "title": "A Duel Nobody Wanted",
+      "when": "SR -300",
+      "tones": [
+        "absurd"
+      ],
+      "archetype": "duel",
+      "mode": "action",
+      "verb": "duel_with_pistols_at_dawn",
+      "place": "misty_park_dawn",
+      "stakes": "honour_and_a_life",
+      "lead": "C002",
+      "twist": "Both pistols misfire in the damp. The baron faints. Aren carries him home over his shoulder, and the two become friends for the baron's whole life",
+      "budget": {
+        "travel": 2,
+        "play": 9,
+        "talk": 7,
+        "scene": 3
+      },
+      "summary": "A young baron insults Saelith at a ball and, very drunk, challenges the Immortal to pistols at dawn. Aren insists on being the second. Nobody wants to be there, least of all the baron.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO08",
+      "kind": "mission",
+      "title": "Bread for Both Barricades",
+      "when": "SR -290",
+      "tones": [
+        "risky",
+        "hopeful"
+      ],
+      "archetype": "escort",
+      "mode": "action",
+      "verb": "carry_bread_through_the_lines",
+      "place": "barricade_streets",
+      "stakes": "a_starving_district",
+      "lead": "C184",
+      "twist": "On the third night both barricades share the bread and sing the same old song across the street. In the morning they go back to shooting, but nobody aims",
+      "budget": {
+        "travel": 3,
+        "play": 12,
+        "talk": 5,
+        "scene": 3
+      },
+      "summary": "The revolution has cut the city in two. Both barricades are starving. Quentin Arlo (C184) has a cart of bread from the coffeehouse ovens. Get it through the lines to both sides.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO09",
+      "kind": "mission",
+      "title": "How Do You Bear It?",
+      "when": "SR -270",
+      "tones": [
+        "sad",
+        "bittersweet"
+      ],
+      "archetype": "family_day",
+      "mode": "talk",
+      "verb": "talk_by_the_fire",
+      "place": "family_house_hearth",
+      "stakes": "aren_s_heart",
+      "lead": "C002",
+      "twist": "There is no good answer, so Saelith tells him the story of the Immortal's terrible spear throw in the first days of the world, and Hollo's laugh (Era 1). Aren laughs until he cries",
+      "budget": {
+        "travel": 1,
+        "play": 6,
+        "talk": 14,
+        "scene": 2
+      },
+      "summary": "Aren looks twenty and is sixty. The woman he loved is grey and has left him, so that he will not watch her grow old. He comes home and asks his parents how they bear it.",
+      "moment": true
+    },
+    {
+      "id": "E4-MOF02",
+      "kind": "film",
+      "title": "Seventy Candles",
+      "when": "SR -260",
+      "tones": [
+        "bittersweet"
+      ],
+      "minutes": 2,
+      "summary": "Aren's oldest school friend turns seventy. Aren comes to the party looking twenty. The friend's grandchildren think he is a cousin and drag him into their games. The friend watches them and smiles at Aren as if to say: you will still be playing when I am gone. Then cuts the cake.",
+      "moment": true
+    },
+    {
+      "id": "E4-MOF03",
+      "kind": "film",
+      "title": "Saturn Has Rings",
+      "when": "SR -200",
+      "tones": [
+        "wonder"
+      ],
+      "minutes": 2,
+      "summary": "On the roof of the house, Aren's new telescope. He makes his parents look, one after the other, at a small golden planet with rings around it. Saelith, who has seen the stars for longer than anyone, gasps like a child.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO10",
+      "kind": "mission",
+      "title": "The Wire in the Storm",
+      "when": "SR -180",
+      "tones": [
+        "tense",
+        "triumphant"
+      ],
+      "archetype": "keep_the_flame",
+      "mode": "explore",
+      "verb": "repair_the_telegraph_line",
+      "place": "coast_telegraph_poles",
+      "stakes": "a_ceasefire",
+      "lead": "C002",
+      "twist": "The last message before the line died was a love letter from a soldier. The operator sends the ceasefire, and then, because the line is open, sends the letter too",
+      "budget": {
+        "travel": 4,
+        "play": 13,
+        "talk": 2,
+        "scene": 3
+      },
+      "summary": "A ceasefire has been signed, but the telegraph line to the front is down in a storm and the guns will fire at dawn. Follow the wire along the cliffs, find the break, splice it in the wind.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO11",
+      "kind": "mission",
+      "title": "When the Lights Went Out",
+      "when": "SR -130",
+      "tones": [
+        "romantic"
+      ],
+      "archetype": "festival",
+      "mode": "talk",
+      "verb": "waltz_in_the_dark",
+      "place": "electric_ballroom",
+      "stakes": "a_night_together",
+      "lead": "C001",
+      "twist": "In the middle of the waltz the new lights fail. The orchestra stops. Saelith keeps dancing in the dark, humming, and one by one the other couples follow her by candlelight",
+      "budget": {
+        "travel": 3,
+        "play": 7,
+        "talk": 8,
+        "scene": 3
+      },
+      "summary": "The first ball in the city lit entirely by electric light. Saelith wants to go, after centuries of refusing balls. Dress, dance, endure the gossip about the couple who never age.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO12",
+      "kind": "mission",
+      "title": "Telescope Party",
+      "when": "SR 1",
+      "tones": [
+        "funny"
+      ],
+      "archetype": "first_demonstration",
+      "mode": "action",
+      "verb": "host_the_neighbours",
+      "place": "family_house_roof",
+      "stakes": "a_good_evening",
+      "lead": "Aren",
+      "twist": "A neighbour is convinced the Visitor is a satellite that will start showing adverts. By the end of the night Aren has half the building arguing about orbital mechanics, and the snacks are gone anyway",
+      "budget": {
+        "travel": 1,
+        "play": 7,
+        "talk": 12,
+        "scene": 3
+      },
+      "summary": "Aren invites the whole building to the roof to see the Visitor through his telescope. The Immortal and Saelith are in charge of snacks. Neither of them has cooked anything modern successfully in three hundred years.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO13",
+      "kind": "mission",
+      "title": "The Shelter Queue",
+      "when": "SR 6",
+      "tones": [
+        "tense"
+      ],
+      "archetype": "settle_a_quarrel",
+      "mode": "talk",
+      "verb": "calm_the_queue",
+      "place": "civic_centre_queue",
+      "stakes": "order_in_the_city",
+      "lead": "Oona Fitch",
+      "twist": "The man who started it is registering his late wife's elderly mother, who is not on any list. Oona puts the camera down and takes the old woman's place in the queue herself",
+      "budget": {
+        "travel": 2,
+        "play": 5,
+        "talk": 13,
+        "scene": 2
+      },
+      "summary": "Shelter registration opens and the queue at the civic centre is six hours long. A man pushes, another falls, fists come out. Oona Fitch, the family friend with the camera, is in the middle of it.",
+      "moment": true
+    },
+    {
+      "id": "E4-MO14",
+      "kind": "mission",
+      "title": "Dancing in the Kitchen",
+      "when": "SR 9",
+      "tones": [
+        "romantic",
+        "tender"
+      ],
+      "archetype": "shared_task",
+      "mode": "action",
+      "verb": "cook_and_dance",
+      "place": "family_house_kitchen",
+      "stakes": "an_ordinary_night",
+      "lead": "Saelith",
+      "twist": "Aren films them from the doorway without telling them. Years later, in the crater, the Immortal finds the recording on a cracked phone: the only moving picture left of the three of them",
+      "budget": {
+        "travel": 0,
+        "play": 10,
+        "talk": 7,
+        "scene": 3
+      },
+      "summary": "The sirens are being tested outside again. Inside, a dinner to cook together, with the radio on. Burn nothing, drop nothing, and when Saelith's song comes on, dance between the stove and the table.",
+      "moment": true
+    }
+  ]
+}

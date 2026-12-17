@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "era": 5,
+  "doc": "Era 5 (The Loss): moments of life of every tone, played between the spine missions and the story arcs. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is in SR (SR 0 = the year the Visitor is seen). Saelith and Aren die in the bomb of SR 11 (opening films of the era); after that they appear only in memories, recordings and objects. The moments of SR 0-11 are played in Era 4's last chapter (The Visitor) and are in era4-moments.json. Full text: docs/story/moments-of-life.md, section Era 5. Checked by tools/missions/check_missions.py.",
+  "sequence": [
+    {
+      "id": "E5-MOF01",
+      "kind": "film",
+      "title": "Come Up to the Roof",
+      "when": "SR 16",
+      "tones": [
+        "sad"
+      ],
+      "minutes": 1,
+      "summary": "In the ruins, a phone with a cracked screen and one bar of solar charge. One unheard voice message, from June SR 11. Aren's voice: 'Come up to the roof when you're home, I want to show you something.' The message ends. The Immortal plays it again.",
+      "moment": true
+    },
+    {
+      "id": "E5-MO01",
+      "kind": "mission",
+      "title": "Quiz Night on the Delta",
+      "when": "SR 19",
+      "tones": [
+        "funny"
+      ],
+      "archetype": "festival",
+      "mode": "talk",
+      "verb": "answer_on_the_radio",
+      "place": "delta_radio_shack",
+      "stakes": "morale",
+      "lead": "Amos Kettle",
+      "twist": "The Immortal is disqualified for 'having been there'. The winner is a 91-year-old woman from the Strait Isle, who announces on air that she will share the peaches with the Immortal, by mail, in about a year",
+      "budget": {
+        "travel": 1,
+        "play": 6,
+        "talk": 13,
+        "scene": 2
+      },
+      "summary": "Amos Kettle runs a quiz on the radio for every station on the network. The prize: a tin of peaches, the last one on the Delta. The Immortal enters and starts answering history questions too well.",
+      "moment": true
+    },
+    {
+      "id": "E5-MO02",
+      "kind": "mission",
+      "title": "It Grows Toward You",
+      "when": "SR 22",
+      "tones": [
+        "scary"
+      ],
+      "archetype": "field_observation",
+      "mode": "stealth",
+      "verb": "watch_the_growth_in_the_dark",
+      "place": "pharmacy_basement",
+      "stakes": "the_crew",
+      "lead": "Hollis's crew",
+      "twist": "The growth turns toward warmth, slowly, like a plant to the sun. It ignores the others. It turns toward the Immortal",
+      "budget": {
+        "travel": 3,
+        "play": 12,
+        "talk": 3,
+        "scene": 3
+      },
+      "summary": "Hollis's crew needs medicine from a pharmacy basement half full of Bloom growth. Go down with a lamp. Watch how it moves. Take what you need without touching it.",
+      "moment": true
+    },
+    {
+      "id": "E5-MO03",
+      "kind": "mission",
+      "title": "The Dog at the Grave",
+      "when": "SR 24",
+      "tones": [
+        "tender",
+        "sad"
+      ],
+      "archetype": "follow_the_tracks",
+      "mode": "explore",
+      "verb": "follow_the_dog",
+      "place": "empty_suburb",
+      "stakes": "a_companion",
+      "lead": "the Immortal",
+      "twist": "It goes to a grave dug by hand, with a name painted on a board. The dog lies there, and when the Immortal sits down beside it for an hour, it finally comes along. Name it",
+      "budget": {
+        "travel": 6,
+        "play": 9,
+        "talk": 2,
+        "scene": 3
+      },
+      "summary": "A thin dog follows the Immortal for three days at a distance, then runs off. Follow it back through the empty suburb to where it goes every night.",
+      "moment": true
+    },
+    {
+      "id": "E5-MO04",
+      "kind": "mission",
+      "title": "Take Half",
+      "when": "SR 26",
+      "tones": [
+        "risky",
+        "hopeful"
+      ],
+      "archetype": "hunger_run",
+      "mode": "explore",
+      "verb": "siphon_the_depot",
+      "place": "bloom_crusted_depot",
+      "stakes": "the_generator",
+      "lead": "Commander Brannock",
+      "twist": "The tanks are half full, with a note taped to the pump in a stranger's hand: 'Take half. Leave half for the next one.' Whoever wrote it never reached the Refuge",
+      "budget": {
+        "travel": 5,
+        "play": 13,
+        "talk": 2,
+        "scene": 3
+      },
+      "summary": "The Refuge's generators need diesel. The nearest depot is in a city crusted with Bloom growth. Get there, siphon what you can, get out before the machines notice the noise.",
+      "moment": true
+    },
+    {
+      "id": "E5-MO05",
+      "kind": "mission",
+      "title": "A Wedding by Radio",
+      "when": "SR 30",
+      "tones": [
+        "romantic",
+        "bittersweet"
+      ],
+      "archetype": "alliance_oath",
+      "mode": "talk",
+      "verb": "officiate_over_the_air",
+      "place": "radio_room",
+      "stakes": "two_refuges",
+      "lead": "Corin Ashe",
+      "twist": "The Immortal uses the words Saelith wrote for their own wedding in Era 3. Every station on the network stays silent until the end, then all of them answer at once",
+      "budget": {
+        "travel": 1,
+        "play": 5,
+        "talk": 14,
+        "scene": 3
+      },
+      "summary": "A woman at the Refuge and a man at the Northlands station have been talking every night for three years. They will never meet: the road between them is Bloom. They want to marry anyway. Corin Ashe asks the Immortal, the oldest voice on the network, to say the words.",
+      "moment": true
+    },
+    {
+      "id": "E5-MOF02",
+      "kind": "film",
+      "title": "Lio Tan's Pump Sings",
+      "when": "SR 33",
+      "tones": [
+        "funny"
+      ],
+      "minutes": 1,
+      "summary": "The rebuilt pump coughs, shakes, and sprays the whole workshop. For a moment nobody moves. Then someone laughs, and the laughing spreads down the radio line to the Strait Isle, where Lio Tan's people laugh back. It is the first time in years.",
+      "moment": true
+    },
+    {
+      "id": "E5-MO06",
+      "kind": "mission",
+      "title": "Her Coat",
+      "when": "SR 35",
+      "tones": [
+        "sad"
+      ],
+      "archetype": "memorial",
+      "mode": "craft",
+      "verb": "mend_the_coat",
+      "place": "evacuation_centre_store",
+      "stakes": "what_remains_of_her",
+      "lead": "the Immortal",
+      "twist": "In the pocket, a shopping list in her hand, half elvish, half human: 'milk, batteries, bread, learn the birthday song for Aren in human words.' His birthday was in July",
+      "budget": {
+        "travel": 4,
+        "play": 9,
+        "talk": 6,
+        "scene": 3
+      },
+      "summary": "An old evacuation centre's lost-and-found, sealed since SR 11. Among the coats, one with leaves embroidered on the cuffs: Saelith's. It is torn. Mend it.",
+      "moment": true
+    },
+    {
+      "id": "E5-MO07",
+      "kind": "mission",
+      "title": "The Lake Motten Signal",
+      "when": "SR 38",
+      "tones": [
+        "triumphant",
+        "risky"
+      ],
+      "archetype": "keep_the_flame",
+      "mode": "action",
+      "verb": "hold_the_mast_in_the_storm",
+      "place": "lake_motten_mast",
+      "stakes": "a_lost_convoy",
+      "lead": "Erik Sandvall",
+      "twist": "Erik reads poems to keep the convoy company, and gets the last lines wrong. The convoy driver corrects him over the radio from forty kilometres away. They make it",
+      "budget": {
+        "travel": 3,
+        "play": 13,
+        "talk": 3,
+        "scene": 3
+      },
+      "summary": "A storm hits Radio Lake Motten the night a lost convoy is trying to find its way by the station's signal. The mast is swaying. Keep it standing, keep the transmitter fed, keep Erik on the air.",
+      "moment": true
+    },
+    {
+      "id": "E5-MO08",
+      "kind": "mission",
+      "title": "The Children's Wall",
+      "when": "SR 46",
+      "tones": [
+        "tender"
+      ],
+      "archetype": "retell_the_myth",
+      "mode": "talk",
+      "verb": "tell_stories_at_bedtime",
+      "place": "refuge_dormitory",
+      "stakes": "what_the_children_believe",
+      "lead": "the Refuge children",
+      "twist": "The next week the dormitory wall is covered in drawings: elves with enormous ears, a man with a telescope, and a tall figure that is, the children explain, the Immortal throwing a spear very badly",
+      "budget": {
+        "travel": 1,
+        "play": 5,
+        "talk": 14,
+        "scene": 3
+      },
+      "summary": "The Refuge children have never seen the sky, a forest or an elf. Bedtime is the Immortal's turn. Tell them about the stars, the old forest, a son who looked at Saturn every night.",
+      "moment": true
+    },
+    {
+      "id": "E5-MOF03",
+      "kind": "film",
+      "title": "The Goat on the Mast",
+      "when": "SR 49",
+      "tones": [
+        "absurd",
+        "funny"
+      ],
+      "minutes": 1,
+      "summary": "A goat has climbed the Refuge's radio mast and will not come down. Her bleating goes out live on every frequency. One by one, every station still on the network answers with an animal noise of its own.",
+      "moment": true
+    }
+  ]
+}

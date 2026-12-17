@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "era": 6,
+  "doc": "Era 6 (The Alliance): moments of life of every tone, played between the major missions and the story arcs. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is in SR. Full text: docs/story/moments-of-life.md, section Era 6. Checked by tools/missions/check_missions.py.",
+  "sequence": [
+    {
+      "id": "E6-MO01",
+      "kind": "mission",
+      "title": "The Machine Learns an Idiom",
+      "when": "SR 53",
+      "tones": [
+        "funny"
+      ],
+      "archetype": "decode",
+      "mode": "talk",
+      "verb": "teach_the_speech_machine",
+      "place": "refuse_radio_room",
+      "stakes": "the_treaty_talks",
+      "lead": "Erik Sandvall",
+      "twist": "In front of the whole council the machine describes the Bloom as 'a right pain in the backside'. Lt-Col. Vahl keeps a straight face for nine seconds. The Vharr never explain whether they understood the joke",
+      "budget": {
+        "travel": 1,
+        "play": 6,
+        "talk": 13,
+        "scene": 3
+      },
+      "summary": "Erik Sandvall's radio staff are teaching the Vharr speech machine human phrases, so the treaty talks go faster. Someone has been teaching it the phrases people actually use. The first formal session is tomorrow.",
+      "moment": true
+    },
+    {
+      "id": "E6-MOF01",
+      "kind": "film",
+      "title": "Rain on Clean Ground",
+      "when": "SR 54",
+      "tones": [
+        "peaceful",
+        "wonder"
+      ],
+      "minutes": 1,
+      "summary": "The first rain on a field cleared of Bloom. Nobody runs for shelter. Old people, crews, children who have never felt rain on open ground stand in it with their faces up, until they are soaked and laughing.",
+      "moment": true
+    },
+    {
+      "id": "E6-MO02",
+      "kind": "mission",
+      "title": "A Cake for Nell",
+      "when": "SR 56",
+      "tones": [
+        "tender",
+        "triumphant"
+      ],
+      "archetype": "plan_the_stores",
+      "mode": "strategy",
+      "verb": "gather_the_sugar",
+      "place": "refuge_stores",
+      "stakes": "the_first_birthday",
+      "lead": "Madame Arlaud",
+      "twist": "Before the Immortal can finish the plan, people start leaving their own sugar at the nursery door, a spoonful in a twist of paper each. Nobody signs them",
+      "budget": {
+        "travel": 2,
+        "play": 12,
+        "talk": 6,
+        "scene": 3
+      },
+      "summary": "Nell, the first baby grown in a Vharr chamber, turns one. Madame Arlaud wants a real cake. There is no sugar ration for cakes. Find a way, without stealing from the sick.",
+      "moment": true
+    },
+    {
+      "id": "E6-MO03",
+      "kind": "mission",
+      "title": "The Warm Wing",
+      "when": "SR 57",
+      "tones": [
+        "scary"
+      ],
+      "archetype": "hidden_enemy",
+      "mode": "stealth",
+      "verb": "slip_into_the_sealed_wing",
+      "place": "chamber_facility_night",
+      "stakes": "trust_in_the_vharr",
+      "lead": "Sigrun Ahl",
+      "twist": "Rows of chambers, warm, empty, humming, ten times more than the nursery needs. The speech machine, asked the next day, says only: 'spare capacity'. Sigrun writes it down",
+      "budget": {
+        "travel": 2,
+        "play": 13,
+        "talk": 3,
+        "scene": 3
+      },
+      "summary": "Sigrun Ahl has noticed that one wing of the chamber facility uses power every night, though nobody works there. Go in with her after the shift change, past machines that never sleep.",
+      "moment": true
+    },
+    {
+      "id": "E6-MOF02",
+      "kind": "film",
+      "title": "Behind the Barn",
+      "when": "SR 59",
+      "tones": [
+        "romantic",
+        "funny"
+      ],
+      "minutes": 1,
+      "summary": "At the first harvest dance, fifteen-year-old Fridolin, who was afraid of every light, kisses a girl behind the barn and then runs away in panic. The Immortal sees it from the path, and for a moment remembers a bone comb and an obsidian blade.",
+      "moment": true
+    },
+    {
+      "id": "E6-MO04",
+      "kind": "mission",
+      "title": "The Goat Citizen",
+      "when": "SR 60",
+      "tones": [
+        "funny",
+        "absurd"
+      ],
+      "archetype": "festival",
+      "mode": "explore",
+      "verb": "show_the_animals",
+      "place": "great_river_fair",
+      "stakes": "the_children_s_day",
+      "lead": "Nell",
+      "twist": "The goat eats a council notice, a hat and most of the Immortal's lunch, then follows five-year-old Nell home. The council votes, half joking, to register her as a citizen. The register still lists her",
+      "budget": {
+        "travel": 3,
+        "play": 10,
+        "talk": 5,
+        "scene": 2
+      },
+      "summary": "The first harvest fair on the Great River. The chamber-born children have never seen a live animal. The farmers bring a goat. Nobody is ready for what happens.",
+      "moment": true
+    },
+    {
+      "id": "E6-MO05",
+      "kind": "mission",
+      "title": "She Lived Nine More Years",
+      "when": "SR 63",
+      "tones": [
+        "sad",
+        "bittersweet"
+      ],
+      "archetype": "lost_person",
+      "mode": "explore",
+      "verb": "search_the_old_logs",
+      "place": "lakes_country_radio_hut",
+      "stakes": "closure",
+      "lead": "Joel Merritt",
+      "twist": "Her name is in a log from SR 20. She lived nine more years, ran a station, married, and was happy. She asked about Joel on air every month. No one ever answered",
+      "budget": {
+        "travel": 5,
+        "play": 9,
+        "talk": 7,
+        "scene": 3
+      },
+      "summary": "Joel Merritt never knew what happened to his sister after the bomb. Search the ruined radio huts of the Lakes Country for the old station logs.",
+      "moment": true
+    },
+    {
+      "id": "E6-MO06",
+      "kind": "mission",
+      "title": "The Wind Turns",
+      "when": "SR 70",
+      "tones": [
+        "risky"
+      ],
+      "archetype": "escape_the_hazard",
+      "mode": "action",
+      "verb": "lead_the_crew_out_of_the_burn",
+      "place": "coast_burn_line",
+      "stakes": "the_clearing_crew",
+      "lead": "Hollis",
+      "twist": "A Vharr craft passes low and drops foam on the line, and the crew walks out. Was it saving them, or only aiming at the Bloom? Hollis believes the first; the Immortal is not sure",
+      "budget": {
+        "travel": 2,
+        "play": 14,
+        "talk": 2,
+        "scene": 3
+      },
+      "summary": "A Bloom-clearing burn on the coast. The wind turns. The fire comes back toward Hollis's crew faster than a person can run. Find the way out through smoke.",
+      "moment": true
+    },
+    {
+      "id": "E6-MO07",
+      "kind": "mission",
+      "title": "Aren's Book",
+      "when": "SR 75",
+      "tones": [
+        "bittersweet",
+        "tender"
+      ],
+      "archetype": "apprentice",
+      "mode": "talk",
+      "verb": "teach_from_an_old_book",
+      "place": "refuge_schoolroom",
+      "stakes": "nell_s_education",
+      "lead": "Nell",
+      "twist": "Nell reads aloud the dedication Aren wrote on the first page, which the Immortal had never read: 'To my parents, who showed me the sky before anyone else did'",
+      "budget": {
+        "travel": 1,
+        "play": 5,
+        "talk": 13,
+        "scene": 3
+      },
+      "summary": "Nell, twenty now, wants to learn astronomy. The archive has one old book on it. The Immortal recognises it: Aren's, the popular guide he wrote centuries ago. Teach her from it.",
+      "moment": true
+    },
+    {
+      "id": "E6-MO08",
+      "kind": "mission",
+      "title": "The Match",
+      "when": "SR 80",
+      "tones": [
+        "triumphant",
+        "funny"
+      ],
+      "archetype": "win_a_skeptic",
+      "mode": "action",
+      "verb": "keep_goal",
+      "place": "cleared_field_pitch",
+      "stakes": "pride_of_two_towns",
+      "lead": "Tamsin Vey",
+      "twist": "The Vharr speech machine asks for the rules, watches the whole match, and declares the 2–2 draw 'a perfect outcome for both colonies'. Nobody is sure if that is a compliment",
+      "budget": {
+        "travel": 2,
+        "play": 12,
+        "talk": 4,
+        "scene": 3
+      },
+      "summary": "The first football match between the Refuge and the Great River farms, on a field that was Bloom ten years ago. Tamsin Vey puts the Immortal in goal. The Immortal has never played in goal.",
+      "moment": true
+    },
+    {
+      "id": "E6-MO09",
+      "kind": "mission",
+      "title": "Night Shift at the Nursery",
+      "when": "SR 85",
+      "tones": [
+        "tender",
+        "sad"
+      ],
+      "archetype": "shared_task",
+      "mode": "talk",
+      "verb": "rock_the_babies",
+      "place": "nursery_night",
+      "stakes": "madame_arlaud_s_heart",
+      "lead": "Madame Arlaud",
+      "twist": "Toward dawn she notices that the babies cry less when the Immortal holds them, and asks why. The Immortal has no answer. She says: 'Maybe they know you have done this before'",
+      "budget": {
+        "travel": 0,
+        "play": 9,
+        "talk": 11,
+        "scene": 3
+      },
+      "summary": "Thirty chamber babies and two adults on the night shift. Walk them, feed them, sing to them. Madame Arlaud talks while she works: about the children she had before the bomb.",
+      "moment": true
+    },
+    {
+      "id": "E6-MO10",
+      "kind": "mission",
+      "title": "Across the Ice Road",
+      "when": "SR 98",
+      "tones": [
+        "risky",
+        "funny"
+      ],
+      "archetype": "crossing",
+      "mode": "explore",
+      "verb": "drive_across_the_frozen_river",
+      "place": "great_river_ice",
+      "stakes": "the_far_farms",
+      "lead": "Oda",
+      "twist": "Halfway across, Oda tells the Immortal she has never driven on ice, has never seen ice this thick, and is singing to stop her hands shaking. She sings louder",
+      "budget": {
+        "travel": 3,
+        "play": 13,
+        "talk": 4,
+        "scene": 3
+      },
+      "summary": "The far farms need Oda's tractor before the thaw, and the only road is the frozen river. Walk ahead of the tractor testing the ice, guide her line, listen for cracks.",
+      "moment": true
+    },
+    {
+      "id": "E6-MO11",
+      "kind": "mission",
+      "title": "A Ring of First Steel",
+      "when": "SR 100",
+      "tones": [
+        "romantic",
+        "funny"
+      ],
+      "archetype": "experiment",
+      "mode": "craft",
+      "verb": "cast_a_tiny_ring",
+      "place": "great_river_furnace",
+      "stakes": "a_proposal",
+      "lead": "Ruairi",
+      "twist": "When he finally kneels, she laughs and opens her hand: she proposes first, with a ring she twisted from Vharr cable in the night shift. They wear both",
+      "budget": {
+        "travel": 1,
+        "play": 13,
+        "talk": 6,
+        "scene": 3
+      },
+      "summary": "Ruairi wants to propose with a ring made from the first steel poured on the Great River. A furnace built for eighty thousand tonnes is not built for a ring. Help him cast it.",
+      "moment": true
+    },
+    {
+      "id": "E6-MOF03",
+      "kind": "film",
+      "title": "Grey at the Temples",
+      "when": "SR 104",
+      "tones": [
+        "bittersweet"
+      ],
+      "minutes": 1,
+      "summary": "Fridolin, the boy of SR 52 who was afraid of every light, sits on the porch at sixty, grey at the temples, teaching his grandson to whistle. He catches the Immortal watching and says: 'Don't. I know. You still look the same.'",
+      "moment": true
+    }
+  ]
+}

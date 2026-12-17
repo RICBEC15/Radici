@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "era": 9,
+  "doc": "Era 9 (The Mortal Years): moments of life of every tone, played between the major missions and the story arcs. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is in SR; the Immortal is mortal from SR 881 until the reweaving (SR 935). Full text: docs/story/moments-of-life.md, section Era 9. Checked by tools/missions/check_missions.py.",
+  "sequence": [
+    {
+      "id": "E9-MO01",
+      "kind": "mission",
+      "title": "The First Cold",
+      "when": "SR 884",
+      "tones": [
+        "funny",
+        "tender"
+      ],
+      "archetype": "heal_the_sick",
+      "mode": "talk",
+      "verb": "nurse_a_cold",
+      "place": "loomside_house_bed",
+      "stakes": "the_household",
+      "lead": "C394",
+      "twist": "Saelith laughs and points out that she has had a hundred colds in ten thousand years and never once made this much noise. Aren makes soup from the Era 4 recipe and burns it, as the Immortal always did",
+      "budget": {
+        "travel": 0,
+        "play": 8,
+        "talk": 14,
+        "scene": 2
+      },
+      "summary": "For the first time in all of history, the Immortal has a cold. A runny nose, a fever, self-pity on a scale nobody has ever seen. Saelith and Aren take care of them.",
+      "moment": true
+    },
+    {
+      "id": "E9-MO02",
+      "kind": "mission",
+      "title": "Aren Teaches His Father to Swim",
+      "when": "SR 886",
+      "tones": [
+        "funny",
+        "risky"
+      ],
+      "archetype": "crossing",
+      "mode": "action",
+      "verb": "swim_across_the_lagoon",
+      "place": "loomside_lagoon",
+      "stakes": "pride",
+      "lead": "C395",
+      "twist": "Halfway across a cramp grips the Immortal's leg, and for a moment it is not a lesson. Aren gets them back. On the shore both are shaking, and then both laugh, and Aren says: 'Now we're even for the ice canal'",
+      "budget": {
+        "travel": 2,
+        "play": 12,
+        "talk": 6,
+        "scene": 3
+      },
+      "summary": "The Immortal never needed to swim well: drowning only meant waking up later. Now it would be final. Aren teaches his father to swim across the lagoon.",
+      "moment": true
+    },
+    {
+      "id": "E9-MOF01",
+      "kind": "film",
+      "title": "A Day Off From Saving Anything",
+      "when": "SR 889",
+      "tones": [
+        "peaceful",
+        "romantic"
+      ],
+      "minutes": 2,
+      "summary": "Saelith declares a day off. No search, no Engine, no Keepers. She takes the Immortal to a meadow above Loomside, they eat, they sleep in the grass, and she counts the new lines at the corners of their eyes like treasure.",
+      "moment": true
+    },
+    {
+      "id": "E9-MO03",
+      "kind": "mission",
+      "title": "The Wrinkle Cream",
+      "when": "SR 893",
+      "tones": [
+        "absurd",
+        "funny"
+      ],
+      "archetype": "trade_deal",
+      "mode": "talk",
+      "verb": "haggle_for_the_cream",
+      "place": "loomside_market",
+      "stakes": "vanity",
+      "lead": "Governor Ilyan",
+      "twist": "The trader is a great-grandchild of a cheat the Immortal caught at cards in Era 8 and has the same smile. Saelith buys a jar 'for the joke' and keeps it on a shelf, unopened, for the rest of the era",
+      "budget": {
+        "travel": 2,
+        "play": 6,
+        "talk": 13,
+        "scene": 3
+      },
+      "summary": "A Loomside trader sells a cream that 'stops ageing'. The Immortal, who knows exactly how hard that is, goes to expose the trick, and gets drawn into a negotiation for a jar anyway.",
+      "moment": true
+    },
+    {
+      "id": "E9-MO04",
+      "kind": "mission",
+      "title": "Not Too Old to Dance",
+      "when": "SR 902",
+      "tones": [
+        "romantic",
+        "bittersweet"
+      ],
+      "archetype": "festival",
+      "mode": "explore",
+      "verb": "dance_at_the_harvest",
+      "place": "loomside_square",
+      "stakes": "a_night_together",
+      "lead": "C394",
+      "twist": "They dance the elven step in the snow from Era 3. The Immortal's knee gives out on the last turn, and they end it sitting on the ground, laughing, while the young couples dance around them",
+      "budget": {
+        "travel": 1,
+        "play": 9,
+        "talk": 8,
+        "scene": 3
+      },
+      "summary": "The Loomside harvest dance. The Immortal is grey and stiff now; Saelith has not changed. She asks for every dance, slower each time.",
+      "moment": true
+    },
+    {
+      "id": "E9-MO05",
+      "kind": "mission",
+      "title": "The Storm at the Ridge",
+      "when": "SR 905",
+      "tones": [
+        "risky",
+        "scary"
+      ],
+      "archetype": "shelter_before_dark",
+      "mode": "craft",
+      "verb": "anchor_the_observatory",
+      "place": "ridge_observatory",
+      "stakes": "aren_s_instruments",
+      "lead": "C395",
+      "twist": "The dome holds. During the worst of the storm Aren admits he only stayed because he was afraid that if he came down, the Immortal would climb up after him. Which they did",
+      "budget": {
+        "travel": 3,
+        "play": 12,
+        "talk": 4,
+        "scene": 3
+      },
+      "summary": "A storm hits the ridge where Aren has built his observatory. He will not leave his instruments. The old Immortal climbs up anyway to help anchor the dome before the wind tears it off.",
+      "moment": true
+    },
+    {
+      "id": "E9-MO06",
+      "kind": "mission",
+      "title": "Ashe's Garden",
+      "when": "SR 914",
+      "tones": [
+        "sad",
+        "tender"
+      ],
+      "archetype": "win_a_skeptic",
+      "mode": "talk",
+      "verb": "visit_the_rival",
+      "place": "ashe_garden_house",
+      "stakes": "understanding",
+      "lead": "Calder Ashe",
+      "twist": "He grows the same plants Saelith grows. His mother took the cuttings from the Immortal's memory garden on the crater hill (Era 7), long before Saelith came back. They spend the afternoon disagreeing about everything except the roses",
+      "budget": {
+        "travel": 2,
+        "play": 6,
+        "talk": 14,
+        "scene": 2
+      },
+      "summary": "Calder Ashe, speaker of the Ever, the movement that fights the Immortal for the cure, is near his five hundredth year. He invites the Immortal to his garden. No crowd, no cause.",
+      "moment": true
+    },
+    {
+      "id": "E9-MO07",
+      "kind": "mission",
+      "title": "Tamsin's Ransom",
+      "when": "SR 924",
+      "tones": [
+        "tense",
+        "risky"
+      ],
+      "archetype": "rescue_captives",
+      "mode": "stealth",
+      "verb": "slip_into_the_camp",
+      "place": "storm_country_camp",
+      "stakes": "tamsin_fen_s_life",
+      "lead": "Tamsin Fen",
+      "twist": "Tamsin has already half escaped on her own and is annoyed at being rescued. On the way back she writes it into the History Book with the Immortal as 'useful, mostly'",
+      "budget": {
+        "travel": 4,
+        "play": 13,
+        "talk": 3,
+        "scene": 3
+      },
+      "summary": "Tamsin Fen has been kidnapped by a splinter of the Ever. The old Immortal cannot fight as they did. Get in by patience and cunning, and get her out.",
+      "moment": true
+    },
+    {
+      "id": "E9-MOF02",
+      "kind": "film",
+      "title": "Aren's Hand on the Door",
+      "when": "SR 927",
+      "tones": [
+        "tender",
+        "bittersweet"
+      ],
+      "minutes": 1,
+      "summary": "After the Immortal's heart failure, Aren sleeps on the floor outside their door for a month. One morning Saelith finds him there and sits beside him. They do not speak. Inside, the Immortal can hear them both breathing.",
+      "moment": true
+    },
+    {
+      "id": "E9-MO08",
+      "kind": "mission",
+      "title": "Every Face That Remembered",
+      "when": "SR 933",
+      "tones": [
+        "triumphant",
+        "tender"
+      ],
+      "archetype": "retell_the_myth",
+      "mode": "talk",
+      "verb": "gather_the_memories",
+      "place": "loomside_shore",
+      "stakes": "the_thread",
+      "lead": "The Last Chronicler",
+      "twist": "Most memories are grand. The one the Loom takes first is the smallest: a child's drawing from the Era 5 Refuge wall, kept for nine centuries, of a tall figure throwing a spear very badly",
+      "budget": {
+        "travel": 3,
+        "play": 6,
+        "talk": 13,
+        "scene": 3
+      },
+      "summary": "The thread for the new Ember is a people's memory of the Immortal. Go along the shore where people have come from every colony and hear what they remember.",
+      "moment": true
+    },
+    {
+      "id": "E9-MOF03",
+      "kind": "film",
+      "title": "The Cut That Closes",
+      "when": "SR 935",
+      "tones": [
+        "triumphant",
+        "romantic"
+      ],
+      "minutes": 2,
+      "summary": "After the reweaving. By the same stream as the first morning of the era, the Immortal cuts a hand on the same stone, on purpose. It closes. Saelith takes the hand, looks at it, and then, very hard, flicks the Immortal on the forehead for scaring her for fifty years.",
+      "moment": true
+    }
+  ]
+}
