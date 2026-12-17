@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "era": 7,
+  "doc": "Era 7 (The War for the Sun): moments of life of every tone, played between the spine, the Immortal's own missions, the character arcs and the front missions. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is in SR. Cloudborn characters are adults on screen and have no romance (era-7 detail §11). Full text: docs/story/moments-of-life.md, section Era 7. Checked by tools/missions/check_missions.py.",
+  "sequence": [
+    {
+      "id": "E7-MO01",
+      "kind": "mission",
+      "title": "Fifty Days of Weddings",
+      "when": "SR 108",
+      "tones": [
+        "romantic",
+        "funny"
+      ],
+      "archetype": "festival",
+      "mode": "talk",
+      "verb": "witness_the_weddings",
+      "place": "refuge_chapel_square",
+      "stakes": "the_last_peace",
+      "lead": "Madame Arlaud",
+      "twist": "The Immortal signs as witness at forty-one weddings in one day. At the last one the bride is Madame Arlaud herself, marrying the nursery's old night porter, 'because why on earth not'",
+      "budget": {
+        "travel": 2,
+        "play": 7,
+        "talk": 11,
+        "scene": 3
+      },
+      "summary": "The Hollow are fifty days away. Half the town decides to marry before they arrive. Madame Arlaud, eighty, runs the chapel square like a field hospital and puts the Immortal to work as a witness.",
+      "moment": true
+    },
+    {
+      "id": "E7-MOF01",
+      "kind": "film",
+      "title": "Plumes Over the Giant",
+      "when": "SR 109",
+      "tones": [
+        "scary",
+        "wonder"
+      ],
+      "minutes": 2,
+      "summary": "From the Giant station, Paavo Rinne's crew watches the Hollow fleet decelerate: a hundred blue plumes opening over the clouds of the largest planet, silent and beautiful. Nobody speaks. Then the station lights go red.",
+      "moment": true
+    },
+    {
+      "id": "E7-MO02",
+      "kind": "mission",
+      "title": "The Shelter Under the Bakery",
+      "when": "SR 111",
+      "tones": [
+        "tense",
+        "tender"
+      ],
+      "archetype": "endure_the_night",
+      "mode": "action",
+      "verb": "keep_the_children_calm",
+      "place": "bakery_cellar_shelter",
+      "stakes": "twelve_children",
+      "lead": "Oda",
+      "twist": "Oda makes them knead dough all night so their hands are busy. At dawn they climb out with forty loaves, and the street, which has nothing left, eats",
+      "budget": {
+        "travel": 1,
+        "play": 11,
+        "talk": 8,
+        "scene": 3
+      },
+      "summary": "A Hollow strike on the Great River towns. Twelve children in a bakery cellar, Oda and the Immortal with them. Keep the lamp lit, the door shut, and the children from hearing what is outside.",
+      "moment": true
+    },
+    {
+      "id": "E7-MO03",
+      "kind": "mission",
+      "title": "First Rain on the Cloudborn",
+      "when": "SR 122",
+      "tones": [
+        "tender",
+        "wonder"
+      ],
+      "archetype": "shared_task",
+      "mode": "talk",
+      "verb": "walk_in_the_rain",
+      "place": "camp_landing_field",
+      "stakes": "eia_s_trust",
+      "lead": "Eia",
+      "twist": "Eia steps out, stands still, and then laughs for the first time anyone has heard. 'It is free,' she says. 'Nobody makes it.' The word for rain becomes the Cloudborn's first word of their own language",
+      "budget": {
+        "travel": 2,
+        "play": 8,
+        "talk": 10,
+        "scene": 3
+      },
+      "summary": "Eia and the first Cloudborn on Home have lived all their lives under a roof. It starts to rain. They are afraid. Walk out into it with them, explain it, let them choose.",
+      "moment": true
+    },
+    {
+      "id": "E7-MO04",
+      "kind": "mission",
+      "title": "The Cat Who Stowed Away",
+      "when": "SR 131",
+      "tones": [
+        "funny",
+        "risky"
+      ],
+      "archetype": "derelict",
+      "mode": "explore",
+      "verb": "search_the_ship_for_the_cat",
+      "place": "passenger_ship_holds",
+      "stakes": "the_crossing",
+      "lead": "Iru",
+      "twist": "It is a cat, smuggled aboard by a Cloudborn child who had never owned anything. The cat's sensor alarms accidentally fool a Hollow scout into thinking the ship is a decoy. She is given a rank",
+      "budget": {
+        "travel": 2,
+        "play": 12,
+        "talk": 6,
+        "scene": 3
+      },
+      "summary": "On a passenger crossing under Hollow fire, pilot Iru reports a fault in the cargo holds: something keeps tripping the sensors. Search the dark holds of a ship that must stay silent.",
+      "moment": true
+    },
+    {
+      "id": "E7-MO05",
+      "kind": "mission",
+      "title": "Teodor Meets Himself",
+      "when": "SR 135",
+      "tones": [
+        "absurd",
+        "bittersweet"
+      ],
+      "archetype": "settle_a_quarrel",
+      "mode": "talk",
+      "verb": "mediate_two_men",
+      "place": "cloudborn_camp_mess",
+      "stakes": "two_lives",
+      "lead": "Teodor Brask",
+      "twist": "They argue about everything, finish each other's sentences, and find they hate the same food. By the end of the meal Teodor calls Brannoc 'my younger brother', and Brannoc corrects him: 'Twin. I'm better looking'",
+      "budget": {
+        "travel": 1,
+        "play": 5,
+        "talk": 14,
+        "scene": 3
+      },
+      "summary": "Teodor Brask, who never knew he was cloned, sits down at a table with Brannoc, his copy, for the first time. Both are stubborn. Both think the other should change his name. Keep them talking.",
+      "moment": true
+    },
+    {
+      "id": "E7-MOF02",
+      "kind": "film",
+      "title": "Defiance 1 Fires",
+      "when": "SR 150",
+      "tones": [
+        "triumphant"
+      ],
+      "minutes": 2,
+      "summary": "In the workshop on the Red World, Yusuf Adeyemi's team, who built a warship in secret, watch the first shot of Defiance 1 on a grainy screen. A Hollow ship breaks apart. Someone starts crying. Yusuf orders more coffee for everyone, and there is no coffee, and they laugh at that too.",
+      "moment": true
+    },
+    {
+      "id": "E7-MO06",
+      "kind": "mission",
+      "title": "The Drummers' Night",
+      "when": "SR 152",
+      "tones": [
+        "triumphant"
+      ],
+      "archetype": "apprentice",
+      "mode": "craft",
+      "verb": "make_a_drum",
+      "place": "drummer_battalion_hall",
+      "stakes": "one_battalion",
+      "lead": "Major Ilse Dunmore",
+      "twist": "The Cloudborn have no songs of their own, so they play the rhythm of the chamber pumps they grew up to. The humans learn it. It becomes the battalion's march",
+      "budget": {
+        "travel": 1,
+        "play": 13,
+        "talk": 6,
+        "scene": 3
+      },
+      "summary": "Drummer Battalion is humans and Cloudborn who do not trust each other. Major Dunmore orders a night of drum-making instead of drill: hide, frame, rope. Help each squad build one and play it.",
+      "moment": true
+    },
+    {
+      "id": "E7-MO07",
+      "kind": "mission",
+      "title": "Saelith's Memory Garden",
+      "when": "SR 158",
+      "tones": [
+        "sad",
+        "romantic"
+      ],
+      "archetype": "memorial",
+      "mode": "craft",
+      "verb": "plant_a_memory_garden",
+      "place": "ruined_home_city_hill",
+      "stakes": "what_she_loved",
+      "lead": "the Immortal",
+      "twist": "Children from the nearby camp help without being asked. One of them asks who the garden is for. Tell her, or say only 'for someone who liked gardens'",
+      "budget": {
+        "travel": 5,
+        "play": 11,
+        "talk": 4,
+        "scene": 3
+      },
+      "summary": "A lull in the war. The Immortal goes back to the hill above the crater where the home city stood and plants the plants Saelith grew on every roof she ever had, from seeds kept for 147 years.",
+      "moment": true
+    },
+    {
+      "id": "E7-MO08",
+      "kind": "mission",
+      "title": "Fridolin's Last Joke",
+      "when": "SR 172",
+      "tones": [
+        "sad",
+        "funny"
+      ],
+      "archetype": "heal_the_sick",
+      "mode": "talk",
+      "verb": "sit_with_the_old_man",
+      "place": "fridolin_house",
+      "stakes": "a_friend_s_ending",
+      "lead": "Fridolin",
+      "twist": "His last request: that the Immortal tell everyone at his funeral that he was afraid of the dark until the very end. He wasn't. He just wants them to laugh",
+      "budget": {
+        "travel": 2,
+        "play": 6,
+        "talk": 14,
+        "scene": 3
+      },
+      "summary": "Fridolin, the boy who was afraid of every light, is dying at a great age. He wants the Immortal there, and he wants to be funny about it.",
+      "moment": true
+    },
+    {
+      "id": "E7-MO09",
+      "kind": "mission",
+      "title": "The Long Way Home",
+      "when": "SR 178",
+      "tones": [
+        "risky",
+        "hopeful"
+      ],
+      "archetype": "escort",
+      "mode": "action",
+      "verb": "escort_the_last_column",
+      "place": "cloud_world_habitat_corridor",
+      "stakes": "the_last_hostages",
+      "lead": "Tesh",
+      "twist": "Halfway out the column stops: the workers want to bring the chamber pumps. They are the only thing they ever owned. Carry them, or persuade them to leave them behind",
+      "budget": {
+        "travel": 3,
+        "play": 13,
+        "talk": 5,
+        "scene": 3
+      },
+      "summary": "The uprising is almost won. Tesh, who stayed to fight from inside, has the last column of Cloudborn workers to bring out through corridors the Vharr still guard.",
+      "moment": true
+    },
+    {
+      "id": "E7-MOF03",
+      "kind": "film",
+      "title": "We Are Free",
+      "when": "SR 180",
+      "tones": [
+        "triumphant",
+        "bittersweet"
+      ],
+      "minutes": 2,
+      "summary": "The night after the uprising. Bonfires on three planets, linked by radio with the light-lag stretching every cheer into a slow echo. The Immortal alone on the hill garden, listening to it, with Saelith's plants flowering for the first time.",
+      "moment": true
+    }
+  ]
+}

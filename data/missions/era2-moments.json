@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "era": 2,
+  "doc": "Era 2 (Villages): moments of life of every tone, played between the story, turning-point, character and village missions. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is the village year of a reference run (the engagement falls around village year 3). Full text: docs/story/moments-of-life.md, section Era 2. Checked by tools/missions/check_missions.py.",
+  "sequence": [
+    {
+      "id": "E2-MO01",
+      "kind": "mission",
+      "title": "The Goat Who Ate the Calendar",
+      "when": "village year 1",
+      "tones": [
+        "funny"
+      ],
+      "archetype": "field_observation",
+      "mode": "explore",
+      "verb": "read_the_stars_for_sowing",
+      "place": "toren_field",
+      "stakes": "the_harvest",
+      "lead": "C053",
+      "twist": "Saelith knew the date all along (the elves count by which trees blossom) and let the Immortal struggle for an hour because watching them squint at the sky was the best thing she had seen all spring",
+      "budget": {
+        "travel": 2,
+        "play": 11,
+        "talk": 5,
+        "scene": 2
+      },
+      "summary": "Toren's goat has eaten the notched stick that counted the days to sowing. Without it nobody knows when to plant. Watch the stars, the birds and the river to find the right day again.",
+      "moment": true
+    },
+    {
+      "id": "E2-MO02",
+      "kind": "mission",
+      "title": "The Lookout Hill",
+      "when": "village year 2",
+      "tones": [
+        "romantic",
+        "funny"
+      ],
+      "archetype": "her_request",
+      "mode": "explore",
+      "verb": "climb_the_lookout_hill",
+      "place": "lookout_hill",
+      "stakes": "the_courtship",
+      "lead": "C001",
+      "twist": "They are not alone: half the village followed them, Mirrin in front, and when Saelith finally takes the Immortal's hand the whole hillside cheers",
+      "budget": {
+        "travel": 3,
+        "play": 9,
+        "talk": 7,
+        "scene": 3
+      },
+      "summary": "Mirrin (C079) has told Saelith what 'courting' means among humans. Saelith asks the Immortal to show her where humans go to be alone. Find the place, climb it at sunset, answer her questions about this strange human custom.",
+      "moment": true
+    },
+    {
+      "id": "E2-MOF01",
+      "kind": "film",
+      "title": "Promised Hands",
+      "when": "village year 3",
+      "tones": [
+        "romantic"
+      ],
+      "minutes": 2,
+      "summary": "After the engagement. The new house's wall is still wet clay. Saelith presses her hand into it; the Immortal presses theirs beside it. She looks at the two prints for a long time and says, in the band's language, the word for 'tomorrow'.",
+      "moment": true
+    },
+    {
+      "id": "E2-MOF02",
+      "kind": "film",
+      "title": "Arrows in the Dark",
+      "when": "village year 4",
+      "tones": [
+        "scary"
+      ],
+      "minutes": 2,
+      "summary": "Omo's first raid (C057), seen from the hiding place of a child under the granary floor: the torches, the running feet, an arrow through the wicker, and the Immortal's legs planted in front of the hole, not moving until morning.",
+      "moment": true
+    },
+    {
+      "id": "E2-MO03",
+      "kind": "mission",
+      "title": "Kael's Dog",
+      "when": "village year 9",
+      "tones": [
+        "sad"
+      ],
+      "archetype": "memorial",
+      "mode": "craft",
+      "verb": "carve_a_grave_marker",
+      "place": "village_gate",
+      "stakes": "grief",
+      "lead": "C092",
+      "twist": "When the marker stands, the dog lies on the grave for a night, then gets up and follows the Immortal home. She is of Tesh's wolf line, and her pups will guard the family for centuries (Pim, Era 4, is one of them)",
+      "budget": {
+        "travel": 1,
+        "play": 9,
+        "talk": 8,
+        "scene": 3
+      },
+      "summary": "Kael died in the first war. Every evening his dog waits at the gate for him. Carve a marker for Kael's grave and try to bring the dog home; it will not eat.",
+      "moment": true
+    },
+    {
+      "id": "E2-MO04",
+      "kind": "mission",
+      "title": "Flood at Harvest",
+      "when": "village year 11",
+      "tones": [
+        "risky"
+      ],
+      "archetype": "disaster_relief",
+      "mode": "action",
+      "verb": "save_the_sledges",
+      "place": "river_terraces",
+      "stakes": "a_year_of_food",
+      "lead": "C058",
+      "twist": "Shen-Ka chooses the grain over her own hut and tells the Immortal to carry the children. Her peace offering (C13) is paid that winter with grain she saved",
+      "budget": {
+        "travel": 2,
+        "play": 14,
+        "talk": 3,
+        "scene": 3
+      },
+      "summary": "A storm upriver. The flood comes in an hour, while the harvest is still on the sledges in the low field and Shen-Ka's children are in the reed hut. Choose what to save first.",
+      "moment": true
+    },
+    {
+      "id": "E2-MO05",
+      "kind": "mission",
+      "title": "The First Beer",
+      "when": "village year 13",
+      "tones": [
+        "absurd",
+        "funny"
+      ],
+      "archetype": "experiment",
+      "mode": "craft",
+      "verb": "ferment_the_gruel",
+      "place": "hadra_granary",
+      "stakes": "the_council",
+      "lead": "C052",
+      "twist": "By nightfall the council has voted Toren's goat chief of the village. The next morning Hadra, sober, keeps the vote for one full day 'so you all remember what a council is worth'",
+      "budget": {
+        "travel": 1,
+        "play": 10,
+        "talk": 8,
+        "scene": 3
+      },
+      "summary": "A pot of wet grain left too long tastes strange and makes people happy. Brew it on purpose, carefully. The council of elders tastes it before the Immortal can stop them.",
+      "moment": true
+    },
+    {
+      "id": "E2-MO06",
+      "kind": "mission",
+      "title": "The Secret Meetings",
+      "when": "village year 16",
+      "tones": [
+        "romantic",
+        "risky"
+      ],
+      "archetype": "outsider_in",
+      "mode": "stealth",
+      "verb": "cover_two_lovers",
+      "place": "ezer_village_orchard",
+      "stakes": "a_marriage",
+      "lead": "C051",
+      "twist": "Ezer (C084) knew from the first night. He asks the Immortal only one thing: 'Will the grandchildren be proper?' The Immortal's answer decides how he greets Liraen at the wedding (F09)",
+      "budget": {
+        "travel": 3,
+        "play": 10,
+        "talk": 6,
+        "scene": 2
+      },
+      "summary": "Liraen and Yaro, Ezer's son, meet in secret in the orchard between the two villages. Both fathers would stop it. Keep watch, lead the patrols away, carry the messages.",
+      "moment": true
+    },
+    {
+      "id": "E2-MO07",
+      "kind": "mission",
+      "title": "The Pot That Holds Water",
+      "when": "village year 20",
+      "tones": [
+        "triumphant",
+        "funny"
+      ],
+      "archetype": "first_demonstration",
+      "mode": "talk",
+      "verb": "show_the_fired_pot",
+      "place": "kiln_yard",
+      "stakes": "trust_in_new_things",
+      "lead": "C079",
+      "twist": "Nine pots crack. The one that holds is Saelith's, the crooked ugly one she made laughing, and the village calls that shape 'the elf's pot' for a thousand years",
+      "budget": {
+        "travel": 1,
+        "play": 8,
+        "talk": 9,
+        "scene": 3
+      },
+      "summary": "The first kiln. Ten pots go in, the village waits, half of them say fire belongs to cooking and not to clay. Open the kiln in front of everyone and pour the water.",
+      "moment": true
+    },
+    {
+      "id": "E2-MO08",
+      "kind": "mission",
+      "title": "The Voice of the God",
+      "when": "village year 25",
+      "tones": [
+        "scary",
+        "funny"
+      ],
+      "archetype": "hidden_enemy",
+      "mode": "stealth",
+      "verb": "sneak_into_the_temple",
+      "place": "haam_temple_night",
+      "stakes": "the_god_s_grain",
+      "lead": "C072",
+      "twist": "The god's voice is Haam's nephew in a pit with a cow horn, very bored and very hungry. He trades the truth for a meal",
+      "budget": {
+        "travel": 2,
+        "play": 11,
+        "talk": 4,
+        "scene": 3
+      },
+      "summary": "Nell (C072) says the temple's god talks at night and asks for grain. Sneak in after dark. Voices come from under the floor; the lamps go out by themselves.",
+      "moment": true
+    },
+    {
+      "id": "E2-MO09",
+      "kind": "mission",
+      "title": "Mirrin Sees the Sea",
+      "when": "village year 40",
+      "tones": [
+        "bittersweet"
+      ],
+      "archetype": "journey_together",
+      "mode": "explore",
+      "verb": "carry_her_to_the_coast",
+      "place": "coast_road_dunes",
+      "stakes": "a_last_wish",
+      "lead": "C079",
+      "twist": "At the dunes Mirrin looks at the water for a long time and says one word: the elvish word Saelith said on her own first day at the sea, the word that means 'enough'. Saelith taught it to her years ago. Mirrin dies a month later with sand still in her shoes",
+      "budget": {
+        "travel": 5,
+        "play": 9,
+        "talk": 7,
+        "scene": 3
+      },
+      "summary": "Mirrin, Saelith's first human friend, is old and has never seen the sea. Saelith has, once (E2-M12). Carry Mirrin on a litter across three days of road; she sings all the way and complains about every bump.",
+      "moment": true
+    },
+    {
+      "id": "E2-MO10",
+      "kind": "mission",
+      "title": "The Silent Hunt",
+      "when": "village year 52",
+      "tones": [
+        "funny",
+        "proud"
+      ],
+      "archetype": "hunt",
+      "mode": "action",
+      "verb": "hunt_in_silence",
+      "place": "old_forest_oaks",
+      "stakes": "honour",
+      "lead": "C088",
+      "twist": "A boar charges and chases them both up the same tree. Iorveth-Nal laughs for the first time in two hundred years. He still wants the elves gone, but now he says it more politely",
+      "budget": {
+        "travel": 3,
+        "play": 11,
+        "talk": 4,
+        "scene": 3
+      },
+      "summary": "Iorveth-Nal (C088), who wants nothing to do with humans, challenges the Immortal to an elven silent hunt. No word, no broken twig. Win, lose, or play to a draw.",
+      "moment": true
+    },
+    {
+      "id": "E2-MO11",
+      "kind": "mission",
+      "title": "The Boundary Stone",
+      "when": "village year 70",
+      "tones": [
+        "tense",
+        "funny"
+      ],
+      "archetype": "settle_a_quarrel",
+      "mode": "talk",
+      "verb": "judge_the_stone",
+      "place": "north_fields",
+      "stakes": "neighbours",
+      "lead": "C053",
+      "twist": "The stone was moved by children, who use it every night as the goal of a racing game. Both families have children in the game",
+      "budget": {
+        "travel": 2,
+        "play": 6,
+        "talk": 11,
+        "scene": 3
+      },
+      "summary": "Two families wake to find the boundary stone between their fields moved three paces. Sickles come out. Old Toren asks the Immortal to judge before blood is spilled.",
+      "moment": true
+    },
+    {
+      "id": "E2-MOF03",
+      "kind": "film",
+      "title": "Grey in Every Head But Two",
+      "when": "village year 90",
+      "tones": [
+        "bittersweet"
+      ],
+      "minutes": 2,
+      "summary": "The burial of the last person who was there when the village was founded. The whole village is grey or young. At the edge of the crowd stand two people who look exactly as they did on the first day.",
+      "moment": true
+    }
+  ]
+}

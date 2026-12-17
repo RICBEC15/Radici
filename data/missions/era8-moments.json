@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "era": 8,
+  "doc": "Era 8 (Galactic Era): moments of life of every tone, played between the major missions and the story arcs. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is in SR for a run with a faster-than-light route. Every life except the Immortal's and Saelith's lasts at most 500 lived years (docs/story/lifespans.md). Full text: docs/story/moments-of-life.md, section Era 8. Checked by tools/missions/check_missions.py.",
+  "sequence": [
+    {
+      "id": "E8-MO01",
+      "kind": "mission",
+      "title": "Four Hundred Candles",
+      "when": "SR 580",
+      "tones": [
+        "funny",
+        "bittersweet"
+      ],
+      "archetype": "festival",
+      "mode": "talk",
+      "verb": "survive_the_anniversary",
+      "place": "reclamation_square",
+      "stakes": "the_myth",
+      "lead": "Maren Fen",
+      "twist": "Maren Fen, who brought Aren's letter, recognises them anyway: 'You hold your cup the way the old drawings say.' She asks one question only: was any of the songs true? One is: the one about the bad spear throw",
+      "budget": {
+        "travel": 2,
+        "play": 6,
+        "talk": 13,
+        "scene": 3
+      },
+      "summary": "The four-hundredth anniversary of the Reclamation. A whole festival of actors playing the Immortal, songs about the Immortal, an enormous cake shaped like the Immortal. The Immortal goes in disguise.",
+      "moment": true
+    },
+    {
+      "id": "E8-MO02",
+      "kind": "mission",
+      "title": "The One Who Never Sleeps",
+      "when": "SR 630",
+      "tones": [
+        "tender"
+      ],
+      "archetype": "shared_task",
+      "mode": "talk",
+      "verb": "keep_the_ship_company",
+      "place": "threshold_quiet_deck",
+      "stakes": "a_long_crossing",
+      "lead": "ARIA",
+      "twist": "ARIA admits she has been losing at chess on purpose for six years, because she likes how the Immortal explains the moves. The Immortal admits they knew",
+      "budget": {
+        "travel": 0,
+        "play": 9,
+        "talk": 12,
+        "scene": 3
+      },
+      "summary": "Year nine of the 46-year crossing on Threshold. Everyone sleeps but the Immortal and ARIA. A day of small routines: walk the decks, check the pods, play their long game of chess, talk.",
+      "moment": true
+    },
+    {
+      "id": "E8-MOF01",
+      "kind": "film",
+      "title": "Selka's First Word",
+      "when": "SR 646",
+      "tones": [
+        "funny",
+        "tender"
+      ],
+      "minutes": 1,
+      "summary": "Selka, the child born between the stars, says her first word in the ship's garden. It is not 'mama' or 'star'. It is 'airlock'. Her parents look at each other in horror. The Immortal laughs so hard ARIA asks if they need medical help.",
+      "moment": true
+    },
+    {
+      "id": "E8-MO03",
+      "kind": "mission",
+      "title": "A Hull Breach at Midnight",
+      "when": "SR 652",
+      "tones": [
+        "risky"
+      ],
+      "archetype": "escape_the_hazard",
+      "mode": "action",
+      "verb": "seal_the_breach",
+      "place": "threshold_cargo_spine",
+      "stakes": "the_sleepers",
+      "lead": "Kestrel",
+      "twist": "The pod nearest the breach is Vaelor's. Through the frost on the glass the Immortal sees that the sleeping elf is smiling",
+      "budget": {
+        "travel": 1,
+        "play": 15,
+        "talk": 3,
+        "scene": 3
+      },
+      "summary": "A micrometeoroid punches through the cargo spine of Threshold, three sections from the sleeper pods. Air screams out. Kestrel's waking watch is three people. Seal it in the dark with a patch and a spanner.",
+      "moment": true
+    },
+    {
+      "id": "E8-MO04",
+      "kind": "mission",
+      "title": "Gardening Under Two Suns",
+      "when": "SR 680",
+      "tones": [
+        "peaceful",
+        "funny"
+      ],
+      "archetype": "experiment",
+      "mode": "craft",
+      "verb": "grow_home_seeds",
+      "place": "second_hearth_greenhouse",
+      "stakes": "the_colony_s_food",
+      "lead": "Governor Ilyan",
+      "twist": "The tomatoes grow sideways, following the lesser sun. Governor Ilyan declares them the colony's emblem and is never allowed to forget it",
+      "budget": {
+        "travel": 1,
+        "play": 13,
+        "talk": 6,
+        "scene": 3
+      },
+      "summary": "The first greenhouse at Second Hearth. Home's seeds do not know what to do with two suns. Find which plants flower, which grow in circles, which give up.",
+      "moment": true
+    },
+    {
+      "id": "E8-MO05",
+      "kind": "mission",
+      "title": "The Song That Swims",
+      "when": "SR 735",
+      "tones": [
+        "wonder",
+        "tender"
+      ],
+      "archetype": "alien_contact",
+      "mode": "talk",
+      "verb": "sing_back_to_the_vashari",
+      "place": "vashari_shallows",
+      "stakes": "a_friendship",
+      "lead": "Speaker Thrum",
+      "twist": "The Vashari answer with a song of their own for the grief of the song, and Thrum explains: they heard that the song was for someone who is gone. They had never met a people that sings to the dead",
+      "budget": {
+        "travel": 3,
+        "play": 8,
+        "talk": 10,
+        "scene": 3
+      },
+      "summary": "The Vashari speak in songs underwater. Speaker Thrum wants to hear a song from Home. The Immortal knows many, but only one feels right: Saelith's lullaby.",
+      "moment": true
+    },
+    {
+      "id": "E8-MO06",
+      "kind": "mission",
+      "title": "The Merchant-Queen's Wager",
+      "when": "SR 760",
+      "tones": [
+        "funny",
+        "tense"
+      ],
+      "archetype": "trade_deal",
+      "mode": "talk",
+      "verb": "win_a_game_of_cards",
+      "place": "ysolde_flagship_salon",
+      "stakes": "passage_for_the_fleet",
+      "lead": "Merchant-Queen Ysolde",
+      "twist": "She cheats beautifully, and so does the Immortal, who learned from a Red Ochre gambler at the first fires of Era 1. Each catches the other, and both laugh. Passage is granted 'for the best cheating she has ever seen'",
+      "budget": {
+        "travel": 2,
+        "play": 6,
+        "talk": 14,
+        "scene": 3
+      },
+      "summary": "Merchant-Queen Ysolde will grant passage only for a high price, or for a game of cards. Play her, bluff her, read her.",
+      "moment": true
+    },
+    {
+      "id": "E8-MO07",
+      "kind": "mission",
+      "title": "The Echo's Birthday",
+      "when": "SR 790",
+      "tones": [
+        "sad"
+      ],
+      "archetype": "memorial",
+      "mode": "talk",
+      "verb": "refuse_the_cake",
+      "place": "echo_garden",
+      "stakes": "the_truth",
+      "lead": "C367",
+      "twist": "The Echo has got one detail wrong: it has written the Immortal's name in human letters. Saelith always wrote it in elvish. The Immortal can leave now, or stay a little longer, knowing",
+      "budget": {
+        "travel": 2,
+        "play": 5,
+        "talk": 15,
+        "scene": 3
+      },
+      "summary": "Another day near the Echo, the perfect illusion of Saelith and Aren. Today it has made a birthday cake for the Immortal, as Saelith did once. It is perfect. It is not her.",
+      "moment": true
+    },
+    {
+      "id": "E8-MO08",
+      "kind": "mission",
+      "title": "Shadows in the Collection",
+      "when": "SR 815",
+      "tones": [
+        "scary"
+      ],
+      "archetype": "hidden_enemy",
+      "mode": "stealth",
+      "verb": "slip_through_the_collection",
+      "place": "hollow_collection_vault",
+      "stakes": "mireille_s_portrait",
+      "lead": "the Hollow Defector",
+      "twist": "In one case, labelled in Hollow script 'anomaly: Home, Era 1', lies a bone comb with deer-bone teeth: the comb the Immortal carved for Saelith. The Watcher took it while she slept",
+      "budget": {
+        "travel": 2,
+        "play": 14,
+        "talk": 3,
+        "scene": 3
+      },
+      "summary": "The Hollow Collection: halls of things taken from a hundred worlds, in cases that hum. The Defector leads the Immortal in, silently, past keepers that wake when warm bodies pass.",
+      "moment": true
+    },
+    {
+      "id": "E8-MO09",
+      "kind": "mission",
+      "title": "Selka's First Command",
+      "when": "SR 845",
+      "tones": [
+        "triumphant",
+        "risky"
+      ],
+      "archetype": "orbital_rendezvous",
+      "mode": "action",
+      "verb": "dock_under_fire",
+      "place": "narrows_dust_lane",
+      "stakes": "selka_s_courage",
+      "lead": "Selka",
+      "twist": "Halfway through the dock she freezes. The Immortal tells her how she said 'airlock' as her first word. She laughs, and her hands stop shaking",
+      "budget": {
+        "travel": 1,
+        "play": 14,
+        "talk": 5,
+        "scene": 3
+      },
+      "summary": "Selka, two hundred years old and still a navigator, takes command of a damaged ship for the first time, in the Narrows, and must dock it with Threshold under fire. The Immortal is her co-pilot.",
+      "moment": true
+    },
+    {
+      "id": "E8-MOF02",
+      "kind": "film",
+      "title": "Brothers at Last",
+      "when": "SR 878",
+      "tones": [
+        "tender",
+        "bittersweet"
+      ],
+      "minutes": 2,
+      "summary": "Vaelor wakes from his pod near the unknown planet. He looks at the Immortal for a long time, older than any grudge, and says only: 'You kept her garden?' The Immortal nods. Vaelor, who distrusted them for ten thousand years in one long line of heirs, embraces them.",
+      "moment": true
+    }
+  ]
+}

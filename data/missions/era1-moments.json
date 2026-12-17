@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "era": 1,
+  "doc": "Era 1 (The Band): moments of life of every tone, played between the spine, turning-point and character missions. They take Mission Director slots of the same era, so the era's hours do not change. 'when' is play time of a reference run (h:mm). Full text: docs/story/moments-of-life.md, section Era 1. Checked by tools/missions/check_missions.py.",
+  "sequence": [
+    {
+      "id": "E1-MO01",
+      "kind": "mission",
+      "title": "The Stranger Who Cannot Throw",
+      "when": "~0:45",
+      "tones": [
+        "funny"
+      ],
+      "archetype": "apprentice",
+      "mode": "craft",
+      "verb": "learn_the_spear_throw",
+      "place": "band_camp_steppe",
+      "stakes": "standing",
+      "lead": "C026",
+      "twist": "Hollo's own perfect throw hits Kesh (C007) in the backside. Kesh blames the stranger, and the band laughs for the first time since the Immortal arrived",
+      "budget": {
+        "travel": 1,
+        "play": 9,
+        "talk": 5,
+        "scene": 2
+      },
+      "summary": "The band's children have decided the stranger needs lessons. Little Hollo shows how to hold the spear, how to step, how to throw. Every throw the Immortal makes goes wrong in a new way, and the whole camp comes to watch.",
+      "moment": true
+    },
+    {
+      "id": "E1-MO02",
+      "kind": "mission",
+      "title": "Eyes in the Grass",
+      "when": "~1:40",
+      "tones": [
+        "scary"
+      ],
+      "archetype": "endure_the_night",
+      "mode": "stealth",
+      "verb": "keep_watch",
+      "place": "steppe_night_edge",
+      "stakes": "the_children",
+      "lead": "C007",
+      "twist": "The eyes belong to hyenas, and they are not coming closer: they are backing away from something that stands behind the Immortal, very still, looking only at them (the Watcher, C050)",
+      "budget": {
+        "travel": 1,
+        "play": 10,
+        "talk": 3,
+        "scene": 3
+      },
+      "summary": "Kesh leaves the stranger alone on the night watch to test them. Eyes shine in the grass, closer each hour. No fire stick, no spear that flies straight: only silence, patience and the sleeping children behind.",
+      "moment": true
+    },
+    {
+      "id": "E1-MOF01",
+      "kind": "film",
+      "title": "Two Fires",
+      "when": "~3:40",
+      "tones": [
+        "tender"
+      ],
+      "minutes": 2,
+      "summary": "After the Meeting. Saelith, wounded, keeps a small fire in her hollow across the ravine. The Immortal keeps theirs. When the Immortal adds a stick, she adds one. When the Immortal's fire sinks, hers sinks too. Neither sleeps until dawn.",
+      "moment": true
+    },
+    {
+      "id": "E1-MO03",
+      "kind": "mission",
+      "title": "The Wrong Word",
+      "when": "~14:20",
+      "tones": [
+        "funny",
+        "romantic"
+      ],
+      "archetype": "quarrel_and_repair",
+      "mode": "talk",
+      "verb": "untangle_a_word",
+      "place": "fire_circle",
+      "stakes": "trust",
+      "lead": "C001",
+      "twist": "Tiv (C044) taught it to her on purpose and is giggling in the bushes. Saelith gets her revenge: she teaches Tiv an elven word he proudly repeats for a year. It means 'I am a frog'",
+      "budget": {
+        "travel": 1,
+        "play": 6,
+        "talk": 12,
+        "scene": 2
+      },
+      "summary": "Saelith has learned a new band word and greets the Immortal with it, proudly, in front of Oru (C006). The word means 'smelly'. The band chokes with laughter; Saelith thinks they are laughing at her. Explain it without words before she walks back to the forest.",
+      "moment": true
+    },
+    {
+      "id": "E1-MO04",
+      "kind": "mission",
+      "title": "The Ice Ford",
+      "when": "~17:00",
+      "tones": [
+        "risky"
+      ],
+      "archetype": "crossing",
+      "mode": "action",
+      "verb": "carry_across_thin_ice",
+      "place": "river_ford_winter",
+      "stakes": "a_child",
+      "lead": "C008",
+      "twist": "Halfway across, the ice breaks behind them. A rope of braided bark flies from the far bank: Saelith has been following the band all day, hidden, and only shows herself now",
+      "budget": {
+        "travel": 2,
+        "play": 12,
+        "talk": 2,
+        "scene": 3
+      },
+      "summary": "The band must cross the frozen ford before the herd tramples it. Ama-Tu is too small to jump the cracks. Carry her, choose the line, listen to the ice. Every step sounds like the last one.",
+      "moment": true
+    },
+    {
+      "id": "E1-MO05",
+      "kind": "mission",
+      "title": "Grath's Hands",
+      "when": "~19:30",
+      "tones": [
+        "sad"
+      ],
+      "archetype": "memorial",
+      "mode": "craft",
+      "verb": "press_ochre_hands",
+      "place": "karst_cave_wall",
+      "stakes": "memory",
+      "lead": "C011",
+      "twist": "When the painting is finished a toddler presses her own small red hand beside Grath's. It becomes the band's custom: the living child's hand next to the dead",
+      "budget": {
+        "travel": 2,
+        "play": 9,
+        "talk": 6,
+        "scene": 3
+      },
+      "summary": "Grath (C010) died in the Long Winter. Iyo wants his hands to stay on the cave wall. Mix the ochre, hold Iyo's hand against the stone, blow the colour around it. Nobody in the band has done this before.",
+      "moment": true
+    },
+    {
+      "id": "E1-MO06",
+      "kind": "mission",
+      "title": "The Honey Thief",
+      "when": "~23:00",
+      "tones": [
+        "absurd"
+      ],
+      "archetype": "hunger_run",
+      "mode": "explore",
+      "verb": "raid_a_bee_tree",
+      "place": "forest_edge_oak",
+      "stakes": "a_treat",
+      "lead": "C020",
+      "twist": "The stings swell on everyone except the Immortal, whose skin heals in a heartbeat. The band decides bees fear the stranger, and for years every bee tree they find is solemnly given to the Immortal to rob",
+      "budget": {
+        "travel": 3,
+        "play": 11,
+        "talk": 3,
+        "scene": 2
+      },
+      "summary": "Ka has found a bee tree and wants honey. The plan is terrible. The bees agree. Smoke, climb, grab and run while Ka shouts advice from a safe distance.",
+      "moment": true
+    },
+    {
+      "id": "E1-MO07",
+      "kind": "mission",
+      "title": "A Comb of Bone",
+      "when": "~27:00",
+      "tones": [
+        "romantic"
+      ],
+      "archetype": "gift",
+      "mode": "craft",
+      "verb": "carve_a_bone_comb",
+      "place": "riverbank_workstone",
+      "stakes": "her_heart",
+      "lead": "C001",
+      "twist": "She has never owned anything made only for her. The next day she brings back an obsidian blade: she walked three days to the volcanic field (E1-C44) to find the stone",
+      "budget": {
+        "travel": 2,
+        "play": 12,
+        "talk": 3,
+        "scene": 3
+      },
+      "summary": "Saelith's hair is always full of leaves. Carve her a comb from deer bone: shape the teeth one by one, polish it with sand, decide how to give it (openly, left by her bow, or hidden in her quiver).",
+      "moment": true
+    },
+    {
+      "id": "E1-MOF02",
+      "kind": "film",
+      "title": "The Sky Burns Green",
+      "when": "~29:00",
+      "tones": [
+        "wonder"
+      ],
+      "minutes": 2,
+      "summary": "An aurora on a winter night. The band hides in the cave, afraid. In the old forest the elves climb the trees to watch. Myrrwen (C004) sings, and the Immortal, between the two peoples, is the only one who is both afraid and not.",
+      "moment": true
+    },
+    {
+      "id": "E1-MO08",
+      "kind": "mission",
+      "title": "The First Dance",
+      "when": "~31:00",
+      "tones": [
+        "triumphant",
+        "funny"
+      ],
+      "archetype": "festival",
+      "mode": "talk",
+      "verb": "lead_the_first_dance",
+      "place": "river_meadow",
+      "stakes": "joy",
+      "lead": "C006",
+      "twist": "Old Oru, strict and grim all year, turns out to be the best dancer of them all, and she makes the Immortal dance until dawn",
+      "budget": {
+        "travel": 2,
+        "play": 7,
+        "talk": 10,
+        "scene": 3
+      },
+      "summary": "The famine is over and the band has food to spare for the first time. Someone must start the feast. Teach a rhythm with sticks, get the shy ones up, keep Kesh from turning it into a fight.",
+      "moment": true
+    },
+    {
+      "id": "E1-MO09",
+      "kind": "mission",
+      "title": "The Lion's Cave",
+      "when": "~33:30",
+      "tones": [
+        "risky",
+        "scary"
+      ],
+      "archetype": "escape_the_hazard",
+      "mode": "action",
+      "verb": "lead_children_out_of_a_den",
+      "place": "lion_cave_karst",
+      "stakes": "lives",
+      "lead": "C029",
+      "twist": "Tiku refuses to leave without a lion cub he has picked up. Put it back, carry it out, or let him keep it and face its mother at the entrance",
+      "budget": {
+        "travel": 2,
+        "play": 13,
+        "talk": 2,
+        "scene": 3
+      },
+      "summary": "Tiku and two other children hid from a storm in a cave. It is a cave lion's den, and the lion is coming home. Get them out through the narrow back passage in the dark, without a light that would wake her cubs.",
+      "moment": true
+    },
+    {
+      "id": "E1-MO10",
+      "kind": "mission",
+      "title": "Hollo Throws Again",
+      "when": "~35:00",
+      "tones": [
+        "bittersweet"
+      ],
+      "archetype": "shared_task",
+      "mode": "action",
+      "verb": "throw_side_by_side",
+      "place": "old_camp_steppe",
+      "stakes": "pride",
+      "lead": "C026",
+      "twist": "Hollo's throw is still perfect. The Immortal's is still terrible. 'You never learned, did you?' He laughs until he cries, and dies that winter. The band names a bad throw 'a stranger's throw' for generations",
+      "budget": {
+        "travel": 2,
+        "play": 9,
+        "talk": 7,
+        "scene": 2
+      },
+      "summary": "Hollo, the child who taught the stranger to throw, is now an old man. He asks for one more lesson, the two of them alone on the steppe where it began.",
+      "moment": true
+    },
+    {
+      "id": "E1-MO11",
+      "kind": "mission",
+      "title": "The Stolen Fire-Stone",
+      "when": "~35:30",
+      "tones": [
+        "tense",
+        "mischievous"
+      ],
+      "archetype": "who_did_it",
+      "mode": "talk",
+      "verb": "follow_the_lie",
+      "place": "forest_border_stones",
+      "stakes": "peace_with_red_ochre",
+      "lead": "C005",
+      "twist": "Tahl took it, to give to Saelith, because a fire-stone is a better gift than any comb. Expose him, cover for him, or let Saelith decide what to do with her childhood friend",
+      "budget": {
+        "travel": 3,
+        "play": 7,
+        "talk": 10,
+        "scene": 3
+      },
+      "summary": "The band's only pyrite fire-stone is gone. Kesh blames Red Ochre and wants a raid. Find the truth before spears are sharpened.",
+      "moment": true
+    },
+    {
+      "id": "E1-MOF03",
+      "kind": "film",
+      "title": "Two Who Do Not Age",
+      "when": "~36:00",
+      "tones": [
+        "bittersweet"
+      ],
+      "minutes": 2,
+      "summary": "The band's fourth generation plays in the river. Saelith and the Immortal sit on the bank, the only faces that never change. She counts the children she has seen born, then the graves. She stops counting and takes the Immortal's hand.",
+      "moment": true
+    }
+  ]
+}
