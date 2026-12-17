@@ -1,6 +1,6 @@
 # Era 5 — The Loss: the Hollow antimatter explosion
 
-Fixed story event in the **first chapter of Era 5** (First Contact & the Catastrophe). Saelith and Aren (default
+Fixed story event that **opens Era 5** (First Contact & the Catastrophe): it happens during the era's opening films. Saelith and Aren (default
 names; both player-renameable) die in the **antimatter explosion** the Hollow set off over their home city. This
 document is the single source of truth for the family's death; the invasion around it is in
 [`docs/story/invasion-chronicle.md`](../story/invasion-chronicle.md) (Chapters C–D). The design document (Section
@@ -16,7 +16,8 @@ document is the single source of truth for the family's death; the invasion arou
 
 ## 1. Fixed facts (canon)
 
-1. The event happens on **17 June SR 11** (SR = Sighting Reckoning: SR 0 is the first year of Era 5), in every run.
+1. The event happens on **17 June SR 11** (SR = Sighting Reckoning: SR 0 is the year the Visitor is first seen, in
+   Era 4's last chapter), in every run.
 2. The attackers are **the Hollow** (C201). The craft is launched from **the Carrier**, the Hollow ship parked over
    the Red World, whose mind is the **Hollow Harvester** (C202).
 3. The weapon is an **antimatter device** carried by a single craft. It is centred over the family's home city.
@@ -34,24 +35,26 @@ document is the single source of truth for the family's death; the invasion arou
 
 ## 2. When
 
-- **17 June SR 11**, after eleven in-game years of contact (chronicle Chapters A–D). In play it is the end of
-  the first chapter of Era 5: about 10 of its 80 hours (chronicle Section 5).
+- **17 June SR 11**, after eleven in-game years of contact (chronicle Chapters A–D8), which are the last playable
+  chapter of Era 4 (Riccardo's choice on a decision card, 2026-12-16). **The explosion happens during the opening
+  films of Era 5** (Riccardo, 2026-12-16): the player starts Era 5 by watching it.
 - Aren was born mid Era 4. He grew like a human until 20 and then stopped ageing (Riccardo, 2026-12-15), so in
   SR 11 he looks 20 and is 341 years old (still mortal: every life but the Immortal's and Saelith's ends by 500,
   Riccardo, 2026-12-16). He has followed the Visitor since the first night.
 
 ## 3. Sequence of the event
 
-Each beat is a mission (≤ 30 min) or a film (≤ 6 min, ≤ 12 for ★), per `docs/05-missions.md`.
+Each beat is a mission (≤ 30 min) or a film (≤ 6 min, ≤ 12 for ★), per `docs/05-missions.md`. Beat 1 is the last
+mission of Era 4; beats 2–5 are the opening films of Era 5; play resumes at beat 6.
 
 | # | Beat | Chronicle | What happens | Play |
 |---|---|---|---|---|
-| 1 | **The last ordinary day** | D6–D8 (10 May – 14 Jun SR 11) | Shelter admissions have begun; scientists give interception a 15% chance; then the Shield interceptor fails. A home Moment with Saelith and Aren before they go to the central shelter. A last photo (Oona Fitch, C218) can be taken. | Mission |
+| 1 | **The last ordinary day** | D6–D8 (10 May – 14 Jun SR 11) | Shelter admissions have begun; scientists give interception a 15% chance; then the Shield interceptor fails. A home Moment with Saelith and Aren before they go to the central shelter. A last photo (Oona Fitch, C218) can be taken. | Mission (the last of Era 4) |
 | 2 | **The sky opens** | D5, D9 | The craft that left the Carrier passed inside the innermost planet's orbit and is now over Home. Emergency services order everyone under cover. Nothing lands; nothing attacks on the ground. People only see a point of light. | Film |
-| 3 | **Separated** | D6, D8 | The Immortal is across the city at the interception watch (or helping fill shelters: the player's choice in beat 1). Saelith takes Aren to the central shelter. Last contact by radio or phone: Aren's last words (set by earlier choices) and Saelith's voice. | Mission (short) |
+| 3 | **Separated** | D6, D8 | The Immortal is across the city at the interception watch (or helping fill shelters: the player's choice in beat 1). Saelith takes Aren to the central shelter. Last contact by radio or phone: Aren's last words (set by earlier choices) and Saelith's voice. | Film (its lines set by earlier choices) |
 | 4 | **The explosion** | D9 (17 Jun SR 11) | A flash centred over the city. White spreads over the continent and then the whole planet; the strategic map turns red across every inhabited region while the death counter climbs. Silence. | Film★ (skippable, warned) |
 | 5 | **The fall** | D10 (19 Jun SR 11) | The Immortal falls. While they sleep, the player hears the "morning test" calls between shelters (shelter 1116: twenty people, fifteen dead in the impact; a nearby shelter of about three hundred with three doctors and fifty wounded). "Don't go outside." | Film (radio over black) |
-| 6 | **The crater** | D11 (14 Jul SR 16) | The Immortal wakes in the crater, five years later, alone. The vegetation has grown back. A slow walk through what is left. The player finds the **containment fragment** and hears the survivor broadcast: a few million alive, "we believe it was an antimatter device", and a new ship approaching. | Mission (exploration) |
+| 6 | **The crater** | D11 (14 Jul SR 16) | The Immortal wakes in the crater, five years later, alone. The vegetation has grown back. A slow walk through what is left. The player finds the **containment fragment** and hears the survivor broadcast: a few million alive, "we believe it was an antimatter device", and a new ship approaching. | Mission (exploration; the first of Era 5) |
 | 7 | **Afterwards** | D12–D13, E1 | The new ship does not explode: it lands on the Delta coast and the Bloom begins. The Immortal walks toward the Delta survivors (40 people, May SR 17). | Mission |
 | 8 | **The memorial** | E1–E4, E14 | At the Delta camp the Immortal adds Saelith and Aren to the survivors' list of the missing, the list later read every evening on the radio. There is no grave. Vaelor (C206), if alive in this run, blames the Immortal over the radio. | Mission (Moment) |
 
@@ -62,7 +65,8 @@ first clue (C249, C250).
 
 The outcome and the dates are fixed; these vary with the player's choices:
 
-- **Where the Immortal is** on 17 June (interception watch or shelters), and so what the last call sounds like.
+- **Where the Immortal is** on 17 June (interception watch or shelters, chosen in beat 1), and so what the last call
+  sounds like.
 - **What is recovered**: the containment fragment is always found; a recording of the craft's approach, or Shield
   telemetry, are optional extras that open side clues.
 - **Aren's last words**, drawn from Moments of his life: his childhood (the sea, the music box, the first question

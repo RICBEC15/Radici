@@ -1,6 +1,6 @@
-# The Long War — invasion chronicle (Eras 5–7)
+# The Long War — invasion chronicle (end of Era 4 to Era 7)
 
-Version 0.1 · 2026-12-07 · Owner: Riccardo (RICBEC15)
+Version 0.2 · 2026-12-16 · Owner: Riccardo (RICBEC15)
 
 > **Decision (Riccardo, 2026-12-07).** The alien invasion of *Radici* follows, event by event, the four reference
 > videos Riccardo gave (listed in Section 0). Only two things change: **the names of the aliens** and **the dates**,
@@ -8,6 +8,11 @@ Version 0.1 · 2026-12-07 · Owner: Riccardo (RICBEC15)
 > **opens Era 5 with the videos' technology** (2030s level: rockets, Mars rovers, nuclear weapons, internet), so the
 > industrial and network age moves into Era 4 (Section 3). Saelith and Aren die in the antimatter explosion seen in
 > the first video.
+>
+> **Change (Riccardo, 2026-12-16).** The explosion falls **during the opening films of Era 5**, not ten hours into
+> it. On a decision card the same day he chose that the eleven years before it (from the Visitor to the failed
+> interception, Chapters A to D8) are **played as the last chapter of Era 4**, *The Visitor*, still with 2030s
+> technology. Era 5 opens with the films of 17 June SR 11.
 >
 > This document is the single source of truth for the invasion story. `docs/eras/era-5-the-loss.md` is the detailed
 > spec of the family's death inside it. Every space machine named here gets a buildable version in the Spacecraft
@@ -128,10 +133,11 @@ Ship and unit names that are ordinary words stay: *Contact-1/2/3*, *Shield*, *De
 The game counts years from the run's start and eras start at different years in different runs, so the invasion
 uses its own reckoning, shown in-game next to the run's calendar:
 
-- **SR = Sighting Reckoning.** **SR 0** is the year the Visitor is first seen, which is **the first year of Era 5**.
+- **SR = Sighting Reckoning.** **SR 0** is the year the Visitor is first seen: the start of **Era 4's last chapter**,
+  *The Visitor*. **Era 5 begins on 17 June SR 11** with the films of the explosion.
 - **Day and month are the videos'**; **year = video year − 2032**. Example: *17 June 2043* → **17 June SR 11**.
-- Dates already fixed in other documents are not changed: "the start of Era 5" stays the start of Era 5; Aren is
-  still born mid Era 4.
+- Dates already fixed in other documents are not changed: the loss stays at the start of Era 5 (now its opening
+  films); Aren is still born mid Era 4.
 - Key dates: Visitor seen **15 Sep SR 0** · the Red Continent landing **4 Feb SR 6** · the explosion **17 Jun SR 11**
   · the Bloom lands **SR 16** · the Vharr make contact **19 May SR 52** · the Hollow fleet arrives **Feb SR 108** ·
   the Great Reclamation **SR 180** · the epilogue **SR ~580** (400th anniversary).
@@ -140,20 +146,20 @@ uses its own reckoning, shown in-game next to the run's calendar:
 
 ## 3. What this does to the eras
 
-Riccardo's choice puts 2030s technology at the start of Era 5. The eras change like this (design doc §7 is updated
-to match):
+Riccardo's choices put 2030s technology at the end of Era 4 and the explosion at the opening of Era 5. The eras
+change like this (design doc §7 is updated to match):
 
 | # | Era (new) | Hours | Covers | Invasion chapters |
 |---|---|---|---|---|
-| 4 | **Ideas & Industry** | 95 | Philosophy, science, navigation, revolutions, **then machines, energy, telegraph, radio, flight, computers, rockets, nuclear power, the network** — up to the edge of the Red World probes. Ends when a world-spanning network and orbital launch exist. | — (C200: the first sign) |
-| 5 | **First Contact & the Catastrophe** | 80 | SR 0–52: the Visitor, the Red Continent landing, the explosion, the Bloom, the radio survivors, the fall of every refuge but one | A–G |
+| 4 | **Ideas & Industry** | 105 | Philosophy, science, navigation, revolutions, **then machines, energy, telegraph, radio, flight, computers, rockets, nuclear power, the network**, up to 2030s-level technology. Its **last chapter, *The Visitor*** (SR 0 to 16 June SR 11, about 10 hours), is the first eleven years of the invasion and ends the day before the explosion. | A–D8 (C200: the first sign) |
+| 5 | **First Contact & the Catastrophe** | 70 | Opens with the films of the explosion (17 June SR 11). SR 11–52: the crater, the Bloom, the radio survivors, the fall of every refuge but one | D9–G |
 | 6 | **The Alliance** | 60 | SR 52–108: the Vharr, clearing the Bloom, cloning chambers, the first humans on the Red World, the Hollow fleet sighted | H–J |
 | 7 | **The War for the Sun** | 80 | SR 108–180: the Hollow war, the Cloudborn, the first human warships, the uprising against the Vharr, the Great Reclamation | K–N |
 | 8 | **Galactic Era** (unchanged) | 90 | Opens ~400 years later with the Twin Sun candidate world; interstellar travel; the unknown planet; the resurrection | epilogue |
 
-Totals: 40 + 55 + 75 + 95 + 80 + 60 + 80 + 90 = **~575 hours planned**, inside Riccardo's target of **500+ hours** (set on 2026-12-07; the per-era plan is in `docs/05-missions.md` §3). Compared with that plan, Era 4 gets 20 more hours because it now carries industry and the network, and Era 6 gets 20 fewer; the total does not change.
+Totals: 40 + 55 + 75 + 105 + 70 + 60 + 80 + 90 = **~575 hours planned**, inside Riccardo's target of **500+ hours** (set on 2026-12-07; the per-era plan is in `docs/05-missions.md` §3). Compared with that plan, Era 4 gets 30 more hours because it now carries industry, the network and the Visitor's eleven years; Era 5 gets 10 fewer and Era 6 20 fewer; the total does not change.
 
-What it means for the simulation: from Era 5 on the run is no longer open history. The invasion is a **fixed
+What it means for the simulation: from the Visitor (Era 4's last chapter) on, the run is no longer open history. The invasion is a **fixed
 story spine**; the simulation fills in everything the videos do not show (which cultures survive, what the refuges
 build, how people live). The collapse (SR 11) drops the world population from billions to a few million, then to
 ~30,000 by SR 52 (V2's counter), then back to ~2 million by SR 108 (V3–V4 counters). Those numbers are fixed; who
@@ -167,9 +173,9 @@ The videos are told from the outside. The family is placed inside them without c
 
 | When | Family thread |
 |---|---|
-| SR 0–11 | Home life in the home city. Aren (20 in body and about 330 years old: he stopped ageing at 20, but his life still ends by 500) follows the Visitor from the first night. Moments: greetings to send, the first Red World images, the night the light answers. |
+| SR 0–11 (Era 4, last chapter) | Home life in the home city. Aren (20 in body and about 330 years old: he stopped ageing at 20, but his life still ends by 500) follows the Visitor from the first night. Moments: greetings to send, the first Red World images, the night the light answers. |
 | SR 6 | The Immortal volunteers for the Red Continent cordon and fights in the combined assault (Chapter C). Saelith disagrees: she wanted contact, not war. Her line is set by the player's choices. |
-| 17 Jun SR 11 | Shelter admissions in the home city. The Immortal is across the city at the interception watch; Saelith takes Aren to the central shelter. The explosion is centred over the home city (Chapter D). Nothing of them is left. |
+| 17 Jun SR 11 (Era 5, opening films) | Shelter admissions in the home city. The Immortal is across the city at the interception watch; Saelith takes Aren to the central shelter. The explosion is centred over the home city (Chapter D). Nothing of them is left. |
 | SR 11 → 14 Jul SR 16 | The Immortal "falls" (design doc §2) and sleeps in the crater for five years. They wake on the day of the "years later" broadcast. |
 | SR 16–18 | The Immortal reaches the Delta survivors (40 people) and lives the Bloom's arrival with them. |
 | SR 18–52 | They follow the radio network north to the Alpine Refuge, the last refuge. |
@@ -205,36 +211,39 @@ known humans).
 
 **Budgets**, checked against `docs/05-missions.md` §3 and §7 (Tier A films: 12–16 per era). Riccardo decided on
 2026-12-08 that the 500+ hours are **story mode** (`05-missions.md` §3). The invasion's missions are the **spine**
-of Eras 5–7; the rest of each era's story-mode hours is planned in its detail doc (`docs/eras/detail/era-<N>.md`),
-always framed by the story.
+of Era 4's last chapter and of Eras 5–7; the rest of each era's story-mode hours is planned in its detail doc
+(`docs/eras/detail/era-<N>.md`), always framed by the story.
 
 | Era | Hours | Beats | Missions (M) | Films (F) | Scenes (Sc) |
 |---|---|---|---|---|---|
-| 5 | 80 | 133 | 59 | 15 + the loss (F★) | 17 |
+| 4, last chapter (*The Visitor*) | ~10 of 105 | 59 | 25 | 3 | 10 |
+| 5 | 70 | 74 | 33 | 11 + the loss (F★) | 11 |
 | 6 | 60 | 45 | 36 | 12 | 0 |
 | 7 | 80 | 80 | 50 | 16 | 4 |
 | 8 | 90 | 1 | 0 | 1 | 0 |
 
-- At about 20 minutes per mission, the spine is about 20 hours in Era 5, 12 in Era 6 and 17 in Era 7; the rest of
-  each era is played between its missions. An era's detail doc may add missions to its spine (Era 5 adds two for
-  the Search) but never drops or moves a beat.
-- **The explosion comes early.** Chapters A–D hold 27 missions, 8 films, the loss film and 27 bulletins: roughly
-  **10 hours** of play. The loss stays at the start of Era 5, about 10 of its 80 hours in (loss spec §2), so
-  whatever the era's detail doc places before 17 June SR 11 must fit inside that.
+- At about 20 minutes per mission, the spine is about 8 hours in Era 4's last chapter, 11 in Era 5, 12 in Era 6
+  and 17 in Era 7; the rest of each era is played between its missions. An era's detail doc may add missions to its
+  spine (Era 5 adds two for the Search) but never drops or moves a beat. Era 4's detail doc fits the chapter's
+  3 films inside the era's 12–16.
+- **The explosion opens Era 5** (Riccardo, 2026-12-16). Era 4's last chapter ends with the last ordinary day (D8,
+  14–16 June SR 11). Era 5 opens with the films of 17 June: the sky opens, separated, the explosion (the signature
+  film), then the radio calls over black while the Immortal falls (D9–D10, about 20 minutes). Play resumes when
+  the Immortal wakes in the crater (D11, 14 July SR 16).
 
 ---
 
 ## 6. The chronicle
 
-### Chapter A — The Visitor (Era 5 opening, V1 0:00–3:50)
+### Chapter A — The Visitor (Era 4's last chapter opens, V1 0:00–3:50)
 
 | # | Date | Event | Play |
 |---|---|---|---|
-| A1 | 15 Sep SR 0 | An unusually bright object is found crossing the outer system. Observatories race to fix its path; the first images draw millions online; astronomers ask for patience. | F (Era 5 opening film) |
+| A1 | 15 Sep SR 0 | An unusually bright object is found crossing the outer system. Observatories race to fix its path; the first images draw millions online; astronomers ask for patience. | F (opening film of Era 4's last chapter) |
 | A2 | 21–29 Sep SR 0 | The two southern observatories confirm it independently. Crowds gather at public screenings; it dominates the network. People send welcome messages before anyone knows it is a ship. | N |
 | A3 | early Oct SR 0 | Measurements show it came from interstellar space. Interest surges; observatories add live explanations; its brightness is unexplained. Astronomers say only a longer record can tell a natural visitor from an engineered one. | N |
 | A4 | 17 Oct SR 0 – Jun SR 1 | **It changes course.** Researchers test whether outgassing could explain it and request infrared time; audiences follow almost live; teams ask people not to call it a ship yet. | N, M (family: watching the measurements come in) |
-| A5 | 17–26 Jun SR 1 | **It is engineered:** repeated, controlled course changes are confirmed. Crowds outside the southern observatories; celebrations, imagined greetings, arguments; some urge caution. For many it is the discovery they hoped to live to see. | F |
+| A5 | 17–26 Jun SR 1 | **It is engineered:** repeated, controlled course changes are confirmed. Crowds outside the southern observatories; celebrations, imagined greetings, arguments; some urge caution. For many it is the discovery they hoped to live to see. | Sc |
 | A6 | 12 Jul SR 1 | Governments meeting in Lake City agree to share tracking and to disclose any reply, but cannot agree who speaks for Home; two great powers and a regional bloc want their scientists involved. | M (the Immortal at the talks, or not) |
 | A7 | 18 Aug – 6 Nov SR 1 | Schools and groups submit thousands of greetings and press for an open decision on what is sent. | M (Aren writes a greeting) |
 | A8 | 3 Feb SR 2 | The Visitor slows as it enters the inner system; its bright exhaust strengthens with each braking burn. The Red World becomes a likely destination; attention turns to the probes already orbiting it. | N |
@@ -245,7 +254,7 @@ always framed by the story.
 
 | # | Date | Event | Play |
 |---|---|---|---|
-| B1 | 3–27 Nov SR 2 | **The Visitor enters orbit around the Red World.** Its arrival burn leaves it bound to the planet; a survey orbiter returns close images; crowds cheer. Scientists wait to see if anything descends. | F |
+| B1 | 3–27 Nov SR 2 | **The Visitor enters orbit around the Red World.** Its arrival burn leaves it bound to the planet; a survey orbiter returns close images; crowds cheer. Scientists wait to see if anything descends. | Sc |
 | B2 | 5–24 Dec SR 2 | It releases a smaller craft onto the surface. The large vessel is now called **the Carrier**. The orbiter photographs the site. Fear grows that the visitors mean to stay. | N |
 | B3 | 20 Feb – 31 Mar SR 3 | Two more machines land: four powered vehicles tracked (the Carrier and three on the ground). Fresh tracks link points around the site; nobody can tell if it is construction or sampling, but the site is changing. | N, W (Red World map layer) |
 | B4 | 14 May – 14 Jun SR 3 | Contact-1's team picks a landing site outside the visitors' working area. The rover will approach in short stages with images checked between moves. Scientists who wanted a closer landing object; engineers want room to stop. | M (strategic: choose with the team; outcome fixed) |
@@ -269,7 +278,7 @@ always framed by the story.
 | C5 | 16 Nov SR 5 | Private shelters in the Archipelago sell out in weeks; towns convert underground spaces; residents of the capital demand published admission rules. | N |
 | C6 | 26 Nov SR 5 | Hospitals are promised reserved transport, but care workers say patients living at home are left out; volunteers register people who need help. | M (Saelith volunteers) |
 | C7 | 6 Dec SR 5 – 7 Jan SR 6 | Two great powers back **nuclear interception** if the craft keeps coming; two other great powers refuse a first strike without evidence of attack. The coalition says waiting removes its last options; protesters demand parliamentary votes before any launch. | Sc, M (the family argues) |
-| C8 | 28 Jan – 2 Feb SR 6 | **The interception fails.** The craft changes course during the late-January encounters and survives the detonations. Opposing governments demand the records; coalition leaders say they acted to prevent a landing. | F |
+| C8 | 28 Jan – 2 Feb SR 6 | **The interception fails.** The craft changes course during the late-January encounters and survives the detonations. Opposing governments demand the records; coalition leaders say they acted to prevent a landing. | Sc |
 | C9 | 4 Feb SR 6 | **It lands in the Red Waste**, in the Red Continent's northern territory. Aircraft ordered away; a perimeter set; nearby communities reached through their representatives. The vessel does not move. | F |
 | C10 | 8–19 Feb SR 6 | Demands grow to know who authorised the nuclear attempt. The exclusion zone cuts communities off their routes. | N |
 | C11 | 26 Feb SR 6 | Traditional owners and local councils win escorted access to essential sites after challenging the first blanket ban. Supplies flow through Spring Town. | M (escort mission inside the zone) |
@@ -283,7 +292,7 @@ always framed by the story.
 | C19 | 20 Jul – 10 Sep SR 6 | The Red Continent accepts foreign equipment and specialists for a **combined operation**; command stays national, each government approves its own forces; follows weeks of dispute over the failed interception. Scientists keep remote cameras running. | N |
 | C20 | 24 Sep – 27 Oct SR 6 | The planned assault divides families near the zone: some want it gone before another arrives, others fear retaliation. Representatives win transport, compensation and places outside; the capital says evacuation does not depend on supporting the operation. | M (persuade or respect a family that stays) |
 | C21 | 27 Oct – 11 Nov SR 6 | Residents and non-essential staff leave; councils check transport lists against households still waiting. Commanders revise the plan using the damage already done. The craft has not moved or answered. | M (last households out) |
-| C22 | 17 Nov – 12 Dec SR 6 | **The combined assault destroys the landed craft.** It lies broken, no movement inside the cordon; recovery teams wait for clearance. Cities celebrate, but observatories report the Carrier and the machines on the Red World still working. | M×3 chain (combat phases) + F |
+| C22 | 17 Nov – 12 Dec SR 6 | **The combined assault destroys the landed craft.** It lies broken, no movement inside the cordon; recovery teams wait for clearance. Cities celebrate, but observatories report the Carrier and the machines on the Red World still working. | M×3 chain (combat phases) + Sc |
 | C23 | 29 Jan SR 7 | **Contact-1's rover is destroyed** on a renewed approach: relayed video shows a surface machine striking it; the lander's camera confirms. The orbiter survives; the only mobile instrument near the visitors is gone. | Sc |
 | C24 | 2 Jun – 31 Aug SR 7 | Participating governments announce **Shield**: nuclear-armed interceptors in space. Withdrawal notices under the outer-space treaty start a one-year wait; others say withdrawal does not cancel every obligation. Supporters ask for funds; shelter projects need the same skilled workers. | M (strategic: where workers go) |
 | C25 | 20 Oct SR 7 – Jan SR 8 | **Contact-2** launches, built from a mission already in development; its lander will descend directly and relay through Contact-1's orbiter, observing from farther away. | N |
@@ -294,6 +303,9 @@ always framed by the story.
 
 ### Chapter D — The catastrophe (V1 19:30–26:10) — *Saelith and Aren die here*
 
+D1–D8 close Era 4. **Era 5 opens at D9** with the films of 17 June SR 11; play resumes at D11, when the Immortal
+wakes in the crater.
+
 | # | Date | Event | Play |
 |---|---|---|---|
 | D1 | 25 Apr – 2 Sep SR 10 | **Contact-3 is destroyed** seven days after reaching the Red World: a machine travels beyond its known working area and strikes the rover; the lander's video reaches the orbiter before that feed also dies. Orbital images confirm both wrecks; the old relay still works. | Sc |
@@ -303,10 +315,10 @@ always framed by the story.
 | D5 | 10 Apr SR 11 | The new craft takes a different route: it passes inside the innermost planet's orbit and turns toward Home. Nobody knows what it carries; governments treat it as a possible attack. | Sc |
 | D6 | 10 May SR 11 | Nuclear interceptors on alert; **shelter admissions begin**. Calls to the craft go unanswered. | M (family: shelter places for Saelith and Aren) |
 | D7 | 26 May – 4 Jun SR 11 | Scientists give the interception **a 15% chance**. Authorities urge calm and immediate shelter. | N |
-| D8 | 14 Jun SR 11 | **The interceptor fails** to stop the craft. It is still above Home; emergency services order everyone under cover. | M (the last ordinary day: era-5 spec beat 1) |
-| D9 | **17 Jun SR 11** | **The explosion.** A flash centred over the home city spreads white across the continent and the planet. The on-screen death estimate climbs from 158,730 to 118.6 million to **9.19 billion** by 19 June. Almost every living thing on the surface dies. **Saelith and Aren die at its centre.** | F★ (era-5 spec beats 2–5) |
-| D10 | 19 Jun SR 11 | "Morning test" radio calls from shelters. Shelter 1116: twenty people, three need urgent care, fifteen died in the impact. A shelter nearby: about three hundred people, three doctors, fifty wounded; it cannot send anyone. Nobody knows what it was. "Don't go outside." | M (radio: the Immortal is not there to hear it; the player hears it in the fall) |
-| D11 | 14 Jul – 15 Aug SR 16 | "Years later" (a title card dated 24 May SR 13 opens the scene): a broadcast to anyone listening. Only a few million survivors on Home. It retells the story: the ship at the Red World, the landing, the attack, the second ship, the bunkers, the explosion; some lost their hearing, some died. **They believe it was an antimatter device.** Most vegetation has grown back; they are struggling. **The Immortal wakes in the crater this day.** | Sc + M (era-5 spec beat 6: the crater) |
+| D8 | 14 Jun SR 11 | **The interceptor fails** to stop the craft. It is still above Home; emergency services order everyone under cover. | M (the last ordinary day: era-5 spec beat 1; the last mission of Era 4) |
+| D9 | **17 Jun SR 11** | **The explosion.** A flash centred over the home city spreads white across the continent and the planet. The on-screen death estimate climbs from 158,730 to 118.6 million to **9.19 billion** by 19 June. Almost every living thing on the surface dies. **Saelith and Aren die at its centre.** | Era 5 opening films: F (the sky opens), F (separated), F★ (the explosion): era-5 spec beats 2–4 |
+| D10 | 19 Jun SR 11 | "Morning test" radio calls from shelters. Shelter 1116: twenty people, three need urgent care, fifteen died in the impact. A shelter nearby: about three hundred people, three doctors, fifty wounded; it cannot send anyone. Nobody knows what it was. "Don't go outside." | F (radio over black while the Immortal falls: era-5 spec beat 5) |
+| D11 | 14 Jul – 15 Aug SR 16 | "Years later" (a title card dated 24 May SR 13 opens the scene): a broadcast to anyone listening. Only a few million survivors on Home. It retells the story: the ship at the Red World, the landing, the attack, the second ship, the bunkers, the explosion; some lost their hearing, some died. **They believe it was an antimatter device.** Most vegetation has grown back; they are struggling. **The Immortal wakes in the crater this day.** | Sc + M (era-5 spec beat 6: the crater; play resumes) |
 | D12 | 22 Aug – 2 Sep SR 16 | A new ship is approaching, visible to the naked eye or a small telescope. Nobody knows what it wants. If it is another explosion, some (like the speaker) will stay on the surface; others go back underground. | N |
 | D13 | 13 Sep – 3 Dec SR 16 | **It does not explode: it lands** on the Delta coast, close to the speaker. A growth spreads out of it, "maybe plants, maybe a fungus", nothing from Home, and takes a large area. No means to stop it. | F (the Bloom) |
 
@@ -625,4 +637,5 @@ What real physics says about the events of the videos (details and sums in §5.8
    Cloudborn, the Vharr voices). A separate rework of the roster is needed.
 2. **The Hollow Harvester (C202).** Here it is the Carrier's mind. If Riccardo prefers it to be the antimatter craft,
    only Section 1.1 changes.
-3. **Era 4 content.** Era 4 now carries industry and the network (95 hours). Its spec has not been written yet.
+3. **Era 4 content.** Era 4 now carries industry, the network and, as its last chapter, the Visitor's first eleven
+   years (105 hours in all). Its detail doc (`docs/eras/detail/era-4.md`, PR #16) has to take over Chapters A–D8.

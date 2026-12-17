@@ -79,7 +79,7 @@ The relationship is told through **Moments**: authored, voiced, cinematic or pla
 | Marriage | Era 3 | A wedding in a culture of the player's species; the culture's rites shape the ceremony |
 | Life together | Era 3–4 | A home that persists across centuries, daily-life moments, travel |
 | Son | mid Era 4 | Pregnancy, birth, the son's childhood and youth (he grows like a human until 20, then keeps the look of 20; his life ends by 500 years) |
-| Loss | start of Era 5 | The Hollow attack and the antimatter bomb (Section 3.4) |
+| Loss | start of Era 5 (its opening films) | The Hollow attack and the antimatter bomb (Section 3.4) |
 | Search | Era 5–8 | The resurrection quest (Section 3.5) |
 
 Moments can be **chosen, missed, postponed or answered badly**. Failure is real but rarely final.
@@ -95,7 +95,7 @@ Moments can be **chosen, missed, postponed or answered badly**. Failure is real 
 - She acts in the world: she travels with the player, fights in 3D combat as a capable ally (bow and blade in early eras, her own style later), and gives opinions on the player's influence choices. She can disagree publicly.
 
 ### 3.4 The loss (fixed)
-- In the **first chapter of Era 5** (17 June SR 11, eleven years after first contact), the Hollow set off **an antimatter explosion over the family's home city that kills the elf and the son**. It is always the same event, in every run. Full event spec: [`docs/eras/era-5-the-loss.md`](eras/era-5-the-loss.md); the invasion around it (Eras 5–7, from Riccardo's reference videos): [`docs/story/invasion-chronicle.md`](story/invasion-chronicle.md).
+- In the **opening films of Era 5** (17 June SR 11, eleven years after the Visitor is first seen in Era 4's last chapter), the Hollow set off **an antimatter explosion over the family's home city that kills the elf and the son**. It is always the same event, in every run. Full event spec: [`docs/eras/era-5-the-loss.md`](eras/era-5-the-loss.md); the invasion around it (Eras 5–7, from Riccardo's reference videos): [`docs/story/invasion-chronicle.md`](story/invasion-chronicle.md).
 - It is not hidden: the explosion kills almost every living thing on the planet (about 9.19 billion). Survivors in shelters believe it was antimatter; only the Immortal holds the proof.
 - It cannot be prevented. The player's actions change *how* the days before it unfold (where the Immortal is, what is recovered, what the son's last words are), never the outcome: Saelith and Aren are always at the centre of the blast.
 - The Immortal survives because they cannot die: they "fall" and wake in the crater five years later. Nothing of Saelith and Aren is left to bury.
@@ -110,7 +110,7 @@ Moments can be **chosen, missed, postponed or answered badly**. Failure is real 
 
 ### 3.6 The son
 - Born mid Era 4. The player names him. His appearance is inherited from both characters (Section 9.8).
-- He grows like a human until his body is 20, then stops ageing and stays 20 (Riccardo, 2026-12-15). He is still mortal: like every living being except the Immortal and Saelith, his life ends by 500 years (Riccardo, 2026-12-16; Section 2, "Lifespans", PR #21). When the Visitor appears at the start of Era 5 he looks 20 and is already centuries old (330).
+- He grows like a human until his body is 20, then stops ageing and stays 20 (Riccardo, 2026-12-15). He is still mortal: like every living being except the Immortal and Saelith, his life ends by 500 years (Riccardo, 2026-12-16; Section 2, "Lifespans", PR #21). When the Visitor appears, in Era 4's last chapter, he looks 20 and is already centuries old (330).
 - Child years are a series of Moments (first word, first fall, first question about death, first time he sees the sea). He is the emotional peak before the loss.
 - Dies with his mother in the antimatter bomb at the start of Era 5; returns with her at the end.
 
@@ -283,14 +283,14 @@ Durations are for a completionist run (exploring most content, side stories and 
 | 1 | **The Band** | 40 | Fire, tools, language, taboos, survival | First fire, first word, first burial; meeting the elf (~h3) | Climate shift forces settlement or migration |
 | 2 | **Tribes & Villages** | 55 | Agriculture, property, rites, first wars | Courtship, first temple, first raid | Population boom vs. famine |
 | 3 | **Kingdoms & Empires** | 75 | Writing, law, religion, trade, great cities | The wedding, the first written myth of the Immortal | Imperial overreach / plague |
-| 4 | **Ideas & Industry** | 95 | Philosophy, science, navigation, revolutions, then machines, energy, telegraph, radio, flight, computers, rockets, nuclear power, the network (up to 2030s-level technology) | The son is born; circumnavigation; first printing; first flight; first satellite | Revolution / reformation; climate and resource crisis |
-| 5 | **First Contact & the Catastrophe** | 80 | The Visitor, the Red World probes, the landing, the antimatter explosion, the Bloom, survival by radio (chronicle Chapters A–G) | **The antimatter explosion kills the elf and the son** (first chapter); the first clue | Only one refuge left; a new fleet arrives |
+| 4 | **Ideas & Industry** | 105 | Philosophy, science, navigation, revolutions, then machines, energy, telegraph, radio, flight, computers, rockets, nuclear power, the network (up to 2030s-level technology); last chapter: the Visitor's first eleven years (chronicle Chapters A–D8) | The son is born; circumnavigation; first printing; first flight; first satellite; the Visitor | Revolution / reformation; climate and resource crisis; the interceptor fails |
+| 5 | **First Contact & the Catastrophe** | 70 | The antimatter explosion (opening films), the crater, the Bloom, survival by radio (chronicle Chapters D9–G) | **The antimatter explosion kills the elf and the son** (opening films); the first clue | Only one refuge left; a new fleet arrives |
 | 6 | **The Alliance** | 60 | The Vharr, clearing the Bloom, cloning chambers, the first humans on the Red World (chronicle Chapters H–J) | First chamber-born children; the question of bringing back the dead | The Hollow fleet enters the system |
 | 7 | **The War for the Sun** | 80 | The Hollow war, the Cloudborn, the first human warships, the uprising against the Vharr (chronicle Chapters K–N) | First human warship; the Cloudborn breakout; the Great Reclamation | Freedom, and four hundred years of rebuilding |
 | 8 | **Galactic Era** | 90 | Interstellar travel, FTL, thousands of systems, alien contact | Arrival at the unknown planet; **the resurrection** | Destiny |
 | | **Total** | **~575** (500+ promised) | | | |
 
-Eras 4–7 were reshaped on 2026-12-07 by Riccardo's choice that the invasion from his reference videos opens Era 5 **with the videos' technology** (2030s level). Industry and the network move into Era 4; from Era 5 the invasion is a fixed story spine and the simulation fills in everything around it ([`docs/story/invasion-chronicle.md`](story/invasion-chronicle.md), Section 3).
+Eras 4–7 were reshaped on 2026-12-07 by Riccardo's choice that the invasion from his reference videos opens Era 5 **with the videos' technology** (2030s level). Industry and the network move into Era 4; from the Visitor on, the invasion is a fixed story spine and the simulation fills in everything around it ([`docs/story/invasion-chronicle.md`](story/invasion-chronicle.md), Section 3). On 2026-12-16 Riccardo asked that the explosion fall during the opening films of Era 5, and chose that the Visitor's first eleven years are played as Era 4's last chapter.
 
 Collapse is possible: a civilization can fall back an era (dark ages). This is not game over; it is a story, and the Immortal remains.
 

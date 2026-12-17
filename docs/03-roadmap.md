@@ -72,12 +72,12 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 
 ## Phase 7 — EA 0.4: "Ideas & Industry" (Era 4) · ~14–16 months
 - Philosophy, science, navigation, revolutions, printing, continents; then machines, energy, telegraph, radio, flight, computers, rockets, nuclear power and the network, up to 2030s-level technology (moved here from Era 5 on 2026-12-07).
+- **The Visitor** (last chapter): the first eleven years of the invasion, Chapters A–D8 of `docs/story/invasion-chronicle.md`: the Visitor, the Red World probes, the Red Continent landing, Shield, the last ordinary day.
 - **Aren**: birth and childhood Moments.
 - **Characters**: C151–C200.
 
 ## Phase 8 — EA 0.5: "First Contact & the Catastrophe" (Era 5) · ~12 months
-- The invasion from Riccardo's reference videos, Chapters A–G of `docs/story/invasion-chronicle.md`: the Visitor, the Red World probes, the Red Continent landing, Shield.
-- **The antimatter explosion** (fixed; spec in `docs/eras/era-5-the-loss.md`), the crater, the memorial, grief systems, the first clue.
+- Opens with the films of **the antimatter explosion** (fixed; spec in `docs/eras/era-5-the-loss.md`); then Chapters D9–G of `docs/story/invasion-chronicle.md`: the crater, the memorial, grief systems, the first clue.
 - The Bloom, the radio survivor network, the fall of every refuge but one; world population systems for collapse to a few million.
 - Content warning system and options.
 - **Characters**: C201–C250.
