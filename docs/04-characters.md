@@ -239,10 +239,10 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | Id | Name | Category | Hook |
 |---|---|---|---|
 | C201 | The Hollow ★ | Rival | The alien species behind the attack. Cold, curious, collectors of "anomalies" like the Immortal. |
-| C202 | Hollow Harvester ★ | Rival | The craft and commander of the attack that kills Saelith and Aren. |
-| C203 | Marta Kowal | Everyday | Factory worker who survives the attack and is the only other witness. |
-| C204 | Inspector Delacroix | Everyday | Police inspector who rules it an "industrial explosion". |
-| C205 | Dr. Felix Amari | Thinker | Scientist who studies the recovered fragment with the Immortal. |
+| C202 | Hollow Harvester ★ | Rival | The craft and commander of the attack; it drops the antimatter bomb that kills Saelith and Aren. |
+| C203 | Marta Kowal | Everyday | Factory worker who survives the attack at the edge of the blast and is the only other witness. |
+| C204 | Inspector Delacroix | Everyday | Police inspector who rules the blast an "industrial explosion". |
+| C205 | Dr. Felix Amari | Thinker | Scientist who studies the recovered fragment (part of the bomb's containment casing) with the Immortal. |
 | C206 | Vaelor (grief) ★ | Kin | Vaelor blames the Immortal for his sister's death; reconciliation is the hardest arc of the game. |
 | C207 | Liraen (last grove) ★ | Kin | Keeper of the last elven grove, who holds Saelith's seed-memory (a clue). |
 | C208 | Victor Mallin (empire) | Rival | Mallin's industrial empire poisons rivers. |
@@ -263,8 +263,8 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | C223 | Greta Holm | Thinker | Aviator, first to fly across the sea. |
 | C224 | Ezra Kahn | Thinker | Physicist of relativity, early theory hinting at FTL. |
 | C225 | Mira Kahn | Everyday | Ezra's daughter, becomes the Immortal's friend in grief. |
-| C226 | Pastor Ellery | Everyday | Priest who holds the funeral for Saelith and Aren. |
-| C227 | Rudi | Everyday | Gravedigger who tends their graves for fifty years. |
+| C226 | Pastor Ellery | Everyday | Priest who holds the funeral for Saelith and Aren, with empty coffins. |
+| C227 | Rudi | Everyday | Gravedigger who tends their empty graves for fifty years. |
 | C228 | Evangeline Price | Leader | First woman prime minister. |
 | C229 | Kurt Valder | Rival | Dictator who rises from economic collapse. |
 | C230 | Yael Stern | Everyday | Resistance fighter against Valder. |
