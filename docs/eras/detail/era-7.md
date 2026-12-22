@@ -541,7 +541,8 @@ Watching the camera footage (L2) with Eia, the Immortal sees their own face amon
 different ages. The copies **age**. Whatever keeps the Immortal from ageing is not in their genes: the first
 scientific hint (design doc §2) that their origin is elsewhere. Eia translates the Vharr label on the sample: a
 word the Cloudborn use only for something the Hollow collect. (Era 8 explains it: the Hollow are collectors of
-what outlasts them, and the Immortal carries an Ember of the Loom.)
+what outlasts them, and the Immortal's immortality is another civilization's technology, which works while they want to discover
+the universe.)
 
 **7.I06 · The crater, a century on** · SR 111 · `pilgrimage` · explore · 20 min
 A walk to the crater of the home city, now inside cleared Bloom land, for the hundredth year since Saelith and Aren
@@ -758,18 +759,19 @@ held captive all their lives.
 
 On 2026-12-16 Riccardo removed the "walker made by the planet" origin and ruled that **every living being except
 the Immortal lives at most 500 years** (Saelith is the one exception; design doc §2, "Lifespans"). The Era 8 detail
-(`docs/eras/detail/era-8.md` §4.2, PR #20) now says: the Immortal carries an **Ember**, a seed of the unknown
-planet's **Loom** that its dead makers cast into the dark as a gift to no one. It fell on Home long before Era 1,
-and a dying human who touched it was woven into it: it rebuilds their body whenever it is hurt or ages. The
-**Hollow** are collectors of what outlasts them; their probe took Aren's stopped growth (Era 4) for the gift
-passing to a son, and that is why the Visitor came and the bomb fell. This origin was chosen by Claude to fit;
-Riccardo can swap it.
+(`docs/eras/detail/era-8.md` §4.2, PR #20) now says what Riccardo decided on 2026-12-22: the Immortal became
+immortal through **another civilization's technology** that they somehow obtained (the game calls it the
+**Seeker's Light**: the unknown planet's dead makers sent it into the dark, and one fell on Home as a falling star
+long before Era 1), and **the technology works only as long as they want to discover the universe**. It repairs
+their body and holds back age; it is not in their genes. The **Hollow** are collectors of what outlasts them; their
+probe took Aren's stopped growth (Era 4) for the gift passing to a son, and that is why the Visitor came and the
+bomb fell (approved by Riccardo, 2026-12-16).
 
 Era 7 never says this. It only leaves three clues the player can put together later:
 
 | Clue | Mission | What the player sees | What Era 8 reveals |
 |---|---|---|---|
-| The copies age | 7.I04, 7.I05, 7.I15 | Clones grown from the Immortal's blood grow old and die like anyone. | The Immortal does not age because of the Ember, not because of their genes. |
+| The copies age | 7.I04, 7.I05, 7.I15 | Clones grown from the Immortal's blood grow old and die like anyone. | The Immortal does not age because of another civilization's technology and their wish to discover the universe, not because of their genes: a copy has neither. |
 | The Vharr's word | 7.I05 | The Vharr label the Immortal's sample with a word for "what the Hollow collect". | The Hollow came to collect the undying family. |
 | The star record | 7.I12, 7.I29 | A Hollow chart marks one star in the Twin Sun's direction, and the Vharr fear it. | It agrees with the fragment's map (Era 8, clue P1) and leads to the planet. |
 
