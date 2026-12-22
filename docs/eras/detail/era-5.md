@@ -24,7 +24,8 @@ crater, five years later.
 is the one exception (design doc §2, "Lifespans"). In Era 5: Aren is mortal and would age out by 500 (he is 341
 when he dies); Vaelor (C206) and Liraen (C207) are the heirs of those elven names (elves pass their name,
 kin-place and songs to an heir; Era 4 detail §3.3); the Hollow live about two centuries. There is no "walker":
-the Immortal carries an Ember of the Loom, and the Hollow came as collectors (Era 8 detail §4.2, PR #20; Era 4
+the Immortal became immortal through another civilization's technology, kept alive by their wish to
+discover the universe (Riccardo, 2026-12-22), and the Hollow came as collectors (Era 8 detail §4.2, PR #20; Era 4
 detail §5.1, PR #16). Nothing in Era 5 shows the reason: its events stay the videos'.
 
 **Story mode (Riccardo, 2026-12-08).** The 500+ hours are story mode. Era 5 lasts **70 hours**, about 63 of them
