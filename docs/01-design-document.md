@@ -286,7 +286,7 @@ Durations are for a completionist run (exploring most content, side stories and 
 | 6 | **Global Era** | 160 | AI, biotech, ethics, risk of collapse | First AI person; first human genome edit; decoding the alien signal | Existential risk event (AI, war, pandemic, collapse) |
 | 7 | **Planetary Expansion** | 160 | Orbit, Moon, Mars, terraforming, autonomous colonies | First child born off-world; first colony to secede | Interplanetary schism |
 | 8 | **Galactic Era** | 180 | Interstellar travel, FTL, thousands of systems, alien contact | Arrival at the unknown planet; **the resurrection**; the Immortal becomes mortal | The Price |
-| 9 | **The Mortal Years** | 60 | Ageing, longevity science and its 500-year Wall, memory, the Engine | The first grey hair; the Pattern; the new Ember; **immortality recovered** | Destiny |
+| 9 | **The Mortal Years** | 60 | Ageing, longevity science and its 500-year Wall, the wish to discover, the Engine | The first grey hair; the Pattern; the wish returns; a new Seeker's Light; **immortality recovered** | Destiny |
 | | **Total** | **~1,210** | | | |
 
 Collapse is possible: a civilization can fall back an era (dark ages). This is not game over; it is a story, and the Immortal remains.

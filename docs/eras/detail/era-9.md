@@ -17,10 +17,12 @@ Version 0.1 · 2026-12-16 · Owner: Riccardo (RICBEC15)
 >    **Wall**, Section 4.4) and its central sorrow: Aren has at most 159 years left, and a mortal Immortal would leave
 >    Saelith alone for ever.
 >
-> **The origin.** Era 8 now says the Immortal carried an **Ember**, a woven seed of the Loom that fell on Home before
-> Era 1, and that the Loom unwound it to weave Saelith and Aren (Era 8 §4.2–4.3, PR #20, head 3509b3f). Era 9 is
-> written on that canon: the road back is **weaving a new Ember**. Riccardo can still swap the origin; Era 9 depends on
-> it only in a few lines, listed in Section 4.3.
+> **The origin (Riccardo, 2026-12-22).** "L'immortalità viene dalla sua voglia di scoprire l'universo": the Immortal
+> became immortal through **another civilization's technology** that they somehow obtained (Era 8 calls it the
+> **Seeker's Light**), and it works **only as long as they want to discover the universe** (Era 8 §4.2–4.3, PR #20,
+> head e636cc4). At the Loom the Light is spent together with the wish that feeds it. So the road back in Era 9 has
+> **two halves**: a new Light (the technology) and the wish to discover the universe, which the Immortal has lost
+> too. Era 9 depends on the origin's details only in the lines listed in Section 4.3.
 >
 > **Story mode.** This doc proposes **60 hours for Era 9, ~54 of them story mode** (open point 2). The 46 major
 > missions and 12 films below are ~19 hours; the story arcs of Section 7 fill the rest.
@@ -40,8 +42,8 @@ System; without one, everything happens on the unknown planet and the Solar Syst
 (Section 2.2).
 
 **Where it starts.** The family is alive. Saelith wakes with her memories, Aren wakes twenty, as he always will be.
-The next morning the Immortal cuts a hand on a stone, and the cut does not close. The Price has been paid: the Ember
-is gone, and for the first time since the first fire the Immortal is mortal. They will age, tire, fall ill, and at the end die, like
+The next morning the Immortal cuts a hand on a stone, and the cut does not close. The Price has been paid: the Light
+and the wish are gone, and for the first time since the first fire the Immortal is mortal. They will age, tire, fall ill, and at the end die, like
 every person they ever walked beside.
 
 **What happens.** Six chapters:
@@ -51,19 +53,20 @@ every person they ever walked beside.
    for a way back.
 2. **The Pattern.** An exact record of the Immortal's body as it was while immortal: the Watcher's scans, the Vharr
    clone vault of Era 7, the Hollow Defector's copies, and the graves of the copies who grew old. The Pattern is
-   complete and useless alone: **the immortality was the Ember, never the body**.
+   complete and useless alone: **the immortality was the Light, never the body**.
 3. **The Wall.** No living thing but Saelith lives past about 500 years. Aren will reach the Wall around SR 1040.
    The **Ever**, a movement that wants the cure for everyone, rises around Calder Ashe. The Immortal breaks a leg, and
    the Engine is funded along the run's leading science: a machine that holds a body to its Pattern and that the
    Loom may take for its own weave.
-4. **The Cause.** Aren proves the Ember held the body like an anchor holds a boat. The Keepers say only the Loom can
-   weave an Ember, from seed and thread. The burned-out Ember of the other bearer gives the makers' pattern. The seed
-   is the Pattern; the thread cannot be anything alive. It can be the one thing that has lasted longer than any
-   Wall: **a people's memory of the Immortal**.
+4. **The Cause.** Aren proves the Light held the body to one pattern, and worked hardest when the Immortal was
+   exploring. The Keepers say only the Loom can make a Light, from the makers' design; the other bearer's Light,
+   gone dark when their wish ran out, still holds it. But ARIA's model shows a new Light would stay dark: **the
+   Immortal no longer wants to discover anything**. Telling the History Book's story of everything the species
+   found, a question slips out. Then Aren finds a new light in the sky, and **the wish comes back**.
 5. **The Engine.** Saelith names her fear; Ashe dies at five hundred; Tamsin Fen is rescued; the Immortal's heart
-   fails, and Aren writes a second letter; the first live test shows the thread holds one pattern only.
-6. **The Reweaving.** The last road across the storm country, everyone's memories gathered on the shore, the Engine
-   joined to the Loom, a new Ember woven into the Immortal, a cut that closes, the promise, and the Destiny.
+   fails, and Aren writes a second letter; the first live test shows a Light can only be made to the Immortal's Pattern.
+6. **The Reweaving.** The last road across the storm country, everyone's unanswered questions gathered on the
+   shore, the Engine joined to the Loom, a new Seeker's Light that lights only when the Immortal wants to know, a cut that closes, the promise, and the Destiny.
 
 **How it ends.** Always the same way: the Immortal is immortal again (Riccardo, 2026-12-16). What changes from run to
 run is the Engine's road, what the Ever became, the face the Immortal keeps, what Saelith said, and the world of the
@@ -84,9 +87,9 @@ on 2026-12-16).
 | 888 | The decision. | 1 | +7 |
 | 888–897 | The Pattern: the Watcher's archive, the trip to the Solar System, the Vharr vault, the copies' graves, Home, the Defector. | 2 | +7 to +16 |
 | 898–907 | The Wall, the charter, the Ever, the fall, the Engine funded, Ashe's offer, the raid. | 3 | +17 to +26 |
-| 910–919 | The anchor explained, the oldest memory, the Keepers, the other bearer's Ember, the thread, what lasts, the new light. | 4 | +29 to +38 |
+| 910–919 | How the Light worked, the oldest memory, the Keepers, the other bearer's dark Light, the dark model, what we found, the new light (the wish returns). | 4 | +29 to +38 |
 | 920–929 | Saelith's fear, Tamsin rescued, Ashe dies, the Engine built, the heart fails, the first live test. | 5 | +39 to +48 |
-| 931–935 | The last road, the memories, the Loom wakes, the reweaving, the Destiny. | 6 | +50 to +54, then held |
+| 931–935 | The last road, everyone's questions, the Loom wakes, the reweaving, the Destiny. | 6 | +50 to +54, then held |
 
 The Immortal visibly ages through the era (character model, voice, movement, combat; Section 9). Saelith and Aren do
 not visibly change: an elf and a son who stopped at twenty.
@@ -108,7 +111,7 @@ on sub-light crossings, so:
 
 ## 3. Discoveries and technologies
 
-Era 9 is the era of **the body and of memory**. Most discoveries are longevity science (which always stops at the
+Era 9 is the era of **the body and of the wish to know**. Most discoveries are longevity science (which always stops at the
 Wall), the Engine (built along the run's leading science), and the Immortal's own clues.
 
 ### 3.1 Longevity science (always stops at the Wall)
@@ -134,7 +137,7 @@ human science"**: humans build what they understand around a principle they do n
 | D8 | **Mind mirror** (mind upload) | Era 8 D31, D32 | A full map of the Immortal, mind and body, kept and compared every moment. |
 | D9 | **Time lock** (physics of time) | Era 8 D20–D23, D33 | A field that pins the body to one moment of the Pattern. |
 | D10 | **Alien frame** (xeno-technology) | Era 8 D24–D30 | Built from the Archivists' and the Gardener's knowledge; nobody fully understands it, the Immortal included. |
-| D11 | **The Ember's thread** | E9-M29, E9-M39 | Spins the Chronicle into thread the Loom can weave from (Section 4.2). |
+| D11 | **The makers' design** | E9-M28, E9-M29 | Read from the other bearer's dark Light; what the Loom needs to make a new one (Section 4.2). |
 
 ### 3.3 Life on the planet
 
@@ -143,7 +146,7 @@ human science"**: humans build what they understand around a principle they do n
 | D12 | **Loomside** | 884 | E9-M05 | The first town; its shape (set by the player) decides the era's colony missions. |
 | D13 | **Storm-season forecasting** | 900s | arc A | The planet's storm country becomes crossable at the right time (needed for E9-M40). |
 | D14 | **Two-moon calendar** | 880s | arc C (Aren) | Aren's calendar for the planet; a culture meme. |
-| D15 | **The living Chronicle** | 917 | E9-M30 What Lasts | Memories of the Immortal from every era gathered as one record; it becomes the new Ember's thread. |
+| D15 | **The living Chronicle** | 917 | E9-M30 What We Found | Everything the species discovered, era by era, told as one story; the Interlude screen where the Immortal's wish is shown. |
 
 ### 3.4 The search (the Immortal's own clues)
 
@@ -151,61 +154,64 @@ These never fail: a run may read some through different missions, but the chain 
 
 | # | Clue | Where | What it tells |
 |---|---|---|---|
-| K1 | **The Ember was spent** | E9-M02 | The Loom unwound the Ember into the resurrection. Nothing is stored to take back, and the Loom no longer opens for the Immortal. |
+| K1 | **The Light was spent** | E9-M02 | The Loom spent the Light and the wish in the resurrection. Nothing is stored to take back, and the Loom no longer opens for the Immortal. |
 | K2 | **The rewoven body** | E9-M08 | In every scan the Immortal's body returned to one fixed shape: it was rewoven, not healed. |
-| K3 | **Not in the blood** | E9-M12, E9-M15 | The Vharr's copies aged; a body from the Pattern ages. The immortality was the Ember, never the body (as Era 8 §4.2 says). |
+| K3 | **Not in the blood** | E9-M12, E9-M15 | The Vharr's copies aged; a body from the Pattern ages. The immortality was the Light, never the body (Era 8 §4.2). |
 | K4 | **The hand** | E9-M14 | The Hollow saw the reweaving in their scans too, and named it without understanding it. |
 | K5 | **The Wall** | E9-M16 | Every living thing but Saelith ends by about 500 lived years. |
-| K6 | **The anchor** | E9-M25 | The Ember held the body to one pattern, like an anchor holds a boat. |
-| K7 | **Before the first fire** | E9-M26 | The Ember was already holding on the first night the Watcher watched. |
-| K8 | **Seed and thread** | E9-M27, E9-M28 | Only the Loom can weave an Ember, from seed and thread; the other bearer's burned-out Ember holds the makers' pattern for it. |
-| K9 | **What lasts** | E9-M30 | A people's memory is older than any Wall, and a true pattern of memory is what the Loom weaves from: it can be the thread. |
+| K6 | **The wish was its power** | E9-M25 | The Light held the body to one pattern, and worked hardest in the years the Immortal was exploring. |
+| K7 | **Before the first fire** | E9-M26 | The Light was already holding on the first night the Watcher watched, and the Immortal's oldest memory is of looking up at the sky. |
+| K8 | **The makers' design** | E9-M27, E9-M28 | Only the Loom can make a Light, from the makers' design; the other bearer's dark Light still holds it. A Light without the wish stays dark. |
+| K9 | **The missing part** | E9-M29 | The model works except for one thing: the Immortal's wish to discover the universe. |
+| K10 | **The wish returns** | E9-M30, E9-M31 | A question about the stars, then the new light in Aren's sky: the Immortal wants to know again. |
 
 ---
 
 ## 4. How immortality is lost and recovered
 
-### 4.1 What was lost: the Ember
+### 4.1 What was lost: the Light and the wish
 
-- **What the Immortal had** (Era 8 §4.2): an Ember, a woven seed of the Loom, rewove their body whenever it was hurt
-  or grew old, holding it to one fixed pattern. It also made them the only one the Loom answers to.
-- **What the Loom did** (Era 8 §4.3, E8-M51, the Price): it unwound the Ember into the thread that held Saelith's
-  and Aren's patterns together while their new bodies formed. The thread was **spent**, not stored. Aren did not
-  become immortal; Saelith was already the one exception to the Wall and still is.
+- **What the Immortal had** (Era 8 §4.2, Riccardo 2026-12-22): the Seeker's Light, a technology of the planet's dead
+  makers that they somehow obtained. It repaired every wound and held back age **for as long as they wanted to
+  discover the universe**, and it made them a bearer, the only one the Loom opens to.
+- **What the Loom did** (Era 8 §4.3, E8-M51, the Price): it spent the Light, together with the wish that fed it, to
+  weave Saelith and Aren. Aren did not become immortal; Saelith was already the one exception to the Wall and still is.
 - **What was left:** a normal human body, at the age the Immortal appeared (their editor age), starting to age that
-  morning, and a Loom that no longer opens for them.
+  morning; a Loom that no longer opens for them; and, for the first time in history, **no wish to go further**.
+  Everything they wanted is in front of them.
 
-### 4.2 How it is rebuilt: a new Ember
+### 4.2 How it is rebuilt: two halves
 
-The Loom weaves from **seed** and **thread** (Era 8: "a true pattern of memory and seed"). A new Ember needs both,
-plus a way to make the Loom open for someone who no longer carries one.
+Riccardo's rule gives the shape of the era: the technology works only with the wish. Era 9 rebuilds both.
 
-| Piece | What it is | Found in | Why it is needed |
+| Half | Piece | Found in | Why it is needed |
 |---|---|---|---|
-| **The seed: the Pattern** | An exact record of the Immortal's body while the Ember held it | Chapter 2 (E9-M08 → E9-M15) | It is the shape the new Ember will hold. Alone it is not enough: a body built from it ages (K3). |
-| **The key: the Engine** | A human machine that holds a living body to its Pattern | Chapters 3 and 5 (E9-M22, M35, M39) | The Loom has never rewoven a living body and opens only for its own weave. Holding the Immortal to the Pattern, the Engine looks to the Loom like an Ember. Built along the run's leading science (D7–D10). |
-| **The thread: what lasts** | The species' memory of the Immortal, gathered in the Chronicle | Chapter 4 (E9-M29, M30), Chapter 6 (E9-M41) | The thread must outlast the one it holds, so nothing alive can be it (the Wall), and Saelith's life will not be spent on it (the promise of E9-M07). The memory of a people can. |
+| **The technology** | **The Pattern**: an exact record of the Immortal's body while the Light held it | Chapter 2 (E9-M08 → E9-M15) | The shape a new Light holds the body to. Alone it is not enough: a body built from it ages (K3). |
+| | **The makers' design**: read from the other bearer's dark Light | Chapter 4 (E9-M27, M28) | Only the Loom can make a Light, and only from the makers' design, which died with them. |
+| | **The Engine**: a human machine that holds a living body to its Pattern | Chapters 3 and 5 (E9-M22, M35, M39) | The Loom opens only to a bearer. Holding the Immortal to the Pattern, the Engine makes the Loom take them for one. Built along the run's leading science (D7–D10). |
+| **The wish** | **The wish to discover the universe** | Chapters 1, 4 and 6 (E9-M02, M29, M30, M31, M41) | Without it a new Light stays dark (K8, K9). It cannot be built: it comes back, or it does not. In the story it always does. |
 
-At the end (E9-M42, F11) the Engine is joined to the Loom, the Loom takes it for its own weave, and it weaves a new
-Ember from the Pattern and the Chronicle in the same place the old one was.
+**The arc of the wish.** The Immortal starts the search for love: Saelith is the one exception to the Wall, and a
+mortal Immortal would leave her alone for ever (E9-M07, F03). ARIA's model shows that love is not what the Light
+feeds on (E9-M29), and Saelith asks them to want the stars again for themselves (E9-M32). The wish comes back slowly:
+a question that slips out while telling the History Book (E9-M30), then the night Aren shows them a light that was
+not in last year's sky (E9-M31). On the shore everyone brings a question nobody has answered (E9-M41), and at the
+reweaving the new Light stays dark until the Immortal asks Aren what the lens is (E9-F11).
 
-**Why the thread is the species' memory.** It is the game's fantasy made literal: the Immortal is the one who walks
-beside a species for its whole history, and now they are immortal *because* the species remembers them. The old
-Ember was a gift to no one; the new one is woven from everyone. If the species were ever completely forgotten (a
-Dignified Extinction that leaves no legacy), the thread would thin: the post-story can use this, the story never
-does.
+**Gameplay.** The Interlude shows the wish on the Chronicle screen (D15): it is empty at the start of the era and
+fills with the questions the Immortal asks in missions. It never blocks the story; it changes lines, scenes and how
+the reweaving looks.
 
-### 4.3 If the origin changes
+### 4.3 If the origin changes again
 
-The Ember was written in the Era 8 thread and Riccardo can still swap it. Era 9 needs only three things from any
-origin:
+Era 9 needs only three things from the origin:
 
 1. Something held the Immortal's body to one pattern (K2, K6).
 2. It was already holding on the first night the Watcher watched (K7).
-3. It was spent at the resurrection and cannot simply be found again, so the Immortal must have a new one made.
+3. It was spent at the resurrection, so the Immortal must have a new one made, and it needs the wish to work.
 
-If the origin changes, only E9-M02's twist, E9-M26's twist, E9-M27 and E9-M28 (the other bearer) and the word
-"Ember" change. The Pattern, the Engine, the thread, the Wall and the whole family story stay.
+If the origin changes, only E9-M02, E9-M26's twist, E9-M27, E9-M28 (the other bearer) and the name "Seeker's Light"
+change. The Pattern, the Engine, the wish, the Wall and the whole family story stay.
 
 ### 4.4 The 500-year rule in Era 9 (the Wall)
 
@@ -215,17 +221,16 @@ If the origin changes, only E9-M02's twist, E9-M26's twist, E9-M27 and E9-M28 (t
   Wall.
 - **Aren:** he has lived 341 years, so after the return he has at most **159 more**: he reaches the Wall around
   **SR 1040**, about a century after the story ends. He keeps the look of twenty until then (Riccardo, 2026-12-15).
-- **Saelith** is the one exception, as decided in the Era 8 thread. This is why the Immortal's recovery matters to
+- **Saelith** is the one exception (Riccardo, 2026-12-16). This is why the Immortal's recovery matters to
   her most: without it she would outlive her husband and her son.
 - **People in Era 9 who show the Wall:** Dr. Mira Okonkwo-Lind (412 at SR 898), Calder Ashe (dies on his 500th
   birthday, SR 922), the Hollow Defector (old for a Hollow), Vaelor (the heir of the name, see Era 8 §8).
 
 ### 4.5 Why nobody else can have it
 
-- The new Ember is woven to one Pattern, and the Pattern is unique: it was recorded while the old Ember held.
-  Nobody else has ever been held, so nobody else has a Pattern.
-- The thread holds one: E9-M38 shows a volunteer's test fail ("a species remembers one witness").
-- The other bearer's Ember is burned out and cannot be relit (E9-M28): the Ever's hope of a second Ember ends there.
+- A new Light can only be made to a Pattern recorded while a Light held it, and the Immortal's is the only one.
+  E9-M38 shows a volunteer's test fail: wanting to know is not enough without a Pattern.
+- The other bearer's Light went dark and cannot be relit (E9-M28): the Ever's hope of a second Light ends there.
 - The Wall is never broken in the game, for anyone, by any science.
 
 ### 4.6 Aren's last day (decided by Riccardo, 2026-12-16)
@@ -239,8 +244,8 @@ story ends, and **he spends his last day with his father**.
   (the island of Era 4, the ridge observatory of Era 9), then the night under the stars, as on the hill in E9-F02.
   He dies at dawn, at twenty in body, with his father beside him.
 - Saelith says goodbye to him in the morning and leaves the day to the two of them; she waits for the Immortal at
-  home. After it, the Immortal and Saelith carry him in memory, and Aren becomes part of the Chronicle, the thread
-  of the Immortal's Ember.
+  home. After it, the Immortal and Saelith carry him in memory, and his last question about the lens is one
+  the Immortal goes on to answer.
 - Era 9 prepares it: E9-F02 *Twenty Forever* (father and son under the stars), E9-M20 *The Fall* (the son carries
   the father), E9-M37 *The Second Letter* (the son at the father's bedside). On the last day it is the other way
   round: the father at the son's side.
@@ -262,7 +267,7 @@ skipped and rewatched in the Theatre. Choices never happen in films.
 | E9-F04 | The Pattern | SR 897 | 3 |
 | E9-F05 | The Engine Hall | SR 905 | 2 |
 | E9-F06 | Ten Years | SR 910 | 3 |
-| E9-F07 | What Lasts | SR 918 | 3 |
+| E9-F07 | Everything We Found | SR 918 | 3 |
 | E9-F08 | For the Day You Are Not There | SR 926 | 2 |
 | E9-F09 | The Cell That Stayed | SR 929 | 2 |
 | E9-F10 | The Old Traveller | SR 931 | 2 |
@@ -275,7 +280,7 @@ Plus news over the laser link between missions (each under a minute), years old 
 
 ## 6. The 46 major missions
 
-In story order. ★ = spine mission (cannot be skipped; 38 of them). Times are design budgets (travel + play +
+In story order. ★ = spine mission (cannot be skipped; 39 of them). Times are design budgets (travel + play +
 talk + scenes), always 25 minutes or less, so even slow players stay under 30. SR dates are for every run (Section
 2.2 for the Solar System missions without FTL). Everything in Era 9 is new: nothing in it changes an event of
 Riccardo's videos.
@@ -289,8 +294,8 @@ The wound will not close. Clean it, bind it and learn, for the first time, what 
 *Twist:* Saelith laughs and cries at once: 'Now you bleed like the rest of us.' She teaches them to bind it the way she bound her own cuts in Era 1.
 
 **E9-M02 · What the Loom Took ★** · SR 882 · `trial_or_judgement` / talk · 24 min · lead: Keeper Thol (C389)  
-Go to Keeper Thol and ask what exactly was paid. The Ember that rewove the Immortal's body for all of history is gone (Era 8 §4.2–4.3). The Loom weaves the dead from memory and seed; it has never rewoven a living body.  
-*Twist:* The Ember was not stored, it was spent: the Loom unwound it into the thread that held Saelith's and Aren's patterns together while their bodies formed. There is nothing left in the Loom to take back, and the Loom no longer opens for the Immortal: it answers only to an Ember-bearer.
+Go to Keeper Thol and ask what exactly was paid. The Seeker's Light that kept the Immortal alive for all of history is gone, and so is the wish to discover the universe that fed it (Era 8 §4.2–4.3). The Immortal finds they do not even miss it yet: everything they wanted is in the garden.  
+*Twist:* The Light was not stored, it was spent, and the wish with it: the Loom used both to weave Saelith and Aren. There is nothing left in the Loom to take back, and the Loom no longer opens for the Immortal: it opens only to a bearer.
 
 **E9-M03 · First Grey Hair ★** · SR 883 · `family_day` / talk · 24 min · lead: Aren (C395)  
 A lazy morning on the porch of the first house on the planet. Saelith braids Aren's hair as she did when he was small, and Aren, looking up, spots a single grey hair on the Immortal's head.  
@@ -343,12 +348,12 @@ With Saelith and Aren, go back to Home and walk the city where the bomb fell on 
 *Twist:* In the old city's soil Aren finds the foundation stone of his observatory, and his own handwriting on it.
 
 **E9-M14 · The Defector's Copy ★** · SR 893 · `outsider_in` / talk · 24 min · lead: the Hollow Defector (C358)  
-The Hollow Defector of Era 8, now old among humans, holds the Hollow copies of the Watcher's reports. Win them: the Defector gave up everything once and is in no hurry to help the walker of the bomb's target world.  
+The Hollow Defector of Era 8, now old among humans, holds the Hollow copies of the Watcher's reports. Win them: the Defector gave up everything once and is in no hurry to help the one the Hollow once came to collect.  
 *Twist:* The Hollow had their own scans of the Immortal, finer than the Watcher's, and their own word for the correction in them: 'the hand'. The Defector does not know whose hand.
 
 **E9-M15 · The Pattern Assembled ★** · SR 897 · `experiment` / craft · 25 min · lead: ARIA (C351)  
 Combine the Watcher's scans, the Vharr samples and the Hollow copies into one exact record of the Immortal: the Pattern. The puzzle is played piece by piece, each source filling another's gaps.  
-*Twist:* The Pattern is complete and useless by itself: a body built from it would age, exactly like the Vharr's copies. The immortality was the Ember, never the body.
+*Twist:* The Pattern is complete and useless by itself: a body built from it would age, exactly like the Vharr's copies. The immortality was the Light, never the body.
 
 **E9-F04 · Film · The Pattern** (3 min, SR 897). In ARIA's lab a figure of light turns slowly: the Immortal as they have been in every era, every scar, every unchanging year. Beside it, the real Immortal, older now. Saelith looks from one to the other and takes the real one's hand.
 
@@ -397,40 +402,40 @@ The Ever's radical wing, without Ashe's blessing, breaks into the archive at nig
 ### Chapter 4 — The Cause (SR 910–919)
 
 **E9-M25 · Why the Copies Aged ★** · SR 910 · `field_observation` / talk · 24 min · lead: Aren (C395)  
-Aren, the astronomer, has a theory about how the Ember worked and needs his father to help him test it against the Watcher's log, one scan at a time, night after night.  
-*Twist:* Aren proves it with the Watcher's timing data: every wound was undone faster than any cell can act. The Ember did not make the body strong; it held it to one pattern, like an anchor holds a boat.
+Aren, the astronomer, has a theory about how the Light worked and needs his father to help him test it against the Watcher's log, one scan at a time, night after night.  
+*Twist:* Aren proves it with the Watcher's timing data: every wound was undone faster than any cell can act, and fastest in the years the Immortal was exploring. The Light did not make the body strong; it held it to one pattern, and the wish was its power.
 
 **E9-M26 · The Oldest Memory ★** · SR 911 · `the_immortal_trace` / explore · 24 min · lead: the Immortal  
 On the planet's plain that looks like Home in Era 1 (E8-M47), walk back through the Immortal's oldest memory: waking on the empty plain, the first cold, the first fire. Look for the moment it began.  
-*Twist:* The oldest scan in the Watcher's log shows the Ember already holding on the first night it watched: it fell, and was woven into them, before the first fire.
+*Twist:* The oldest scan in the Watcher's log shows the Light already holding on the first night it watched: it came before the first fire. And in the memory the Immortal is looking up, asking what the lights in the sky are.
 
 **E9-M27 · The Keepers' Silence** · SR 912 · `win_a_skeptic` / talk · 24 min · lead: Keeper Thol (C389)  
-The Keepers have always answered every question but one: can a new Ember be made? Persuade the circle of machines to say what they know.  
-*Twist:* Keeper Thol finally answers: only the Loom can weave an Ember, from seed and thread, and the makers' way of doing it died with them. The Keepers keep the Loom, not the recipe.
+The Keepers have always answered every question but one: can a new Light be made? Persuade the circle of machines to say what they know.  
+*Twist:* Keeper Thol finally answers: only the Loom can make a Light, and only from the makers' design, which died with them. And a Light without the wish stays dark, whoever carries it.
 
 **E9-M28 · The Other Bearer ★** · SR 914 · `decode` / talk · 25 min · lead: the Archivists (C363)  
-The Archivists hold the image of another Ember-bearer, from another world, long gone (E8-F08). Follow it to what is left of their Ember and decode it with the Archivists. The Ever are looking for it too: they hope a second Ember could make someone else immortal.  
-*Twist:* The other bearer's Ember is not lost: it is burned out, and still holds the makers' pattern for weaving one. The Loom can weave a new Ember if it is given seed and thread.
+The Archivists hold the image of another bearer, from another world, long gone (E8-F08). Follow it to what is left of their Light and decode it with the Archivists. The Ever are looking for it too: they hope it could be lit again for someone else.  
+*Twist:* The other bearer's Light is not destroyed: it went dark when their wish ran out, and it still holds the makers' design. The Loom could make a new Light from it, but no one can relight this one.
 
-**E9-M29 · The Thread ★** · SR 915 · `experiment` / craft · 24 min · lead: ARIA (C351)  
-With ARIA, model the weaving of a new Ember: the Pattern is the seed, but what can be the thread? Try every candidate the colony can think of, and watch each one fail in the model.  
-*Twist:* Nothing that lives can be the thread: every life but Saelith's ends by five hundred years, the thread must outlast the one it holds, and Saelith's life cannot be spent on it (the Immortal's promise, E9-M07).
+**E9-M29 · The Dark Model ★** · SR 915 · `experiment` / craft · 24 min · lead: ARIA (C351)  
+With ARIA, model the making of a new Light: the Pattern as the seed, the dark Light's design, the Engine as the key that makes the Loom open. Test every part of it in the model until only one part is missing.  
+*Twist:* Every run of the model ends the same way: the new Light forms and stays dark. ARIA says it gently: 'You built all this for Saelith. The Light doesn't feed on love. It feeds on wanting to know'
 
-**E9-M30 · What Lasts ★** · SR 917 · `retell_the_myth` / talk · 24 min · lead: the Last Chronicler (C399)  
-What lasts longer than five hundred years? Stones. Stars. And the memory of a people. With the Last Chronicler, tell the Immortal's story from the first fire to today, so that it can be held.  
-*Twist:* The History Book has a chapter on the Immortal in every era since the first fire. The species has remembered them for its whole history: that memory is older than any Wall, still alive, and a true pattern of memory is what the Loom weaves from.
+**E9-M30 · What We Found ★** · SR 917 · `retell_the_myth` / talk · 24 min · lead: the Last Chronicler (C399)  
+With the Last Chronicler, tell the History Book's story of what the species discovered with the Immortal beside it: fire, the wheel, writing, the sea routes, the engines, the stars. Every era a question; every question an answer that opened two more.  
+*Twist:* Telling the story of the first fire, the Immortal stops in the middle and asks a question about the stars they cannot answer. Nobody else notices. ARIA does.
 
-**E9-F07 · Film · What Lasts** (3 min, SR 918). Faces from every era, people the Immortal walked beside, fading one into the next: the band around the first fire, the village, the empire, the printers, the factory workers, the soldiers of the Reclamation, the crew of *Threshold*. All of them remembered. All of them gone. Except the memory.
+**E9-F07 · Film · Everything We Found** (3 min, SR 918). Faces from every era, people the Immortal discovered things beside, fading one into the next: the band around the first fire, the village, the empire, the printers, the factory workers, the soldiers of the Reclamation, the crew of *Threshold*. Each of them looking at something nobody had seen before. The last face is the Immortal's own, on the first night, looking up.
 
-**E9-M31 · A New Light** · SR 919 · `strange_sign` / explore · 24 min · lead: Aren (C395)  
-Aren finds a point of light that was not in last year's sky. Track it with him across a season of nights. It is not part of the Immortal's search; it is the first sign of what comes after the story (C400).  
-*Twist:* The light moves: a lens far beyond the galaxy is slowly turning toward the planet.
+**E9-M31 · A New Light ★** · SR 919 · `strange_sign` / explore · 24 min · lead: Aren (C395)  
+Aren finds a point of light that was not in last year's sky. Track it with him across a season of nights. It is the first sign of what comes after the story (C400), and the night the Immortal wants to discover the universe again.  
+*Twist:* The light moves: a lens far beyond the galaxy is slowly turning toward the planet. The Immortal cannot sleep for wanting to know what it is. The wish is back.
 
 ### Chapter 5 — The Engine (SR 920–929)
 
 **E9-M32 · Saelith's Fear ★** · SR 920 · `shared_task` / talk · 24 min · lead: Saelith (C394)  
 Plant the orchard Saelith wanted since Era 3, row by row. She has something to say and takes her time.  
-*Twist:* Saelith names the fear: she will outlive Aren too, and the Immortal is the only one who could stay with her after. Her answer after that comes from her AI and the whole relationship, and none of her answers stops the Engine.
+*Twist:* Saelith names the fear: she will outlive Aren, and the Immortal is the only one who could stay with her. But she has heard what ARIA said about the dark model, and she asks them the hard thing: to want the stars again for themselves, not for her. Her words come from her AI and the whole relationship; none of them stops the Engine.
 
 **E9-M33 · Take Tamsin Back ★** · SR 921 · `rescue_captives` / stealth · 24 min · lead: Calder Ashe (*new*)  
 The Ever's radicals take Tamsin Fen and offer her for the Pattern. Get her out of the caves without killing anyone if you can; the Immortal is too old now to fight their way through.  
@@ -438,7 +443,7 @@ The Ever's radicals take Tamsin Fen and offer her for the Pattern. Get her out o
 
 **E9-M34 · Ashe at Five Hundred** · SR 922 · `memorial` / talk · 23 min · lead: the Immortal  
 Calder Ashe dies on his five hundredth birthday, as the Wall says he would. Speak at the funeral of the man who fought you, in front of the people who followed him.  
-*Twist:* Before he dies Ashe asks the Immortal to remember him. He is the first person to ask to be part of the thread, and he will not be the last.
+*Twist:* Before he dies Ashe asks the Immortal to go and see the things he never will, and to come back and tell his grave about them.
 
 **E9-M35 · Raising the Engine ★** · SR 923 · `raise_a_monument` / strategy · 24 min · lead: ARIA (C351)  
 Build the Engine itself, with the whole colony, the Ever's volunteers included if they were accepted. Plan the work, the power and the materials across five years of building.  
@@ -456,10 +461,10 @@ The Immortal's heart fails. Dr. Okonkwo-Lind and Aren keep them alive through a 
 
 **E9-M38 · The Ever Divided ★** · SR 927 · `schism` / strategy · 25 min · lead: Tamsin Fen (*new*)  
 Without Ashe the Ever splits: some want to burn the Engine, some want to help. Keep Loomside from tearing itself apart, with Tamsin speaking for the ones who want to help.  
-*Twist:* A volunteer from the Ever offers to be the Engine's first human test, and the test proves the thread holds only one pattern: a species remembers one witness.
+*Twist:* A volunteer from the Ever, as curious as anyone alive, offers to be the Engine's first human test. The test proves a Light can only be made to the Pattern of someone who carried one.
 
 **E9-M39 · The Cell That Stayed ★** · SR 929 · `first_demonstration` / action · 25 min · lead: Dr. Mira Okonkwo-Lind (*new*)  
-The first live test of the Engine: a line of cells grown from the Pattern, held by a thread of the Chronicle. Run it, keep the power steady and watch the cells for a year in a few minutes.  
+The first live test of the Engine: a line of cells grown from the Pattern, held to it by the Engine. Run it, keep the power steady and watch the cells for a year in a few minutes.  
 *Twist:* The cells from the Pattern stop ageing, and every other cell line in the test still meets the Wall. Only the Pattern is held.
 
 **E9-F09 · Film · The Cell That Stayed** (2 min, SR 929). A microscope, a single cell, a counter that should be climbing and is not. Dr. Okonkwo-Lind sits down on the floor of the Engine Hall and laughs.
@@ -472,19 +477,19 @@ The first live test of the Engine: a line of cells grown from the Pattern, held 
 The Engine must be joined to the Loom at the planet's heart, across the storm country. Bring the oldest person on the planet there alive: pace, shelter, weather and a body that has very little left.  
 *Twist:* The road passes the place where the family woke in SR 881; Aren and Saelith stop there and will not go on until the Immortal has rested.
 
-**E9-M41 · Everyone Who Remembers ★** · SR 932 · `festival` / talk · 25 min · lead: the Last Chronicler (C399)  
-The thread is a people's memory. On the shore, everyone who knows the Immortal adds a memory to the Chronicle, from Loomside, from Second Hearth, from Home over the link. Walk among them and listen.  
-*Twist:* Memories arrive from every colony and every people met in Era 8, and the last one is from the Hollow Defector: a memory of the Immortal it has never told anyone.
+**E9-M41 · Everyone's Questions ★** · SR 932 · `festival` / talk · 25 min · lead: the Last Chronicler (C399)  
+The Light feeds on the wish to know. On the shore, everyone who knows the Immortal brings a question about the universe nobody has answered yet, from Loomside, from Second Hearth, from Home over the link. Walk among them and listen.  
+*Twist:* The questions come from every colony and every people met in Era 8. The last one is Aren's, and it is the one the Immortal wants answered most: 'What is on the other side of the lens?'
 
 **E9-M42 · The Loom Wakes ★** · SR 933 · `recover_lost_tech` / craft · 24 min · lead: the Loom (C391)  
-Join the Engine to the Loom. The Loom has never rewoven a living body; with the Engine holding the Immortal to the Pattern, it can weave a new Ember into them from the Pattern and the Chronicle. Wire, tune and balance the two machines while the Keepers sing the old pattern-song.  
-*Twist:* The Loom takes the Engine for its own weave and opens. It remembers the Ember it unwound at the resurrection and weaves the new one in exactly the same place.
+Join the Engine to the Loom. The Loom has never rewoven a living body; with the Engine holding the Immortal to the Pattern, it can make a new Light from the makers' design and place it in them. Wire, tune and balance the two machines while the Keepers sing the old pattern-song.  
+*Twist:* The Loom takes the Engine for a bearer and opens. It remembers the Light it spent at the resurrection and makes the new one in exactly the same place.
 
 **E9-M43 · Which Face ★** · SR 934 · `family_day` / talk · 23 min · lead: Saelith (C394)  
 The night before the reweaving. The Engine can hold the Immortal as they are now or as the Pattern shows them, the face the player made at the start of the game. Talk it over with Saelith under the two moons.  
 *Twist:* Saelith says she would love them grey, but the choice is the Immortal's. The player picks: the face of the editor, or the face of today.
 
-**E9-F11 · Film · The Reweaving** (6 min, SR 934). The Loom and the Engine together. Light runs through the Chronicle's memories like thread and gathers into a small woven seed of light: a new Ember. The Immortal's breath slows, stops, and starts again. A hand flexes. The heartbeat on ARIA's screen steadies and stays. Saelith's theme and the Immortal's theme, then the theme of the whole species, played by everyone on the shore.
+**E9-F11 · Film · The Reweaving** (6 min, SR 934). The Loom and the Engine together. A new Seeker's Light forms in the Loom, dark, and stays dark until the Immortal, half asleep, asks Aren what the lens is. Then it lights. The Immortal's breath slows, stops, and starts again. A hand flexes. The heartbeat on ARIA's screen steadies and stays. Saelith's theme and the Immortal's theme, then the theme of the whole species, played by everyone on the shore.
 
 **E9-M44 · The Cut That Closes ★** · SR 934 · `keep_the_flame` / explore · 24 min · lead: Aren (C395)  
 The morning after, at the same stream as the first mission of the era. Wash, climb, run, test the body. Then a small cut on a stone, and a long wait for the blood.  
@@ -551,14 +556,14 @@ more hours, arcs D (the family) and B (the mortal body) grow first; with fewer, 
 |---|---|---|
 | **The Immortal** | The player | Mortal for the first time; ages through the era; immortal again at the end. |
 | **Saelith ★ (C394)** | Wife; the one exception to the Wall | Alive again; teaches the Immortal to be mortal; her AI decides how she feels about the search (E9-M07, M32). |
-| **Aren ★ (C395)** | Son, twenty forever | The astronomer who proves how the Ember worked (E9-M25); carries his father down the mountain; writes the second letter; has at most 159 years left (until ~SR 1040). |
+| **Aren ★ (C395)** | Son, twenty forever | The astronomer who proves how the Light worked (E9-M25) and brings back his father's wish with a new light in the sky (E9-M31); carries his father down the mountain; writes the second letter; has at most 159 years left (until ~SR 1040). |
 | **ARIA ★ (C351)** | The AI person | Not alive, not under the Wall; models the time left, builds the Engine. |
 | **Vaelor ★ (C379)** | Heir of the name of Saelith's brother (Era 8 §8) | Fights beside the old Immortal. |
-| **Keeper Thol, Keeper Ansa ★ (C389, C388)** | Guardians of the Loom (machines) | Explain what was spent, what the Wall means for the family, and that only the Loom can weave an Ember. |
-| **The Loom ★ (C391)** | The machinery of the resurrection | Opens only for its own weave; with the Engine, weaves a new Ember. |
-| **The Archivists (C363)** | Ancient machine library | Hold the image of the other bearer; decode the burned-out Ember with the Immortal. |
+| **Keeper Thol, Keeper Ansa ★ (C389, C388)** | Guardians of the Loom (machines) | Explain what was spent, what the Wall means for the family, and that only the Loom can make a Light. |
+| **The Loom ★ (C391)** | The machinery of the resurrection | Opens only to a bearer; with the Engine, makes a new Light. |
+| **The Archivists (C363)** | Ancient machine library | Hold the image of the other bearer; decode the other bearer's dark Light with the Immortal. |
 | **The Watcher ★ (C386)** | Hollow scout probe since Era 1 (a machine) | Its scans are the heart of the Pattern. |
-| **The Hollow Defector (C358)** | A Hollow among humans | Holds the Hollow copies; the last memory on the shore. |
+| **The Hollow Defector (C358)** | A Hollow among humans | Holds the Hollow copies; the last question on the shore but one. |
 | **Selka (C361)** | Born on the crossing, now old | Flies the Immortal home. |
 | **Governor Ilyan (C352)** | First extrasolar governor | Helps found Loomside. |
 | **The Last Chronicler (C399)** | Keeper of the History Book | What lasts; hands the History Book to the Immortal. |
@@ -582,7 +587,7 @@ Each era brings at least 8 mechanics not seen before (`05-missions.md` §5, V9).
 5. **Assemble a pattern** — a three-source data puzzle (E9-M15).
 6. **Test a hypothesis on old data** — Aren's night-by-night proof (E9-M25).
 7. **Fund and build the Engine** — one of four road mechanics (E9-M22, M35, arc G).
-8. **Gather memories** — collect the species' memories of the Immortal into the Chronicle (E9-M30, M41).
+8. **Gather questions** — the Chronicle screen fills with the questions the Immortal asks; the wish made visible (E9-M30, M41).
 9. **Choose a face** — keep today's face or return to the editor's (E9-M43).
 
 ---
@@ -591,12 +596,12 @@ Each era brings at least 8 mechanics not seen before (`05-missions.md` §5, V9).
 
 - **Fixed:** the Immortal loses their immortality at the resurrection; they age through Era 9; the Pattern is not
   enough alone; the Wall holds for everyone else; Saelith and Aren live under the Wall; the Ever appears; the Engine
-  is built; **the Immortal recovers their immortality**; the new Ember's thread is the species' memory.
+  is built; **the Immortal recovers their immortality**; the new Light lights only when the Immortal wants to discover the universe again.
 - **Player-shaped:** the shape of Loomside, the longevity charter, what is done with the Ever (accept Ashe's offer or
   not, how the radicals are stopped), the Engine's road (from the simulation), who flies home, the face kept at the
   reweaving, the promise on the shore, the Destiny.
 - **Never:** the player cannot fail to recover immortality, cannot give it to anyone else, cannot break the Wall, and
-  cannot lose Saelith or Aren during Era 9, and cannot use Saelith's life as the thread.
+  cannot lose Saelith or Aren during Era 9, and cannot make a Light for anyone else.
 
 ---
 
@@ -604,8 +609,9 @@ Each era brings at least 8 mechanics not seen before (`05-missions.md` §5, V9).
 
 These are listed here and **not** made in this PR, because other open PRs own those files.
 
-1. **Era 8 (PR #20).** Already aligned on 2026-12-16 (head 3509b3f): the Price is always immortality, the origin is
-   the Ember, the 500-year rule with Saelith as the one exception. Still open: Era 8 ends with **E8-F15 Destiny**.
+1. **Era 8 (PR #20).** Aligned (head e636cc4): the Price is always immortality, the origin is the Seeker's Light kept
+   alive by the wish to discover the universe (Riccardo, 2026-12-22), the 500-year rule with Saelith as the one
+   exception. Still open: Era 8 ends with **E8-F15 Destiny**.
    This doc proposes moving the Destiny film to the end of Era 9 (E9-F12) and opening the post-story sandbox after
    Era 9; Riccardo decides (open point 4). If he keeps it in Era 8, E9-F12 becomes a shorter epilogue film.
 2. **`05-missions.md` §3 and §8, `archetypes.json` (PR #11).** An Era 9 row (60 h, ~54 story mode), Era 9 in the

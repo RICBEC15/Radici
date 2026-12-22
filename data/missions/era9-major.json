@@ -43,7 +43,7 @@
       "place": "loom_hall",
       "stakes": "the_price",
       "lead": "C389",
-      "twist": "the Ember was not stored, it was spent: the Loom unwound it into the thread that held Saelith's and Aren's patterns together while their bodies formed. There is nothing left in the Loom to take back, and the Loom no longer opens for the Immortal: it answers only to an Ember-bearer",
+      "twist": "the Light was not stored, it was spent, and the wish with it: the Loom used both to weave Saelith and Aren. There is nothing left in the Loom to take back, and the Loom no longer opens for the Immortal: it opens only to a bearer",
       "spine": true,
       "budget": {
         "travel": 2,
@@ -51,7 +51,7 @@
         "talk": 15,
         "scene": 3
       },
-      "summary": "Go to Keeper Thol and ask what exactly was paid. The Ember that rewove the Immortal's body for all of history is gone (Era 8 §4.2–4.3). The Loom weaves the dead from memory and seed; it has never rewoven a living body."
+      "summary": "Go to Keeper Thol and ask what exactly was paid. The Seeker's Light that kept the Immortal alive for all of history is gone, and so is the wish to discover the universe that fed it (Era 8 §4.2–4.3). The Immortal finds they do not even miss it yet: everything they wanted is in the garden."
     },
     {
       "id": "E9-M03",
@@ -319,7 +319,7 @@
         "talk": 15,
         "scene": 2
       },
-      "summary": "The Hollow Defector of Era 8, now old among humans, holds the Hollow copies of the Watcher's reports. Win them: the Defector gave up everything once and is in no hurry to help the walker of the bomb's target world."
+      "summary": "The Hollow Defector of Era 8, now old among humans, holds the Hollow copies of the Watcher's reports. Win them: the Defector gave up everything once and is in no hurry to help the one the Hollow once came to collect."
     },
     {
       "id": "E9-M15",
@@ -332,7 +332,7 @@
       "place": "aria_lab_loomside",
       "stakes": "the_pattern",
       "lead": "C351",
-      "twist": "the Pattern is complete and useless by itself: a body built from it would age, exactly like the Vharr's copies. The immortality was the Ember, never the body",
+      "twist": "the Pattern is complete and useless by itself: a body built from it would age, exactly like the Vharr's copies. The immortality was the Light, never the body",
       "spine": true,
       "budget": {
         "travel": 1,
@@ -566,7 +566,7 @@
       "place": "arens_observatory",
       "stakes": "the_truth",
       "lead": "C395",
-      "twist": "Aren proves it with the Watcher's timing data: every wound was undone faster than any cell can act. The Ember did not make the body strong; it held it to one pattern, like an anchor holds a boat",
+      "twist": "Aren proves it with the Watcher's timing data: every wound was undone faster than any cell can act, and fastest in the years the Immortal was exploring. The Light did not make the body strong; it held it to one pattern, and the wish was its power",
       "spine": true,
       "budget": {
         "travel": 2,
@@ -574,7 +574,7 @@
         "talk": 10,
         "scene": 2
       },
-      "summary": "Aren, the astronomer, has a theory about how the Ember worked and needs his father to help him test it against the Watcher's log, one scan at a time, night after night."
+      "summary": "Aren, the astronomer, has a theory about how the Light worked and needs his father to help him test it against the Watcher's log, one scan at a time, night after night."
     },
     {
       "id": "E9-M26",
@@ -587,7 +587,7 @@
       "place": "loom_planet_first_plain",
       "stakes": "the_truth",
       "lead": null,
-      "twist": "the oldest scan in the Watcher's log shows the Ember already holding on the first night it watched: it fell, and was woven into them, before the first fire",
+      "twist": "the oldest scan in the Watcher's log shows the Light already holding on the first night it watched: it came before the first fire. And in the memory the Immortal is looking up, asking what the lights in the sky are",
       "spine": true,
       "budget": {
         "travel": 2,
@@ -608,7 +608,7 @@
       "place": "keepers_circle",
       "stakes": "the_truth",
       "lead": "C389",
-      "twist": "Keeper Thol finally answers: only the Loom can weave an Ember, from seed and thread, and the makers' way of doing it died with them. The Keepers keep the Loom, not the recipe",
+      "twist": "Keeper Thol finally answers: only the Loom can make a Light, and only from the makers' design, which died with them. And a Light without the wish stays dark, whoever carries it",
       "spine": false,
       "budget": {
         "travel": 1,
@@ -616,7 +616,7 @@
         "talk": 16,
         "scene": 2
       },
-      "summary": "The Keepers have always answered every question but one: can a new Ember be made? Persuade the circle of machines to say what they know."
+      "summary": "The Keepers have always answered every question but one: can a new Light be made? Persuade the circle of machines to say what they know."
     },
     {
       "id": "E9-M28",
@@ -625,11 +625,11 @@
       "title": "The Other Bearer",
       "archetype": "decode",
       "mode": "talk",
-      "verb": "read_a_dead_ember",
+      "verb": "read_a_dark_light",
       "place": "archivist_vault_moon",
       "stakes": "the_truth",
       "lead": "C363",
-      "twist": "the other bearer's Ember is not lost: it is burned out, and still holds the makers' pattern for weaving one. The Loom can weave a new Ember if it is given seed and thread",
+      "twist": "the other bearer's Light is not destroyed: it went dark when their wish ran out, and it still holds the makers' design. The Loom could make a new Light from it, but no one can relight this one",
       "spine": true,
       "budget": {
         "travel": 3,
@@ -637,20 +637,20 @@
         "talk": 8,
         "scene": 2
       },
-      "summary": "The Archivists hold the image of another Ember-bearer, from another world, long gone (E8-F08). Follow it to what is left of their Ember and decode it with the Archivists. The Ever are looking for it too: they hope a second Ember could make someone else immortal."
+      "summary": "The Archivists hold the image of another bearer, from another world, long gone (E8-F08). Follow it to what is left of their Light and decode it with the Archivists. The Ever are looking for it too: they hope it could be lit again for someone else."
     },
     {
       "id": "E9-M29",
       "kind": "mission",
       "when": "SR 915",
-      "title": "The Thread",
+      "title": "The Dark Model",
       "archetype": "experiment",
       "mode": "craft",
-      "verb": "model_the_thread",
+      "verb": "model_a_light",
       "place": "engine_hall",
       "stakes": "the_engine",
       "lead": "C351",
-      "twist": "nothing that lives can be the thread: every life but Saelith's ends by five hundred years, the thread must outlast the one it holds, and Saelith's life cannot be spent on it (the Immortal's promise, E9-M07)",
+      "twist": "every run of the model ends the same way: the new Light forms and stays dark. ARIA says it gently: 'You built all this for Saelith. The Light doesn't feed on love. It feeds on wanting to know'",
       "spine": true,
       "budget": {
         "travel": 1,
@@ -658,20 +658,20 @@
         "talk": 5,
         "scene": 2
       },
-      "summary": "With ARIA, model the weaving of a new Ember: the Pattern is the seed, but what can be the thread? Try every candidate the colony can think of, and watch each one fail in the model."
+      "summary": "With ARIA, model the making of a new Light: the Pattern as the seed, the dark Light's design, the Engine as the key that makes the Loom open. Test every part of it in the model until only one part is missing."
     },
     {
       "id": "E9-M30",
       "kind": "mission",
       "when": "SR 917",
-      "title": "What Lasts",
+      "title": "What We Found",
       "archetype": "retell_the_myth",
       "mode": "talk",
       "verb": "tell_the_long_story",
       "place": "loomside_chronicle_hall",
-      "stakes": "memory",
+      "stakes": "the_wish",
       "lead": "C399",
-      "twist": "the History Book has a chapter on the Immortal in every era since the first fire. The species has remembered them for its whole history: that memory is older than any Wall, still alive, and a true pattern of memory is what the Loom weaves from",
+      "twist": "telling the story of the first fire, the Immortal stops in the middle and asks a question about the stars they cannot answer. Nobody else notices. ARIA does",
       "spine": true,
       "budget": {
         "travel": 1,
@@ -679,15 +679,15 @@
         "talk": 15,
         "scene": 2
       },
-      "summary": "What lasts longer than five hundred years? Stones. Stars. And the memory of a people. With the Last Chronicler, tell the Immortal's story from the first fire to today, so that it can be held."
+      "summary": "With the Last Chronicler, tell the History Book's story of what the species discovered with the Immortal beside it: fire, the wheel, writing, the sea routes, the engines, the stars. Every era a question; every question an answer that opened two more."
     },
     {
       "id": "E9-F07",
       "kind": "film",
       "when": "SR 918",
-      "title": "What Lasts",
+      "title": "Everything We Found",
       "minutes": 3,
-      "summary": "Faces from every era, people the Immortal walked beside, fading one into the next: the band around the first fire, the village, the empire, the printers, the factory workers, the soldiers of the Reclamation, the crew of *Threshold*. All of them remembered. All of them gone. Except the memory."
+      "summary": "Faces from every era, people the Immortal discovered things beside, fading one into the next: the band around the first fire, the village, the empire, the printers, the factory workers, the soldiers of the Reclamation, the crew of *Threshold*. Each of them looking at something nobody had seen before. The last face is the Immortal's own, on the first night, looking up."
     },
     {
       "id": "E9-M31",
@@ -698,17 +698,17 @@
       "mode": "explore",
       "verb": "follow_a_light",
       "place": "arens_observatory_ridge",
-      "stakes": "the_future",
+      "stakes": "the_wish",
       "lead": "C395",
-      "twist": "the light moves: a lens far beyond the galaxy is slowly turning toward the planet",
-      "spine": false,
+      "twist": "the light moves: a lens far beyond the galaxy is slowly turning toward the planet. The Immortal cannot sleep for wanting to know what it is. The wish is back",
+      "spine": true,
       "budget": {
         "travel": 2,
         "play": 14,
         "talk": 6,
         "scene": 2
       },
-      "summary": "Aren finds a point of light that was not in last year's sky. Track it with him across a season of nights. It is not part of the Immortal's search; it is the first sign of what comes after the story (C400)."
+      "summary": "Aren finds a point of light that was not in last year's sky. Track it with him across a season of nights. It is the first sign of what comes after the story (C400), and the night the Immortal wants to discover the universe again."
     },
     {
       "id": "E9-M32",
@@ -721,7 +721,7 @@
       "place": "family_orchard",
       "stakes": "family",
       "lead": "C394",
-      "twist": "Saelith names the fear: she will outlive Aren too, and the Immortal is the only one who could stay with her after. Her answer after that comes from her AI and the whole relationship, and none of her answers stops the Engine",
+      "twist": "Saelith names the fear: she will outlive Aren, and the Immortal is the only one who could stay with her. But she has heard what ARIA said about the dark model, and she asks them the hard thing: to want the stars again for themselves, not for her. Her words come from her AI and the whole relationship; none of them stops the Engine",
       "spine": true,
       "budget": {
         "travel": 0,
@@ -763,7 +763,7 @@
       "place": "ever_burial_ground",
       "stakes": "memory",
       "lead": null,
-      "twist": "before he dies Ashe asks the Immortal to remember him. He is the first person to ask to be part of the thread, and he will not be the last",
+      "twist": "before he dies Ashe asks the Immortal to go and see the things he never will, and to come back and tell his grave about them",
       "spine": false,
       "budget": {
         "travel": 1,
@@ -855,7 +855,7 @@
       "place": "loomside_square",
       "stakes": "the_colony",
       "lead": "Tamsin Fen (new)",
-      "twist": "a volunteer from the Ever offers to be the Engine's first human test, and the test proves the thread holds only one pattern: a species remembers one witness",
+      "twist": "a volunteer from the Ever, as curious as anyone alive, offers to be the Engine's first human test. The test proves a Light can only be made to the Pattern of someone who carried one",
       "spine": true,
       "budget": {
         "travel": 1,
@@ -884,7 +884,7 @@
         "talk": 5,
         "scene": 3
       },
-      "summary": "The first live test of the Engine: a line of cells grown from the Pattern, held by a thread of the Chronicle. Run it, keep the power steady and watch the cells for a year in a few minutes."
+      "summary": "The first live test of the Engine: a line of cells grown from the Pattern, held to it by the Engine. Run it, keep the power steady and watch the cells for a year in a few minutes."
     },
     {
       "id": "E9-F09",
@@ -927,14 +927,14 @@
       "id": "E9-M41",
       "kind": "mission",
       "when": "SR 932",
-      "title": "Everyone Who Remembers",
+      "title": "Everyone's Questions",
       "archetype": "festival",
       "mode": "talk",
-      "verb": "gather_memories",
+      "verb": "gather_questions",
       "place": "loom_shore",
-      "stakes": "memory",
+      "stakes": "the_wish",
       "lead": "C399",
-      "twist": "memories arrive from every colony and every people met in Era 8, and the last one is from the Hollow Defector: a memory of the Immortal it has never told anyone",
+      "twist": "the questions come from every colony and every people met in Era 8. The last one is Aren's, and it is the one the Immortal wants answered most: 'What is on the other side of the lens?'",
       "spine": true,
       "budget": {
         "travel": 1,
@@ -942,7 +942,7 @@
         "talk": 12,
         "scene": 3
       },
-      "summary": "The thread is a people's memory. On the shore, everyone who knows the Immortal adds a memory to the Chronicle, from Loomside, from Second Hearth, from Home over the link. Walk among them and listen."
+      "summary": "The Light feeds on the wish to know. On the shore, everyone who knows the Immortal brings a question about the universe nobody has answered yet, from Loomside, from Second Hearth, from Home over the link. Walk among them and listen."
     },
     {
       "id": "E9-M42",
@@ -955,7 +955,7 @@
       "place": "loom_hall",
       "stakes": "the_engine",
       "lead": "C391",
-      "twist": "the Loom takes the Engine for its own weave and opens. It remembers the Ember it unwound at the resurrection and weaves the new one in exactly the same place",
+      "twist": "the Loom takes the Engine for a bearer and opens. It remembers the Light it spent at the resurrection and makes the new one in exactly the same place",
       "spine": true,
       "budget": {
         "travel": 1,
@@ -963,7 +963,7 @@
         "talk": 5,
         "scene": 2
       },
-      "summary": "Join the Engine to the Loom. The Loom has never rewoven a living body; with the Engine holding the Immortal to the Pattern, it can weave a new Ember into them from the Pattern and the Chronicle. Wire, tune and balance the two machines while the Keepers sing the old pattern-song."
+      "summary": "Join the Engine to the Loom. The Loom has never rewoven a living body; with the Engine holding the Immortal to the Pattern, it can make a new Light from the makers' design and place it in them. Wire, tune and balance the two machines while the Keepers sing the old pattern-song."
     },
     {
       "id": "E9-M43",
@@ -992,7 +992,7 @@
       "when": "SR 934",
       "title": "The Reweaving",
       "minutes": 6,
-      "summary": "The Loom and the Engine together. Light runs through the Chronicle's memories like thread and gathers into a small woven seed of light: a new Ember. The Immortal's breath slows, stops, and starts again. A hand flexes. The heartbeat on ARIA's screen steadies and stays. Saelith's theme and the Immortal's theme, then the theme of the whole species, played by everyone on the shore."
+      "summary": "The Loom and the Engine together. A new Seeker's Light forms in the Loom, dark, and stays dark until the Immortal, half asleep, asks Aren what the lens is. Then it lights. The Immortal's breath slows, stops, and starts again. A hand flexes. The heartbeat on ARIA's screen steadies and stays. Saelith's theme and the Immortal's theme, then the theme of the whole species, played by everyone on the shore."
     },
     {
       "id": "E9-M44",
