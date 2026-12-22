@@ -143,7 +143,7 @@ does. It holds to the end: he dies on 17 June SR 11 looking twenty, and returns 
 and Saelith lives at most 500 years. Aren keeps the look of twenty, but his life ends by 500 lived years, like an
 elf's: an elf's body does not show age, and then it simply stops (Section 3.3). He has lived 341 when he dies in
 SR 11; after the resurrection he has at most 159 more (Era 8 §4.4). He does not carry his father's gift: the
-Immortal's Ember is not inherited (Era 8 §4.2).
+Immortal's immortality is another civilization's technology, not something in the blood (Era 8 §4.2).
 
 - Born **SR −330** (around hour 41 of 105). Twenty at **SR −310**. On 17 June SR 11 he is
   twenty in body and 341 years old.
@@ -596,7 +596,8 @@ thresholds (design doc §4.3); the floor (Section 5.3) makes sure it does.
 **Why the Visitor comes, and why then.** The videos never say. On 2026-12-16 Riccardo asked for a reason other
 than the first proposal (that launching toward the Red World draws the Hollow), and later the same day removed the
 "walker made by the planet" origin the first answer was built on. This is the reason now, matching Era 8 (PR #20,
-§4.2: the Immortal carries an **Ember** of the Loom, a gift that fell on Home by accident; the Hollow are
+§4.2: the Immortal became immortal through **another civilization's technology** that they somehow obtained,
+kept alive by their **wish to discover the universe**, as Riccardo said on 2026-12-22; the Hollow are
 **collectors**):
 
 - **The Hollow collect.** Their own lives are short (about two centuries), and every life they know ends before
@@ -613,8 +614,8 @@ than the first proposal (that launching toward the Red World draws the Hollow), 
   traffic to the Watcher on the way (Era 8, clue P3).
 - **Why the bomb falls on the family's city.** A body that cannot be held or killed cannot be collected. The
   antimatter device of SR 11 is centred on the home city to take everything around the undying one that could die,
-  so that, with nothing left on Home, it would come to the Hollow. The Immortal survives because the Ember rebuilds
-  them; Saelith and Aren do not.
+  so that, with nothing left on Home, it would come to the Hollow. The Immortal survives because the alien technology
+  in them rebuilds them; Saelith and Aren do not.
 - **The Hollow's own tragedy.** By killing Saelith and Aren they give the Immortal the reason to look for the Loom,
   the one machine that gives back what the Hollow take (Era 8).
 - **Who knows.** Nobody on Home, in Eras 4–5. The player only feels it in the mystery thread (the flash on Aren's
