@@ -46,7 +46,7 @@ Version 0.1 · 2026-12-16 · Owner: Riccardo (RICBEC15)
 | **The Watcher** (C050, C386), **the Man in Grey** (C199) | ancient | Machines | roster; Era 4; Era 8 |
 | **Keepers** (C388, C389), **Archivists** (C363), **Gardener** (C369) | "waiting longer than humans have existed" | Machines left by dead makers | roster; Era 8 §4.2, §8 |
 | **Vharr**, **Cloudborn**, **Vashari**, **Kesh-Nu** units | no individual over 500 in the docs | Capped; nothing to change | Era 6, 7, 8 |
-| **Clones of the Immortal** (C327, Era 7) | age normally | Unchanged: they prove the Ember is not in the genes | Era 7 §12.1 |
+| **Clones of the Immortal** (C327, Era 7) | age normally | Unchanged: they prove the immortality is not in the genes (it is alien technology kept alive by the wish to discover) | Era 7 §12.1 |
 
 ## What is not a problem
 
