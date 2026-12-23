@@ -9,6 +9,7 @@ Version 0.1 · 2026-11-28
 - **Core** characters (marked ★) always appear: the elf, the son, the elf's family and the story antagonists.
 - Names below are canonical forms. Human characters' names are respelled through the procedural language of the culture they're born into, so the same person sounds different in every run. Elves and aliens keep fixed names.
 - The player names the elf and the son. Defaults: **Saelith** and **Aren**.
+- **Lifespans (Riccardo, 2026-12-16)**: every living character except the Immortal and Saelith lives at most 500 years (design doc §2, "Lifespans"). Recurring elf names are lines of heirs; aliens met in Era 8 who were active in Era 5 are successors; the Keepers, the Archivists, the Gardener and the Watcher are machines. Audit: `docs/story/lifespans.md`.
 
 Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventors, scientists, artists), **Everyday** (ordinary lives, side stories), **Rival** (antagonists and rivals), **Mystery** (hints toward the aliens, the Immortal's origin, the unknown planet).
 
@@ -18,9 +19,9 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 
 | Id | Name | Category | Hook |
 |---|---|---|---|
-| C001 | Saelith (player-named) ★ | Core | The elf. Last daughter of a hidden elven line, met wounded during a winter hunt around hour 10. |
+| C001 | Saelith (player-named) ★ | Core | The elf; the one exception to the 500-year rule. Last daughter of a hidden elven line, met wounded during a winter hunt around hour 10. |
 | C002 | Aren (player-named) ★ | Core | The son. Defined here, born mid Era 4. |
-| C003 | Vaelor ★ | Kin | Saelith's elder brother, guardian of the grove; distrusts the Immortal for centuries. |
+| C003 | Vaelor ★ | Kin | Saelith's elder brother, guardian of the grove; distrusts the Immortal for centuries. First of the Vaelor line (later entries are his heirs). |
 | C004 | Myrrwen ★ | Kin | Elven grandmother and keeper of songs; one song describes a man who does not age. |
 | C005 | Tahl ★ | Kin | Elven scout and Saelith's childhood friend, quietly in love with her; ally or rival. |
 | C006 | Oru | Leader | Band matriarch who takes the Immortal in when everyone else wants to drive them off. |
@@ -67,7 +68,7 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | C047 | Kalo | Thinker | First to cross a river on a log raft. |
 | C048 | Isk | Everyday | Sick man whose illness gives rise to the first purity taboo. |
 | C049 | Wenn | Mystery | Last of an older hominid species, met deep in the forest. |
-| C050 | The Watcher ★ | Mystery | A shape seen at the edge of the firelight; the first hint of the aliens. |
+| C050 | The Watcher ★ | Mystery | A shape seen at the edge of the firelight; the first hint of the aliens. A Hollow machine probe, not a living being. |
 
 ## Era 2 — Tribes & Villages (C051–C100)
 
@@ -231,7 +232,7 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | C196 | Tahl (return) ★ | Kin | Tahl returns, sees Aren and finally lets Saelith go. |
 | C197 | Benedikt Orr | Thinker | Archaeologist who digs up Muun's cave painting of the Immortal. |
 | C198 | Senna Vale | Mystery | Astronomer who detects a regular signal from the sky and is ridiculed. |
-| C199 | The Man in Grey ★ | Mystery | A stranger who asks Aren strange questions; not human. |
+| C199 | The Man in Grey ★ | Mystery | A stranger who asks Aren strange questions; not human: a machine walking for the Watcher. |
 | C200 | The Hollow (first sign) ★ | Mystery | An alien observer craft hidden under the sea; the attackers of Era 5. |
 
 ## Era 5 — Industry & Network (C201–C250)
@@ -385,8 +386,8 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | C335 | Kestrel | Everyday | Orphan of the raid adopted by the Immortal's crew. |
 | C336 | Bastian Holt | Rival | Terraforming saboteur. |
 | C337 | Arlo Fen | Everyday | Last of the Fen line; keeper of Aren's letter, now on Mars. |
-| C338 | Hollow Defector ★ | Mystery | A Hollow individual who defects and tells the truth: the unknown planet is a place the Hollow fear. |
-| C339 | Vaelor (last) ★ | Kin | Vaelor, the last elf on Earth, asks to sleep until Saelith returns. |
+| C338 | Hollow Defector ★ | Mystery | (Era 7) A Hollow individual who defects and tells the truth: the unknown planet is a place the Hollow fear. |
+| C339 | Vaelor (last) ★ | Kin | Vaelor, heir of the name and the last elf on Earth, asks to sleep in a torpor pod until Saelith returns (pod years do not count toward 500). |
 | C340 | Dr. Imre Novak II | Thinker | Successor of mind-upload research. |
 | C341 | Noor Basri | Everyday | Engineer of the first orbital ring segment. |
 | C342 | Luca Moretti | Everyday | Ice hauler from Saturn's rings. |
@@ -409,8 +410,8 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | C354 | Speaker Thrum | Leader | A Vashari elder who teaches the Immortal patience. |
 | C355 | The Kesh-Nu Collective | Leader | A hive mind civilization offering merger. |
 | C356 | Unit 1 of Kesh-Nu | Everyday | An individual that broke from the hive and is afraid. |
-| C357 | Hollow Matriarch ★ | Rival | Ruler of the Hollow; final antagonist. |
-| C358 | Hollow Defector (return) ★ | Mystery | Guides the player through Hollow space. |
+| C357 | Hollow Matriarch ★ | Rival | Ruler of the Hollow; final antagonist; granddaughter of the Matriarch who sent the Visitor and the bomb. |
+| C358 | Hollow Defector (return) ★ | Mystery | A second Hollow defector, carrying C338's testimony; guides the player through Hollow space. |
 | C359 | Colony "New Radix" | Leader | A colony that turned into its own species and calls the Immortal "father". |
 | C360 | Rebel Prefect Vane | Rival | Leader of a colony at war with the homeworld. |
 | C361 | Navigator Selka | Everyday | Born in FTL transit; sees time differently. |
@@ -421,7 +422,7 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | C366 | Kestrel (adult) | Everyday | Raised by the crew, now its first officer. |
 | C367 | Echo of Saelith | Mystery | An alien illusion that tempts the Immortal with a false Saelith. |
 | C368 | Echo of Aren | Mystery | Same, with Aren; refusing them is a key emotional choice. |
-| C369 | The Gardener | Mystery | Being that maintains the ancient node network. |
+| C369 | The Gardener | Mystery | Machine that maintains the ancient node network. |
 | C370 | Quorra Ven | Thinker | Xenolinguist who translates the Gardener. |
 | C371 | Admiral Rhian Kade III | Leader | Leads the final fleet against the Hollow. |
 | C372 | Merchant-Queen Ysolde | Leader | Ruler of a galactic trade league. |
@@ -440,14 +441,14 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | C385 | Commander Yara Solis | Leader | Named for the coastal leader of Era 1; leads a refugee fleet. |
 | C386 | The Watcher (revealed) ★ | Mystery | The Watcher of Era 1 was a Hollow scout; it has watched the Immortal since the beginning. |
 | C387 | Mireille's Portrait | Mystery | The Era 4 portrait, recovered from a Hollow collection. |
-| C388 | Keeper Ansa ★ | Mystery | First guardian of the unknown planet. |
-| C389 | Keeper Thol ★ | Mystery | Second guardian, who tests the Immortal's memories. |
-| C390 | The Origin ★ | Mystery | The truth of the Immortal's origin: the unknown planet made them. |
-| C391 | The Loom ★ | Mystery | The planet's machinery that can rebuild a life from memory and seed. |
-| C392 | The Price ★ | Core | What the Immortal gives in exchange (immortality itself, a memory, or ARIA's sacrifice; varies by path, never fails). |
+| C388 | Keeper Ansa ★ | Mystery | First guardian of the unknown planet (a machine left by its dead makers). |
+| C389 | Keeper Thol ★ | Mystery | Second guardian (a machine), who tests the Immortal's memories. |
+| C390 | The Origin ★ | Mystery | The truth of the Immortal's origin: the Seeker's Light, a machine of the planet's dead makers that stays on its world and keeps the Immortal alive from a distance, across the stars; they somehow obtained its link, and it works only as long as they want to discover the universe (Riccardo, 2026-12-22 and 2026-12-23). |
+| C391 | The Loom ★ | Mystery | The planet's machinery that can rebuild a life from memory and seed; it stands beside the Seeker's Light and opens only to someone the Light is holding. |
+| C392 | The Price ★ | Core | Always the Immortal's immortality: the Loom takes the Seeker's Light and the wish that feeds it to weave Saelith and Aren (Riccardo, 2026-12-16). Recovering it is Era 9. |
 | C393 | ARIA's Farewell ★ | Core | ARIA's ending, depending on choices. |
 | C394 | Saelith (returned) ★ | Core | Saelith returns, with her memories, and asks how long she was gone. |
-| C395 | Aren (returned) ★ | Core | Aren returns as the boy he was. |
+| C395 | Aren (returned) ★ | Core | Aren returns as he was: twenty in body, 341 years lived, at most 159 to go. |
 | C396 | Oskar Fen's Letter ★ | Core | Aren's letter to his father, carried by the Fen line for centuries, finally read aloud. |
 | C397 | Vaelor's Peace ★ | Kin | Vaelor and the Immortal, finally brothers. |
 | C398 | The First Elf Born Free | Kin | A new elf child born on the planet: the elves will survive. |
@@ -471,4 +472,4 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 
 Story-critical (★) entries always appear; all others are conditional on the simulation.
 
-Several entries are the **same person at different points** (Vaelor, Liraen, Tahl, ARIA, Aren). They are separate roster entries because each is a separate content package (new model age, new voice session, new event chains).
+Several entries are the **same person at different points** (ARIA, Aren, Saelith). They are separate roster entries because each is a separate content package (new model age, new voice session, new event chains). Recurring **elf** names (Vaelor, Liraen, Tahl, Myrrwen, Elaris) are the same *line*: an heir who carries the name, kin-place and songs, because elves live at most 500 years (design doc §2, "Lifespans").
