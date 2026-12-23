@@ -220,7 +220,7 @@ the run's leading science is one of four **paths**, read from the simulation whe
 | **Genetics** | D17, D19, gene work since Era 6's chambers | The Loom reads bodies; Aren's pattern is drawn from both parents' genomes. | The first grey hair, seen in a lab mirror the next morning |
 | **Mind upload** | D31, D32 | The Loom reads minds; Saelith's seed-memory is a mind pattern. | ARIA measures the Immortal's cells and finds them counting down, like everyone's |
 | **Physics of time** | D20–D23, D33 | The Loom reads what *was*; the planet is reached a little before it should be. | The Immortal's clock, which never moved, starts |
-| **Xeno-technology** | D24–D30 | The Loom is read through the Archivists' and the Gardener's knowledge. | The Keepers show the Seeker's Light leaving the Immortal's eyes and entering the weave |
+| **Xeno-technology** | D24–D30 | The Loom is read through the Archivists' and the Gardener's knowledge. | The Keepers show the far-reaching beam that has held the Immortal since before Era 1 turn away from them and into the weave |
 
 The price itself never changes (Section 4.3).
 
@@ -232,29 +232,32 @@ l'universo"** and **"è riuscito a diventare immortale perché è una tecnologia
 modo lui ha ottenuto"**. So: the Immortal *became* immortal through another civilization's technology, which they
 obtained somehow, and their *wish to discover the universe* is what keeps it working. Everything below follows.
 
-- **The Origin (C390): the Seeker's Light.** The planet's makers, explorers who are long dead, built a technology
-  that keeps a body alive for as long as its bearer wants to discover the universe: it repairs every wound and
-  holds back age, and it feeds on that wish, nothing else. They sent copies out into the dark, for whoever
-  out there wanted to know as much as they did. The game calls it **the Seeker's Light** (the Keepers have no
-  name humans can say).
-- **How the Immortal obtained it: "somehow".** One of those lights fell on Home long before Era 1, as a falling
-  star. A hominid who could not stop asking what the lights in the sky were walked for days to where it fell, and
-  came back changed. How they got it to open, nobody knows, not even the Immortal: the memory is burnt out, and
-  even the Keepers only know that it chose them. That is the second time they woke; the waking on the empty plain
-  of Era 1 was after a long fall. The game keeps the "how" a mystery on purpose (Riccardo: "in qualche modo").
+- **The Origin (C390): the Seeker's Light, working at a distance** (Riccardo, 2026-12-23: "deve funzionare a
+  distanza"). The planet's makers, explorers who are long dead, built a machine on the unknown planet that keeps
+  a living being alive from far away, across the stars, for as long as that being wants to discover the universe:
+  it repairs every wound and holds back age, and it feeds on that wish, nothing else. Nothing of it is in the
+  Immortal's body or on Home: the machine stays on its own world and reaches them through the dark. The game calls
+  it **the Seeker's Light** (the Keepers have no name humans can say). How it reaches across light-years is not
+  explained by any human science, and the encyclopedia says so.
+- **How the Immortal obtained it: "somehow".** The Light listened to the sky for minds that wanted to know as much
+  as its makers had. Long before Era 1 a hominid on Home could not stop asking what the lights in the sky were,
+  and one night the Light found them and held on. How the link was made, nobody knows, not even the Immortal: even
+  the Keepers only know that it chose them. That was the first time they woke; the waking on the empty plain of
+  Era 1 was after a long fall. The game keeps the "how" a mystery on purpose (Riccardo: "in qualche modo").
 - **The wish keeps it alive.** While there is something in the universe the Immortal has not yet discovered and
   still wants to, the Light works: wounds close, age does not come, a fall is only a long sleep. Grief, war and
   loneliness test it in every era; it has never gone out.
 - **What it is not.** It is not in the genes: the Vharr's copies of the Immortal grow old (Era 7, 7.I04–7.I05),
-  because a copy has the body, not the Light or the wish. Aren did not inherit it (he looked twenty because of his
+  because a copy has the body, not the Light's link or the wish. Aren did not inherit it (he looked twenty because of his
   mother's blood, and his life still ends by 500 years). The encyclopedia marks it "unknown: not explained by any
   human science", and the game says so.
 - **It can go out.** The Archivists hold the image of someone like the Immortal, from another world, long gone
-  (E8-F08): a bearer whose wish to know ran out, and whose Light went dark.
+  (E8-F08): one whose wish to know ran out, and whom the Light let go.
 - **The Keepers and the Loom (C388, C389, C391).** The planet's makers died out long ago; their machines remain:
   the **Keepers**, guardians who are machines, not living beings, and **the Loom**, the machinery that weaves a
-  living body from a true pattern of memory and seed. A pattern is not enough to make a life: the Loom needs a
-  Seeker's Light and the wish that feeds it, and it opens only to a bearer. The Keepers have waited for one for
+  living body from a true pattern of memory and seed. A pattern is not enough to make a life: the Loom needs the
+  Seeker's Light and the wish that feeds it, and it opens only to someone the Light is holding. The Loom and the
+  Light stand side by side on the same world. The Keepers have waited for one for
   longer than humans have existed.
 - **Why the Hollow came** (approved by Riccardo, 2026-12-16). The Hollow are collectors of anomalies (roster
   C201). Their own lives are short (about two centuries) and every life they know ends before five; they keep what
@@ -274,8 +277,8 @@ obtained somehow, and their *wish to discover the universe* is what keeps it wor
 
 - **The Price is always the Immortal's immortality** ("lui che perde l'immortalità", Riccardo, 2026-12-16). The two
   other options (one era of memories, ARIA's mind) are gone, and no path changes it.
-- The Loom always works. To weave two lives it needs the Seeker's Light and the wish that feeds it. It takes the
-  Light out of the Immortal and spends it, with their wish to discover the universe, in the weaving. Saelith and
+- The Loom always works. To weave two lives it needs the Seeker's Light and the wish that feeds it. It turns the
+  Light away from the Immortal and spends it, with their wish to discover the universe, in the weaving. Saelith and
   Aren wake; they do not become immortal.
 - The Immortal comes out of the Loom with everything they wanted in the world in front of them, and for the first
   time no wish to go further. Without the Light and the wish, nothing holds their body: from SR 881 they age like a human.
@@ -557,7 +560,7 @@ Phase 3. Hold the exit of the Narrows until the refugee fleet and the expedition
 ### Chapter 7 — The Unknown Planet (SR ~880)
 
 **E8-M47 · Keeper Ansa ★** · SR 880 · `scout_unknown_land` / explore · 25 min · lead: Keeper Ansa (C388)  
-Land on the unknown planet and cross it to the first guardian, Keeper Ansa, a machine that has been waiting for a bearer of the Seeker's Light for longer than humans have existed.  
+Land on the unknown planet and cross it to the first guardian, Keeper Ansa, a machine that has been waiting for the one the Seeker's Light holds, for longer than humans have existed.  
 *Twist:* The landscape is Home's, as it was in Era 1, down to the first fire's hill.
 
 **E8-M48 · What You Remember ★** · SR 880 · `trial_or_judgement` / talk · 24 min · lead: Keeper Thol (C389)  
@@ -565,15 +568,15 @@ Keeper Thol tests the Immortal's memories of Saelith and Aren: the Meeting, the 
 *Twist:* Thol keeps the memories of cruelty too: honesty, not perfection, is what the Loom needs.
 
 **E8-M49 · The Origin ★** · SR 881 · `the_immortal_trace` / explore · 24 min · lead: the Origin (C390)  
-The truth of the Immortal: their immortality is the Seeker's Light, a technology of the planet's dead makers that keeps a body alive for as long as its bearer wants to discover the universe. One fell on Home as a falling star, and somehow the Immortal obtained it. The Loom opens only to a bearer.  
-*Twist:* The Immortal's own first memory is here, shown by the Keepers: a hominid walking for days toward a fallen star because they needed to know what the lights in the sky were. How they opened it, even the Keepers cannot say.
+The truth of the Immortal: their immortality is the Seeker's Light, a machine of the planet's dead makers that stands here and keeps them alive from across the stars, for as long as they want to discover the universe. Somehow, long before Era 1, it found them and held on. The Loom opens only to someone the Light is holding.  
+*Twist:* The Immortal's own first memory is here, kept by the Light: a hominid looking up at the night sky because they needed to know what the lights were, on the night the Light found them. How the link was made, even the Keepers cannot say.
 
 **E8-M50 · The Loom ★** · SR 881 · `experiment` / craft · 25 min · lead: the Loom (C391)  
 Bring together everything carried through four eras: Saelith's seed-memory, the name-song (if Vaelor gave it), the portrait, the letter, the Immortal's memories. Every missing piece makes the weaving harder; none can make the Loom fail.  
 *Twist:* Aren's pattern is the hardest: it is woven from the Immortal's memories, Saelith's seed-memory and Oskar Fen's letter.
 
 **E8-M51 · The Price ★** · SR 881 · `memorial` / talk · 23 min · lead: the Price (C392)  
-The Loom asks for the Seeker's Light and the wish that feeds it. Give them, and Saelith and Aren wake: the resurrection always happens, and the Immortal will leave the planet mortal. The player can only choose how to face it: alone, with ARIA, or with Saelith's hand already warm in theirs.  
+The Loom asks for the Seeker's Light, which has held the Immortal from here since before Era 1, and the wish that feeds it. Give them, and Saelith and Aren wake: the resurrection always happens, and the Immortal will leave the planet mortal. The player can only choose how to face it: alone, with ARIA, or with Saelith's hand already warm in theirs.  
 *Twist:* ARIA, who had readied her own mind as a bridge, is told the Loom wants nothing from her: only the Immortal's forever.
 
 **E8-F14 · Film · The Resurrection** (12 min ★ signature film, SR 881). Signature film. Light, breath, a hand. Saelith wakes with her memories and asks how long she was gone. Aren wakes as he always was after his twentieth birthday, twenty in body, and the first thing he looks for is the sky: an astronomer under stars nobody has charted. The Immortal's theme and Saelith's theme play together for the first time since Era 5.
@@ -643,7 +646,7 @@ story-critical (always appears).
 
 | Character | Who they are | In Era 8 |
 |---|---|---|
-| **The Immortal** | The player | Last witness of the Reclamation; the one who never sleeps on the crossing; immortal through another civilization's technology, the Seeker's Light, kept alive by their wish to discover the universe (Section 4.2); gives both to the Loom (Section 4.3). |
+| **The Immortal** | The player | Last witness of the Reclamation; the one who never sleeps on the crossing; immortal through another civilization's technology, the Seeker's Light (working from the unknown planet, at a distance), kept alive by their wish to discover the universe (Section 4.2); gives both to the Loom (Section 4.3). |
 | **ARIA ★ (C351, C393)** | The AI person who shares the search | Reads the candidate with the Immortal, flies with them, offers her mind at the Loom and is refused (E8-M51). |
 | **Governor Ilyan (C352)** | First extrasolar governor | Second Hearth's founding and charter. |
 | **The Vashari, Speaker Thrum (C353, C354)** | A gentle sea people; their elder | First peaceful contact; the grief rite. |
@@ -747,7 +750,8 @@ years; the Price is always the Immortal's immortality, and Era 9 is about recove
 in Section 4.2 (collectors; the Watcher's mistake on Aren's twentieth birthday; the SR 830 Matriarch is the
 granddaughter) was approved by Riccardo on 2026-12-16 ("okk"). The origin was given by Riccardo on 2026-12-22: another
 civilization's technology, obtained somehow, kept alive by the wish to discover the universe (Section 4.2). The
-name "Seeker's Light" and the falling star are Claude's, to fit; Riccardo can change them.
+2026-12-23: the technology works at a distance, from the unknown planet. The name "Seeker's Light" is Claude's,
+to fit; Riccardo can change it.
 
 Still open:
 
