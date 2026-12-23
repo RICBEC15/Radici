@@ -1095,7 +1095,7 @@
     "talk": 3,
     "scene": 3
    },
-   "summary": "Land on the unknown planet and cross it to the first guardian, Keeper Ansa, a machine that has been waiting for a bearer of the Seeker's Light for longer than humans have existed."
+   "summary": "Land on the unknown planet and cross it to the first guardian, Keeper Ansa, a machine that has been waiting for the one the Seeker's Light holds, for longer than humans have existed."
   },
   {
    "id": "E8-M48",
@@ -1129,7 +1129,7 @@
    "place": "origin_halls",
    "stakes": "the_origin",
    "lead": "C390",
-   "twist": "the Immortal's own first memory is here, shown by the Keepers: a hominid walking for days toward a fallen star because they needed to know what the lights in the sky were. How they opened it, even the Keepers cannot say",
+   "twist": "the Immortal's own first memory is here, kept by the Light: a hominid looking up at the night sky because they needed to know what the lights were, on the night the Light found them. How the link was made, even the Keepers cannot say",
    "spine": true,
    "budget": {
     "travel": 2,
@@ -1137,7 +1137,7 @@
     "talk": 3,
     "scene": 4
    },
-   "summary": "The truth of the Immortal: their immortality is the Seeker's Light, a technology of the planet's dead makers that keeps a body alive for as long as its bearer wants to discover the universe. One fell on Home as a falling star, and somehow the Immortal obtained it. The Loom opens only to a bearer."
+   "summary": "The truth of the Immortal: their immortality is the Seeker's Light, a machine of the planet's dead makers that stands here and keeps them alive from across the stars, for as long as they want to discover the universe. Somehow, long before Era 1, it found them and held on. The Loom opens only to someone the Light is holding."
   },
   {
    "id": "E8-M50",
@@ -1179,7 +1179,7 @@
     "talk": 15,
     "scene": 4
    },
-   "summary": "The Loom asks for the Seeker's Light and the wish that feeds it. Give them, and Saelith and Aren wake: the resurrection always happens, and the Immortal will leave the planet mortal. The player can only choose how to face it: alone, with ARIA, or with Saelith's hand already warm in theirs."
+   "summary": "The Loom asks for the Seeker's Light, which has held the Immortal from here since before Era 1, and the wish that feeds it. Give them, and Saelith and Aren wake: the resurrection always happens, and the Immortal will leave the planet mortal. The player can only choose how to face it: alone, with ARIA, or with Saelith's hand already warm in theirs."
   },
   {
    "id": "E8-F14",
