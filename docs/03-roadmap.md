@@ -102,7 +102,7 @@ Priority decided by Riccardo: the Immortal and elf editors come first.
 ## Phase 11b — EA 0.9: "The Mortal Years" (Era 9) · ~10–12 months
 Added 2026-12-16 (Riccardo): after the resurrection the Immortal is mortal and must find how to recover their immortality (`docs/eras/detail/era-9.md`).
 - Ageing for the player character: the body changes through the era (model, voice, movement, combat), lasting injuries, playing from a sickbed.
-- The Pattern hunt, the Wall (every life but Saelith's ends by 500 years), the Ever, the Engine (one of four roads), the wish to discover the universe, a new Seeker's Light.
+- The Pattern hunt, the Wall (every life but Saelith's ends by 500 years), the Ever, the Engine (one of four roads), the wish to discover the universe, the Seeker's Light woken to hold the Immortal again from a distance.
 - All five Destinies (moved here from Era 8 if Riccardo agrees); the post-story sandbox opens after Era 9.
 - **Characters**: Era 9's cast (new IDs from the roster rework; meanwhile it reuses C351–C400).
 

@@ -40,10 +40,10 @@
       "archetype": "trial_or_judgement",
       "mode": "talk",
       "verb": "question_the_keeper",
-      "place": "loom_hall",
+      "place": "light_hall",
       "stakes": "the_price",
       "lead": "C389",
-      "twist": "the Light was not stored, it was spent, and the wish with it: the Loom used both to weave Saelith and Aren. There is nothing left in the Loom to take back, and the Loom no longer opens for the Immortal: it opens only to a bearer",
+      "twist": "the Seeker's Light still stands next to the Loom, but it is drained and turned away: it holds no one. And the Loom opens only to someone the Light is holding",
       "spine": true,
       "budget": {
         "travel": 2,
@@ -51,7 +51,7 @@
         "talk": 15,
         "scene": 3
       },
-      "summary": "Go to Keeper Thol and ask what exactly was paid. The Seeker's Light that kept the Immortal alive for all of history is gone, and so is the wish to discover the universe that fed it (Era 8 §4.2–4.3). The Immortal finds they do not even miss it yet: everything they wanted is in the garden."
+      "summary": "Go to Keeper Thol and ask what exactly was paid. The Seeker's Light, the makers' machine that held the Immortal alive from this world across the stars since before Era 1, was spent in the weaving, and so was the wish to discover the universe that fed it (Era 8 §4.2–4.3). The Immortal finds they do not even miss it yet: everything they wanted is in the garden."
     },
     {
       "id": "E9-M03",
@@ -172,7 +172,7 @@
       "when": "SR 888",
       "title": "The Decision",
       "minutes": 3,
-      "summary": "Night at the Loom. The Immortal sits alone in front of the machine that took their forever. Footsteps: Saelith, then Aren, then ARIA's light. Nobody speaks. In the morning the search begins."
+      "summary": "Night in the Light's hall. The Immortal sits alone in front of the machine that held them for all of history and now holds no one. Footsteps: Saelith, then Aren, then ARIA's light. Nobody speaks. In the morning the search begins."
     },
     {
       "id": "E9-M08",
@@ -495,7 +495,7 @@
         "talk": 9,
         "scene": 2
       },
-      "summary": "The Pattern says what to rebuild, not how. Fund the Engine: the machine that will hold a body to its Pattern and that the Loom may take for its own weave. Its road is the run's leading science (Section 4.2): genetics, mind mapping, the physics of time or xeno-technology. The other roads stay open as side research."
+      "summary": "The Pattern says what the Light held, not how to make it hold again. Fund the Engine: the machine that will wake the drained Light and give it the Pattern to hold. Its road is the run's leading science (Section 4.2): genetics, mind mapping, the physics of time or xeno-technology. The other roads stay open as side research."
     },
     {
       "id": "E9-F05",
@@ -503,7 +503,7 @@
       "when": "SR 905",
       "title": "The Engine Hall",
       "minutes": 2,
-      "summary": "A hall rises next to the Loom. Scaffolds, cables, the Keepers watching from the doorway. On the wall, Tamsin chalks a date: the year ARIA says it could be finished."
+      "summary": "A hall rises next to the Light and the Loom. Scaffolds, cables, the Keepers watching from the doorway. On the wall, Tamsin chalks a date: the year ARIA says it could be finished."
     },
     {
       "id": "E9-M23",
@@ -566,7 +566,7 @@
       "place": "arens_observatory",
       "stakes": "the_truth",
       "lead": "C395",
-      "twist": "Aren proves it with the Watcher's timing data: every wound was undone faster than any cell can act, and fastest in the years the Immortal was exploring. The Light did not make the body strong; it held it to one pattern, and the wish was its power",
+      "twist": "Aren proves it with the Watcher's data: nothing in the body did the healing. Every wound was undone from outside, from very far away, and fastest in the years the Immortal was exploring. The Light held them from here, across the stars, and the wish was its power",
       "spine": true,
       "budget": {
         "travel": 2,
@@ -608,7 +608,7 @@
       "place": "keepers_circle",
       "stakes": "the_truth",
       "lead": "C389",
-      "twist": "Keeper Thol finally answers: only the Loom can make a Light, and only from the makers' design, which died with them. And a Light without the wish stays dark, whoever carries it",
+      "twist": "Keeper Thol finally answers: the Light is drained, not dead, and it could hold again. But it holds only someone it can find, and it finds only those who want to know",
       "spine": false,
       "budget": {
         "travel": 1,
@@ -616,20 +616,20 @@
         "talk": 16,
         "scene": 2
       },
-      "summary": "The Keepers have always answered every question but one: can a new Light be made? Persuade the circle of machines to say what they know."
+      "summary": "The Keepers have always answered every question but one: can the Light hold the Immortal again? Persuade the circle of machines to say what they know."
     },
     {
       "id": "E9-M28",
       "kind": "mission",
       "when": "SR 914",
-      "title": "The Other Bearer",
+      "title": "The One It Let Go",
       "archetype": "decode",
       "mode": "talk",
-      "verb": "read_a_dark_light",
+      "verb": "read_a_link_record",
       "place": "archivist_vault_moon",
       "stakes": "the_truth",
       "lead": "C363",
-      "twist": "the other bearer's Light is not destroyed: it went dark when their wish ran out, and it still holds the makers' design. The Loom could make a new Light from it, but no one can relight this one",
+      "twist": "the Light never cut that link: it faded when their wish ran out, and the Light went on searching the sky for them for a century after. The record shows how a link is made, and how the Light finds a mind across the stars",
       "spine": true,
       "budget": {
         "travel": 3,
@@ -637,20 +637,20 @@
         "talk": 8,
         "scene": 2
       },
-      "summary": "The Archivists hold the image of another bearer, from another world, long gone (E8-F08). Follow it to what is left of their Light and decode it with the Archivists. The Ever are looking for it too: they hope it could be lit again for someone else."
+      "summary": "The Archivists hold the image of someone like the Immortal, from another world, long gone: one whose wish to know ran out, and whom the Light let go (E8-F08). Decode the Archivists' record of that link. The Ever are reading it too: they hope the Light could be made to hold someone else."
     },
     {
       "id": "E9-M29",
       "kind": "mission",
       "when": "SR 915",
-      "title": "The Dark Model",
+      "title": "The Empty Sky",
       "archetype": "experiment",
       "mode": "craft",
-      "verb": "model_a_light",
+      "verb": "model_the_link",
       "place": "engine_hall",
       "stakes": "the_engine",
       "lead": "C351",
-      "twist": "every run of the model ends the same way: the new Light forms and stays dark. ARIA says it gently: 'You built all this for Saelith. The Light doesn't feed on love. It feeds on wanting to know'",
+      "twist": "every run of the model ends the same way: the woken Light searches the sky and finds no one, though the Immortal is standing in front of it. ARIA says it gently: 'You built all this for Saelith. The Light doesn't look for love. It looks for wanting to know'",
       "spine": true,
       "budget": {
         "travel": 1,
@@ -658,7 +658,7 @@
         "talk": 5,
         "scene": 2
       },
-      "summary": "With ARIA, model the making of a new Light: the Pattern as the seed, the dark Light's design, the Engine as the key that makes the Loom open. Test every part of it in the model until only one part is missing."
+      "summary": "With ARIA, model the Light waking: the Engine restoring its power, the Pattern for it to hold, the link record to show it how. Test every part in the model until only one part is missing."
     },
     {
       "id": "E9-M30",
@@ -855,7 +855,7 @@
       "place": "loomside_square",
       "stakes": "the_colony",
       "lead": "Tamsin Fen (new)",
-      "twist": "a volunteer from the Ever, as curious as anyone alive, offers to be the Engine's first human test. The test proves a Light can only be made to the Pattern of someone who carried one",
+      "twist": "a volunteer from the Ever, as curious as anyone alive, offers to be the Engine's first human test. The test proves the Light can find a curious mind but cannot hold one it has no Pattern of. The Immortal's is the only one",
       "spine": true,
       "budget": {
         "travel": 1,
@@ -921,7 +921,7 @@
         "talk": 6,
         "scene": 2
       },
-      "summary": "The Engine must be joined to the Loom at the planet's heart, across the storm country. Bring the oldest person on the planet there alive: pace, shelter, weather and a body that has very little left."
+      "summary": "The Engine must be joined to the Light at the planet's heart, across the storm country. Bring the oldest person on the planet there alive: pace, shelter, weather and a body that has very little left."
     },
     {
       "id": "E9-M41",
@@ -948,14 +948,14 @@
       "id": "E9-M42",
       "kind": "mission",
       "when": "SR 933",
-      "title": "The Loom Wakes",
+      "title": "The Light Wakes",
       "archetype": "recover_lost_tech",
       "mode": "craft",
-      "verb": "join_engine_to_loom",
-      "place": "loom_hall",
+      "verb": "join_engine_to_light",
+      "place": "light_hall",
       "stakes": "the_engine",
-      "lead": "C391",
-      "twist": "the Loom takes the Engine for a bearer and opens. It remembers the Light it spent at the resurrection and makes the new one in exactly the same place",
+      "lead": "C390",
+      "twist": "the Light wakes and turns its search to the sky, not to the person in front of it: it looks for wanting to know, not for nearness. Whatever world the Immortal is on, it will find them the same way",
       "spine": true,
       "budget": {
         "travel": 1,
@@ -963,7 +963,7 @@
         "talk": 5,
         "scene": 2
       },
-      "summary": "Join the Engine to the Loom. The Loom has never rewoven a living body; with the Engine holding the Immortal to the Pattern, it can make a new Light from the makers' design and place it in them. Wire, tune and balance the two machines while the Keepers sing the old pattern-song."
+      "summary": "Join the Engine to the Seeker's Light beside the Loom. The Engine restores the Light's power and gives it the Pattern; the link record tells it how to reach. Wire, tune and balance the two machines while the Keepers sing the old pattern-song."
     },
     {
       "id": "E9-M43",
@@ -992,7 +992,7 @@
       "when": "SR 934",
       "title": "The Reweaving",
       "minutes": 6,
-      "summary": "The Loom and the Engine together. A new Seeker's Light forms in the Loom, dark, and stays dark until the Immortal, half asleep, asks Aren what the lens is. Then it lights. The Immortal's breath slows, stops, and starts again. A hand flexes. The heartbeat on ARIA's screen steadies and stays. Saelith's theme and the Immortal's theme, then the theme of the whole species, played by everyone on the shore."
+      "summary": "The Light and the Engine together. The Light searches the sky, slowly, star by star, and finds nothing, until the Immortal, half asleep, asks Aren what the lens is. Then it finds them, and holds on. The Immortal's breath slows, stops, and starts again. A hand flexes. The heartbeat on ARIA's screen steadies and stays. Saelith's theme and the Immortal's theme, then the theme of the whole species, played by everyone on the shore."
     },
     {
       "id": "E9-M44",
