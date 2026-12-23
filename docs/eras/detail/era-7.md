@@ -761,9 +761,10 @@ On 2026-12-16 Riccardo removed the "walker made by the planet" origin and ruled 
 the Immortal lives at most 500 years** (Saelith is the one exception; design doc §2, "Lifespans"). The Era 8 detail
 (`docs/eras/detail/era-8.md` §4.2, PR #20) now says what Riccardo decided on 2026-12-22: the Immortal became
 immortal through **another civilization's technology** that they somehow obtained (the game calls it the
-**Seeker's Light**: the unknown planet's dead makers sent it into the dark, and one fell on Home as a falling star
-long before Era 1), and **the technology works only as long as they want to discover the universe**. It repairs
-their body and holds back age; it is not in their genes. The **Hollow** are collectors of what outlasts them; their
+**Seeker's Light**: a machine of the unknown planet's dead makers that stays on its own world and, since long
+before Era 1, holds the Immortal from a distance, across the stars), and **the technology works only as long as
+they want to discover the universe** (Riccardo, 2026-12-22 and 2026-12-23). It repairs their body and holds back
+age; it is not in their genes. The **Hollow** are collectors of what outlasts them; their
 probe took Aren's stopped growth (Era 4) for the gift passing to a son, and that is why the Visitor came and the
 bomb fell (approved by Riccardo, 2026-12-16).
 
