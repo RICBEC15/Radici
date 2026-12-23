@@ -1,6 +1,6 @@
 # Radici
 
-An evolutionary civilization game. You are an immortal human who walks beside a species for its whole history, from a hominid band to a galactic civilization, shaping it through influence, not command. Alongside the simulation runs a love story: an elf you design yourself, a son, a loss at the start of the industrial age, and a search across the stars to bring them back.
+An evolutionary civilization game. You are an immortal human who walks beside a species for its whole history, from a hominid band to a galactic civilization, shaping it through influence, not command. Alongside the simulation runs a love story: an elf you design yourself, a son, a loss at the start of the industrial age, a search across the stars to bring them back, and the price: your own immortality, which you must win back in the ninth and last era.
 
 **Read the documents:** [Design document](docs/01-design-document.md) · [Technical architecture](docs/02-technical-architecture.md) · [Roadmap](docs/03-roadmap.md) · [400 characters](docs/04-characters.md)
 
@@ -19,7 +19,7 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 | [Roadmap](docs/03-roadmap.md) | Phases from the character editors to 1.0 |
 | [Characters](docs/04-characters.md) | The 400 authored characters, 50 per era |
 | [Tools list](docs/tools-list.md) | Every program needed to make the game, with versions, cost, and what to install now vs later |
-| `docs/eras/` | Detailed per-era specs |
+| `docs/eras/` | Detailed per-era specs; `docs/eras/detail/` has one detailed text per era, Era 1 to Era 9 ([Era 9](docs/eras/detail/era-9.md)) |
 
 ## Status
 

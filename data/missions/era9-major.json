@@ -1,0 +1,1069 @@
+{
+  "version": 1,
+  "era": 9,
+  "doc": "Era 9 (The Mortal Years): the major missions and films in story order, from the morning after the resurrection (SR 882) to the reweaving of the Immortal's immortality and the Destiny (SR 935). Full text in docs/eras/detail/era-9.md. 'when' is in SR (Sighting Reckoning). Dates are for a run with an FTL route; runs without one keep the same dates on the planet and play the Solar System missions through the ship's archive (see the doc, section 2). Checked by tools/missions/check_missions.py.",
+  "sequence": [
+    {
+      "id": "E9-F01",
+      "kind": "film",
+      "when": "SR 882",
+      "title": "The Morning After",
+      "minutes": 3,
+      "summary": "The first morning after the resurrection. The family sleeps in the Keepers' garden. The Immortal goes down to the stream to wash, cuts a hand on a stone, and watches the blood. It does not stop. For the first time in all of history, a cut stays open."
+    },
+    {
+      "id": "E9-M01",
+      "kind": "mission",
+      "when": "SR 882",
+      "title": "The Cut That Stays",
+      "archetype": "heal_the_sick",
+      "mode": "craft",
+      "verb": "dress_a_wound",
+      "place": "loom_garden_stream",
+      "stakes": "the_body",
+      "lead": "C394",
+      "twist": "Saelith laughs and cries at once: 'Now you bleed like the rest of us.' She teaches them to bind it the way she bound her own cuts in Era 1",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 10,
+        "talk": 9,
+        "scene": 3
+      },
+      "summary": "The wound will not close. Clean it, bind it and learn, for the first time, what every other person in history knew: a body can be hurt and stay hurt. Saelith and Aren notice before the Immortal says a word."
+    },
+    {
+      "id": "E9-M02",
+      "kind": "mission",
+      "when": "SR 882",
+      "title": "What the Loom Took",
+      "archetype": "trial_or_judgement",
+      "mode": "talk",
+      "verb": "question_the_keeper",
+      "place": "light_hall",
+      "stakes": "the_price",
+      "lead": "C389",
+      "twist": "the Seeker's Light still stands next to the Loom, but it is drained and turned away: it holds no one. And the Loom opens only to someone the Light is holding",
+      "spine": true,
+      "budget": {
+        "travel": 2,
+        "play": 4,
+        "talk": 15,
+        "scene": 3
+      },
+      "summary": "Go to Keeper Thol and ask what exactly was paid. The Seeker's Light, the makers' machine that held the Immortal alive from this world across the stars since before Era 1, was spent in the weaving, and so was the wish to discover the universe that fed it (Era 8 §4.2–4.3). The Immortal finds they do not even miss it yet: everything they wanted is in the garden."
+    },
+    {
+      "id": "E9-M03",
+      "kind": "mission",
+      "when": "SR 883",
+      "title": "First Grey Hair",
+      "archetype": "family_day",
+      "mode": "talk",
+      "verb": "share_a_morning",
+      "place": "family_house_porch",
+      "stakes": "family",
+      "lead": "C395",
+      "twist": "Aren finds it first and jokes about it, then goes quiet: for the first time in the family he is the one who will stay the same while someone he loves changes",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 8,
+        "talk": 12,
+        "scene": 3
+      },
+      "summary": "A lazy morning on the porch of the first house on the planet. Saelith braids Aren's hair as she did when he was small, and Aren, looking up, spots a single grey hair on the Immortal's head."
+    },
+    {
+      "id": "E9-F02",
+      "kind": "film",
+      "when": "SR 883",
+      "title": "Twenty Forever",
+      "minutes": 2,
+      "summary": "Aren on a hill at dusk, twenty as he will always be, watching his father climb the path below a little more slowly than last year. He does not go down to help. He waits, and they sit together under stars nobody has named."
+    },
+    {
+      "id": "E9-M04",
+      "kind": "mission",
+      "when": "SR 884",
+      "title": "Race to the Ridge",
+      "archetype": "crossing",
+      "mode": "action",
+      "verb": "race_across_the_valley",
+      "place": "loom_valley_ridge",
+      "stakes": "pride",
+      "lead": "C395",
+      "twist": "at the top the Immortal realises Aren slowed down at the end on purpose. He has never had to do that before",
+      "spine": false,
+      "budget": {
+        "travel": 2,
+        "play": 14,
+        "talk": 5,
+        "scene": 2
+      },
+      "summary": "Aren challenges his father to the old race from the island of Era 4: across the river, up the scree, first to the ridge. Play it in the body the Immortal has now: lungs that burn, legs that tire."
+    },
+    {
+      "id": "E9-M05",
+      "kind": "mission",
+      "when": "SR 884",
+      "title": "A Name for the Valley",
+      "archetype": "found_a_place",
+      "mode": "strategy",
+      "verb": "lay_out_a_settlement",
+      "place": "loomside_site",
+      "stakes": "the_colony",
+      "lead": "C352",
+      "twist": "Saelith proposes the name of the valley where they met in Era 1; the crew votes, and the oldest name the Immortal knows comes back to life",
+      "spine": true,
+      "budget": {
+        "travel": 2,
+        "play": 13,
+        "talk": 6,
+        "scene": 2
+      },
+      "summary": "The crew of *Threshold*, the Keepers and the first elves born on the planet need a town. Lay out Loomside: water, fields, the Keepers' ground left untouched, the Loom at the centre. The player's choices set the town's shape for the rest of the era."
+    },
+    {
+      "id": "E9-M06",
+      "kind": "mission",
+      "when": "SR 885",
+      "title": "Fifty Years",
+      "archetype": "apprentice",
+      "mode": "talk",
+      "verb": "learn_what_ageing_is",
+      "place": "aria_lab_loomside",
+      "stakes": "the_time_left",
+      "lead": "C351",
+      "twist": "ARIA admits she ran the model ten times hoping for a different number. Every time the answer was about fifty good years",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 7,
+        "talk": 14,
+        "scene": 2
+      },
+      "summary": "ARIA teaches the Immortal the biology they never needed: cells that wear, clocks written in the genes, a heart with a number of beats. Then she shows the model of their own body."
+    },
+    {
+      "id": "E9-M07",
+      "kind": "mission",
+      "when": "SR 886",
+      "title": "A House of Two Hands",
+      "archetype": "shared_task",
+      "mode": "action",
+      "verb": "build_a_house",
+      "place": "family_house_site",
+      "stakes": "family",
+      "lead": "C394",
+      "twist": "Saelith says she will help them look for a way back, and asks one promise: never to trade any of them for it. Her answer comes from her AI (design doc 3.3): she may also ask them to wait, or to stay mortal with her",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 13,
+        "talk": 8,
+        "scene": 3
+      },
+      "summary": "Build the family's real house with Saelith, beam by beam, the way they built a shelter in Era 1. While the walls go up, talk about the question neither of them has asked aloud: should the Immortal try to get it back?"
+    },
+    {
+      "id": "E9-F03",
+      "kind": "film",
+      "when": "SR 888",
+      "title": "The Decision",
+      "minutes": 3,
+      "summary": "Night in the Light's hall. The Immortal sits alone in front of the machine that held them for all of history and now holds no one. Footsteps: Saelith, then Aren, then ARIA's light. Nobody speaks. In the morning the search begins."
+    },
+    {
+      "id": "E9-M08",
+      "kind": "mission",
+      "when": "SR 888",
+      "title": "The Watcher's Archive",
+      "archetype": "decode",
+      "mode": "craft",
+      "verb": "rebuild_a_log",
+      "place": "loomside_archive",
+      "stakes": "the_pattern",
+      "lead": "C386",
+      "twist": "in every scan the Immortal's body returns to the same shape, as if each wound were rewoven back to one fixed picture. The Watcher had a field for it and left it blank",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 15,
+        "talk": 6,
+        "scene": 2
+      },
+      "summary": "The Watcher, recovered in Era 8, kept scans of the Immortal through all of history. With ARIA, rebuild its damaged log into a record of the Immortal's body as it was while immortal: the first piece, the Pattern."
+    },
+    {
+      "id": "E9-M09",
+      "kind": "mission",
+      "when": "SR 889",
+      "title": "The Way Home",
+      "archetype": "launch_window",
+      "mode": "strategy",
+      "verb": "plan_a_return_flight",
+      "place": "loomside_port",
+      "stakes": "the_pattern",
+      "lead": "C361",
+      "twist": "Selka, born between the stars and now old, insists on flying the Immortal herself: 'You carried me when I was born. I carry you now'",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 14,
+        "talk": 7,
+        "scene": 2
+      },
+      "summary": "The rest of the Pattern is in the Solar System: the Vharr cloning vault of Era 7. Plan the trip home on the run's faster-than-light route. Without FTL the vault's records were copied aboard *Threshold* in Era 8, and this mission plans the search through the ship's library instead."
+    },
+    {
+      "id": "E9-M10",
+      "kind": "mission",
+      "when": "SR 890",
+      "title": "The Vharr Vault",
+      "archetype": "ruin_dive",
+      "mode": "explore",
+      "verb": "dive_a_wreck",
+      "place": "vharr_vault_belt",
+      "stakes": "the_pattern",
+      "lead": "Yara Adeyemi (new)",
+      "twist": "one cloning cradle in the vault is still powered after seven centuries, and empty",
+      "spine": true,
+      "budget": {
+        "travel": 3,
+        "play": 15,
+        "talk": 4,
+        "scene": 3
+      },
+      "summary": "In the Belt, with the salvager Yara Adeyemi, enter the wreck where the Vharr cloned the Immortal in Era 7 (7.I04–7.I05). Recover the clone records: the most complete samples of the Immortal's body ever taken."
+    },
+    {
+      "id": "E9-M11",
+      "kind": "mission",
+      "when": "SR 890",
+      "title": "Docking in the Dark",
+      "archetype": "orbital_rendezvous",
+      "mode": "action",
+      "verb": "dock_by_hand",
+      "place": "vharr_vault_dock",
+      "stakes": "the_crew",
+      "lead": "C361",
+      "twist": "the old station's docking ring is Vharr-made and shaped for hands with six fingers; Selka flies it in by eye",
+      "spine": false,
+      "budget": {
+        "travel": 2,
+        "play": 16,
+        "talk": 4,
+        "scene": 2
+      },
+      "summary": "The vault's power fails while the records are being copied and the station starts to tumble. Dock the shuttle by hand to the spinning wreck to bring the salvage team out."
+    },
+    {
+      "id": "E9-M12",
+      "kind": "mission",
+      "when": "SR 891",
+      "title": "Brothers in the Ice",
+      "archetype": "the_immortal_trace",
+      "mode": "explore",
+      "verb": "read_graves",
+      "place": "red_world_ice_cemetery",
+      "stakes": "the_truth",
+      "lead": null,
+      "twist": "one copy left a message for 'the original': 'Whatever you are, it isn't in the blood'",
+      "spine": true,
+      "budget": {
+        "travel": 3,
+        "play": 13,
+        "talk": 6,
+        "scene": 2
+      },
+      "summary": "Find what became of the Vharr's copies. On the Red World, in an ice cemetery, they lie under their own names: each of them grew old and died, at a normal human age."
+    },
+    {
+      "id": "E9-M13",
+      "kind": "mission",
+      "when": "SR 892",
+      "title": "Where We Died",
+      "archetype": "pilgrimage",
+      "mode": "explore",
+      "verb": "walk_the_old_city",
+      "place": "home_bomb_city_site",
+      "stakes": "family",
+      "lead": "C394",
+      "twist": "in the old city's soil Aren finds the foundation stone of his observatory, and his own handwriting on it",
+      "spine": true,
+      "budget": {
+        "travel": 3,
+        "play": 10,
+        "talk": 9,
+        "scene": 3
+      },
+      "summary": "With Saelith and Aren, go back to Home and walk the city where the bomb fell on 17 June SR 11. They see the place of their death for the first time; the Immortal sees it for the first time with them alive. Without FTL, the walk is through the archive's recorded city, aboard the ship."
+    },
+    {
+      "id": "E9-M14",
+      "kind": "mission",
+      "when": "SR 893",
+      "title": "The Defector's Copy",
+      "archetype": "outsider_in",
+      "mode": "talk",
+      "verb": "earn_trust",
+      "place": "hollow_defector_quarters",
+      "stakes": "the_pattern",
+      "lead": "C358",
+      "twist": "the Hollow had their own scans of the Immortal, finer than the Watcher's, and their own word for the correction in them: 'the hand'. The Defector does not know whose hand",
+      "spine": true,
+      "budget": {
+        "travel": 2,
+        "play": 5,
+        "talk": 15,
+        "scene": 2
+      },
+      "summary": "The Hollow Defector of Era 8, now old among humans, holds the Hollow copies of the Watcher's reports. Win them: the Defector gave up everything once and is in no hurry to help the one the Hollow once came to collect."
+    },
+    {
+      "id": "E9-M15",
+      "kind": "mission",
+      "when": "SR 897",
+      "title": "The Pattern Assembled",
+      "archetype": "experiment",
+      "mode": "craft",
+      "verb": "assemble_a_pattern",
+      "place": "aria_lab_loomside",
+      "stakes": "the_pattern",
+      "lead": "C351",
+      "twist": "the Pattern is complete and useless by itself: a body built from it would age, exactly like the Vharr's copies. The immortality was the Light, never the body",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 16,
+        "talk": 5,
+        "scene": 3
+      },
+      "summary": "Combine the Watcher's scans, the Vharr samples and the Hollow copies into one exact record of the Immortal: the Pattern. The puzzle is played piece by piece, each source filling another's gaps."
+    },
+    {
+      "id": "E9-F04",
+      "kind": "film",
+      "when": "SR 897",
+      "title": "The Pattern",
+      "minutes": 3,
+      "summary": "In ARIA's lab a figure of light turns slowly: the Immortal as they have been in every era, every scar, every unchanging year. Beside it, the real Immortal, older now. Saelith looks from one to the other and takes the real one's hand."
+    },
+    {
+      "id": "E9-M16",
+      "kind": "mission",
+      "when": "SR 898",
+      "title": "The Wall",
+      "archetype": "win_a_skeptic",
+      "mode": "talk",
+      "verb": "present_findings",
+      "place": "loomside_hall",
+      "stakes": "the_truth",
+      "lead": "Dr. Mira Okonkwo-Lind (new)",
+      "twist": "Dr. Okonkwo-Lind is 412 years old herself, kept young by her own work, and has 88 years left",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 8,
+        "talk": 12,
+        "scene": 3
+      },
+      "summary": "Dr. Mira Okonkwo-Lind shows what the run's longevity science can do: repair, regrow, reset. Life can be stretched a long way, and never past about five hundred years, in any living thing anyone has ever found. She calls it the Wall."
+    },
+    {
+      "id": "E9-M17",
+      "kind": "mission",
+      "when": "SR 899",
+      "title": "Five Hundred",
+      "archetype": "shape_a_law",
+      "mode": "strategy",
+      "verb": "write_a_charter",
+      "place": "loomside_council",
+      "stakes": "family",
+      "lead": "C388",
+      "twist": "Keeper Ansa confirms what the Immortal feared: Aren has lived 341 years and has at most 159 more, until about SR 1040. Saelith is the one exception. The Immortal, mortal now, will be gone long before either",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 11,
+        "talk": 10,
+        "scene": 2
+      },
+      "summary": "Loomside must decide who gets longevity medicine, how much and when. Write the charter with the council. Every clause has a cost: in food, in fairness, in the young waiting for room."
+    },
+    {
+      "id": "E9-M18",
+      "kind": "mission",
+      "when": "SR 900",
+      "title": "The Honest Record",
+      "archetype": "apprentice",
+      "mode": "talk",
+      "verb": "teach_a_chronicler",
+      "place": "loomside_archive",
+      "stakes": "memory",
+      "lead": "Tamsin Fen (new)",
+      "twist": "Tamsin asks to record the Immortal's ageing honestly in the Chronicle, every grey hair and every fall: 'The species should remember you as you are now too'",
+      "spine": false,
+      "budget": {
+        "travel": 1,
+        "play": 7,
+        "talk": 14,
+        "scene": 2
+      },
+      "summary": "Tamsin Fen, the girl from the shore who asked Aren about Oskar (E8-M53), is grown and wants to be a chronicler. Teach her the Immortal's way of remembering: names, faces, what people were afraid of."
+    },
+    {
+      "id": "E9-M19",
+      "kind": "mission",
+      "when": "SR 901",
+      "title": "The Ever",
+      "archetype": "hidden_enemy",
+      "mode": "stealth",
+      "verb": "shadow_a_follower",
+      "place": "loomside_market",
+      "stakes": "the_pattern",
+      "lead": "Calder Ashe (new)",
+      "twist": "Tamsin was recruited by the Ever weeks ago and is the one who tells the Immortal where they meet",
+      "spine": true,
+      "budget": {
+        "travel": 2,
+        "play": 13,
+        "talk": 7,
+        "scene": 2
+      },
+      "summary": "Someone is copying the Pattern project's notes. Follow the trail through the market to the Ever, a movement that believes whatever brings the Immortal's forever back can be given to everyone. Their speaker is Calder Ashe."
+    },
+    {
+      "id": "E9-M20",
+      "kind": "mission",
+      "when": "SR 902",
+      "title": "The Fall",
+      "archetype": "escape_the_hazard",
+      "mode": "action",
+      "verb": "survive_a_landslide",
+      "place": "loom_valley_scree",
+      "stakes": "the_body",
+      "lead": "C395",
+      "twist": "Aren carries his father down the mountain on his back, the way the Immortal carried him home from the cliffs in Era 4",
+      "spine": true,
+      "budget": {
+        "travel": 2,
+        "play": 14,
+        "talk": 4,
+        "scene": 3
+      },
+      "summary": "A landslide in the storm season catches the Immortal on the ridge path. For the first time a fall can kill them. Get out alive; the leg breaks anyway."
+    },
+    {
+      "id": "E9-M21",
+      "kind": "mission",
+      "when": "SR 902",
+      "title": "Healing Slowly",
+      "archetype": "family_day",
+      "mode": "talk",
+      "verb": "keep_company",
+      "place": "family_house_bedroom",
+      "stakes": "family",
+      "lead": "C394",
+      "twist": "Saelith confesses that through Eras 1 to 4 she was afraid, every single day, of growing old before them. Now it is the other way round, and she finds she is not afraid at all",
+      "spine": false,
+      "budget": {
+        "travel": 0,
+        "play": 6,
+        "talk": 15,
+        "scene": 3
+      },
+      "summary": "Weeks in bed while the bone mends at a mortal's pace. Saelith reads aloud, Aren brings the sky in sketches, Vaelor brings soup and bad jokes. A mission of small talk and long silences."
+    },
+    {
+      "id": "E9-M22",
+      "kind": "mission",
+      "when": "SR 903",
+      "title": "The Four Roads",
+      "archetype": "inventor_patron",
+      "mode": "strategy",
+      "verb": "fund_a_programme",
+      "place": "loomside_hall",
+      "stakes": "the_engine",
+      "lead": "C351",
+      "twist": "whichever road the run takes, ARIA warns it needs about twenty-five years, and the Immortal has perhaps thirty-five",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 12,
+        "talk": 9,
+        "scene": 2
+      },
+      "summary": "The Pattern says what the Light held, not how to make it hold again. Fund the Engine: the machine that will wake the drained Light and give it the Pattern to hold. Its road is the run's leading science (Section 4.2): genetics, mind mapping, the physics of time or xeno-technology. The other roads stay open as side research."
+    },
+    {
+      "id": "E9-F05",
+      "kind": "film",
+      "when": "SR 905",
+      "title": "The Engine Hall",
+      "minutes": 2,
+      "summary": "A hall rises next to the Light and the Loom. Scaffolds, cables, the Keepers watching from the doorway. On the wall, Tamsin chalks a date: the year ARIA says it could be finished."
+    },
+    {
+      "id": "E9-M23",
+      "kind": "mission",
+      "when": "SR 906",
+      "title": "Ashe's Offer",
+      "archetype": "peace_talks",
+      "mode": "talk",
+      "verb": "negotiate",
+      "place": "ever_meeting_house",
+      "stakes": "the_engine",
+      "lead": "Calder Ashe (new)",
+      "twist": "Ashe is 496. He has four years left. He is not greedy, he is afraid, and he asks the Immortal what it was like to never be",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 5,
+        "talk": 16,
+        "scene": 3
+      },
+      "summary": "Calder Ashe asks for a meeting. The Ever will give workers, metal and their best minds to the Engine if what it makes is shared. Accept, refuse, or find a third way."
+    },
+    {
+      "id": "E9-M24",
+      "kind": "mission",
+      "when": "SR 907",
+      "title": "Night Raid on the Archive",
+      "archetype": "raid_defense",
+      "mode": "action",
+      "verb": "defend_a_building",
+      "place": "loomside_archive",
+      "stakes": "the_pattern",
+      "lead": "C379",
+      "twist": "the Immortal cannot fight as they used to; Vaelor fights beside them and shows them how an old elf fights: fewer blows, better placed",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 16,
+        "talk": 4,
+        "scene": 2
+      },
+      "summary": "The Ever's radical wing, without Ashe's blessing, breaks into the archive at night to steal the Pattern. Defend it in a body twenty-five years older than it ever was."
+    },
+    {
+      "id": "E9-F06",
+      "kind": "film",
+      "when": "SR 910",
+      "title": "Ten Years",
+      "minutes": 3,
+      "summary": "Ten years in three minutes. The Engine grows; Aren's telescope rises on the ridge; Tamsin's chronicle fills; the Immortal's hair goes white at the temples, then everywhere. Saelith does not change. Neither does Aren. They hold the Immortal's hands on either side."
+    },
+    {
+      "id": "E9-M25",
+      "kind": "mission",
+      "when": "SR 910",
+      "title": "Why the Copies Aged",
+      "archetype": "field_observation",
+      "mode": "talk",
+      "verb": "test_a_hypothesis",
+      "place": "arens_observatory",
+      "stakes": "the_truth",
+      "lead": "C395",
+      "twist": "Aren proves it with the Watcher's data: nothing in the body did the healing. Every wound was undone from outside, from very far away, and fastest in the years the Immortal was exploring. The Light held them from here, across the stars, and the wish was its power",
+      "spine": true,
+      "budget": {
+        "travel": 2,
+        "play": 10,
+        "talk": 10,
+        "scene": 2
+      },
+      "summary": "Aren, the astronomer, has a theory about how the Light worked and needs his father to help him test it against the Watcher's log, one scan at a time, night after night."
+    },
+    {
+      "id": "E9-M26",
+      "kind": "mission",
+      "when": "SR 911",
+      "title": "The Oldest Memory",
+      "archetype": "the_immortal_trace",
+      "mode": "explore",
+      "verb": "walk_a_memory",
+      "place": "loom_planet_first_plain",
+      "stakes": "the_truth",
+      "lead": null,
+      "twist": "the oldest scan in the Watcher's log shows the Light already holding on the first night it watched: it came before the first fire. And in the memory the Immortal is looking up, asking what the lights in the sky are",
+      "spine": true,
+      "budget": {
+        "travel": 2,
+        "play": 14,
+        "talk": 5,
+        "scene": 3
+      },
+      "summary": "On the planet's plain that looks like Home in Era 1 (E8-M47), walk back through the Immortal's oldest memory: waking on the empty plain, the first cold, the first fire. Look for the moment it began."
+    },
+    {
+      "id": "E9-M27",
+      "kind": "mission",
+      "when": "SR 912",
+      "title": "The Keepers' Silence",
+      "archetype": "win_a_skeptic",
+      "mode": "talk",
+      "verb": "persuade",
+      "place": "keepers_circle",
+      "stakes": "the_truth",
+      "lead": "C389",
+      "twist": "Keeper Thol finally answers: the Light is drained, not dead, and it could hold again. But it holds only someone it can find, and it finds only those who want to know",
+      "spine": false,
+      "budget": {
+        "travel": 1,
+        "play": 5,
+        "talk": 16,
+        "scene": 2
+      },
+      "summary": "The Keepers have always answered every question but one: can the Light hold the Immortal again? Persuade the circle of machines to say what they know."
+    },
+    {
+      "id": "E9-M28",
+      "kind": "mission",
+      "when": "SR 914",
+      "title": "The One It Let Go",
+      "archetype": "decode",
+      "mode": "talk",
+      "verb": "read_a_link_record",
+      "place": "archivist_vault_moon",
+      "stakes": "the_truth",
+      "lead": "C363",
+      "twist": "the Light never cut that link: it faded when their wish ran out, and the Light went on searching the sky for them for a century after. The record shows how a link is made, and how the Light finds a mind across the stars",
+      "spine": true,
+      "budget": {
+        "travel": 3,
+        "play": 12,
+        "talk": 8,
+        "scene": 2
+      },
+      "summary": "The Archivists hold the image of someone like the Immortal, from another world, long gone: one whose wish to know ran out, and whom the Light let go (E8-F08). Decode the Archivists' record of that link. The Ever are reading it too: they hope the Light could be made to hold someone else."
+    },
+    {
+      "id": "E9-M29",
+      "kind": "mission",
+      "when": "SR 915",
+      "title": "The Empty Sky",
+      "archetype": "experiment",
+      "mode": "craft",
+      "verb": "model_the_link",
+      "place": "engine_hall",
+      "stakes": "the_engine",
+      "lead": "C351",
+      "twist": "every run of the model ends the same way: the woken Light searches the sky and finds no one, though the Immortal is standing in front of it. ARIA says it gently: 'You built all this for Saelith. The Light doesn't look for love. It looks for wanting to know'",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 16,
+        "talk": 5,
+        "scene": 2
+      },
+      "summary": "With ARIA, model the Light waking: the Engine restoring its power, the Pattern for it to hold, the link record to show it how. Test every part in the model until only one part is missing."
+    },
+    {
+      "id": "E9-M30",
+      "kind": "mission",
+      "when": "SR 917",
+      "title": "What We Found",
+      "archetype": "retell_the_myth",
+      "mode": "talk",
+      "verb": "tell_the_long_story",
+      "place": "loomside_chronicle_hall",
+      "stakes": "the_wish",
+      "lead": "C399",
+      "twist": "telling the story of the first fire, the Immortal stops in the middle and asks a question about the stars they cannot answer. Nobody else notices. ARIA does",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 6,
+        "talk": 15,
+        "scene": 2
+      },
+      "summary": "With the Last Chronicler, tell the History Book's story of what the species discovered with the Immortal beside it: fire, the wheel, writing, the sea routes, the engines, the stars. Every era a question; every question an answer that opened two more."
+    },
+    {
+      "id": "E9-F07",
+      "kind": "film",
+      "when": "SR 918",
+      "title": "Everything We Found",
+      "minutes": 3,
+      "summary": "Faces from every era, people the Immortal discovered things beside, fading one into the next: the band around the first fire, the village, the empire, the printers, the factory workers, the soldiers of the Reclamation, the crew of *Threshold*. Each of them looking at something nobody had seen before. The last face is the Immortal's own, on the first night, looking up."
+    },
+    {
+      "id": "E9-M31",
+      "kind": "mission",
+      "when": "SR 919",
+      "title": "A New Light",
+      "archetype": "strange_sign",
+      "mode": "explore",
+      "verb": "follow_a_light",
+      "place": "arens_observatory_ridge",
+      "stakes": "the_wish",
+      "lead": "C395",
+      "twist": "the light moves: a lens far beyond the galaxy is slowly turning toward the planet. The Immortal cannot sleep for wanting to know what it is. The wish is back",
+      "spine": true,
+      "budget": {
+        "travel": 2,
+        "play": 14,
+        "talk": 6,
+        "scene": 2
+      },
+      "summary": "Aren finds a point of light that was not in last year's sky. Track it with him across a season of nights. It is the first sign of what comes after the story (C400), and the night the Immortal wants to discover the universe again."
+    },
+    {
+      "id": "E9-M32",
+      "kind": "mission",
+      "when": "SR 920",
+      "title": "Saelith's Fear",
+      "archetype": "shared_task",
+      "mode": "talk",
+      "verb": "tend_the_orchard",
+      "place": "family_orchard",
+      "stakes": "family",
+      "lead": "C394",
+      "twist": "Saelith names the fear: she will outlive Aren, and the Immortal is the only one who could stay with her. But she has heard what ARIA said about the dark model, and she asks them the hard thing: to want the stars again for themselves, not for her. Her words come from her AI and the whole relationship; none of them stops the Engine",
+      "spine": true,
+      "budget": {
+        "travel": 0,
+        "play": 9,
+        "talk": 13,
+        "scene": 2
+      },
+      "summary": "Plant the orchard Saelith wanted since Era 3, row by row. She has something to say and takes her time."
+    },
+    {
+      "id": "E9-M33",
+      "kind": "mission",
+      "when": "SR 921",
+      "title": "Take Tamsin Back",
+      "archetype": "rescue_captives",
+      "mode": "stealth",
+      "verb": "free_a_hostage",
+      "place": "ever_hideout_caves",
+      "stakes": "a_friend",
+      "lead": "Calder Ashe (new)",
+      "twist": "Ashe himself, dying, guides the Immortal through the caves to stop his own followers",
+      "spine": true,
+      "budget": {
+        "travel": 3,
+        "play": 15,
+        "talk": 4,
+        "scene": 2
+      },
+      "summary": "The Ever's radicals take Tamsin Fen and offer her for the Pattern. Get her out of the caves without killing anyone if you can; the Immortal is too old now to fight their way through."
+    },
+    {
+      "id": "E9-M34",
+      "kind": "mission",
+      "when": "SR 922",
+      "title": "Ashe at Five Hundred",
+      "archetype": "memorial",
+      "mode": "talk",
+      "verb": "speak_at_a_funeral",
+      "place": "ever_burial_ground",
+      "stakes": "memory",
+      "lead": null,
+      "twist": "before he dies Ashe asks the Immortal to go and see the things he never will, and to come back and tell his grave about them",
+      "spine": false,
+      "budget": {
+        "travel": 1,
+        "play": 5,
+        "talk": 14,
+        "scene": 3
+      },
+      "summary": "Calder Ashe dies on his five hundredth birthday, as the Wall says he would. Speak at the funeral of the man who fought you, in front of the people who followed him."
+    },
+    {
+      "id": "E9-M35",
+      "kind": "mission",
+      "when": "SR 923",
+      "title": "Raising the Engine",
+      "archetype": "raise_a_monument",
+      "mode": "strategy",
+      "verb": "direct_construction",
+      "place": "engine_hall_scaffolds",
+      "stakes": "the_engine",
+      "lead": "C351",
+      "twist": "the road decides the machine: a gene loom, a mind mirror, a time lock or an alien frame. Each road gives the Engine a different face and the same purpose",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 15,
+        "talk": 6,
+        "scene": 2
+      },
+      "summary": "Build the Engine itself, with the whole colony, the Ever's volunteers included if they were accepted. Plan the work, the power and the materials across five years of building."
+    },
+    {
+      "id": "E9-M36",
+      "kind": "mission",
+      "when": "SR 924",
+      "title": "Brothers in Arms",
+      "archetype": "duel",
+      "mode": "action",
+      "verb": "spar",
+      "place": "vaelor_training_ground",
+      "stakes": "pride",
+      "lead": "C379",
+      "twist": "Vaelor lets the Immortal land the last blow, then says he did not let them: the old fighter is better than the young one ever was",
+      "spine": false,
+      "budget": {
+        "travel": 1,
+        "play": 15,
+        "talk": 5,
+        "scene": 2
+      },
+      "summary": "Vaelor teaches the Immortal to fight in an old body: balance, timing, letting the other tire. A sparring match between brothers-in-law, watched by half of Loomside."
+    },
+    {
+      "id": "E9-M37",
+      "kind": "mission",
+      "when": "SR 926",
+      "title": "The Second Letter",
+      "archetype": "heal_the_sick",
+      "mode": "talk",
+      "verb": "be_the_patient",
+      "place": "loomside_infirmary",
+      "stakes": "the_body",
+      "lead": "C395",
+      "twist": "at his father's bedside Aren writes a second letter, 'for the day you are not there', as he wrote the first at Oskar Fen's bedside in Era 4",
+      "spine": true,
+      "budget": {
+        "travel": 0,
+        "play": 7,
+        "talk": 14,
+        "scene": 3
+      },
+      "summary": "The Immortal's heart fails. Dr. Okonkwo-Lind and Aren keep them alive through a long night. Play the night from the bed: what the Immortal says, to whom, and what they leave unsaid."
+    },
+    {
+      "id": "E9-F08",
+      "kind": "film",
+      "when": "SR 926",
+      "title": "For the Day You Are Not There",
+      "minutes": 2,
+      "summary": "Morning in the infirmary. The Immortal is alive. On the table, a folded letter in Aren's handwriting. Aren is asleep in the chair. Saelith puts the letter in the Immortal's hand and says: 'Not yet.'"
+    },
+    {
+      "id": "E9-M38",
+      "kind": "mission",
+      "when": "SR 927",
+      "title": "The Ever Divided",
+      "archetype": "schism",
+      "mode": "strategy",
+      "verb": "hold_a_people_together",
+      "place": "loomside_square",
+      "stakes": "the_colony",
+      "lead": "Tamsin Fen (new)",
+      "twist": "a volunteer from the Ever, as curious as anyone alive, offers to be the Engine's first human test. The test proves the Light can find a curious mind but cannot hold one it has no Pattern of. The Immortal's is the only one",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 12,
+        "talk": 10,
+        "scene": 2
+      },
+      "summary": "Without Ashe the Ever splits: some want to burn the Engine, some want to help. Keep Loomside from tearing itself apart, with Tamsin speaking for the ones who want to help."
+    },
+    {
+      "id": "E9-M39",
+      "kind": "mission",
+      "when": "SR 929",
+      "title": "The Cell That Stayed",
+      "archetype": "first_demonstration",
+      "mode": "action",
+      "verb": "run_a_live_test",
+      "place": "engine_hall",
+      "stakes": "the_engine",
+      "lead": "Dr. Mira Okonkwo-Lind (new)",
+      "twist": "the cells from the Pattern stop ageing, and every other cell line in the test still meets the Wall. Only the Pattern is held",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 16,
+        "talk": 5,
+        "scene": 3
+      },
+      "summary": "The first live test of the Engine: a line of cells grown from the Pattern, held to it by the Engine. Run it, keep the power steady and watch the cells for a year in a few minutes."
+    },
+    {
+      "id": "E9-F09",
+      "kind": "film",
+      "when": "SR 929",
+      "title": "The Cell That Stayed",
+      "minutes": 2,
+      "summary": "A microscope, a single cell, a counter that should be climbing and is not. Dr. Okonkwo-Lind sits down on the floor of the Engine Hall and laughs."
+    },
+    {
+      "id": "E9-F10",
+      "kind": "film",
+      "when": "SR 931",
+      "title": "The Old Traveller",
+      "minutes": 2,
+      "summary": "The Immortal, very old now, walks out of Loomside with a stick, Saelith on one side and Aren on the other. Behind them, the whole town."
+    },
+    {
+      "id": "E9-M40",
+      "kind": "mission",
+      "when": "SR 931",
+      "title": "The Last Road",
+      "archetype": "escort",
+      "mode": "action",
+      "verb": "cross_the_storm_country",
+      "place": "storm_country_road",
+      "stakes": "the_journey",
+      "lead": "C379",
+      "twist": "the road passes the place where the family woke in SR 881; Aren and Saelith stop there and will not go on until the Immortal has rested",
+      "spine": true,
+      "budget": {
+        "travel": 6,
+        "play": 11,
+        "talk": 6,
+        "scene": 2
+      },
+      "summary": "The Engine must be joined to the Light at the planet's heart, across the storm country. Bring the oldest person on the planet there alive: pace, shelter, weather and a body that has very little left."
+    },
+    {
+      "id": "E9-M41",
+      "kind": "mission",
+      "when": "SR 932",
+      "title": "Everyone's Questions",
+      "archetype": "festival",
+      "mode": "talk",
+      "verb": "gather_questions",
+      "place": "loom_shore",
+      "stakes": "the_wish",
+      "lead": "C399",
+      "twist": "the questions come from every colony and every people met in Era 8. The last one is Aren's, and it is the one the Immortal wants answered most: 'What is on the other side of the lens?'",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 9,
+        "talk": 12,
+        "scene": 3
+      },
+      "summary": "The Light feeds on the wish to know. On the shore, everyone who knows the Immortal brings a question about the universe nobody has answered yet, from Loomside, from Second Hearth, from Home over the link. Walk among them and listen."
+    },
+    {
+      "id": "E9-M42",
+      "kind": "mission",
+      "when": "SR 933",
+      "title": "The Light Wakes",
+      "archetype": "recover_lost_tech",
+      "mode": "craft",
+      "verb": "join_engine_to_light",
+      "place": "light_hall",
+      "stakes": "the_engine",
+      "lead": "C390",
+      "twist": "the Light wakes and turns its search to the sky, not to the person in front of it: it looks for wanting to know, not for nearness. Whatever world the Immortal is on, it will find them the same way",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 16,
+        "talk": 5,
+        "scene": 2
+      },
+      "summary": "Join the Engine to the Seeker's Light beside the Loom. The Engine restores the Light's power and gives it the Pattern; the link record tells it how to reach. Wire, tune and balance the two machines while the Keepers sing the old pattern-song."
+    },
+    {
+      "id": "E9-M43",
+      "kind": "mission",
+      "when": "SR 934",
+      "title": "Which Face",
+      "archetype": "family_day",
+      "mode": "talk",
+      "verb": "choose_an_age",
+      "place": "loom_garden",
+      "stakes": "the_face",
+      "lead": "C394",
+      "twist": "Saelith says she would love them grey, but the choice is the Immortal's. The player picks: the face of the editor, or the face of today",
+      "spine": true,
+      "budget": {
+        "travel": 0,
+        "play": 6,
+        "talk": 14,
+        "scene": 3
+      },
+      "summary": "The night before the reweaving. The Engine can hold the Immortal as they are now or as the Pattern shows them, the face the player made at the start of the game. Talk it over with Saelith under the two moons."
+    },
+    {
+      "id": "E9-F11",
+      "kind": "film",
+      "when": "SR 934",
+      "title": "The Reweaving",
+      "minutes": 6,
+      "summary": "The Light and the Engine together. The Light searches the sky, slowly, star by star, and finds nothing, until the Immortal, half asleep, asks Aren what the lens is. Then it finds them, and holds on. The Immortal's breath slows, stops, and starts again. A hand flexes. The heartbeat on ARIA's screen steadies and stays. Saelith's theme and the Immortal's theme, then the theme of the whole species, played by everyone on the shore."
+    },
+    {
+      "id": "E9-M44",
+      "kind": "mission",
+      "when": "SR 934",
+      "title": "The Cut That Closes",
+      "archetype": "keep_the_flame",
+      "mode": "explore",
+      "verb": "test_the_body",
+      "place": "loom_garden_stream",
+      "stakes": "the_body",
+      "lead": "C395",
+      "twist": "Aren cuts his own hand next to his father's to compare. His bleeds like any mortal's; his father's closes before the drop falls. Aren laughs, then hugs them hard",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 12,
+        "talk": 8,
+        "scene": 3
+      },
+      "summary": "The morning after, at the same stream as the first mission of the era. Wash, climb, run, test the body. Then a small cut on a stone, and a long wait for the blood."
+    },
+    {
+      "id": "E9-M45",
+      "kind": "mission",
+      "when": "SR 935",
+      "title": "The Promise",
+      "archetype": "retell_the_myth",
+      "mode": "talk",
+      "verb": "make_a_promise",
+      "place": "loom_shore",
+      "stakes": "family",
+      "lead": "C394",
+      "twist": "Aren asks his father for one thing: when his own day comes, around SR 1040, to spend it together, just the two of them. The Immortal promises (Section 4.6)",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 6,
+        "talk": 15,
+        "scene": 3
+      },
+      "summary": "On the shore at sunset, with Saelith, Aren, Vaelor, ARIA and Tamsin, the Immortal makes a promise about the centuries ahead: to remember every person they met, and what they will do when the Wall comes for Aren."
+    },
+    {
+      "id": "E9-M46",
+      "kind": "mission",
+      "when": "SR 935",
+      "title": "The Witness",
+      "archetype": "shape_a_law",
+      "mode": "strategy",
+      "verb": "set_the_course",
+      "place": "loomside_council",
+      "stakes": "the_future",
+      "lead": "C399",
+      "twist": "the Last Chronicler hands the History Book to the Immortal: from now on the witness writes it",
+      "spine": true,
+      "budget": {
+        "travel": 1,
+        "play": 11,
+        "talk": 9,
+        "scene": 3
+      },
+      "summary": "The last mission of the story: with the council, set the course of the civilization for the centuries the Immortal will now see, and choose where the Destiny leads. The Destiny film follows."
+    },
+    {
+      "id": "E9-F12",
+      "kind": "film",
+      "when": "SR 935",
+      "title": "Destiny",
+      "minutes": 5,
+      "summary": "Five versions, one per Destiny (design doc 8.1). The run's civilization as it is now, the world the family lives in, and the Immortal, immortal again, beside it. The History Book closes on a new first page. In the dark beyond the galaxy, the lens Aren found finishes turning."
+    }
+  ]
+}
