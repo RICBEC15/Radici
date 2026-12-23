@@ -443,8 +443,8 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 | C387 | Mireille's Portrait | Mystery | The Era 4 portrait, recovered from a Hollow collection. |
 | C388 | Keeper Ansa ★ | Mystery | First guardian of the unknown planet (a machine left by its dead makers). |
 | C389 | Keeper Thol ★ | Mystery | Second guardian (a machine), who tests the Immortal's memories. |
-| C390 | The Origin ★ | Mystery | The truth of the Immortal's origin: the Seeker's Light, a technology of the planet's dead makers that fell on Home as a falling star and that the Immortal somehow obtained; it works only as long as they want to discover the universe (Riccardo, 2026-12-22). |
-| C391 | The Loom ★ | Mystery | The planet's machinery that can rebuild a life from memory and seed; it opens only to a bearer of the Seeker's Light. |
+| C390 | The Origin ★ | Mystery | The truth of the Immortal's origin: the Seeker's Light, a machine of the planet's dead makers that stays on its world and keeps the Immortal alive from a distance, across the stars; they somehow obtained its link, and it works only as long as they want to discover the universe (Riccardo, 2026-12-22 and 2026-12-23). |
+| C391 | The Loom ★ | Mystery | The planet's machinery that can rebuild a life from memory and seed; it stands beside the Seeker's Light and opens only to someone the Light is holding. |
 | C392 | The Price ★ | Core | Always the Immortal's immortality: the Loom takes the Seeker's Light and the wish that feeds it to weave Saelith and Aren (Riccardo, 2026-12-16). Recovering it is Era 9. |
 | C393 | ARIA's Farewell ★ | Core | ARIA's ending, depending on choices. |
 | C394 | Saelith (returned) ★ | Core | Saelith returns, with her memories, and asks how long she was gone. |
