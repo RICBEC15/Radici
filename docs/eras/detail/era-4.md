@@ -597,7 +597,8 @@ thresholds (design doc §4.3); the floor (Section 5.3) makes sure it does.
 than the first proposal (that launching toward the Red World draws the Hollow), and later the same day removed the
 "walker made by the planet" origin the first answer was built on. This is the reason now, matching Era 8 (PR #20,
 §4.2: the Immortal became immortal through **another civilization's technology** that they somehow obtained,
-kept alive by their **wish to discover the universe**, as Riccardo said on 2026-12-22; the Hollow are
+kept alive by their **wish to discover the universe**, and working on them from a distance, as Riccardo said on
+2026-12-22 and 2026-12-23; the Hollow are
 **collectors**):
 
 - **The Hollow collect.** Their own lives are short (about two centuries), and every life they know ends before
@@ -615,7 +616,7 @@ kept alive by their **wish to discover the universe**, as Riccardo said on 2026-
 - **Why the bomb falls on the family's city.** A body that cannot be held or killed cannot be collected. The
   antimatter device of SR 11 is centred on the home city to take everything around the undying one that could die,
   so that, with nothing left on Home, it would come to the Hollow. The Immortal survives because the alien technology
-  in them rebuilds them; Saelith and Aren do not.
+  that holds them from another world, far away, rebuilds them; Saelith and Aren do not.
 - **The Hollow's own tragedy.** By killing Saelith and Aren they give the Immortal the reason to look for the Loom,
   the one machine that gives back what the Hollow take (Era 8).
 - **Who knows.** Nobody on Home, in Eras 4–5. The player only feels it in the mystery thread (the flash on Aren's
