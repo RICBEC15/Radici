@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radici Era 1: First Light</title>
+<meta name="claude:search" content="Playable opening of Era 1 of the game Radici, a 3D survival adventure in the browser. As the Immortal you wake alone on a prehistoric steppe, drink at the river, gather branches and dry grass, close a hollow in the rocks before dark, then hide from hyenas through a cold night. Third or first person, with keyboard and mouse or touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f6ead8;--soft:#d8c4a6;--night:#120d0a;--fire:#f0a04b;--on:#2a1405;--line:#f6ead844}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+h1,h2,.big{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+p{margin:0}[hidden]{display:none!important}
+button{font:inherit;color:inherit;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:6px;background:#1d140ecc;cursor:pointer}
+button:hover{border-color:var(--ink)}button.main,button[aria-pressed=true]{background:var(--fire);border-color:var(--fire);color:var(--on);font-weight:700}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+.layer{position:fixed;inset:0;pointer-events:none;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+#vignette{background:radial-gradient(ellipse at 50% 50%,transparent 55%,#000a);padding:0}
+#hurt,#frost{padding:0;opacity:0;transition:opacity .3s}
+#hurt{background:radial-gradient(ellipse at 50% 50%,transparent 45%,#7a0d08cc)}
+#frost{background:radial-gradient(ellipse at 50% 50%,transparent 40%,#bcd8f066 85%,#dcecff99)}
+#hud{text-shadow:0 1px 3px #000c,0 0 14px #0008;transition:opacity .6s}
+#goal{position:absolute;max-width:min(340px,58vw)}
+#goal h2{font-size:23px;margin-bottom:6px}#goal ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+#goal li::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border:1.5px solid var(--soft);border-radius:50%}
+#goal li.ok{color:var(--soft)}#goal li.ok::before{background:var(--fire);border-color:var(--fire)}
+#compass{position:absolute;left:50%;top:max(20px,env(safe-area-inset-top));width:min(300px,34vw);height:30px;margin-left:calc(min(300px,34vw)/-2);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 25% 75%,transparent);mask:linear-gradient(90deg,transparent,#000 25% 75%,transparent)}
+#compass span{position:absolute;top:0;transform:translateX(-50%);font-family:Marcellus,serif;font-size:19px}
+#compass .aim{top:3px;width:14px;height:14px;background:var(--fire);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 10px #000}
+#body{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));display:grid;gap:5px;grid-template-columns:auto 128px;column-gap:10px;align-items:center;font-size:16px}
+.bar{height:7px;border-radius:4px;background:#0009;overflow:hidden;box-shadow:0 0 0 1px #0006}.bar i{display:block;height:100%;width:100%;transform-origin:0 0;background:var(--c)}
+#bag{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));text-align:right;font-size:18px}
+#hint{position:absolute;left:50%;top:63%;transform:translate(-50%,0);display:flex;gap:12px;align-items:center;white-space:nowrap;font-size:19px}
+#hint b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--fire) calc(var(--k)*360deg),#0008 0);font-weight:700}
+#hint b::before{content:attr(data-k);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#1d140e}
+#notice{position:absolute;left:50%;top:22%;transform:translateX(-50%);display:grid;justify-items:center;gap:4px;transition:opacity .3s}
+#notice .bar{width:120px;--c:#ff6a3d}
+#line{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);width:min(640px,86vw);text-align:center;font-size:22px;transition:opacity .5s}
+#dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fffc;box-shadow:0 0 4px #000}
+#black{background:#050302;opacity:1;padding:0}
+.lid{position:absolute;left:-10%;width:120%;height:62%;background:#050302;transition:transform 1.6s cubic-bezier(.5,0,.3,1)}
+.lid.up{top:-12%;border-radius:0 0 50% 50%}.lid.low{bottom:-12%;border-radius:50% 50% 0 0}
+#card{display:grid;place-content:center;justify-items:center;text-align:center;opacity:0;transition:opacity 1s;text-shadow:0 2px 20px #000}
+#card .big{font-size:clamp(38px,7vw,64px)}#card p{font-size:20px;color:var(--soft)}
+#menu,#end{pointer-events:auto;overflow-y:auto;display:grid;align-content:end;justify-items:start;gap:14px;padding-inline:clamp(20px,6vw,90px);padding-bottom:clamp(24px,7vh,80px);background:linear-gradient(75deg,#0b0705e8,#0b070570 45%,transparent 75%)}
+#menu h1,#end h1{font-size:clamp(46px,9vw,92px);letter-spacing:.01em}
+#menu>*,#end>*{max-width:560px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:3px 18px;width:100%;color:var(--soft)}.keys b{color:var(--ink);font-weight:700}
+#stats{display:grid;grid-template-columns:auto auto;gap:2px 22px;font-size:19px}#stats b{font-weight:700;text-align:right}
+dialog{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:10px;background:#1d140e;color:var(--ink);padding:20px;user-select:text;-webkit-user-select:text}
+dialog::backdrop{background:#000a}dialog form{display:grid;gap:14px}dialog a{color:var(--fire)}
+textarea{width:100%;height:150px;padding:10px;font:16px/1.4 ui-monospace,monospace;color:inherit;background:#0f0a07;border:1px solid var(--line);border-radius:6px;resize:vertical}
+#touch button{position:absolute;pointer-events:auto;width:66px;height:66px;padding:0;border-radius:50%;background:#1d140e99;touch-action:none}
+#touch [data-t=act]{right:24px;bottom:120px;width:80px;height:80px}#touch [data-t=crouch]{right:116px;bottom:140px}#touch [data-t=throw]{right:28px;bottom:216px}#touch [data-t=pause]{right:20px;top:20px;width:52px;height:52px}
+#stick{position:absolute;left:26px;bottom:150px;width:120px;height:120px;border-radius:50%;border:2px solid var(--line);background:#0004}#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#f6ead888}
+.touch #bag{right:auto;left:max(20px,env(safe-area-inset-left));bottom:285px;text-align:left}.touch #hint b::before{content:"•"}
+@media(max-width:620px){#goal{top:56px;max-width:80vw}#goal h2{font-size:20px}#line{font-size:19px;bottom:40%}#compass{width:52vw;margin-left:-26vw}#hint{top:52%}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="The game in 3D"></canvas>
+<div id="vignette" class="layer"></div><div id="frost" class="layer"></div><div id="hurt" class="layer"></div>
+<div id="hud" class="layer" hidden>
+  <div id="goal"><h2></h2><ul></ul></div>
+  <div id="compass" aria-hidden="true"></div>
+  <div id="notice"><span>They are listening</span><div class="bar"><i></i></div></div>
+  <div id="dot"></div>
+  <div id="hint"><b data-k="E"></b><span></span></div>
+  <div id="body"></div>
+  <div id="bag"></div>
+  <p id="line" role="status"></p>
+</div>
+<div id="touch" class="layer" hidden><div id="stick"><i></i></div><button data-t="act">Use</button><button data-t="crouch">Low</button><button data-t="throw">Throw</button><button data-t="pause" aria-label="Pause">II</button></div>
+<div id="black" class="layer"></div>
+<div id="lids" class="layer" style="padding:0;overflow:hidden" hidden><div class="lid up"></div><div class="lid low"></div></div>
+<div id="card" class="layer"><div class="big"></div><p></p></div>
+<main id="menu" class="layer">
+  <h1>Radici</h1>
+  <p class="big" style="font-size:26px">Era 1. First Light and The Cold Night</p>
+  <p id="intro">You are the Immortal. You wake on an empty plain with no fire, no words and no one. Find water, close a hollow before dark, and live until morning.</p>
+  <div class="row"><button id="go" class="main" disabled>Shaping the valley…</button><button id="fresh" hidden>Start over</button></div>
+  <div class="row"><button id="hero">Use my Immortal</button><button id="sound" aria-pressed="true">Sound</button><span class="row" id="quality" role="group" aria-label="Graphics"></span></div>
+  <div class="keys" id="keys"><span><b>W A S D</b> walk</span><span><b>Mouse</b> look</span><span><b>Shift</b> run</span><span><b>C</b> crouch</span><span><b>Hold E</b> use</span><span><b>F or click</b> throw a stone</span><span><b>Space</b> jump</span><span><b>V</b> first person</span><span><b>Esc</b> pause</span></div>
+  <p id="say" role="status"></p>
+</main>
+<section id="end" class="layer" hidden>
+  <p class="big" style="font-size:26px">You lived through the first night</p>
+  <h1 style="font-size:clamp(38px,6vw,64px)">The tracks are small</h1>
+  <p>Five toes, light steps, and more than one of them. Someone else walks this plain. The next mission, Tracks in the Mud, begins here.</p>
+  <div id="stats"></div>
+  <div class="row"><button id="again" class="main">Play again</button></div>
+</section>
+<dialog id="dialog"><form method="dialog">
+  <h2>Use my Immortal</h2>
+  <p>In the <a href="https://claude.ai/artifact/GKsLFA3FtZJS1qen3pVxyK" target="_blank" rel="noopener">character editor</a>, press Export and copy the code. Paste it here.</p>
+  <textarea id="code" aria-label="Character code" spellcheck="false"></textarea>
+  <p id="dialog-say" role="status"></p>
+  <div class="row"><button id="wear" type="button" class="main">Use this character</button><button id="usual" type="button">Back to the usual one</button><button>Close</button></div>
+</form></dialog>
+<script type="application/json" id="params">/*PARAMS*/</script>
+<script id="body-code">/*BODY*/</script>
+<script>/*WORLD*/</script>
+<script>/*GAME*/</script>
+<script>/*AUDIO*/</script>
+<script>/*VIEW*/</script>
+<script type="module">
+const $ = (id) => document.getElementById(id), W = RadiciWorld, G = RadiciGame, A = RadiciAudio, B = RadiciBody, KEY = "radici.era1.v1";
+const { clamp, smooth } = W, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let kept = {};
+try { kept = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch {}
+if (window.claude?.hot?.data?.kept) kept = window.claude.hot.data.kept;
+window.claude?.hot?.snapshot?.(() => ({ kept }));
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {} };
+let quality = ["low", "medium", "high"].includes(kept.quality) ? kept.quality : "medium";
+let s = null, view = null, playing = false, film = null, hour = 14.2, lineT = 0, first = !!kept.first, crouch = false, slow = 0, frames = 0;
+const cam = { yaw: -Math.PI / 2, pitch: -0.08 }, keys = new Set(), touch = { x: 0, z: 0, act: false };
+A.mute(kept.muted === true);
+
+// ---- the character: built by the editor's own code, in workers so the page stays alive
+const table = B.loadTable(JSON.parse($("params").textContent), "immortal"), USUAL = { hair: "short", outfit: "hide", outfitColor: "#8c6a4a", hat: "none", hatColor: "#6e4b32", lashes: "natural" };
+let building = 0;
+function shapeHero(code) {
+  const preset = code ? B.readPreset(table, code) : null;
+  if (preset?.error) return preset.error;
+  const values = preset ? preset.values : { ...B.defaults(table), hair_length: B.HAIRS.short[1], hair_volume: B.HAIRS.short[2] }, style = preset?.style?.hair !== undefined ? preset.style : USUAL;
+  const who = { values, elf: false, style }, cell = 1.5, job = ++building, found = [];
+  const done = () => { if (job !== building) return; view.setHero(B.assemble(who, cell, found), B.colors(table, values, style), B.shapesOf(who).f); ready(); };
+  const alone = () => { found.length = 0; found.push(...B.buildPart(who, cell)); done(); };
+  try {
+    const url = URL.createObjectURL(new Blob([$("body-code").textContent + ";onmessage=({data:{who,cell,part,parts}})=>postMessage(RadiciBody.buildPart(who,cell,part,parts));"], { type: "text/javascript" }));
+    const parts = clamp((navigator.hardwareConcurrency || 2) - 1, 1, 3); let left = parts, broke = false;
+    for (let part = 0; part < parts; part++) { const w = new Worker(url); w.onmessage = ({ data }) => { found.push(...data); w.terminate(); if (!--left && !broke) done(); }; w.onerror = (e) => { e.preventDefault(); if (!broke) { broke = true; alone(); } }; w.postMessage({ who, cell, part, parts }); }
+  } catch { setTimeout(alone, 30); }
+  return "";
+}
+function ready() { const b = $("go"); b.disabled = false; b.textContent = s?.seconds ? "Continue" : "Wake up"; $("fresh").hidden = !s?.seconds; }
+
+// ---- small films: [seconds, function of 0..1] one after the other, then a last step
+function show(steps, end) { film = { steps, end, n: 0, t: 0 }; }
+function runFilm(dt) {
+  film.t += dt;
+  const [time, f] = film.steps[film.n];
+  f(Math.min(1, film.t / time), dt);
+  if (film?.t >= time) { film.n++; film.t = 0; if (film.n >= film.steps.length) { const { end } = film; film = null; end(); } }
+}
+const black = (v) => { $("black").style.opacity = v; }, lids = (v) => { document.querySelector(".lid.up").style.transform = `translateY(${-v * 100}%)`; document.querySelector(".lid.low").style.transform = `translateY(${v * 100}%)`; };
+function card(big, small, seconds = 4) { const c = $("card"); c.children[0].textContent = big; c.children[1].textContent = small; c.style.opacity = 1; clearTimeout(card.t); card.t = setTimeout(() => (c.style.opacity = 0), seconds * 1000); }
+function line(text) { $("line").textContent = text; $("line").style.opacity = 1; lineT = 3 + text.length * 0.05; }
+const ease = (k) => k * k * (3 - 2 * k), mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+function waking() {
+  const y = W.height(0, 0), begin = () => { $("lids").hidden = true; black(0); G.stage(s, "water"); A.play("mission"); card("First Light", "Era 1, the Band"); line("Thirst. There is water somewhere to the west."); };
+  if (calm) return begin();
+  $("lids").hidden = false; lids(0); black(0);
+  const at = (eye, to, roll = 0) => { view.film = { eye, at: to, roll, hide: true, fov: 62 }; }, low = [0.2, y + 0.24, 0], up = [0, y + 1.65, 0];
+  show([[2.4, () => at(low, [-3, y + 6, 1], 0.5)], [3.2, (k) => { lids(k < 0.55 ? 0.22 : 0.04); at(low, mix([-3, y + 6, 1], [-5, y + 3, 0.5], k), 0.5); }], [3.6, (k) => { lids(1); at(low, mix([-5, y + 3, 0.5], [-6, y + 0.4, 0], ease(k)), 0.5 * (1 - k)); }],
+    [3, (k) => at(mix(low, up, ease(k)), mix([-6, y + 0.4, 0], [-8, y + 1.2, 0], k))]], () => { view.film = null; begin(); });
+}
+function ending() {
+  const T = G.TRACKS, a = T[4], b = T[11], y = W.height(b.x, b.z);
+  document.exitPointerLock?.(); $("hud").style.opacity = 0;
+  show([[7, (k) => { const m = mix([a.x, 0, a.z], [b.x, 0, b.z], ease(k)); view.film = { eye: [m[0] + 0.5, y + 0.75 + 0.35 * k, m[2] + 1.2 - k * 0.4], at: [m[0] - 0.2, y, m[2] - 0.35 - 2.6 * k], hide: true, fov: 46 }; }]], () => {
+    playing = false; delete kept.save; keep();
+    const m = Math.round(s.seconds / 60), rows = [["Time", m < 1 ? "under a minute" : `${m} min`], ["Things gathered", s.stats.gathered], ["Stones thrown", s.stats.thrown], ["Times the pack found you", s.stats.spotted], ["Bites", s.stats.bites], ["Winters slept", s.years]];
+    $("stats").replaceChildren(...rows.flatMap(([n, v]) => { const l = document.createElement("span"), r = document.createElement("b"); l.textContent = n; r.textContent = v; return [l, r]; }));
+    $("end").hidden = false; $("hud").hidden = true; $("touch").hidden = true; $("again").focus();
+  });
+}
+
+// ---- starting, pausing
+const touching = matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches;
+document.body.classList.toggle("touch", touching);
+if (touching) $("keys").innerHTML = "<span><b>Left circle</b> walk, push to run</span><span><b>Drag</b> look</span><span><b>Hold Use</b> gather, drink, build</span><span><b>Low</b> crouch</span>";
+function lock() { try { const p = $("view").requestPointerLock?.(); p?.catch?.(() => {}); } catch {} }
+function play() {
+  A.start(); $("menu").hidden = true; $("hud").hidden = false; $("hud").style.opacity = 1; $("touch").hidden = !touching; playing = true; keys.clear(); $("view").focus();
+  if (!touching) lock();
+  if (s.stage === "wake") waking(); else black(0);
+}
+function pause() { if (!playing || s.stage === "end") return; playing = false; $("menu").hidden = false; $("hud").hidden = true; $("touch").hidden = true; ready(); $("go").textContent = "Continue"; $("fresh").hidden = false; A.pause(); document.exitPointerLock?.(); $("go").focus(); }
+function reset() { delete kept.save; keep(); film = null; s = G.create(); hour = s.hour; crouch = false; cam.yaw = -Math.PI / 2; cam.pitch = -0.08; if (view) view.film = null; $("line").style.opacity = 0; }
+$("go").onclick = play; $("fresh").onclick = () => { reset(); play(); }; $("again").onclick = () => { $("end").hidden = true; reset(); play(); };
+$("sound").onclick = () => { kept.muted = !kept.muted; A.mute(kept.muted); keep(); drawSound(); };
+const drawSound = () => $("sound").setAttribute("aria-pressed", !kept.muted); drawSound();
+for (const [id, name] of [["low", "Low"], ["medium", "Medium"], ["high", "High"]]) { const b = document.createElement("button"); b.textContent = name; b.id = "q-" + id; b.onclick = () => setQuality(id, true); $("quality").append(b); }
+function setQuality(id, chosen) { quality = id; if (chosen) { kept.quality = id; keep(); } view?.setQuality(id); fit(); for (const q of ["low", "medium", "high"]) $("q-" + q).setAttribute("aria-pressed", q === id); }
+$("hero").onclick = () => { $("code").value = kept.hero || ""; $("dialog-say").textContent = ""; $("dialog").showModal(); };
+const wear = (code) => { const wrong = shapeHero(code); $("dialog-say").textContent = wrong; if (wrong) return; if (code) kept.hero = code; else delete kept.hero; keep(); $("dialog").close(); $("go").disabled = true; $("go").textContent = "Shaping the body…"; };
+$("wear").onclick = () => wear($("code").value.trim() || "?"); $("usual").onclick = () => wear("");
+
+// ---- keys, mouse, touch
+const toss = () => { if (playing && !film) G.throwStone(s, cam.yaw, cam.pitch); };
+addEventListener("keydown", (e) => {
+  if (!playing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyF"].includes(e.code)) e.preventDefault();
+  if (!e.repeat) {
+    if (film && ["Space", "Enter", "KeyE"].includes(e.code) && s.stage === "wake") { film.t = 99; return; }
+    if (e.code === "KeyC") crouch = !crouch;
+    if (e.code === "KeyF") toss();
+    if (e.code === "KeyV") { first = !first; kept.first = first; keep(); }
+    if (e.code === "KeyM") $("sound").click();
+    if (e.code === "Escape" || e.code === "KeyP") pause();
+  }
+  keys.add(e.code);
+});
+addEventListener("keyup", (e) => keys.delete(e.code));
+addEventListener("blur", () => keys.clear());
+document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+let locked = false, drag = null;
+document.addEventListener("pointerlockchange", () => { const now = !!document.pointerLockElement; if (locked && !now && !film) pause(); locked = now; });
+const turn = (dx, dy, k) => { cam.yaw -= dx * k; cam.pitch = clamp(cam.pitch - dy * k, -1.15, 1.1); };
+$("view").addEventListener("pointerdown", (e) => {
+  if (!playing) return;
+  if (locked) { if (e.button === 0) toss(); return; }
+  if (touching && e.clientX < innerWidth * 0.42 && !touch.id) { touch.id = e.pointerId; touch.x0 = e.clientX; touch.y0 = e.clientY; } else drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  $("view").setPointerCapture(e.pointerId);
+  if (!touching) lock();
+});
+addEventListener("pointermove", (e) => {
+  if (!playing) return;
+  if (locked) return turn(clamp(e.movementX, -200, 200), clamp(e.movementY, -200, 200), 0.0023);
+  if (e.pointerId === touch.id) { const x = (e.clientX - touch.x0) / 60, y = (e.clientY - touch.y0) / 60, l = Math.max(1, Math.hypot(x, y)); touch.x = x / l; touch.z = -y / l; touch.run = Math.hypot(x, y) > 1.15; $("stick").firstChild.style.transform = `translate(${touch.x * 38}px,${-touch.z * 38}px)`; }
+  else if (drag?.id === e.pointerId) { turn(e.clientX - drag.x, e.clientY - drag.y, 0.005); drag.x = e.clientX; drag.y = e.clientY; }
+});
+const lift = (e) => { if (e.pointerId === touch.id) { Object.assign(touch, { id: null, x: 0, z: 0, run: false }); $("stick").firstChild.style.transform = ""; } if (drag?.id === e.pointerId) drag = null; };
+addEventListener("pointerup", lift); addEventListener("pointercancel", lift);
+for (const b of $("touch").querySelectorAll("button")) {
+  b.onpointerdown = (e) => { e.preventDefault(); const t = b.dataset.t; if (t === "act") touch.act = true; if (t === "crouch") crouch = !crouch; if (t === "throw") toss(); if (t === "pause") pause(); };
+  b.onpointerup = b.onpointercancel = b.onpointerleave = () => { if (b.dataset.t === "act") touch.act = false; };
+}
+function input() {
+  const on = (...k) => k.some((c) => keys.has(c)), f = (on("KeyW", "ArrowUp") - on("KeyS", "ArrowDown")) || touch.z, r = (on("KeyD", "ArrowRight") - on("KeyA", "ArrowLeft")) || touch.x, l = Math.max(1, Math.hypot(f, r));
+  const x = (Math.sin(cam.yaw) * f - Math.cos(cam.yaw) * r) / l, z = (Math.cos(cam.yaw) * f + Math.sin(cam.yaw) * r) / l;
+  return { x, z, run: on("ShiftLeft", "ShiftRight") || touch.run, act: on("KeyE", "Enter") || touch.act, jump: on("Space") };
+}
+
+// ---- what the screen says
+const BARS = [["Warmth", "warmth", "#f0a04b"], ["Water", "water", "#7fb8d8"], ["Food", "food", "#c9685a"], ["Health", "health", "#e8e0d0"]];
+$("body").innerHTML = BARS.map(([n, , c]) => `<span>${n}</span><div class="bar" style="--c:${c}"><i></i></div>`).join("");
+$("compass").innerHTML = ["N", "E", "S", "W"].map((c) => `<span>${c}</span>`).join("") + '<span class="aim"></span>';
+const bars = [...$("body").querySelectorAll("i")], marks = [...$("compass").children];
+let written = "";
+function hud(dt) {
+  const p = s.p, goal = G.goal(s), can = G.prompt(s), text = JSON.stringify([goal?.title, goal?.lines]);
+  if (text !== written) { written = text; $("goal").firstChild.textContent = goal?.title || ""; $("goal").lastChild.replaceChildren(...(goal?.lines || []).map(([t, ok]) => { const li = document.createElement("li"); li.textContent = t; li.className = ok ? "ok" : ""; return li; })); }
+  BARS.forEach(([, k], i) => (bars[i].style.transform = `scaleX(${clamp(p[k] / 100)})`));
+  const wide = $("compass").clientWidth, put = (el, a) => { const d = G.turnTo(cam.yaw, a); el.style.left = wide / 2 - (d / 1.3) * (wide / 2) + "px"; el.style.opacity = Math.abs(d) < 1.35 ? 1 : 0; };
+  [Math.PI, Math.PI / 2, 0, -Math.PI / 2].forEach((a, i) => put(marks[i], a));
+  if (goal?.at) put(marks[4], Math.atan2(goal.at.x - p.x, goal.at.z - p.z)); else marks[4].style.opacity = 0;
+  $("hint").style.opacity = can ? 1 : 0;
+  if (can) { $("hint").lastElementChild.textContent = can.label; $("hint").firstElementChild.style.setProperty("--k", p.act ? p.act.t / p.act.time : 0); }
+  $("bag").textContent = [["branch", "branches"], ["straw", "dry grass"], ["stone", "stones"]].filter(([k]) => s.bag[k]).map(([k, n]) => `${s.bag[k]} ${s.bag[k] === 1 && k !== "straw" ? k : n}`).join(", ");
+  $("notice").style.opacity = s.notice > 0.03 ? 1 : 0; $("notice").querySelector("i").style.transform = `scaleX(${s.notice})`;
+  $("notice").firstElementChild.textContent = s.hyenas.some((h) => h.mood === "hunt") ? "They have found you" : "They are listening";
+  $("dot").style.opacity = s.bag.stone ? 1 : 0;
+  $("hurt").style.opacity = clamp(p.hurt * 0.8 + (p.health < 35 ? (35 - p.health) / 50 : 0)); $("frost").style.opacity = clamp((32 - p.warmth) / 32);
+  if (lineT > 0 && (lineT -= dt) <= 0) $("line").style.opacity = 0;
+}
+function heard() {
+  for (const e of s.events.splice(0)) {
+    A.play(e.kind, e);
+    if (e.kind === "line") line(e.text);
+    if (e.kind === "mission") card(e.title, "You have no fire. Stay hidden until morning.", 5);
+    if (e.kind === "checkpoint") { kept.save = s.checkpoint; keep(); }
+    if (e.kind === "end") ending();
+    if (e.kind === "fall") { crouch = false; hour = s.hour; view.film = null; card("You fall", `${e.years} winters pass over the plain before you open your eyes.`, 5); black(1); show([[5, () => {}], [1.6, (k) => black(1 - k)]], () => {}); }
+  }
+}
+
+// ---- the clock: rules at a steady 60 steps a second, drawing as often as the screen can
+let last = 0, owed = 0, idle = 0;
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (!view) return;
+  if (film && playing) { runFilm(dt); if (s.stage === "wake" || s.stage === "end") s.t += dt; }
+  else if (playing) {
+    s.p.crouch = crouch; owed += dt;
+    const i = input();
+    while (owed >= 1 / 60) { owed -= 1 / 60; G.step(s, i, 1 / 60); }
+    if (dt > 0.045) slow++; if (++frames === 150) { if (slow > 75 && quality !== "low" && !kept.quality) setQuality(quality === "high" ? "medium" : "low"); frames = slow = 0; }
+  }
+  if (playing) { heard(); hud(dt); }
+  const gap = ((s.hour - hour) % 24 + 24) % 24; hour = gap > 0.25 && gap < 23 ? (hour + Math.min(gap, dt * 1.7)) % 24 : s.hour; // long jumps of time pass before your eyes
+  view.first = first;
+  if (!playing && !film && $("end").hidden) { // behind the menu: the valley, turning slowly
+    if (now - idle < 40) return;
+    idle = now; s.t += dt;
+    if (!s.seconds) { const a = -1.9 + Math.sin(now * 0.00006) * 0.25, y = W.height(5, 3) + 1.5; view.draw(s, { film: { eye: [5.2, y, 2.6], at: [5.2 + Math.sin(a) * 9, y + 0.5, 2.6 + Math.cos(a) * 9], fov: 50 }, hour: 17.9 }, 0.04); }
+    else view.draw(s, { ...cam, first, hour }, 0.04);
+    return;
+  }
+  view.draw(s, { ...cam, first, film: view.film, hour }, dt);
+  A.update(s, dt, { river: Math.max(0, Math.abs(s.p.x - W.riverX(s.p.z)) - 5), night: G.night(s), film: !!film, inside: W.inHollow(s.p.x, s.p.z) });
+}
+const fit = () => view?.resize(innerWidth, innerHeight);
+addEventListener("resize", fit);
+try {
+  s = G.create(kept.save || undefined);
+  if (kept.save) { s.checkpoint = kept.save; s.events = []; hour = s.hour; $("intro").textContent = "Your last shelter is waiting. Continue from there, or wake up again."; }
+} catch { s = G.create(); }
+try {
+  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js");
+  await new Promise((r) => setTimeout(r, 30));
+  view = RadiciView(THREE, W, G, $("view"), quality);
+  setQuality(quality); black(0); requestAnimationFrame(tick);
+  if (shapeHero(kept.hero)) shapeHero("");
+} catch (e) { console.error(e); black(0); $("go").textContent = "Cannot start"; $("say").textContent = "This browser cannot draw the 3D valley. Try an updated Chrome, Edge or Firefox, with hardware acceleration on."; }
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.dev = { get s() { return s; }, set s(v) { s = v; }, get view() { return view; }, G, W, cam, keys, play, setHour: (h) => { s.hour = hour = h; }, crouch: (v) => (crouch = v), skip: () => { if (film) { film.n = film.steps.length - 1; film.t = 99; } }, stats: () => view.renderer.info.render,
+  run(sec, i = {}) { crouch = !!i.crouch; if (i.yaw !== undefined) { cam.yaw = i.yaw; s.p.yaw = i.face ?? i.yaw; } if (i.pitch !== undefined) cam.pitch = i.pitch; for (let n = 0; n < sec * 30; n++) { s.p.crouch = crouch; G.step(s, { x: 0, z: 0, ...i }, 1 / 30); if (n % 3 === 0 || n > sec * 30 - 3) view.draw(s, { ...cam, first, hour: (hour = s.hour) }, 0.1); } heard(); hud(0.01); },
+  cost(n = 12) { const gl = view.renderer.getContext(), px = new Uint8Array(4), t = performance.now(); for (let i = 0; i < n; i++) { view.draw(s, { ...cam, first, hour }, 0.016); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return { ms: (performance.now() - t) / n, tris: view.renderer.info.render.triangles, size: [gl.drawingBufferWidth, gl.drawingBufferHeight] }; } };
+</script>
+</body>
+</html>

@@ -202,6 +202,7 @@ const RadiciGame = ((W) => {
         if (s.stageT > 19) { s.unseen = null; s.wind = 0.3; s.hour = 5; stage(s, "dawn"); }
         break;
       case "dawn":
+        s.notice = 0;
         s.hour = min(8.5, s.hour + dt * (s.hour < 6.6 ? 0.22 : 0.012));
         if (s.stageT > 7.5 && once(s, "alive")) { save(s); say(s, "line", { text: "Light. You are alive." }); }
         if (hypot(p.x - TRACKS[7].x, p.z - TRACKS[7].z) < 4.5) { stage(s, "end"); say(s, "end"); }

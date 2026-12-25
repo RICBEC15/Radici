@@ -27,6 +27,7 @@ An evolutionary civilization game. You are an immortal human who walks beside a 
 | [`Radici/`](Radici/README.md) | The Unreal Engine 5 project. It opens on the character editor for the Immortal and Saelith |
 | [`character/`](character/README.md) | Engine-independent character core: sliders, presets, adult-only limits, placeholder body, with tests |
 | [`sim/`](sim/README.md) | Engine-independent simulation core, era 1 so far, with tests |
+| [`play/era1/`](play/era1/README.md) | The first two era 1 missions, playable in a browser, with bots that test them |
 | `data/` | Content tables, such as the character editor's sliders (`data/character/params.json`) |
 
 ## Status
