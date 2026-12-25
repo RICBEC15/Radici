@@ -1,7 +1,7 @@
 {
  "version": 1,
  "era": 8,
- "doc": "Era 8 (Galactic Era): the major missions and films in story order, from the invasion chronicle's epilogue (Z1, ~SR 580) to the resurrection and the Destiny. Full text in docs/eras/detail/era-8.md. 'when' is in SR (Sighting Reckoning). Dates after Chapter 3 are for a run with an FTL route; sub-light runs stretch them (see the doc, section 2). Checked by tools/missions/check_missions.py.",
+ "doc": "Era 8 (Galactic Era): the major missions and films in story order, from the invasion chronicle's epilogue (Z1, ~SR 580) to the resurrection and the Destiny. Full text in docs/eras/detail/era-8.md. 'when' is in SR (Sighting Reckoning). Dates after Chapter 3 are for a run with an FTL route; sub-light runs stretch them (see the doc, section 2). Checked by tools/missions/check_missions.py. The Crown (E8-S..: Mercury's iron turned into a solar swarm) and the Sun Door (E8-W..: the wormhole) were added on 2026-12-25 with their own ids so that no existing id changed.",
  "sequence": [
   {
    "id": "E8-F01",
@@ -196,6 +196,48 @@
    "summary": "A thousand points of light leave the Solar System at a fifth of light speed. The Immortal watches from the array's ridge. Twenty-two years to the Twin Sun, four more for the answer to come back."
   },
   {
+   "id": "E8-S01",
+   "kind": "mission",
+   "when": "SR 591",
+   "title": "The Choir's Planet",
+   "archetype": "win_a_skeptic",
+   "mode": "talk",
+   "verb": "ask_for_a_planet",
+   "place": "mercury_choir_hall",
+   "stakes": "a_whole_planet",
+   "lead": "Tove Maran",
+   "twist": "the Choir says yes on one condition: no hand, not even the Immortal's, may ever turn the whole swarm on one point. They will build the lock themselves, and they do not say where",
+   "spine": true,
+   "budget": {
+    "travel": 2,
+    "play": 6,
+    "talk": 13,
+    "scene": 3
+   },
+   "summary": "The laser array has shown how little light Home really has to spend. The plan: take all of Mercury's iron, two thirds of the planet, and turn it into a swarm of solar collectors around the Sun, the Crown. But Mercury is somebody's home. Ask Tove Maran, first voice of the Mercury Choir, to let her world be taken apart."
+  },
+  {
+   "id": "E8-S02",
+   "kind": "mission",
+   "when": "SR 593",
+   "title": "Ahead of the Sunrise",
+   "archetype": "crossing",
+   "mode": "action",
+   "verb": "outrun_the_sunrise",
+   "place": "mercury_terminator",
+   "stakes": "the_iron_well",
+   "lead": "Tove Maran",
+   "twist": "the lead crawler breaks down, and the only way to save the drill head is to pull it on foot: Mercury turns so slowly that a walking crowd can stay ahead of the dawn, as long as it never stops",
+   "spine": false,
+   "budget": {
+    "travel": 3,
+    "play": 15,
+    "talk": 3,
+    "scene": 3
+   },
+   "summary": "On Mercury the day side melts lead and the night side is colder than any winter of Home. Bring the first iron well, a train of crawlers with a drill as long as a street, across the plains to the pole, always inside the narrow strip of twilight, with the sunrise coming behind."
+  },
+  {
    "id": "E8-M09",
    "kind": "mission",
    "when": "SR 595-605",
@@ -215,6 +257,48 @@
     "scene": 2
    },
    "summary": "Floating factories in the Giant's upper clouds skim helium-3, the fuel of the fusion starship. Fly the first full tanker up out of the Giant's winds and gravity to the waiting tug without losing the load."
+  },
+  {
+   "id": "E8-S03",
+   "kind": "mission",
+   "when": "SR 606",
+   "title": "The First Mirror",
+   "archetype": "orbital_rendezvous",
+   "mode": "craft",
+   "verb": "unfold_the_mirror",
+   "place": "sun_orbit_foundry",
+   "stakes": "first_light",
+   "lead": null,
+   "twist": "the mirror sees something before anyone else does: its first focused light falls on the dark side of Mercury, and the whole Choir comes out to stand in it",
+   "spine": true,
+   "budget": {
+    "travel": 2,
+    "play": 16,
+    "talk": 3,
+    "scene": 3
+   },
+   "summary": "The rail launcher throws the first ingots of core iron off Mercury with no rocket at all. Catch them in orbit, roll them into foil thinner than a hair, stretch the first collector on its frame and turn it to the Sun. It powers the rail that launches the next two."
+  },
+  {
+   "id": "E8-S04",
+   "kind": "mission",
+   "when": "SR 612",
+   "title": "Ten Thousand Knives",
+   "archetype": "disaster_relief",
+   "mode": "strategy",
+   "verb": "stop_the_cascade",
+   "place": "sun_orbit_lanes",
+   "stakes": "the_crown",
+   "lead": null,
+   "twist": "the fastest way to stop the cascade is to fold the collectors that light the Choir's own towns; they fold them before being asked",
+   "spine": false,
+   "budget": {
+    "travel": 2,
+    "play": 14,
+    "talk": 5,
+    "scene": 3
+   },
+   "summary": "One collector breaks, and its pieces break others. In compressed time, choose which lanes to empty, which mirrors to turn edge-on and which to lose before the whole young swarm becomes a cloud of knives. The Rule of the Lanes is written afterwards: every collector turns edge-on when it passes between the Sun and a living world."
   },
   {
    "id": "E8-M10",
@@ -286,6 +370,27 @@
     "scene": 2
    },
    "summary": "Torpor trials: cool volunteers into months-long sleep, read their hearts, bones and minds, and find the protocol that wakes them whole."
+  },
+  {
+   "id": "E8-W01",
+   "kind": "mission",
+   "when": "SR 618",
+   "title": "The Door That Does Not Open",
+   "archetype": "decode",
+   "mode": "craft",
+   "verb": "complete_the_equation",
+   "place": "red_world_physics_hall",
+   "stakes": "a_way_home",
+   "lead": "C351",
+   "twist": "the door can be built but not opened: it needs more power than humanity has ever made. Only a finished Crown could do it, a century from now, so the far end must leave today, shut, on Threshold",
+   "spine": true,
+   "budget": {
+    "travel": 2,
+    "play": 16,
+    "talk": 3,
+    "scene": 3
+   },
+   "summary": "With ARIA, finish the notebooks of Dr. Oren Shai (C331), the Era 7 physicist who believed a wormhole could be held open. Test each line against the small pair of rings in the hall until the last equation closes. The result is a pair of sleeping mouths: one to stay near the Sun, one to be carried to the Twin Sun."
   },
   {
    "id": "E8-M13",
@@ -641,6 +746,98 @@
     "scene": 3
    },
    "summary": "The first crewed test flight comes back with one person missing. Search the ship, the logs and the crew's memories. (In a no-FTL run: the first generation ship's lost shuttle.)"
+  },
+  {
+   "id": "E8-W02",
+   "kind": "mission",
+   "when": "SR 706",
+   "title": "One Hour of the Sun",
+   "archetype": "lightlag_crisis",
+   "mode": "strategy",
+   "verb": "meet_the_hour",
+   "place": "far_mouth_twin_sun",
+   "stakes": "the_first_door",
+   "lead": "C362",
+   "twist": "the hour comes and nothing happens. The far mouth's clock is eighty days behind, because it aged less while it crossed at a tenth of light speed: its hour is still to come, and everything must be kept ready until then",
+   "spine": true,
+   "budget": {
+    "travel": 2,
+    "play": 14,
+    "talk": 6,
+    "scene": 3
+   },
+   "summary": "A message four and a half years old: the Crown is nearly finished, and on a named day it will pour one hour of its light into the near mouth. A swarm that size takes years to line up, so nobody can stop it or move the day, whatever road the run has opened since. With Dr. Talin Rhee, prepare the far mouth, the colony's power and the crews to be ready at that exact hour, on old data."
+  },
+  {
+   "id": "E8-F16",
+   "kind": "film",
+   "when": "SR 706",
+   "title": "The Last Iron, the First Door",
+   "minutes": 6,
+   "summary": "Two places, one hour. At the Sun, the last ingot of iron leaves Mercury and the Choir stops singing; more mirrors than anyone can count turn together. At the Twin Sun, a ring that has slept for eighty-six years fills with a sphere of other stars. Through it the people of Second Hearth, most of them born there, look straight at the Sun, wearing a crown of gold. The wormhole is open."
+  },
+  {
+   "id": "E8-W03",
+   "kind": "mission",
+   "when": "SR 706",
+   "title": "Eleven Steps",
+   "archetype": "escape_the_hazard",
+   "mode": "action",
+   "verb": "cross_the_wormhole",
+   "place": "the_sun_door_throat",
+   "stakes": "the_first_crossing",
+   "lead": "C361",
+   "twist": "halfway through, the Immortal can see both suns at once and hears the Choir singing on the other side: Era 1's song, the one that said goodbye in SR 620",
+   "spine": true,
+   "budget": {
+    "travel": 2,
+    "play": 17,
+    "talk": 2,
+    "scene": 3
+   },
+   "summary": "Four light-years in eleven steps. Selka and the Immortal are the first to cross, and the throat is narrowing: the hour is shorter than promised. Move from handhold to handhold through bent light, free the supply sled that is blocking the throat, and bring the crew behind you out before it closes to a point."
+  },
+  {
+   "id": "E8-S05",
+   "kind": "mission",
+   "when": "SR 706",
+   "title": "The Empty Orbit",
+   "archetype": "memorial",
+   "mode": "talk",
+   "verb": "ring_the_iron_bell",
+   "place": "the_cinder",
+   "stakes": "what_was_paid",
+   "lead": "Ister Maran",
+   "twist": "the Choir kept one thing back: a bell cast from the last iron of Mercury, for the Immortal to carry. Its note is the first note of the Era 1 song",
+   "spine": true,
+   "budget": {
+    "travel": 2,
+    "play": 7,
+    "talk": 12,
+    "scene": 3
+   },
+   "summary": "Close to the Sun again after eighty-six years, and a planet is missing. Where Mercury was, only its rock is left, gathered into a small dark world the Choir calls the Cinder. With Ister Maran, Tove's great-granddaughter, name what was taken and what it bought, and say goodbye to a planet."
+  },
+  {
+   "id": "E8-W04",
+   "kind": "mission",
+   "when": "SR 708",
+   "title": "Who Guards the Door",
+   "archetype": "hidden_enemy",
+   "mode": "stealth",
+   "verb": "find_the_saboteur",
+   "place": "sun_door_station",
+   "stakes": "the_door",
+   "lead": null,
+   "twist": "the saboteur is one of the door's own builders, who has worked out that whoever holds the Crown holds every world the door can reach",
+   "spine": false,
+   "budget": {
+    "travel": 2,
+    "play": 15,
+    "talk": 4,
+    "scene": 3
+   },
+   "summary": "Somebody is weakening the rings that hold the wormhole open. Move through the station unseen during the hour of silence between two openings, follow the changed settings and find out who, before the next crossing. (In a no-FTL run this is the door's last opening, and the Immortal must be back at the Twin Sun before it closes for good.)"
   },
   {
    "id": "E8-M28",
@@ -1001,6 +1198,27 @@
     "scene": 3
    },
    "summary": "A human warlord, allied with the Hollow hardliners, holds the crew of a scout. Swap captives without either side breaking the deal."
+  },
+  {
+   "id": "E8-S06",
+   "kind": "mission",
+   "when": "SR 848",
+   "title": "The Sun as a Weapon",
+   "archetype": "shape_a_law",
+   "mode": "talk",
+   "verb": "decide_the_crown",
+   "place": "council_of_worlds",
+   "stakes": "homes_defence",
+   "lead": "C371",
+   "twist": "it cannot be done unless the Choir agrees: the lock promised in SR 591 is real, built into every mirror, and only a song opens it",
+   "spine": true,
+   "budget": {
+    "travel": 2,
+    "play": 6,
+    "talk": 13,
+    "scene": 3
+   },
+   "summary": "While the fleet gathers for the Narrows, Hollow hardliners send a second force toward Home. The Crown could burn it from the sky: the light of a twenty-fifth of the Sun, on one point. Admiral Kade asks for it. The council of worlds listens. Decide whether the Sun may ever be a weapon: never, only this once, or from now on. Home survives either way; what changes is who pays for it, and what the other worlds think of Home afterwards."
   },
   {
    "id": "E8-M44",

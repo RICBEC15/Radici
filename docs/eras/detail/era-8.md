@@ -11,7 +11,7 @@ Version 0.1 · 2026-12-15 · Owner: Riccardo (RICBEC15)
 > declared science fiction).
 >
 > **Story mode is the game (Riccardo, 2026-12-08).** The 500+ hours are story mode, not a short story plus free
-> play. `05-missions.md` §3 (PR #11) gives Era 8 **90 hours, of which ~82 are story mode**. The 53 major missions
+> play. `05-missions.md` §3 (PR #11) gives Era 8 **90 hours, of which ~82 are story mode**. The 63 major missions
 > below are the spine, and the story arcs of Section 7 fill the rest of the story-mode hours with authored story
 > missions; the last ~8 hours are optional missions. If the hours change, only the arcs change (Section 7.3).
 >
@@ -31,8 +31,13 @@ Version 0.1 · 2026-12-15 · Owner: Riccardo (RICBEC15)
 > the origin himself: the Immortal became immortal through **a technology of another civilization** that they
 > somehow obtained, and it is **their wish to discover the universe** that keeps it alive in them (Section 4.2). **The Price is always the Immortal's immortality** (Section 4.3); recovering it is Era 9.
 >
+> **Mercury's iron and the wormhole (Riccardo, 2026-12-25).** Riccardo asked whether the story had wormholes and the
+> taking of all of Mercury's iron for solar panels around the Sun, and to add them if not. Wormholes existed only as one
+> of the possible faster-than-light routes ("Gates"); the Mercury swarm did not exist. Both now happen **in every
+> run**: Section 3.7, missions E8-S01–S06 and E8-W01–W04, film E8-F16.
+>
 > The mission list is also in data form, `data/missions/era8-major.json`, and passes the mission checker
-> (`tools/missions/check_missions.py`, from PR #11): 53 missions, 15 films, every mission 25 minutes or less by
+> (`tools/missions/check_missions.py`, from PR #11): 63 missions, 16 films, every mission 25 minutes or less by
 > design (average 24), no archetype repeated within 8 missions, a twist in every mission.
 
 ---
@@ -55,14 +60,16 @@ Twin Sun**.
 1. **The Four-Hundredth Year.** The anniversary, where a descendant of the Fen family brings the Immortal Aren's
    sealed letter (Era 4); the candidate; the fragment's map; and the **Watcher** of Era 1 recovered from a dark
    crater on Home's moon: it watched the Immortal for the whole of human history and reported to the Hollow. A
-   laser-sail probe swarm leaves for the Twin Sun.
+   laser-sail probe swarm leaves for the Twin Sun. On Mercury the taking of the iron begins: **the Crown**, a swarm
+   of solar collectors around the Sun.
 2. **The Crossing.** The starship *Threshold* (a fusion ship at a tenth of light speed) carries a sleeping crew,
    the sleeping elf Vaelor and Saelith's seed-memory on a 46-year crossing. The Immortal never sleeps. Selka is
    born between the stars.
 3. **Second Hearth.** The first colony under two suns, a living world of microbial mats, and on its moon the
    **Archivists**, an ancient machine library that trades memories for knowledge and gives the Immortal a word:
    **the Loom**.
-4. **The Road Opens.** The run's faster-than-light route (warp, gates, jump or the ancient nodes), or, without one,
+4. **The Road Opens.** The finished Crown opens **the Sun Door**, the first wormhole, between the Sun and the
+   Twin Sun. The run's faster-than-light route (warp, gates, jump or the ancient nodes), or, without one,
    generation ships. The **Gardener**, keeper of the node network, shows the one region it refuses to enter.
 5. **Other Minds.** The Vashari, a gentle sea people; the Kesh-Nu, a hive mind offering merger; colonies becoming
    their own species; and the **Echo**, a perfect illusion of Saelith and Aren that the Immortal must walk away from.
@@ -89,14 +96,17 @@ world they wake into. The price is always the same: the Immortal leaves the plan
 | 5 Jan 580 | 400th anniversary of the Great Reclamation. | 1 |
 | 580–582 | Follow-up observations; the fragment's map is matched to the Twin Sun; the Watcher is recovered from Home's moon. | 1 |
 | 584–589 | The laser array is built on the moon's far side; 1,000 gram-scale sails leave at 0.2 c. | 1 |
+| 591–606 | Mercury's Choir agrees; the first iron well; the first mirror of the Crown. | 1 |
 | 595–605 | Helium-3 is skimmed from the Giant for the starship. | 1 |
+| 607–706 | The Crown doubles again and again, until all of Mercury's iron, two thirds of the planet, is in orbit around the Sun. | 1–4 |
 | ~611 | The sails pass the Twin Sun. | 1 |
 | 615 | Their images reach the Solar System (4.4 light-years of delay): the world is alive; its moon has an artificial heat source. | 1 |
-| 616–620 | *Threshold* is built and crewed; departs SR 620. | 1 |
+| 616–620 | *Threshold* is built and crewed; departs SR 620, with the shut far mouth of the wormhole aboard. | 1 |
 | 620–666 | The crossing: ~1 year accelerating, ~44 years coasting at 0.1 c, ~1 year braking. | 2 |
 | 666 | Arrival; the colony Second Hearth is founded; the Archivists' moon vault is opened. | 3 |
 | 672–676 | The colony charter; the first long winter. | 3 |
 | ~700 | The run's FTL route becomes stable (Dr. Talin Rhee). | 4 |
+| 706 | The last iron leaves Mercury; the Sun Door opens between the Sun and the Twin Sun. | 4 |
 | ~710 | The Gardener, keeper of the node network. | 4 |
 | 720–800 | The Vashari, the Kesh-Nu, Vane's secession, the Echo, the Drowned Choir, the Trade League. | 5 |
 | 800–851 | The Hollow Defector, the Collection, the Matriarch, the battle of the Narrows. | 6 |
@@ -112,6 +122,8 @@ in every run). From Chapter 4 the road is **generation ships, probes and delegat
 - Travel at 0.1 c makes each leg decades long; the Immortal travels on the expedition ship (they do not age) and
   the strategic view runs in compressed time between missions (`05-missions.md` §2, rule 4).
 - Chapter dates stretch: Chapter 4 ~SR 700–760, Chapter 5 ~760–900, Chapter 6 ~900–1000, Chapter 7 ~SR 1060.
+- The Crown and the Sun Door happen here too, but the door does not last: it opens a few times from
+  SR 706 and closes for good in SR 708 (E8-W04), with the Immortal back at the Twin Sun. It shows what was possible; every later journey is sub-light.
 - The missions are the same; the mission *summaries* in Section 6 note the no-FTL variant where it differs.
 
 ---
@@ -205,6 +217,57 @@ different missions, but the chain always reaches the planet.
 | P7 | **The Hollow's fear** | E8-M38 | The Hollow fear the planet. |
 | P8 | **The Matriarch's reason** | E8-M41 | The Hollow are collectors: they came to collect the undying family, and took what could die. |
 | P9 | **The Origin** | E8-M49 | The Immortal's immortality is the planet's makers' technology, the Seeker's Light, and it lives on their wish to discover the universe (Section 4.2). |
+
+### 3.7 The Crown and the Sun Door (Riccardo, 2026-12-25)
+
+| # | Discovery | SR | Unlocked by | What it does in the game | Real basis · tier |
+|---|---|---|---|---|---|
+| D36 | **The iron well** | 593 | E8-S02 Ahead of the Sunrise | Drills to Mercury's huge iron core and lifts the metal out. | Mercury is about 70% metal and its core fills about 85% of its radius · R3 |
+| D37 | **The rail to the Sun** | 600s | E8-S03 The First Mirror | Throws ingots off Mercury electrically, without rockets: there is no air, and escape speed is only 4.25 km/s. | Mass drivers, coilguns · R3 |
+| D38 | **The Crown** (solar swarm) | 606–706 | E8-S03, E8-S04 | Countless thin iron mirrors with solar cells and heat engines. Each new one powers the making of the next. Opens energy on the scale of a star. | Dyson swarm; Armstrong & Sandberg (2013) · R3 |
+| D39 | **The Sun Door** (wormhole) | 618 / 706 | E8-W01, E8-W02 | One wormhole between the Sun and the Twin Sun. | Morris & Thorne (1988) · **R4, declared science fiction** |
+
+**The Crown.** All of Mercury's iron is taken: about two thirds of the planet, some 2 × 10²³ kg. What stays is its rock,
+which gathers again into a small dark world, **the Cinder**, about one and a half times as heavy as Home's moon. The
+Choir still lives there.
+
+- *How big.* The Crown catches about one twenty-fifth of the Sun's light: in round numbers 10²⁵ watts, hundreds of
+  billions of times what all of humanity used in the 2020s. Spread over its mirrors, frames, engines and radiators
+  the iron comes to about 130 kg per square metre, so there is metal to spare.
+- *How fast.* It grows by doubling: slow for a lifetime, then suddenly almost done. The game gives it about 115 years.
+  Armstrong and Sandberg's study calculates about 31 years for the whole planet, so ours is the cautious figure.
+- *It is a swarm, not a shell.* Every collector is in its own orbit. A solid shell would not hold.
+- *The Rule of the Lanes.* Each collector turns edge-on when it passes between the Sun and a living world, so Home's
+  daylight does not change. From Home the Crown is a faint gold band beside the Sun at dawn and dusk.
+- *The lock.* The Choir's condition (E8-S01): the Crown cannot be focused on one point unless the Choir opens it (E8-S06).
+
+**The Sun Door.** A wormhole needs two mouths, and the far one has to be *carried* there below light speed (Spacecraft
+Bible §4.2, rule 3). *Threshold* takes it, shut, in SR 620. Holding it open needs exotic matter that nobody has ever
+made: that step is fiction and the encyclopedia says so. The game's price for it is the light of the whole Crown.
+
+- *Until SR 706 it is shut.* Nothing passes, not even light, so the crossing and the colony's first decades keep
+  their slow news (E8-M10, E8-M24, arc B).
+- *The two ends disagree by about eighty days,* because a clock carried for 44 years at a tenth of light speed runs
+  behind. This is real physics, and it is the twist of E8-W02.
+- *It joins two places only,* the Sun and the Twin Sun, for one hour at a time, a few times a year. The road to
+  the rest of the galaxy is still the run's own route:
+
+| The run's route | What the Sun Door becomes |
+|---|---|
+| **Gates** | The first of many: every later gate pair is a child of this one. |
+| **Warp** or **Jump** | The one fixed bridge home; the ships go everywhere else. (D22 "Gates", the *network*, still closes.) |
+| **The node network** | The human copy of what the ancients built. The Gardener has noticed it (E8-M28). |
+| **No route** | Opens a few times from SR 706, then closes for good in SR 708 (E8-W04). |
+
+**What it changes for the story.** For the first time since SR 620 the Immortal stands close to the Sun again, and the
+price is a planet. In runs with ships that jump or warp, the door is what lets people who cannot afford a ship go home. It gives no shortcut to the unknown planet or to the resurrection, and
+the Seeker's Light and the Price (Section 4) are untouched.
+
+*Sources:* S. Armstrong, A. Sandberg, "Eternity in six hours" (2013),
+https://www.fhi.ox.ac.uk/wp-content/uploads/intergalactic-spreading.pdf ; M. Morris, K. Thorne, "Wormholes in spacetime
+and their use for interstellar travel" (1988), https://www.osti.gov/biblio/5435651 ; Mercury's core seen by MESSENGER,
+https://www.space.com/14978-mercury-discoveries-messenger-spacecraft.html . The masses, speeds and the eighty days are
+our own arithmetic.
 
 ---
 
@@ -304,7 +367,7 @@ obtained somehow, and their *wish to discover the universe* is what keeps it wor
 ---
 ## 5. Films
 
-15 films, 57 minutes in all (inside the 12–16 per era of `05-missions.md` §7). The resurrection is one of the game's four signature films (up to 12 minutes). Every film can be paused, skipped and rewatched in the Theatre. Choices never happen in films.
+16 films, 63 minutes in all (inside the 12–16 per era of `05-missions.md` §7). The resurrection is one of the game's four signature films (up to 12 minutes). Every film can be paused, skipped and rewatched in the Theatre. Choices never happen in films.
 
 | # | Film | SR | Min |
 |---|---|---|---|
@@ -317,6 +380,7 @@ obtained somehow, and their *wish to discover the universe* is what keeps it wor
 | E8-F07 | Two Suns Rising | SR 666 | 3 |
 | E8-F08 | The Archivists | SR 668 | 3 |
 | E8-F09 | The Road Opens | SR 702 | 3 |
+| E8-F16 | The Last Iron, the First Door | SR 706 | 6 |
 | E8-F10 | The Song in the Water | SR 725 | 2 |
 | E8-F11 | The Echo Fades | SR 760 | 2 |
 | E8-F12 | The Hollow Home | SR 825 | 3 |
@@ -328,12 +392,13 @@ Plus news over the interstellar link between missions (each under a minute), alw
 
 ---
 
-## 6. The 53 major missions
+## 6. The 63 major missions
 
-In story order. ★ = spine mission (cannot be skipped; 34 of them). Times are design budgets (travel + play + talk +
+In story order. ★ = spine mission (cannot be skipped; 41 of them). Times are design budgets (travel + play + talk +
 scenes), always 25 minutes or less, so even slow players stay under 30. SR dates are for a run with an FTL route
 (Section 2.2 for the others). Only Z1, the opening film, comes from Riccardo's videos; everything else in Era 8 is
-new, and nothing in it changes an event of the videos.
+new, and nothing in it changes an event of the videos. **E8-S** missions are the Crown (Mercury's iron), **E8-W** missions
+are the Sun Door (the wormhole); they have their own numbers so that no older number changed.
 
 ### Chapter 1 — The Four-Hundredth Year (SR 579–620)
 
@@ -375,9 +440,25 @@ Launch day: one thousand gram-sized sails ride the beam for ten minutes each. Ph
 
 **E8-F03 · Film · The Light Fleet** (3 min, SR 589). A thousand points of light leave the Solar System at a fifth of light speed. The Immortal watches from the array's ridge. Twenty-two years to the Twin Sun, four more for the answer to come back.
 
+**E8-S01 · The Choir's Planet ★** · SR 591 · `win_a_skeptic` / talk · 24 min · lead: Tove Maran (Mercury Choir, C343)  
+The laser array has shown how little light Home really has to spend. The plan: take all of Mercury's iron, two thirds of the planet, and turn it into a swarm of solar collectors around the Sun, the Crown. But Mercury is somebody's home. Ask Tove Maran, first voice of the Mercury Choir, to let her world be taken apart.  
+*Twist:* The Choir says yes on one condition: no hand, not even the Immortal's, may ever turn the whole swarm on one point. They will build the lock themselves, and they do not say where.
+
+**E8-S02 · Ahead of the Sunrise** · SR 593 · `crossing` / action · 24 min · lead: Tove Maran  
+On Mercury the day side melts lead and the night side is colder than any winter of Home. Bring the first iron well, a train of crawlers with a drill as long as a street, across the plains to the pole, always inside the narrow strip of twilight, with the sunrise coming behind.  
+*Twist:* The lead crawler breaks down, and the only way to save the drill head is to pull it on foot: Mercury turns so slowly that a walking crowd can stay ahead of the dawn, as long as it never stops.
+
 **E8-M09 · The Giant's Breath** · SR 595-605 · `keep_the_flame` / action · 24 min · lead: the Immortal  
 Floating factories in the Giant's upper clouds skim helium-3, the fuel of the fusion starship. Fly the first full tanker up out of the Giant's winds and gravity to the waiting tug without losing the load.  
 *Twist:* A storm band swallows the balloon factory behind you; its crew is on your hull.
+
+**E8-S03 · The First Mirror ★** · SR 606 · `orbital_rendezvous` / craft · 24 min · lead: the Immortal  
+The rail launcher throws the first ingots of core iron off Mercury with no rocket at all. Catch them in orbit, roll them into foil thinner than a hair, stretch the first collector on its frame and turn it to the Sun. It powers the rail that launches the next two.  
+*Twist:* The mirror sees something before anyone else does: its first focused light falls on the dark side of Mercury, and the whole Choir comes out to stand in it.
+
+**E8-S04 · Ten Thousand Knives** · SR 612 · `disaster_relief` / strategy · 24 min · lead: the Immortal  
+One collector breaks, and its pieces break others. In compressed time, choose which lanes to empty, which mirrors to turn edge-on and which to lose before the whole young swarm becomes a cloud of knives. The Rule of the Lanes is written afterwards: every collector turns edge-on when it passes between the Sun and a living world.  
+*Twist:* The fastest way to stop the cascade is to fold the collectors that light the Choir's own towns; they fold them before being asked.
 
 **E8-M10 · Twenty-Two Years Later ★** · SR 615 · `lightlag_crisis` / strategy · 24 min · lead: Captain Orin Vasquez (C365)  
 SR 615: the probes' images arrive, four and a half years old. The candidate world is alive: seas, clouds, green-brown land. The starship must be committed now, on old data, or wait a decade for the next pass. Decide what it carries and when it leaves.  
@@ -392,6 +473,10 @@ Write the crew charter of the starship *Threshold* with its captain: who goes, w
 **E8-M12 · The Long Sleep** · SR 616-618 · `experiment` / craft · 23 min · lead: the Immortal  
 Torpor trials: cool volunteers into months-long sleep, read their hearts, bones and minds, and find the protocol that wakes them whole.  
 *Twist:* The volunteer who sleeps best is the one who has nobody left on Home.
+
+**E8-W01 · The Door That Does Not Open ★** · SR 618 · `decode` / craft · 24 min · lead: ARIA (C351)  
+With ARIA, finish the notebooks of Dr. Oren Shai (C331), the Era 7 physicist who believed a wormhole could be held open. Test each line against the small pair of rings in the hall until the last equation closes. The result is a pair of sleeping mouths: one to stay near the Sun, one to be carried to the Twin Sun.  
+*Twist:* The door can be built but not opened: it needs more power than humanity has ever made. Only a finished Crown could do it, a century from now, so the far end must leave today, shut, on Threshold.
 
 **E8-M13 · Vaelor's Pod ★** · SR 619 · `escort` / talk · 25 min · lead: Vaelor (C379)  
 Vaelor, the last elf of Home and heir of the name, has slept in his pod since Era 7 waiting for the sister of his line. Bring his sleeping pod from the last grove to the shuttle, through people who think the elves should stay on Home.  
@@ -469,6 +554,24 @@ Dr. Talin Rhee is about to make the run's faster-than-light route stable (warp, 
 The first crewed test flight comes back with one person missing. Search the ship, the logs and the crew's memories. (In a no-FTL run: the first generation ship's lost shuttle.)  
 *Twist:* The missing navigator is there, but nine days older than the rest of the crew.
 
+**E8-W02 · One Hour of the Sun ★** · SR 706 · `lightlag_crisis` / strategy · 25 min · lead: Dr. Talin Rhee (C362)  
+A message four and a half years old: the Crown is nearly finished, and on a named day it will pour one hour of its light into the near mouth. A swarm that size takes years to line up, so nobody can stop it or move the day, whatever road the run has opened since. With Dr. Talin Rhee, prepare the far mouth, the colony's power and the crews to be ready at that exact hour, on old data.  
+*Twist:* The hour comes and nothing happens. The far mouth's clock is eighty days behind, because it aged less while it crossed at a tenth of light speed: its hour is still to come, and everything must be kept ready until then.
+
+**E8-F16 · Film · The Last Iron, the First Door** (6 min, SR 706). Two places, one hour. At the Sun, the last ingot of iron leaves Mercury and the Choir stops singing; more mirrors than anyone can count turn together. At the Twin Sun, a ring that has slept for eighty-six years fills with a sphere of other stars. Through it the people of Second Hearth, most of them born there, look straight at the Sun, wearing a crown of gold. The wormhole is open.
+
+**E8-W03 · Eleven Steps ★** · SR 706 · `escape_the_hazard` / action · 24 min · lead: Selka (C361)  
+Four light-years in eleven steps. Selka and the Immortal are the first to cross, and the throat is narrowing: the hour is shorter than promised. Move from handhold to handhold through bent light, free the supply sled that is blocking the throat, and bring the crew behind you out before it closes to a point.  
+*Twist:* Halfway through, the Immortal can see both suns at once and hears the Choir singing on the other side: Era 1's song, the one that said goodbye in SR 620.
+
+**E8-S05 · The Empty Orbit ★** · SR 706 · `memorial` / talk · 24 min · lead: Ister Maran (Mercury Choir)  
+Close to the Sun again after eighty-six years, and a planet is missing. Where Mercury was, only its rock is left, gathered into a small dark world the Choir calls the Cinder. With Ister Maran, Tove's great-granddaughter, name what was taken and what it bought, and say goodbye to a planet.  
+*Twist:* The Choir kept one thing back: a bell cast from the last iron of Mercury, for the Immortal to carry. Its note is the first note of the Era 1 song.
+
+**E8-W04 · Who Guards the Door** · SR 708 · `hidden_enemy` / stealth · 24 min · lead: the Immortal  
+Somebody is weakening the rings that hold the wormhole open. Move through the station unseen during the hour of silence between two openings, follow the changed settings and find out who, before the next crossing. (In a no-FTL run this is the door's last opening, and the Immortal must be back at the Twin Sun before it closes for good.)  
+*Twist:* The saboteur is one of the door's own builders, who has worked out that whoever holds the Crown holds every world the door can reach.
+
 **E8-M28 · The Gardener ★** · SR 710 · `alien_contact` / talk · 25 min · lead: Quorra Ven (C370)  
 At the edge of the node network works the machine that maintains it. With the xenolinguist Quorra Ven, make the first exchange. The Gardener shows where the network goes, and the one place it refuses to go: the unknown planet's region.  
 *Twist:* The Gardener already knows the Immortal's name: an old name from Era 1.
@@ -543,6 +646,10 @@ A dead empire's self-repairing war machines block the last lane. Coast through c
 A human warlord, allied with the Hollow hardliners, holds the crew of a scout. Swap captives without either side breaking the deal.  
 *Twist:* The warlord is descended from Shaak's line and Nura's at once, and does not know it.
 
+**E8-S06 · The Sun as a Weapon ★** · SR 848 · `shape_a_law` / talk · 24 min · lead: Admiral Rhian Kade III (C371)  
+While the fleet gathers for the Narrows, Hollow hardliners send a second force toward Home. The Crown could burn it from the sky: the light of a twenty-fifth of the Sun, on one point. Admiral Kade asks for it. The council of worlds listens. Decide whether the Sun may ever be a weapon: never, only this once, or from now on. Home survives either way; what changes is who pays for it, and what the other worlds think of Home afterwards.  
+*Twist:* It cannot be done unless the Choir agrees: the lock promised in SR 591 is real, built into every mirror, and only a song opens it.
+
 **E8-M44 · Hold the Narrows ★** · SR 850 · `battle_from_the_front` / strategy · 25 min · lead: Admiral Rhian Kade III (C371) · chain *narrows*  
 The last battle, phase 1. Admiral Rhian Kade III's fleet holds the Narrows, the dust lane every route to the planet must cross. Against whom depends on the Matriarch's choice: the Hollow hardliners, the Nameless Fleet, or both.  
 *Twist:* The enemy splits: half its ships go for the refugee lane.
@@ -597,8 +704,8 @@ Vaelor wakes from his pod; the crew, the Keepers and the first elf born on the p
 ## 7. The rest of the era: story arcs
 
 Riccardo's rule (2026-12-08) is that the 500+ hours are **story mode**; `05-missions.md` §3 gives Era 8 90 hours,
-~82 of them in story mode. The 53 major missions and 15 films are about **22 hours**. The rest of the era is
-**story arcs**: authored chains of story missions with named people, played between the major missions (~60 hours
+~82 of them in story mode. The 63 major missions and 16 films are about **26 hours**. The rest of the era is
+**story arcs**: authored chains of story missions with named people, played between the major missions (~56 hours
 in story mode, plus ~8 hours of optional arc missions that a player can skip or let expire, or that only exist in
 runs where the simulation produces their conditions). They follow the same rules (≤ 30 min each, chains of at most 3 in a
 row, variety rules V1–V10). The Mission Director (`05-missions.md` §6) offers the next arc mission in the Interlude
@@ -608,28 +715,28 @@ and the player picks which arc to follow.
 
 | Arc | Missions | What it is | Ties into the spine |
 |---|---|---|---|
-| **A. The rebuilt System** | ~22 | Life four centuries after the Reclamation: the Cloud World habitats, the Red World yards, the Belt, the quiet Home; building *Threshold*; the gravitational-lens telescope; the Mercury Choir (C343's descendants) still singing Era 1 songs. | E8-M01 → E8-M14 |
+| **A. The rebuilt System** | ~16 | Life four centuries after the Reclamation: the Cloud World habitats, the Red World yards, the Belt, the quiet Home; building *Threshold*; the gravitational-lens telescope; the Mercury Choir (C343's descendants) still singing Era 1 songs while their planet becomes the Crown. | E8-M01 → E8-M14, E8-S01 → S04 |
 | **B. The waking watch** | ~18 | 46 years on one ship: the twelve who stay awake, Kestrel's command, Selka growing up, ARIA learning to sing, failures and small feasts, the laser link's old news from Home. | E8-M15 → E8-M19 |
 | **C. Second Hearth** | ~26 | The colony's first decades: two suns' seasons, the mats, domes or reshaping, the first child born on the world, the first funeral, the first election, Home's nine-year replies. | E8-M20 → E8-M25 |
-| **D. The road** | ~20 | Route-specific: warp yards and fuel depots; hauling the far gate; jump crews and their changed minds; walking the nodes; or, without FTL, the generation ships and their centuries. | E8-M26 → E8-M29 |
+| **D. The road** | ~14 | Route-specific: warp yards and fuel depots; hauling the far gate; jump crews and their changed minds; walking the nodes; or, without FTL, the generation ships and their centuries. | E8-M26 → E8-M29, E8-W02 → W04 |
 | **E. Colonies and species** | ~26 | New Radix, Prefect Vane, Lio's Line (C377), Nura's Promise (C384), interstellar law, colonies that stay, rebel, ally or make war (design doc §5.7). | E8-M30, E8-M33 |
 | **F. Other minds** | ~26 | The Vashari and Speaker Thrum, the Kesh-Nu and Unit 1 (C356), the Gardener and Quorra Ven, the Entropy Scholars (C381), the Archivists' halls of other runs (fossils). | E8-M28, M31, M32, M34, M36 |
 | **G. The Hollow** | ~22 | The Defector's life among humans, Hollow border worlds, the refugee fleet, Shaak's Heir, the Nameless Fleet's endless war, what to do with the Hollow after the Narrows. | E8-M38 → E8-M46 |
 | **H. The Immortal** | ~20 | Grief turning into hope: Aren's sealed letter and the Fen woman who carried it (open it now or keep it sealed for him: the player decides), the fragment's trap studied (D7), letters never sent, ARIA, Vaelor's pod, the clues P1–P9, the days after the Echo, and whether to love again (the player decides; nothing is forced, and nothing changes the resurrection). | E8-M01, M03, M05, M13, M17, M35 |
 | **I. Ascension** | ~12 | Dr. Ines Novak-Shai (C374) and the upload project, the Merged (C375), the Kesh-Nu merger debate. | E8-M34 |
 | **J. Relics** | ~13 | Brother Matthias VII (C373) carrying Era 1 relics, the Archive of Endings, Cultural Fossils as ruins, the Last Chronicler (C399) starting the History Book. | E8-M22, M39, M53 |
-| | **~205** | **≈ 68 hours** at ~20 minutes each: ~181 in story mode (~60 h) and ~24 optional (~8 h) | |
+| | **~193** | **≈ 64 hours** at ~20 minutes each: ~169 in story mode (~56 h) and ~24 optional (~8 h) | |
 
 ### 7.2 Era 8 in numbers
 
 | | Count | Hours |
 |---|---|---|
-| Major missions (Section 6) | 53 | 21.0 |
-| Films (Section 5) | 15 | 0.95 |
-| Story-arc missions in story mode (Section 7.1) | ~181 | ~60 |
-| **Era 8 story mode** | **~249 missions and films** | **~82** |
+| Major missions (Section 6) | 63 | 25.0 |
+| Films (Section 5) | 16 | 1.05 |
+| Story-arc missions in story mode (Section 7.1) | ~169 | ~56 |
+| **Era 8 story mode** | **~248 missions and films** | **~82** |
 | Optional arc missions | ~24 | ~8 |
-| **Era 8 in all** | **~273 missions and films** | **~90** |
+| **Era 8 in all** | **~272 missions and films** | **~90** |
 
 ### 7.3 If the era's hours change
 
@@ -674,6 +781,7 @@ story-critical (always appears).
 | **Aren ★ (C395)** | Son; stopped ageing at twenty (Riccardo, 2026-12-15); mortal, his life ends by 500 lived years | Returns as he was: twenty in body, an astronomer with all his memories up to SR 11 and at most 159 years still to live. |
 | **Oskar Fen's letter ★ (C396)** | Aren's sealed letter "for the day I am not there", written at old Oskar Fen's bedside (Era 4, S23, SR −250) | Brought back to the Immortal at the anniversary (E8-M01); read aloud by Aren himself at last (E8-M53). |
 | **Maren Fen** (*new*, no roster ID yet) | Descendant of Oskar Fen's family, from the Red World | Brings the letter (E8-M01), sails on *Threshold* as a sleeper and settles at Second Hearth; her descendant is on the shore when Aren reads it (E8-M53). |
+| **Tove Maran, Ister Maran** (*new*, no roster ID yet) | First voices of the Mercury Choir (C343's descendants), four generations apart | Tove gives her planet for the Crown (E8-S01, S02); Ister gives the Immortal the bell of the last iron (E8-S05). |
 | **The First Elf Born Free (C398)**, **the Last Chronicler (C399)**, **the Next Watcher (C400)** | | Epilogue and post-story hook. |
 
 ---
@@ -691,7 +799,9 @@ Each era brings at least 8 mechanics not seen before (`05-missions.md` §5, V9).
 7. **Coast cold** — hide a ship by switching everything off (E8-M42).
 8. **Command a fleet across a dust lane** — the Narrows battle (E8-M44 → M46).
 9. **Weave the pattern** — the Loom (E8-M50).
-10. **Walk a memory** — playable memories of the family (E8-M17), and finally live family missions after the
+10. **Unfold a sun-mirror** — catch, roll and open a collector in orbit (E8-S03), then keep a swarm's lanes safe (E8-S04).
+11. **Cross a wormhole** — move through bent light with two suns in view (E8-W03).
+12. **Walk a memory** — playable memories of the family (E8-M17), and finally live family missions after the
     resurrection.
 
 ---
@@ -706,6 +816,9 @@ Every ship is really buildable (Spacecraft Bible §1–2); FTL is an add-on modu
 | Giant balloon factories and He-3 tanker | **new entry needed** | Floating factories in a gas giant's upper atmosphere; tanker climbs to orbit (Daedalus fuel plan). |
 | *Threshold* | §5.7 Flagship (C365, C351) | Fusion torch ship, 0.1 c, rotating rings, front dust shield, **magnetic sail for braking (add to the entry)**. |
 | Torpor pods | **new entry needed** | Cooled pods with medical monitoring; mass and power per sleeper. |
+| Iron wells, crawler trains and the rail launcher (Mercury) | **new entry needed** | Electric launch, no propellant; 4.25 km/s; stays in the twilight strip or at the poles. R3. |
+| The Crown (solar swarm) | **new entry needed** | Thin iron mirrors, cells, heat engines and radiators, each in its own orbit; Rule of the Lanes. R3. |
+| The Sun Door (wormhole pair) | §5.6 Tunnels and portals | Two ring stations; the far one carried shut on *Threshold*. Stations R3, the open throat R4. |
 | FTL test ships | §5.6 | Per route; an ordinary R2–R3 ship with an R4 module. |
 | Generation ships (no-FTL runs) | §5.7 First generation ship | Chrysalis-class. |
 | Refugee fleet; Kade's final fleet | §5.7 | Slow habitats under tow; warships with lasers, kinetics, drones. |
@@ -730,11 +843,11 @@ The Spacecraft Bible §5.4–5.7 still labels some machines "Era 7" from before 
 
 ## 11. What the player can and cannot change
 
-- **Fixed:** the opening candidate (chronicle Z1); the Twin Sun as the first destination; the Watcher's log; the
+- **Fixed:** the opening candidate (chronicle Z1); all of Mercury's iron becomes the Crown; the Sun Door opens in SR 706; the Twin Sun as the first destination; the Watcher's log; the
   Archivists; the Echo appears; the Hollow Matriarch is met; a last battle at the Narrows happens; the planet is
   reached; **the resurrection always happens**; Saelith and Aren return.
 - **Player-shaped:** what the young are told about the past, who sleeps and who wakes, domes or reshaping, the
-  charters, the FTL route (from the simulation) and which routes close, how each alien people is treated, whether
+  charters, the FTL route (from the simulation) and which routes close, whether the Crown may be a weapon, how each alien people is treated, whether
   the Kesh-Nu merger is accepted, whether the Immortal stays in the Echo for a while, vengeance or mercy for the
   Matriarch (and so who fights at the Narrows), which pieces of the pattern were kept, how the Immortal faces the Price, the Destiny.
 - **Never:** the player cannot lose the family again, cannot fail the Loom, cannot bring them back before the planet,
@@ -767,6 +880,8 @@ Still open:
    (P3); the Hollow star record (Era 7, D7.48) agrees with the fragment's map (P1); the Immortal's ageing copies
    (Era 7, 7.I04–7.I05) are explained by the wish (Section 4.2): a copy has the body, not the Light or the wish. If those Era 4 and Era 7 proposals change, only
    these lines change here.
-4. **Spacecraft Bible.** Three new entries (Section 10) and the magnetic sail on *Threshold*; the old "Era 7" labels
+4. **Spacecraft Bible.** Five new entries (Section 10) and the magnetic sail on *Threshold*; the old "Era 7" labels
    in §5.4–5.7 should follow Section 10.1.
 5. **Hours.** 90 hours, ~82 in story mode (`05-missions.md` §3); only the arcs change if that changes (Section 7.3).
+6. **The Crown and the Sun Door.** The names (the Crown, the Sun Door, the Cinder, Tove and Ister Maran) are Claude's;
+   Riccardo can change any of them. Tove and Ister need roster IDs.
