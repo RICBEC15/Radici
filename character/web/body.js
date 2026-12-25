@@ -1,0 +1,632 @@
+// The player character in the browser: slider table, presets and the placeholder body.
+//
+// A hand-made JavaScript version of character/src (params.cpp, sdf.cpp, body.cpp, mesher.cpp), for
+// the Immortal only. C++ stays the reference: check.mjs compares the two, so when the C++ body
+// changes this file has to follow. No DOM here: the page runs it in a worker, the check in Node.
+const RadiciBody = (() => {
+  const SURFACES = ["skin", "lips", "hair", "cloth", "sclera", "iris", "pupil"];
+  const [SKIN, LIPS, HAIR, CLOTH, SCLERA, IRIS, PUPIL] = SURFACES.keys();
+  const HEAD = 1, NECK = 2, CHEST = 3, BELLY = 4, PELVIS = 5, ARM = 6, HAND = 7, LEG = 8, FOOT = 9;
+  const UNION = 0, SUBTRACT = 1, GROW = 2;
+  const ELLIPSOID = 0, CONE = 1, BOX = 2;
+  const DEG = Math.PI / 180;
+  const { sqrt, abs, min, max, sin, cos, pow, ceil, floor } = Math;
+
+  // ---- small helpers
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const scale = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const len = (a) => sqrt(dot(a, a));
+  const norm = (a) => { const l = len(a); return l > 1e-12 ? scale(a, 1 / l) : [0, 0, 1]; };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const lerp3 = (a, b, t) => add(a, scale(sub(b, a), t));
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const smoothstep = (lo, hi, v) => { const t = clamp((v - lo) / (hi - lo), 0, 1); return t * t * (3 - 2 * t); };
+
+  // ---- the slider table and presets (params.cpp)
+  function loadTable(params, characterId = "immortal") {
+    const who = params.characters.find((c) => c.id === characterId);
+    const sliders = params.sliders.map((s) => {
+      const [lo, hi] = who.ranges?.[s.id] ?? [s.min, s.max];
+      return { ...s, min: lo, max: hi, default: clamp(who.defaults?.[s.id] ?? s.default, lo, hi), enabled: !(who.exclude ?? []).includes(s.id) };
+    });
+    const palette = (kind) => params.palettes[who.palettes[kind]];
+    return { character: who.id, groups: params.groups, sliders, palettes: { skin: palette("skin"), eyes: palette("eyes"), hair: palette("hair") } };
+  }
+  const defaults = (table) => Object.fromEntries(table.sliders.map((s) => [s.id, s.default]));
+
+  // Keeps every value inside its range: this is where the adult-only limits hold for any input.
+  function clampValues(table, values) {
+    const out = {};
+    let moved = 0;
+    for (const s of table.sliders) {
+      const v = values[s.id];
+      if (v === undefined) { out[s.id] = s.default; continue; }
+      out[s.id] = Number.isFinite(v) ? clamp(v, s.min, s.max) : s.default;
+      if (out[s.id] !== v) moved++;
+    }
+    return { values: out, moved };
+  }
+  // The preset file the Unreal editor reads and writes (architecture doc 12.4).
+  const writePreset = (table, { name, values, fromPhoto }) => JSON.stringify({
+    kind: "radici.character", schema: 1, character: table.character, name, fromPhoto: !!fromPhoto,
+    values: clampValues(table, values).values,
+  }, null, 2);
+  function readPreset(table, text) {
+    let root;
+    try { root = JSON.parse(text); } catch { return { error: "This is not a character code. Copy the whole text and try again." }; }
+    if (!root || root.kind !== "radici.character") return { error: "This is not a Radici character." };
+    if (root.schema !== 1) return { error: "This character was made with a different version of the editor." };
+    if (root.character !== table.character) return { error: "This character is not the Immortal." };
+    const { values, moved } = clampValues(table, root.values && typeof root.values === "object" ? root.values : {});
+    return { name: typeof root.name === "string" ? root.name.slice(0, 40) : "", values, moved, fromPhoto: root.fromPhoto === true };
+  }
+
+  const toLinear = (c) => (c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4));
+  function paletteColor(stops, t) {
+    const at = clamp(t, 0, 1) * (stops.length - 1);
+    const lower = min(floor(at), stops.length - 2);
+    return [0, 1, 2].map((c) => lerp(toLinear(stops[lower][c] / 255), toLinear(stops[lower + 1][c] / 255), at - lower));
+  }
+  function colors(table, v) {
+    const skin = paletteColor(table.palettes.skin, v.skin_tone);
+    const warm = max(v.skin_undertone, 0), cool = max(-v.skin_undertone, 0);
+    skin[0] *= 1 + 0.04 * warm + 0.06 * cool;
+    skin[1] *= 1 + 0.02 * warm - 0.05 * cool;
+    skin[2] *= 1 - 0.10 * warm + 0.04 * cool;
+    const hair = paletteColor(table.palettes.hair, v.hair_color).map((c) => lerp(c, 0.42, clamp(v.hair_gray, 0, 1)));
+    return [skin, [skin[0] * 0.92, skin[1] * 0.58, skin[2] * 0.60], hair, [0.105, 0.098, 0.092], [0.80, 0.77, 0.72],
+      paletteColor(table.palettes.eyes, v.eye_color), [0.004, 0.004, 0.004]];
+  }
+
+  // ---- shapes (sdf.cpp)
+  class Shapes {
+    constructor() { this.prims = []; }
+    push(kind, blend, region, surface) {
+      const p = { kind, op: UNION, surface, region, blend, thickness: 0, c: [0, 0, 0], ax: [1, 0, 0], ay: [0, 1, 0], az: [0, 0, 1],
+        r: [1, 1, 1], rounding: 0, a: [0, 0, 0], b: [0, 0, 0], ra: 1, rb: 1, clipped: false, n: [0, 0, 1], off: 0, cb: 0 };
+      this.prims.push(p);
+      return p;
+    }
+    ellipsoid(c, r, blend, region, surface = SKIN) { return Object.assign(this.push(ELLIPSOID, blend, region, surface), { c, r }); }
+    cone(a, b, ra, rb, blend, region, surface = SKIN) { return Object.assign(this.push(CONE, blend, region, surface), { a, b, ra, rb }); }
+    box(c, r, rounding, blend, region) { return Object.assign(this.push(BOX, blend, region, SKIN), { c, r, rounding }); }
+  }
+  function orient(p, along, hint) {
+    const z = norm(along);
+    let x = sub(hint, scale(z, dot(hint, z)));
+    if (len(x) < 1e-4) x = cross(z, [0, 1, 0]);
+    x = norm(x);
+    p.az = z; p.ax = x; p.ay = cross(z, x);
+  }
+  function clip(p, normal, through, rounding = 0) {
+    p.clipped = true; p.n = norm(normal); p.off = dot(p.n, through); p.cb = rounding;
+  }
+  // Bounds and cached terms, flattened to plain numbers because distance() runs millions of times.
+  function finalize(p) {
+    let bound, radius, ba = [0, 0, 0], l2 = 0, rr = 0;
+    if (p.kind === CONE) {
+      ba = sub(p.b, p.a);
+      let l = len(ba);
+      if (l < 1e-3) { p.b = add(p.a, [0, 0, 1e-3]); ba = sub(p.b, p.a); l = 1e-3; }
+      const most = l * 0.95;
+      if (p.ra - p.rb > most) p.rb = p.ra - most;
+      if (p.rb - p.ra > most) p.ra = p.rb - most;
+      l2 = dot(ba, ba); rr = p.ra - p.rb;
+      bound = scale(add(p.a, p.b), 0.5); radius = l * 0.5 + max(p.ra, p.rb);
+    } else {
+      bound = p.c; radius = p.kind === BOX ? len(p.r) : max(...p.r);
+    }
+    const o = p.kind === CONE ? p.a : p.c;
+    return { kind: p.kind, op: p.op, surface: p.surface, region: p.region, blend: p.blend, thickness: p.thickness,
+      ox: o[0], oy: o[1], oz: o[2], xx: p.ax[0], xy: p.ax[1], xz: p.ax[2], yx: p.ay[0], yy: p.ay[1], yz: p.ay[2],
+      zx: p.az[0], zy: p.az[1], zz: p.az[2], rx: p.r[0], ry: p.r[1], rz: p.r[2], rounding: p.rounding,
+      bax: ba[0], bay: ba[1], baz: ba[2], ra: p.ra, rb: p.rb, l2, rr, a2: l2 - rr * rr, il2: l2 ? 1 / l2 : 0,
+      clipped: p.clipped, nx: p.n[0], ny: p.n[1], nz: p.n[2], off: p.off, cb: p.cb,
+      bx: bound[0], by: bound[1], bz: bound[2], radius };
+  }
+  function smin(a, b, k) {
+    if (k <= 0) return a < b ? a : b;
+    const diff = a > b ? a - b : b - a;
+    const h = k - diff > 0 ? (k - diff) / k : 0;
+    return (a < b ? a : b) - h * h * k * 0.25;
+  }
+  const smax = (a, b, k) => -smin(-a, -b, k);
+  function distance(p, x, y, z) {
+    const px = x - p.ox, py = y - p.oy, pz = z - p.oz;
+    let d;
+    if (p.kind === CONE) {
+      const along = px * p.bax + py * p.bay + pz * p.baz;
+      const rest = along - p.l2;
+      const sx = px * p.l2 - p.bax * along, sy = py * p.l2 - p.bay * along, sz = pz * p.l2 - p.baz * along;
+      const x2 = sx * sx + sy * sy + sz * sz, y2 = along * along * p.l2, z2 = rest * rest * p.l2;
+      const k = (p.rr < 0 ? -1 : 1) * p.rr * p.rr * x2;
+      if ((rest < 0 ? -1 : 1) * p.a2 * z2 > k) d = sqrt(x2 + z2) * p.il2 - p.rb;
+      else if ((along < 0 ? -1 : 1) * p.a2 * y2 < k) d = sqrt(x2 + y2) * p.il2 - p.ra;
+      else d = (sqrt(x2 * p.a2 * p.il2) + along * p.rr) * p.il2 - p.ra;
+    } else {
+      const qx = px * p.xx + py * p.xy + pz * p.xz, qy = px * p.yx + py * p.yy + pz * p.yz, qz = px * p.zx + py * p.zy + pz * p.zz;
+      if (p.kind === ELLIPSOID) {
+        const ax = qx / p.rx, ay = qy / p.ry, az = qz / p.rz;
+        const bx = ax / p.rx, by = ay / p.ry, bz = az / p.rz;
+        const k0 = sqrt(ax * ax + ay * ay + az * az), k1 = sqrt(bx * bx + by * by + bz * bz);
+        d = k1 < 1e-9 ? -min(p.rx, p.ry, p.rz) : (k0 * (k0 - 1)) / k1;
+      } else {
+        const dx = abs(qx) - p.rx + p.rounding, dy = abs(qy) - p.ry + p.rounding, dz = abs(qz) - p.rz + p.rounding;
+        const ex = max(dx, 0), ey = max(dy, 0), ez = max(dz, 0);
+        d = sqrt(ex * ex + ey * ey + ez * ez) + min(max(dx, dy, dz), 0) - p.rounding;
+      }
+    }
+    return p.clipped ? smax(d, x * p.nx + y * p.ny + z * p.nz - p.off, p.cb) : d;
+  }
+  let hitSurface = 0, hitRegion = 0; // what the last evaluate() found, besides the distance
+  function evaluate(prims, x, y, z) {
+    let d = 1e9;
+    hitSurface = 0; hitRegion = 0;
+    for (let i = 0; i < prims.length; i++) {
+      const p = prims[i], e = distance(p, x, y, z);
+      if (p.op === UNION) {
+        if (e < d) { hitSurface = p.surface; hitRegion = p.region; }
+        d = smin(d, e, p.blend);
+      } else if (p.op === SUBTRACT) {
+        d = smax(d, -e, p.blend);
+      } else {
+        const grown = smax(d - p.thickness, e, p.blend);
+        if (grown < d) { hitSurface = p.surface; d = grown; }
+      }
+    }
+    return d;
+  }
+
+  // ---- the figure (body.cpp). Units are cm; X forward, Z up, feet on Z = 0.
+  function makeFigure(v) {
+    const S = v.height, fem = clamp(v.body_base, 0, 1);
+    const headH = S * 0.130 * (1 + 0.05 * v.head_size);
+    const shoulderZ = S - headH - S * 0.045 * (1 + 0.25 * v.neck_length);
+    const crotch = S * (0.470 + 0.015 * v.leg_length);
+    const torso = shoulderZ - crotch;
+    const hs = headH / 23, hw = 1 + 0.06 * v.head_width;
+    const origin = [0.3, 0, S - headH * 0.5];
+    const head = (x, y, z) => [origin[0] + x * hs, origin[1] + y * hs * hw, origin[2] + z * hs];
+    const eyeY = 3.15 * (1 + 0.07 * v.eye_spacing);
+    return { S, fem, headH, crotch, torso, hs, hw, origin, head, navelZ: crotch + 0.40 * torso, bustZ: crotch + 0.74 * torso,
+      hipHalf: S * lerp(0.096, 0.104, fem), eyeR: 1.2 * hs * (1 + 0.08 * v.eye_size),
+      eyes: [head(6.15, eyeY, 0.3), head(6.15, -eyeY, 0.3)], top: fem >= 0.5, brow: v.brow_thickness };
+  }
+
+  function addTorso(g, f, v) {
+    const { S, fem, crotch, torso, bustZ } = f, masc = 1 - fem;
+    const mf = (m, w) => lerp(m, w, fem);
+    const at = (t) => crotch + torso * t;
+    const fat = v.body_fat, muscle = v.muscle, frame = 1 + 0.06 * v.frame;
+    const fatG = 1 + 0.35 * (fat - 0.3), muscleG = 1 + 0.30 * (muscle - 0.35);
+    const shoulder = S * mf(0.1175, 0.110) * frame * (1 + 0.08 * v.shoulder_width);
+    const chest = S * mf(0.088, 0.080) * frame * (1 + 0.08 * v.chest_width) * sqrt(fatG);
+    const chestD = S * mf(0.064, 0.058) * (1 + 0.10 * v.chest_depth) * pow(fatG, 0.8);
+    const waist = S * mf(0.080, 0.069) * (1 + 0.10 * v.waist_width) * pow(fatG, 1.3);
+    const waistD = S * mf(0.056, 0.052) * pow(fatG, 1.5);
+    const hip = f.hipHalf * frame * (1 + 0.08 * v.hip_width) * pow(fatG, 0.8);
+    const hipD = S * mf(0.060, 0.066) * fatG;
+
+    g.ellipsoid([-0.004 * S, 0, at(0.17)], [hipD, hip * 0.92, S * 0.072], 0, PELVIS);
+    g.ellipsoid([0.004 * S, 0, at(0.42)], [waistD, waist, S * 0.085], S * 0.05, BELLY);
+    g.ellipsoid([0, 0, at(0.68)], [chestD, chest, S * 0.112], S * 0.05, CHEST);
+    g.ellipsoid([-chestD * 0.30, 0, at(0.74)], [chestD * 0.78, chest * (1.02 + 0.08 * muscle), S * 0.085], S * 0.04, CHEST);
+    g.ellipsoid([-0.010 * S, 0, at(0.92)], [chestD * 0.70, shoulder * 0.90, S * 0.048], S * 0.04, CHEST);
+
+    const neckR = S * mf(0.034, 0.029) * (1 + 0.12 * v.neck_thickness) * (1 + 0.15 * (muscle - 0.35)) * pow(fatG, 0.3);
+    const neckBase = [-0.012 * S, 0, at(1.02)];
+    for (const side of [1, -1]) {
+      g.cone(neckBase, [-0.012 * S, side * (shoulder - 0.012 * S), at(0.965)], neckR * (0.85 + 0.15 * masc), S * 0.022, S * 0.03, CHEST);
+    }
+    const pec = clamp((masc * (0.45 + muscle) + fem * 0.25) * muscleG, 0.2, 1.6);
+    for (const side of [1, -1]) {
+      g.ellipsoid([chestD * 0.48, side * S * 0.043, bustZ + 0.012 * S], [S * 0.026 * pec, S * 0.050 * pec, S * 0.036 * pec], S * 0.03, CHEST);
+    }
+    const bust = v.bust * fem;
+    if (bust > 0.02) {
+      const r = S * (0.020 + 0.034 * bust) * pow(fatG, 0.6);
+      for (const side of [1, -1]) {
+        orient(g.ellipsoid([chestD * 0.62, side * chest * 0.46, bustZ], [r * 0.92, r, r * 0.95], S * 0.025, CHEST), [0, side * 0.25, 1], [1, 0, 0]);
+      }
+    }
+    if (fat > 0.35) {
+      const extra = (fat - 0.35) / 0.65;
+      g.ellipsoid([waistD * (0.45 + 0.25 * extra), 0, f.navelZ - 0.012 * S], [waistD * (0.55 + 0.35 * extra), waist * 0.78, S * 0.07], S * 0.04, BELLY);
+    }
+    const glute = (1 + 0.15 * v.glutes) * pow(fatG, 0.7) * mf(1, 1.08);
+    for (const side of [1, -1]) {
+      g.ellipsoid([-hipD * 0.52, side * hip * 0.44, crotch + 0.058 * S], [S * 0.044 * glute, S * 0.048 * glute, S * 0.058 * glute], S * 0.03, PELVIS);
+    }
+    g.cone(add(neckBase, [0, 0, -0.01 * S]), f.head(-2, 0, -7.2), neckR, neckR * 0.95, S * 0.02, NECK);
+
+    // Arms in a relaxed A pose.
+    const armScale = 1 + 0.04 * v.arm_length, upper = S * 0.186 * armScale, fore = S * 0.146 * armScale;
+    const handScale = 1 + 0.06 * v.hand_size, handL = S * 0.108 * handScale;
+    const armG = (1 + 0.10 * v.arm_girth) * pow(fatG, 0.9) * (1 + 0.25 * (muscle - 0.35) * (0.5 + masc));
+    for (const side of [1, -1]) {
+      const joint = [-0.010 * S, side * (shoulder - 0.02 * S), at(0.93)];
+      const dirU = norm([0.06, side * sin(27 * DEG), -cos(27 * DEG)]), elbow = add(joint, scale(dirU, upper));
+      const dirF = norm([0.16, side * sin(21 * DEG), -cos(21 * DEG)]), wrist = add(elbow, scale(dirF, fore));
+      g.ellipsoid(add(joint, [0, side * 0.012 * S, -0.008 * S]), scale([S * 0.031, S * 0.029, S * 0.040], sqrt(armG)), S * 0.02, ARM);
+      g.cone(joint, elbow, S * mf(0.0275, 0.0240) * armG, S * mf(0.0195, 0.0168) * armG, S * 0.015, ARM);
+      orient(g.ellipsoid(add(lerp3(joint, elbow, 0.55), [0.010 * S, 0, 0]), scale([S * 0.017, S * 0.016, upper * 0.28], armG * (0.85 + 0.3 * muscle)), S * 0.012, ARM), dirU, [1, 0, 0]);
+      g.cone(elbow, wrist, S * mf(0.0195, 0.0168) * armG, S * mf(0.0140, 0.0120) * sqrt(armG), S * 0.012, ARM);
+      orient(g.ellipsoid(lerp3(elbow, wrist, 0.28), scale([S * 0.017, S * 0.019, fore * 0.30], armG), S * 0.012, ARM), dirF, [1, 0, 0]);
+
+      const dirH = norm([0.10, side * sin(18 * DEG), -cos(18 * DEG)]);
+      const palmN = norm(sub([0, -side, 0], scale(dirH, dot([0, -side, 0], dirH))));
+      const handW = S * mf(0.0245, 0.0225) * handScale, handT = S * mf(0.0085, 0.0075) * handScale * sqrt(fatG);
+      orient(g.box(add(wrist, scale(dirH, handL * 0.27)), [handT, handW, handL * 0.27], handT * 0.95, S * 0.008, HAND), dirH, palmN);
+      orient(g.box(add(wrist, scale(dirH, handL * 0.74)), [handT * 0.75, handW * 0.92, handL * 0.23], handT * 0.72, S * 0.008, HAND), dirH, palmN);
+      const forward = scale(norm(cross(palmN, dirH)), side);
+      const off = (o, a, b, c) => add(add(add(o, scale(dirH, a)), scale(palmN, b)), scale(forward, c));
+      const thumb = off(wrist, handL * 0.12, handT * 0.6, handW * 0.75);
+      g.cone(thumb, off(thumb, handL * 0.38, handT * 0.9, handW * 0.25), handT * 0.95, handT * 0.62, S * 0.006, HAND);
+    }
+
+    // Legs.
+    const legG = (1 + 0.10 * v.thigh_girth) * fatG * (1 + 0.15 * (muscle - 0.35));
+    const calfG = (1 + 0.10 * v.calf_girth) * pow(fatG, 0.7) * (1 + 0.2 * (muscle - 0.35));
+    const kneeZ = crotch * 0.605, ankleZ = S * 0.045;
+    const footScale = 1 + 0.05 * v.foot_size, footL = S * 0.152 * footScale, footW = S * mf(0.0285, 0.026) * footScale;
+    for (const side of [1, -1]) {
+      const hipJ = [0, side * hip * 0.50, crotch + 0.045 * S], knee = [0.006 * S, side * hip * 0.42, kneeZ], ankle = [-0.004 * S, side * hip * 0.40, ankleZ];
+      const rHip = S * mf(0.050, 0.054) * legG, rKnee = S * mf(0.0300, 0.0290) * sqrt(legG), rCalf = S * mf(0.031, 0.030) * calfG;
+      g.cone(hipJ, knee, rHip, rKnee, S * 0.03, LEG);
+      orient(g.ellipsoid(add(lerp3(hipJ, knee, 0.52), [rHip * 0.25, 0, 0]), scale([rHip * 0.72, rHip * 0.78, (hipJ[2] - knee[2]) * 0.36], 0.9 + 0.25 * muscle), S * 0.02, LEG), sub(hipJ, knee), [1, 0, 0]);
+      g.ellipsoid(add(knee, [rKnee * 0.45, 0, 0.004 * S]), [rKnee * 0.45, rKnee * 0.6, rKnee * 0.6], S * 0.012, LEG);
+      g.cone(knee, ankle, rKnee * 0.98, S * mf(0.0165, 0.0150), S * 0.015, LEG);
+      orient(g.ellipsoid(add(lerp3(knee, ankle, 0.30), [-rCalf * 0.35, 0, 0]), [rCalf * 0.78, rCalf * 0.86, (knee[2] - ankle[2]) * 0.27], S * 0.015, LEG), sub(knee, ankle), [1, 0, 0]);
+      clip(g.ellipsoid([ankle[0] + footL * 0.27, side * (hip * 0.40 + 0.004 * S), S * 0.006], [footL * 0.52, footW, S * 0.020], S * 0.012, FOOT), [0, 0, -1], [0, 0, 0]);
+      clip(g.ellipsoid([ankle[0] - footL * 0.12, side * hip * 0.40, S * 0.024], [S * 0.026, footW * 0.82, S * 0.024], S * 0.012, FOOT), [0, 0, -1], [0, 0, 0]);
+      g.ellipsoid([ankle[0] + 0.012 * S, side * hip * 0.40, ankleZ * 0.85], [S * 0.030, S * 0.020, S * 0.030], S * 0.014, FOOT);
+    }
+  }
+
+  function addHead(g, f, v) {
+    // Head-local units: a 23 cm head, x forward from the ear line, z up from mid-head.
+    const { hs: s, fem } = f, masc = 1 - fem, H = f.head;
+    const R = (x, y, z, k = 1) => [x * s * k, y * s * f.hw * k, z * s * k];
+    const jaw = 1 + 0.10 * v.jaw_width + 0.05 * masc, chinL = v.chin_length, chinP = v.chin_projection;
+    g.ellipsoid(H(-1, 0, 2.3), R(9.6, 7.4, 9.2), 0, HEAD);
+    g.ellipsoid(H(3.4, 0, -3.2), R(5.4, 4.9, 5.6), 2.4 * s, HEAD);
+    for (const side of [1, -1]) {
+      g.cone(H(-1.4, side * 4.3 * jaw, -6.6), H(6.2 + 0.6 * chinP, side * 1.6 * jaw, -10 - 0.8 * chinL), (1.6 + 0.25 * masc) * s, 1.5 * s, 2.2 * s, HEAD);
+    }
+    g.ellipsoid(H(6.7 + 0.8 * chinP, 0, -9.9 + 0.3 * fem - 0.8 * chinL), R(2, 2.3 * jaw, 1.9 - 0.2 * fem), 1.6 * s, HEAD);
+    const cheek = 1 + 0.30 * v.cheek_fullness, bones = 1 + 0.40 * v.cheekbones;
+    for (const side of [1, -1]) {
+      g.ellipsoid(H(4, side * 3.5, -3.6), R(1.8, 1.7, 2.1, cheek), 2.4 * s, HEAD);
+      g.ellipsoid(H(4.1, side * 4.9, -1.4), R(1.3, 1.6, 1, bones), 2.2 * s, HEAD);
+    }
+    const ridge = 1 + 0.30 * v.brow_ridge + 0.20 * masc;
+    g.ellipsoid(H(8.6 - 2 * ridge, 0, 2.7), R(2 * ridge, 5, 1.25), 2.4 * s, HEAD);
+
+    const nose = 1 + 0.15 * v.nose_size + 0.06 * masc, noseW = 1 + 0.15 * v.nose_width, proj = 0.6 * v.nose_projection, tip = 0.5 * v.nose_tip;
+    g.cone(H(7.6, 0, 1), H(9.9 + proj, 0, -3.5 + tip), 0.62 * s * nose, 0.85 * s * nose, 0.9 * s, HEAD);
+    g.ellipsoid(H(9.7 + proj, 0, -3.8 + tip), R(0.95, 1.1 * noseW, 0.9, nose), 0.6 * s, HEAD);
+    for (const side of [1, -1]) g.ellipsoid(H(8.5, side * 1.35 * noseW * nose, -4.25), R(0.85, 0.7 * noseW, 0.62, nose), 0.6 * s, HEAD);
+
+    const lips = 1 + 0.25 * v.lip_fullness + 0.10 * fem, mouth = 1 + 0.12 * v.mouth_width;
+    g.ellipsoid(H(7.95, 0, -6.2), R(0.56 * lips, 1.45 * mouth, 0.40 * lips), 0.8 * s, HEAD, LIPS);
+    g.ellipsoid(H(7.85, 0, -7), R(0.64 * lips, 1.35 * mouth, 0.48 * lips), 0.8 * s, HEAD, LIPS);
+    for (const side of [1, -1]) {
+      g.ellipsoid(H(7.7, side * 1.05 * mouth, -6.3), R(0.42 * lips, 1.25 * mouth, 0.30 * lips), 0.6 * s, HEAD, LIPS);
+      g.ellipsoid(H(7.6, side * 0.95 * mouth, -6.95), R(0.48 * lips, 1.15 * mouth, 0.34 * lips), 0.6 * s, HEAD, LIPS);
+    }
+
+    for (const side of [1, -1]) {
+      const out = (10 + 12 * v.ear_protrusion) * DEG;
+      orient(g.ellipsoid(H(-1.3, side * (7.1 + 0.5 * v.ear_protrusion), -1), R(1.7, 0.75, 3.1, 1 + 0.10 * v.ear_size), 0.5 * s, HEAD),
+        [-sin(15 * DEG), 0, cos(15 * DEG)], [cos(out), -side * sin(out), 0]);
+    }
+
+    // The eye opening: an almond cut through the skin in front of each eyeball.
+    f.eyes.forEach((eye, i) => {
+      const side = i ? -1 : 1, r = f.eyeR;
+      const almond = g.ellipsoid(add(eye, [r * 0.95, 0, 0]), [r * 0.80, r * 1.22, r * (0.40 + 0.09 * v.eye_opening)], 0.35 * s, HEAD);
+      orient(almond, [0, -side * sin(7 * DEG), cos(7 * DEG)], [1, 0, 0]);
+      almond.op = SUBTRACT;
+    });
+
+    const hair = v.hair_length, vol = v.hair_volume;
+    const capT = 0.12 + 0.9 * clamp(hair / 0.3, 0, 1) * (1 + 0.4 * vol), framing = smoothstep(0.35, 0.65, hair);
+    clip(g.ellipsoid(H(-1, 0, 2.4), R(9.6 + capT, 7.4 + capT, 9.2 + capT), 0.3 * s, HEAD, HAIR),
+      [lerp(0.64, 0.95, framing), 0, lerp(-0.77, -0.31, framing)], H(7.2, 0, 7.4), 0.5 * s);
+    if (hair > 0.3) {
+      const t = (hair - 0.3) / 0.7;
+      g.ellipsoid(H(-6.9, 0, 1 - 13 * t), R(3.4 + 0.6 * vol, 6.6 * (1 + 0.12 * vol), 6 + 15 * t), 2 * s, HEAD, HAIR);
+    }
+    if (hair > 0.45) {
+      const t = (hair - 0.45) / 0.55;
+      for (const side of [1, -1]) {
+        orient(g.ellipsoid(H(-3.4, side * (6.9 + 0.3 * vol), -1 - 7 * t), R(2.6, 1.1 + 0.3 * vol, 4.5 + 8 * t), 1.6 * s, HEAD, HAIR), [0.25, 0, 1], [1, 0, 0]);
+      }
+    }
+    const beard = v.beard;
+    if (beard > 0.05) {
+      const zone = g.ellipsoid(H(2.6, 0, -8.6), R(8.2, 7.4, 6), 0.35 * s, HEAD, HAIR);
+      zone.op = GROW; zone.thickness = (0.10 + 0.9 * beard) * s;
+      clip(zone, [0.494, 0, 0.869], H(0, 0, -3), 0.35 * s);
+      if (beard > 0.25) {
+        const lip = g.ellipsoid(H(8.2, 0, -5.3), R(1.6, 2.5 * mouth, 0.55), 0.3 * s, HEAD, HAIR);
+        lip.op = GROW; lip.thickness = (0.08 + 0.35 * beard) * s;
+      }
+    }
+  }
+
+  // Skin points become eyebrows or underwear by where they are. The body always wears underwear.
+  function classify(f, x, y, z) {
+    const surface = hitSurface, region = hitRegion;
+    if (surface !== SKIN) return surface;
+    if (region === HEAD) {
+      const lx = (x - f.origin[0]) / f.hs, ly = abs(y / (f.hs * f.hw)), lz = (z - f.origin[2]) / f.hs;
+      if (lx < 4.5 || ly < 0.9 || ly > 5.1) return SKIN;
+      const t = (ly - 0.9) / 4.2;
+      const half = (0.40 - 0.20 * t) * (1 + 0.45 * f.brow) * (0.85 + 0.15 * (1 - f.fem));
+      return abs(lz - (2.55 + 0.75 * t - 0.65 * t * t)) < half ? HAIR : SKIN;
+    }
+    if (region === PELVIS || region === BELLY || region === LEG) {
+      const line = f.crotch - 0.025 * f.S + 0.075 * f.S * smoothstep(0.15, 1, abs(y) / f.hipHalf);
+      if (z <= f.crotch + 0.088 * f.S && z >= line) return CLOTH;
+    }
+    if (f.top && (region === CHEST || region === BELLY) && z >= f.bustZ - 0.050 * f.S && z <= f.bustZ + 0.042 * f.S) return CLOTH;
+    return SKIN;
+  }
+
+  // ---- mesher (surface nets on blocks of 8 cells; only blocks near the surface do any work)
+  const N = 8, C = N + 1;
+  const EDGES = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+
+  // Blocks whose shapes did not change since the last build are reused: moving a face slider then
+  // costs only the head. The cache holds one block per place and grid size.
+  const cache = new Map();
+  function cachedBlock(prims, f, slot, ox, oy, oz, cell) {
+    const near = nearby(prims, ox, oy, oz, cell);
+    const key = [ox, oy, oz, f.key, near.some((p) => p.region === HEAD) ? f.brow : "", ...near.map((p) => p.key)].join("|");
+    const place = cell + ":" + slot, old = cache.get(place);
+    if (old && old.key === key) return old.block;
+    const block = near.length ? buildBlock(near, f, ox, oy, oz, cell) : null;
+    cache.set(place, { key, block });
+    return block;
+  }
+  function nearby(prims, ox, oy, oz, cell) {
+    const half = 0.5 * N * cell, diag = half * 1.7320508, cx = ox + half, cy = oy + half, cz = oz + half;
+    const slack = 2 * cell + 0.5;
+    const gap = prims.map((p) => sqrt((cx - p.bx) ** 2 + (cy - p.by) ** 2 + (cz - p.bz) ** 2) - p.radius - diag);
+    let near = [], reach = 0;
+    for (let pass = 0; pass < 8; pass++) {
+      near = prims.filter((p, i) => gap[i] < 1.25 * p.blend + reach + slack);
+      let widest = 0;
+      for (const p of near) widest = max(widest, p.blend);
+      if (widest <= reach) break;
+      reach = widest;
+    }
+    return near;
+  }
+
+  function buildBlock(near, f, ox, oy, oz, cell) {
+    const half = 0.5 * N * cell;
+    if (abs(evaluate(near, ox + half, oy + half, oz + half)) > 1.75 * half * 1.7320508 + cell) return null;
+    const out = { pos: [], nrm: [], cls: [] };
+
+    const d = new Float32Array(C * C * C);
+    let inside = false, outside = false;
+    for (let k = 0, at = 0; k < C; k++) for (let j = 0; j < C; j++) for (let i = 0; i < C; i++) {
+      const e = evaluate(near, ox + i * cell, oy + j * cell, oz + k * cell);
+      d[at++] = e;
+      if (e < 0) inside = true; else outside = true;
+    }
+    if (!inside || !outside) return null;
+
+    const vertex = new Int32Array(N * N * N).fill(-1);
+    const eps = max(0.02, cell * 0.1), corner = new Float64Array(8);
+    let gx = 0, gy = 0, gz = 0;
+    const gradient = (x, y, z) => {
+      const a = evaluate(near, x + eps, y - eps, z - eps), b = evaluate(near, x - eps, y - eps, z + eps);
+      const c = evaluate(near, x - eps, y + eps, z - eps), e = evaluate(near, x + eps, y + eps, z + eps), q = 1 / (4 * eps);
+      gx = (a - b - c + e) * q; gy = (-a - b + c + e) * q; gz = (-a + b - c + e) * q;
+      return (a + b + c + e) * 0.25;
+    };
+    for (let k = 0; k < N; k++) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      let mask = 0;
+      for (let c = 0; c < 8; c++) {
+        corner[c] = d[((k + (c >> 2)) * C + j + ((c >> 1) & 1)) * C + i + (c & 1)];
+        if (corner[c] < 0) mask |= 1 << c;
+      }
+      if (mask === 0 || mask === 255) continue;
+      let sx = 0, sy = 0, sz = 0, n = 0;
+      for (const [a, b] of EDGES) {
+        const da = corner[a], db = corner[b];
+        if (da < 0 === db < 0) continue;
+        const t = da / (da - db);
+        sx += lerp(a & 1, b & 1, t); sy += lerp((a >> 1) & 1, (b >> 1) & 1, t); sz += lerp(a >> 2, b >> 2, t); n++;
+      }
+      let x = ox + (i + sx / n) * cell, y = oy + (j + sy / n) * cell, z = oz + (k + sz / n) * cell;
+      const e = gradient(x, y, z), g2 = gx * gx + gy * gy + gz * gz;
+      if (g2 > 1e-8) {
+        let step = e / g2;
+        const l = abs(step) * sqrt(g2);
+        if (l > cell) step *= cell / l;
+        x -= gx * step; y -= gy * step; z -= gz * step;
+        gradient(x, y, z);
+      }
+      const l = sqrt(gx * gx + gy * gy + gz * gz) || 1;
+      vertex[(k * N + j) * N + i] = out.cls.length;
+      out.pos.push(x, y, z);
+      out.nrm.push(gx / l, gy / l, gz / l);
+      evaluate(near, x, y, z);
+      out.cls.push(classify(f, x, y, z));
+    }
+    return { d, vertex, pos: new Float32Array(out.pos), nrm: new Float32Array(out.nrm), cls: new Uint8Array(out.cls) };
+  }
+
+  // Triangles whose corners disagree on the surface are split twice, so borders look smooth.
+  function refine(prims, f, out, tris) {
+    const { pos, nrm, cls } = out;
+    const classAt = (x, y, z) => { evaluate(prims, x, y, z); return classify(f, x, y, z); };
+    for (let level = 0; level < 2; level++) {
+      const middles = new Map(), next = [];
+      const split = (a, b) => {
+        if (cls[a] === cls[b]) return -1;
+        const key = min(a, b) * 67108864 + max(a, b);
+        let m = middles.get(key);
+        if (m !== undefined) return m;
+        m = cls.length;
+        const p = [0, 1, 2].map((c) => (pos[a * 3 + c] + pos[b * 3 + c]) * 0.5);
+        pos.push(...p);
+        nrm.push(...norm([0, 1, 2].map((c) => nrm[a * 3 + c] + nrm[b * 3 + c])));
+        cls.push(classAt(...p));
+        middles.set(key, m);
+        return m;
+      };
+      for (let t = 0; t < tris.length; t += 3) {
+        const v = [tris[t], tris[t + 1], tris[t + 2]];
+        if (cls[v[0]] === cls[v[1]] && cls[v[1]] === cls[v[2]]) { next.push(v[0], v[1], v[2]); continue; }
+        const m = [split(v[0], v[1]), split(v[1], v[2]), split(v[2], v[0])];
+        const count = m.filter((e) => e >= 0).length;
+        const r = count === 1 ? m.findIndex((e) => e >= 0) : count === 2 ? (m.findIndex((e) => e < 0) + 1) % 3 : 0;
+        const a = v[r], b = v[(r + 1) % 3], c = v[(r + 2) % 3], ab = m[r], bc = m[(r + 1) % 3], ca = m[(r + 2) % 3];
+        if (count === 1) next.push(a, ab, c, ab, b, c);
+        else if (count === 2) next.push(ab, b, bc, a, ab, bc, a, bc, c);
+        else next.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca);
+      }
+      tris = next;
+    }
+    const kinds = new Uint8Array(tris.length / 3);
+    for (let t = 0; t < kinds.length; t++) {
+      const a = tris[t * 3], b = tris[t * 3 + 1], c = tris[t * 3 + 2];
+      if (cls[a] === cls[b] || cls[a] === cls[c]) kinds[t] = cls[a];
+      else if (cls[b] === cls[c]) kinds[t] = cls[b];
+      else kinds[t] = classAt(...[0, 1, 2].map((k) => (pos[a * 3 + k] + pos[b * 3 + k] + pos[c * 3 + k]) / 3));
+    }
+    return { tris, kinds };
+  }
+
+  function addEye(parts, center, radius) {
+    const RINGS = 18, SEGMENTS = 28, irisCos = cos(31 * DEG), pupilCos = cos(13 * DEG);
+    const point = (ring, seg) => {
+      const a = (Math.PI * ring) / RINGS, b = (2 * Math.PI * seg) / SEGMENTS;
+      return [cos(a), sin(a) * cos(b), sin(a) * sin(b)];
+    };
+    for (let ring = 0; ring < RINGS; ring++) for (let seg = 0; seg < SEGMENTS; seg++) {
+      const n = [point(ring, seg), point(ring + 1, seg), point(ring + 1, seg + 1), point(ring, seg + 1)];
+      const mid = norm(add(add(n[0], n[1]), add(n[2], n[3])));
+      const part = parts[mid[0] > pupilCos ? PUPIL : mid[0] > irisCos ? IRIS : SCLERA];
+      const first = part.pos.length / 3;
+      for (const q of n) { part.pos.push(...add(center, scale(q, radius))); part.nrm.push(...q); }
+      part.idx.push(first, first + 1, first + 2, first, first + 2, first + 3);
+    }
+  }
+
+  function shapesOf(values) {
+    const f = makeFigure(values), g = new Shapes();
+    addTorso(g, f, values);
+    addHead(g, f, values);
+    f.key = [f.S, f.crotch, f.hipHalf, f.bustZ, f.fem, f.hs, f.hw].join();
+    const prims = g.prims.map(finalize);
+    for (const p of prims) p.key = Object.values(p).join();
+    return { f, prims };
+  }
+  // Head height over body height, leg length over body height: the adult-only check of body.cpp.
+  function proportions(values) {
+    const f = makeFigure(values), head = f.headH / f.S, leg = f.crotch / f.S;
+    return { adult: f.S >= 150 && head <= 0.145 && leg >= 0.44, head, leg };
+  }
+
+  // The grid around a body, and its blocks. Several workers can share a body: each one builds the
+  // blocks of its own part, and assemble() joins them.
+  function gridOf(prims, cell) {
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], pad = 2 * cell + 0.5;
+    for (const p of prims) {
+      if (p.op !== UNION) continue;
+      const r = p.radius + p.blend;
+      [p.bx, p.by, p.bz].forEach((c, i) => { lo[i] = min(lo[i], c - r); hi[i] = max(hi[i], c + r); });
+    }
+    for (let i = 0; i < 3; i++) { lo[i] -= pad; hi[i] += pad; }
+    lo[2] = max(lo[2], -pad);
+    const [bx, by, bz] = [0, 1, 2].map((i) => ceil(max(1, ceil((hi[i] - lo[i]) / cell)) / N));
+    return { lo, bx, by, bz, count: bx * by * bz };
+  }
+  // Returns [[slot, block], ...] for the blocks of this part that hold a piece of the surface.
+  function buildPart(values, cell, part = 0, parts = 1) {
+    const { f, prims } = shapesOf(values), { lo, bx, by, count } = gridOf(prims, cell), size = N * cell, found = [];
+    for (let slot = part; slot < count; slot += parts) {
+      const i = slot % bx, j = floor(slot / bx) % by, k = floor(slot / (bx * by));
+      const block = cachedBlock(prims, f, slot, lo[0] + i * size, lo[1] + j * size, lo[2] + k * size, cell);
+      if (block) found.push([slot, block]);
+    }
+    return found;
+  }
+
+  // Returns { sections: [{surface, positions, normals, indices}], layout, missing }.
+  const build = (values, cell) => assemble(values, cell, buildPart(values, cell));
+  function assemble(values, cell, found) {
+    const { f, prims } = shapesOf(values), { bx, by, bz, count } = gridOf(prims, cell);
+    const blocks = new Array(count).fill(null), base = new Int32Array(count), out = { pos: [], nrm: [], cls: [] };
+    for (const [slot, block] of found.sort((a, b) => a[0] - b[0])) {
+      blocks[slot] = block;
+      base[slot] = out.cls.length;
+      for (const c of block.cls) out.cls.push(c);
+      for (const c of block.pos) out.pos.push(c);
+      for (const c of block.nrm) out.nrm.push(c);
+    }
+
+    let tris = [], missing = 0;
+    const vertexOf = (x, y, z) => {
+      if (x < 0 || y < 0 || z < 0) return -1;
+      if (x >> 3 >= bx || y >> 3 >= by || z >> 3 >= bz) return -1;
+      const slot = ((z >> 3) * by + (y >> 3)) * bx + (x >> 3), block = blocks[slot];
+      const v = block ? block.vertex[((z & 7) * N + (y & 7)) * N + (x & 7)] : -1;
+      return v < 0 ? -1 : base[slot] + v;
+    };
+    const { pos } = out;
+    const far2 = (a, b) => (pos[a * 3] - pos[b * 3]) ** 2 + (pos[a * 3 + 1] - pos[b * 3 + 1]) ** 2 + (pos[a * 3 + 2] - pos[b * 3 + 2]) ** 2;
+    blocks.forEach((block, slot) => {
+      if (!block) return;
+      const X = (slot % bx) * N, Y = (floor(slot / bx) % by) * N, Z = floor(slot / (bx * by)) * N, d = block.d;
+      for (let k = 0; k < N; k++) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const at = (k * C + j) * C + i, from = d[at] < 0, x = X + i, y = Y + j, z = Z + k;
+        for (let axis = 0; axis < 3; axis++) {
+          if (from === d[at + (axis === 0 ? 1 : axis === 1 ? C : C * C)] < 0) continue;
+          const a = axis === 0 ? vertexOf(x, y - 1, z - 1) : axis === 1 ? vertexOf(x - 1, y, z - 1) : vertexOf(x - 1, y - 1, z);
+          let b = axis === 0 ? vertexOf(x, y, z - 1) : axis === 1 ? vertexOf(x - 1, y, z) : vertexOf(x, y - 1, z);
+          const c = vertexOf(x, y, z);
+          let e = axis === 0 ? vertexOf(x, y - 1, z) : axis === 1 ? vertexOf(x, y, z - 1) : vertexOf(x - 1, y, z);
+          if (a < 0 || b < 0 || c < 0 || e < 0) { missing++; continue; }
+          if (!from) [b, e] = [e, b];
+          if (far2(b, e) < far2(a, c)) tris.push(a, b, e, b, c, e); else tris.push(a, b, c, a, c, e);
+        }
+      }
+    });
+    const refined = refine(prims, f, out, tris);
+    tris = refined.tris;
+
+    const parts = SURFACES.map(() => ({ pos: [], nrm: [], idx: [], map: new Map() }));
+    refined.kinds.forEach((kind, t) => {
+      const part = parts[kind];
+      for (let c = 0; c < 3; c++) {
+        const v = tris[t * 3 + c];
+        let m = part.map.get(v);
+        if (m === undefined) {
+          part.map.set(v, (m = part.pos.length / 3));
+          part.pos.push(out.pos[v * 3], out.pos[v * 3 + 1], out.pos[v * 3 + 2]);
+          part.nrm.push(out.nrm[v * 3], out.nrm[v * 3 + 1], out.nrm[v * 3 + 2]);
+        }
+        part.idx.push(m);
+      }
+    });
+    for (const eye of f.eyes) addEye(parts, eye, f.eyeR);
+    const sections = [];
+    parts.forEach((p, surface) => {
+      if (p.idx.length) sections.push({ surface, positions: new Float32Array(p.pos), normals: new Float32Array(p.nrm), indices: new Uint32Array(p.idx) });
+    });
+    return { sections, missing, layout: { height: f.S, headHeight: f.headH, head: f.origin, brows: [f.hs, f.hw, (1 + 0.45 * f.brow) * (0.85 + 0.15 * (1 - f.fem))] } };
+  }
+
+  return { SURFACES, loadTable, defaults, clampValues, writePreset, readPreset, colors, proportions, build, buildPart, assemble, shapesOf, evaluate };
+})();
+if (typeof module !== "undefined") module.exports = RadiciBody;

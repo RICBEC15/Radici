@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radici character editor</title>
+<meta name="claude:search" content="Character creator for the player's hero in the game Radici, the Immortal. Shape an adult body, face, skin, eyes, hair and beard with sliders and see the 3D figure change on a dark red stage, under daylight, firelight, studio or night light. Undo, lock, randomize, compare, save several characters and copy or download them. Also known as a character customizer or avatar editor.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2b1110;--panel:#1f0c0c;--field:#3a1a18;--line:#5b2f2a;--ink:#fbeee8;--soft:#d9b9ae;--accent:#9ed8e6;--on:#0d2a31}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+h1{font-size:32px}h2{font-size:22px}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--soft)}
+button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],button[aria-selected=true],.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#app{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,34vw,430px);height:100%}
+#stage{position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#tools{position:absolute;inset:auto 0 0;padding:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;pointer-events:none}
+#tools>*{pointer-events:auto}
+.set{display:flex}.set button{border-radius:0;margin-left:-1px}.set button:first-child{border-radius:8px 0 0 8px;margin:0}.set button:last-child{border-radius:0 8px 8px 0}
+#say{position:absolute;inset:16px 16px auto;text-align:center;pointer-events:none;text-shadow:0 1px 4px #000}
+#panel{background:var(--panel);overflow-y:auto;padding:20px 20px 40px;display:flex;flex-direction:column;gap:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>button{flex:1 1 auto}
+label.field{display:grid;gap:4px;color:var(--soft)}
+input[type=text],textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+#tabs{display:flex;flex-wrap:wrap;gap:6px}#tabs button{padding:0 12px}
+.slider{display:grid;grid-template-columns:minmax(0,1fr) auto 44px 44px;align-items:center;column-gap:4px;border-top:1px solid var(--line);padding:4px 0 8px}
+.slider output{font-variant-numeric:tabular-nums;color:var(--soft);padding-right:4px}
+.slider button{padding:0;border-color:transparent;background:none;color:var(--soft);display:grid;place-items:center}
+.slider button[aria-pressed=true]{color:var(--accent)}
+.slider svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.slider input,.ends{grid-column:1/-1}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;margin:0;background:none;--track:var(--line);cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--track)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--track)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;border:3px solid var(--panel);background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;border:3px solid var(--panel);background:var(--accent)}
+section{display:grid;gap:10px}
+.saved{display:flex;gap:8px}.saved button:first-child{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.soft{color:var(--soft)}
+dialog{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:20px}
+dialog::backdrop{background:#000a}
+dialog form{display:grid;gap:14px}
+textarea{height:180px;font:14px/1.4 ui-monospace,monospace;resize:vertical}
+@media(max-width:660px){
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:48% minmax(0,1fr)}
+  #tools{padding:8px;gap:6px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}#tools>*{flex:none}
+  #panel{padding:16px 16px 32px}h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="view" tabindex="0" role="img" aria-label="The Immortal in 3D. Drag to turn, scroll to zoom, or use the arrow keys."></canvas>
+    <p id="say" role="status">Shaping the body…</p>
+    <div id="tools">
+      <div class="set" role="group" aria-label="View"><button id="view-body" aria-pressed="true">Whole body</button><button id="view-face" aria-pressed="false">Face</button></div>
+      <div class="set" role="group" aria-label="Light" id="lights"></div>
+      <button id="turn" aria-pressed="false">Turntable</button>
+      <button id="before" aria-pressed="false">Show before</button>
+    </div>
+  </main>
+  <aside id="panel">
+    <h1>The Immortal</h1>
+    <label class="field" for="name">Name<input id="name" type="text" maxlength="40" autocomplete="off" placeholder="What will they call you?"></label>
+    <div class="row"><button id="undo">Undo</button><button id="redo">Redo</button><button id="random">Randomize</button><button id="reset">Reset</button></div>
+    <div id="tabs" role="tablist" aria-label="Part of the body"></div>
+    <section id="sliders" role="tabpanel"></section>
+    <section><h2>Starting looks</h2><div class="row" id="looks"></div></section>
+    <section>
+      <h2>Your characters</h2>
+      <div id="saves" style="display:grid;gap:8px"></div>
+      <div class="row"><button id="save" class="main">Save character</button><button id="share">Export</button><button id="open">Import</button></div>
+      <p class="soft">Saved in this browser only. Export a character to keep it or to open it in the game's editor.</p>
+    </section>
+  </aside>
+</div>
+<dialog id="dialog"><form method="dialog">
+  <h2 id="dialog-title"></h2><p id="dialog-text" class="soft"></p>
+  <textarea id="code" aria-labelledby="dialog-title" spellcheck="false"></textarea>
+  <input id="file" type="file" accept=".json,application/json" aria-label="Character file">
+  <p id="dialog-say" role="status"></p>
+  <div class="row"><button id="act" type="button" class="main"></button><button id="download" type="button">Download file</button><button>Close</button></div>
+</form></dialog>
+<script type="application/json" id="params">/*PARAMS*/</script>
+<script id="body-code">/*BODY*/</script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const B = RadiciBody, table = B.loadTable(JSON.parse($("params").textContent));
+// The hidden sliders of the table belong to the game's own editor: this page never shows them.
+const shown = table.sliders.filter((s) => s.enabled && !s.hidden);
+const groups = table.groups.filter((g) => shown.some((s) => s.group === g.id));
+const byId = Object.fromEntries(shown.map((s) => [s.id, s]));
+const FACE_GROUPS = ["head", "face", "colors", "hair"], COLORS = ["skin_tone", "skin_undertone", "eye_color", "hair_color", "hair_gray"];
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const KEY = "radici.immortal.v1";
+
+// ---- state
+const LOOKS = [
+  ["Balanced", {}],
+  ["Hunter", { height: 184, muscle: .62, body_fat: .18, frame: .2, shoulder_width: .3, jaw_width: .3, skin_tone: .55, eye_color: .1, hair_color: .08, hair_length: .5, beard: .45, brow_ridge: .3 }],
+  ["Gatherer", { body_base: 1, height: 168, body_fat: .36, beard: 0, skin_tone: .72, eye_color: .05, hair_color: .03, hair_length: .75, hair_volume: .6, lip_fullness: .5, nose_width: .4, cheekbones: .3 }],
+  ["Runner", { body_base: .85, height: 176, muscle: .45, body_fat: .15, frame: -.4, leg_length: .6, beard: 0, skin_tone: .9, eye_color: .02, hair_color: 0, hair_length: .12, cheekbones: .6, neck_length: .4 }],
+  ["Stone bearer", { height: 192, muscle: .85, body_fat: .5, frame: .8, shoulder_width: .6, neck_thickness: .6, skin_tone: .2, eye_color: .75, hair_color: .55, hair_length: .3, beard: .8, nose_size: .4 }],
+  ["Elder", { height: 172, muscle: .25, body_fat: .3, skin_tone: .4, eye_color: .85, hair_gray: .9, hair_length: .65, beard: .9, cheek_fullness: -.6, nose_size: .3, brow_thickness: .5 }],
+];
+const fresh = () => ({ name: "", values: B.defaults(table), fromPhoto: false });
+const clean = (c) => ({ name: String(c?.name ?? "").slice(0, 40), values: B.clampValues(table, c?.values ?? {}).values, fromPhoto: c?.fromPhoto === true });
+let kept = {};
+try { kept = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch {}
+kept = window.claude?.hot?.data?.now ? window.claude.hot.data : kept;
+let now = kept.now ? clean(kept.now) : fresh();
+let saves = Array.isArray(kept.saves) ? kept.saves.map(clean) : [];
+let locks = new Set(Array.isArray(kept.locks) ? kept.locks.filter((id) => byId[id]) : []);
+let group = groups.some((g) => g.id === kept.group) ? kept.group : groups[0].id;
+let light = kept.light ?? "daylight";
+let past = [], future = [], settled = { ...now.values }, before = { ...now.values }, comparing = false;
+const state = () => ({ now, saves, locks: [...locks], group, light });
+window.claude?.hot?.snapshot?.(state);
+function keep() {
+  try { localStorage.setItem(KEY, JSON.stringify(state())); return true; } catch { return false; }
+}
+const same = (a, b) => table.sliders.every((s) => a[s.id] === b[s.id]);
+
+// ---- the body: several workers share each build; a coarse draft first, finer once you stop
+const code = $("body-code").textContent + `;onmessage=({data:{id,values,cell,part,parts}})=>postMessage({id,found:RadiciBody.buildPart(values,cell,part,parts)});`;
+let workers = [];
+try {
+  const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+  workers = Array.from({ length: Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) }, () => new Worker(url));
+} catch {}
+let job = 0, busy = null, wanted = null, timer = 0;
+for (const w of workers) {
+  w.onmessage = ({ data }) => {
+    if (!busy || data.id !== busy.id) return;
+    busy.found.push(...data.found);
+    if (--busy.left) return;
+    const done = busy;
+    busy = null;
+    finish(done);
+  };
+  w.onerror = (e) => { e.preventDefault(); workers = []; busy = null; if (wanted) start(); };
+}
+function finish({ values, cell, found }) {
+  showBody(B.assemble(values, cell, found));
+  $("say").textContent = "";
+  if (wanted) return start();
+  const finer = cell > 1 ? 1 : cell > 0.6 ? 0.6 : 0;
+  if (finer) timer = setTimeout(() => { wanted = { values, cell: finer }; start(); }, finer === 1 ? 120 : 700);
+}
+function start() {
+  if (busy || !wanted) return;
+  const { values, cell } = wanted;
+  wanted = null;
+  if (!workers.length) return finish({ values, cell, found: B.buildPart(values, cell) });
+  busy = { id: ++job, values, cell, found: [], left: workers.length };
+  workers.forEach((w, part) => w.postMessage({ id: job, values, cell, part, parts: workers.length }));
+}
+let shape = "";
+function draw() {
+  const values = { ...(comparing ? before : now.values) };
+  colors = B.colors(table, values).flat();
+  paint();
+  const next = table.sliders.filter((s) => !COLORS.includes(s.id)).map((s) => values[s.id]).join();
+  if (next === shape) return;
+  shape = next;
+  clearTimeout(timer);
+  wanted = { values, cell: 2 };
+  start();
+}
+
+// ---- the stage (WebGL 2): one key light with a shadow, a fill, a rim and the sky
+const LIGHTS = {
+  daylight: { label: "Daylight", key: [.7, .55, .75], keyColor: [2.5, 2.3, 2.05], fill: [.5, -.8, .2], fillColor: [.35, .42, .5], rimColor: [.5, .6, .7], sky: [.42, .45, .5], ground: [.22, .13, .1], back: [.36, .12, .085] },
+  firelight: { label: "Firelight", key: [.8, .45, -.12], keyColor: [3.2, 1.35, .42], fill: [.3, -.8, .3], fillColor: [.16, .1, .12], rimColor: [.2, .3, .5], sky: [.09, .08, .12], ground: [.32, .12, .04], back: [.13, .03, .018] },
+  studio: { label: "Studio", key: [.75, -.6, .5], keyColor: [2.3, 2.25, 2.2], fill: [.6, .8, .1], fillColor: [.8, .78, .76], rimColor: [1, 1, 1], sky: [.36, .35, .35], ground: [.2, .18, .17], back: [.2, .065, .055] },
+  night: { label: "Night", key: [.4, .7, .7], keyColor: [.55, .75, 1.15], fill: [.5, -.8, .1], fillColor: [.08, .1, .18], rimColor: [.35, .55, .9], sky: [.07, .09, .16], ground: [.04, .03, .05], back: [.02, .018, .04] },
+};
+if (!LIGHTS[light]) light = "daylight";
+const canvas = $("view"), gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+let colors = new Array(21).fill(0), layout = { height: 180, headHeight: 23, head: [0, 0, 168], brows: [1, 1, 1] }, count = 0, queued = false;
+const cam = { yaw: .45, pitch: .06, zoom: 0, spin: false }; // zoom 0 = whole body, 1 = face
+let zoomTo = 0;
+const norm = (a) => { const l = Math.hypot(...a) || 1; return a.map((c) => c / l); };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const mul = (a, b) => { const o = []; for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o.push(a[r] * b[c * 4] + a[r + 4] * b[c * 4 + 1] + a[r + 8] * b[c * 4 + 2] + a[r + 12] * b[c * 4 + 3]); return o; };
+const look = (eye, at) => { const z = norm(eye.map((c, i) => c - at[i])), x = norm(cross([0, 0, 1], z)), y = cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]; };
+let gpu = null;
+function setup() {
+  const program = (vs, fs) => {
+    const p = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, "#version 300 es\nprecision highp float;precision highp sampler2DShadow;\n" + src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    return { p, u: (n) => gl.getUniformLocation(p, n) };
+  };
+  const main = program(`
+layout(location=0) in vec3 pos;layout(location=1) in vec3 nrm;layout(location=2) in float kind;
+uniform mat4 cam,sun;out vec3 P,N;out vec4 L;flat out int K;
+void main(){P=pos;N=nrm;K=int(kind);L=sun*vec4(pos+nrm*.5,1.);gl_Position=cam*vec4(pos,1.);}`, `
+in vec3 P,N;in vec4 L;flat in int K;out vec4 o;
+uniform vec3 head,brows,colors[7],eye,key,keyC,fill,fillC,rimC,sky,ground,back;uniform sampler2DShadow shadow;
+float lit(){vec3 s=L.xyz*.5+.5;if(any(greaterThan(abs(L.xyz),vec3(1))))return 1.;float a=0.;
+ for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)a+=texture(shadow,vec3(s.xy+vec2(i,j)*1.3/1024.,s.z-.0025));return a/9.;}
+vec3 tone(vec3 c){c*=.5;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
+void main(){vec3 n=normalize(N),v=normalize(eye-P),h=normalize(key+v);float s=lit();
+ if(K==7){float r=length(P.xy)/170.;vec3 c=back*.62*(ground+sky+keyC*max(key.z,.12)*.42*s);
+  o=vec4(tone(mix(c,back,smoothstep(.25,1.,r))),1);return;}
+ // Eyebrows per pixel, with the band of classify() in body.js: the mesh alone is too coarse for them.
+ int k=K;float brow=0.;vec3 q=(P-head)/brows.x;q.y=abs(q.y/brows.y);
+ if((k==0||k==2)&&q.x>4.5&&q.y>.5&&q.y<5.5){float t=(q.y-.9)/4.2,off=abs(q.z-(2.55+.75*t-.65*t*t));
+  if(off<1.){k=0;brow=smoothstep(.07,-.07,off-(.4-.2*t)*brows.z)*smoothstep(.8,1.,q.y)*smoothstep(5.2,5.,q.y);}}
+ vec3 c=mix(colors[k],colors[2],brow);float gloss=30.,shine=.05;vec3 wrap=vec3(0);
+ if(k<=1){wrap=vec3(.32,.12,.07);if(K==1){gloss=50.;shine=.11;}}
+ if(k==2){float f=sin(P.y*21.+sin(P.z*1.3)*1.2+P.x*8.)*sin(P.y*13.-P.x*17.+P.z)*.5+.5;c*=.88+.2*f;gloss=18.;shine=.06;}
+ if(K==3)shine=.01;
+ if(K>=4){gloss=260.;shine=1.1;}
+ float nl=dot(n,key);vec3 d=max((nl+wrap)/(1.+wrap),0.)*mix(vec3(s),vec3(1),wrap*.35);
+ vec3 a=c*(mix(ground,sky,n.z*.5+.5)+keyC*d+fillC*max(dot(n,fill)*.7+.3,0.));
+ a+=keyC*s*shine*pow(max(dot(n,h),0.),gloss)*step(0.,nl);
+ float e=pow(1.-max(dot(n,v),0.),3.);if(K<4)a+=rimC*e*(.12+c*.5)*(n.z*.4+.6);
+ o=vec4(tone(a),1);}`);
+  const depth = program(`layout(location=0) in vec3 pos;uniform mat4 sun;void main(){gl_Position=sun*vec4(pos,1.);}`, `void main(){}`);
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 1024, 1024);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+  const fbo = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0);
+  gl.drawBuffers([gl.NONE]);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const buffers = () => {
+    const vao = gl.createVertexArray(), vbo = gl.createBuffer(), ibo = gl.createBuffer();
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+    [[3, 0], [3, 12], [1, 24]].forEach(([n, at], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 28, at); });
+    return { vao, vbo, ibo };
+  };
+  const body = buffers(), floor = buffers(), R = 900;
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([[-R, -R], [R, -R], [R, R], [-R, R]].flatMap(([x, y]) => [x, y, 0, 0, 0, 1, 7])), gl.STATIC_DRAW);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.CULL_FACE);
+  gpu = { main, depth, fbo, tex, body, floor };
+}
+let mesh = null;
+function showBody(m) {
+  mesh = m;
+  layout = m.layout;
+  if (gpu) upload();
+  paint();
+}
+function upload() {
+  let vertices = 0;
+  count = 0;
+  for (const s of mesh.sections) { vertices += s.positions.length / 3; count += s.indices.length; }
+  const data = new Float32Array(vertices * 7), index = new Uint32Array(count);
+  let v = 0, i = 0;
+  for (const s of mesh.sections) {
+    const first = v;
+    for (let k = 0; k < s.positions.length; k += 3, v++) {
+      data.set([s.positions[k], s.positions[k + 1], s.positions[k + 2], s.normals[k], s.normals[k + 1], s.normals[k + 2], s.surface], v * 7);
+    }
+    for (const at of s.indices) index[i++] = at + first;
+  }
+  gl.bindVertexArray(gpu.body.vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gpu.body.vbo);
+  gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.DYNAMIC_DRAW);
+}
+function paint() { if (gpu && !queued) { queued = true; requestAnimationFrame(frame); } }
+let last = 0;
+function frame(t) {
+  queued = false;
+  const dt = Math.min(.05, (t - last) / 1000);
+  last = t;
+  if (cam.spin) cam.yaw += dt * .6;
+  const gap = zoomTo - cam.zoom;
+  cam.zoom = calm.matches || Math.abs(gap) < .004 ? zoomTo : cam.zoom + gap * Math.min(1, dt * 9);
+  const ratio = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, Math.round(canvas.clientWidth * ratio)), h = Math.max(1, Math.round(canvas.clientHeight * ratio));
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const L = LIGHTS[light], H = layout.height, z = cam.zoom, tan = Math.tan(.23), aspect = w / h;
+  const wide = Math.max(H * .6, H * .32 / aspect), close = Math.max(layout.headHeight * .85, layout.headHeight * .62 / aspect);
+  const reach = wide * Math.pow(close / wide, z), dist = reach / tan;
+  const share = (reach - close) / (wide - close || 1);
+  const at = [layout.head[0] * (1 - share), 0, (H * .45) * share + (layout.head[2] - layout.headHeight * .12) * (1 - share)];
+  const eye = [at[0] + dist * Math.cos(cam.pitch) * Math.cos(cam.yaw), dist * Math.cos(cam.pitch) * Math.sin(cam.yaw), Math.max(3, at[2] + dist * Math.sin(cam.pitch))];
+  const near = Math.max(5, dist - 160), far = dist + 1400, f = 1 / tan;
+  const camera = mul([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0], look(eye, at));
+  const key = norm(L.key), mid = [0, 0, H * .5], size = H * .62;
+  // The fire sits low, so its shadow would leave the floor: only the body receives it.
+  const sun = mul([1 / size, 0, 0, 0, 0, 1 / size, 0, 0, 0, 0, -1 / 300, 0, 0, 0, -1, 1], look(mid.map((c, i) => c + key[i] * 300), mid));
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER, gpu.fbo);
+  gl.viewport(0, 0, 1024, 1024);
+  gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(gpu.depth.p);
+  gl.uniformMatrix4fv(gpu.depth.u("sun"), false, sun);
+  gl.bindVertexArray(gpu.body.vao);
+  if (count) gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0, 0, w, h);
+  const tone = (l, c = l * .5) => Math.pow(Math.min(1, c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14)), 1 / 2.2);
+  gl.clearColor(...L.back.map((c) => tone(c)), 1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const { p, u } = gpu.main;
+  gl.useProgram(p);
+  gl.uniformMatrix4fv(u("cam"), false, camera);
+  gl.uniformMatrix4fv(u("sun"), false, sun);
+  gl.uniform3fv(u("colors"), colors);
+  for (const [n, c] of Object.entries({ eye, key, head: layout.head, brows: layout.brows, keyC: L.keyColor, fill: norm(L.fill), fillC: L.fillColor, rimC: L.rimColor, sky: L.sky, ground: L.ground, back: L.back })) gl.uniform3fv(u(n), c);
+  if (count) {
+    gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
+    gl.bindVertexArray(gpu.floor.vao);
+    gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_INT, 0);
+  }
+  if (cam.spin || cam.zoom !== zoomTo) paint();
+}
+
+// ---- the panel
+const ICON = {
+  open: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V7a3 3 0 0 1 6 0"/></svg>',
+  shut: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg>',
+  reset: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.5 10a7 7 0 1 1-.5 4"/></svg>',
+};
+const say = (text) => { $("say").textContent = text; };
+const read = (s, v) => s.unit ? `${Math.round(v)} ${s.unit}` : s.min < 0 ? `${v > .004 ? "+" : ""}${Math.round(v * 100)}` : `${Math.round(v * 100)}`;
+const gradient = (stops) => `linear-gradient(90deg,${stops.map((c) => `rgb(${c})`).join()})`;
+const TRACKS = { skin_tone: gradient(table.palettes.skin), eye_color: gradient(table.palettes.eyes), hair_color: gradient(table.palettes.hair) };
+
+function drawSliders() {
+  const g = groups.find((e) => e.id === group);
+  $("tabs").innerHTML = groups.map((e) => `<button role="tab" id="tab-${e.id}" aria-controls="sliders" aria-selected="${e.id === group}" tabindex="${e.id === group ? 0 : -1}">${e.label}</button>`).join("");
+  $("sliders").setAttribute("aria-labelledby", "tab-" + group);
+  $("sliders").innerHTML = shown.filter((s) => s.group === group).map((s) => `<div class="slider">
+    <label for="s-${s.id}">${s.label}</label><output id="o-${s.id}" for="s-${s.id}"></output>
+    <button data-lock="${s.id}"></button><button data-reset="${s.id}" aria-label="Reset ${s.label.toLowerCase()}" title="Reset">${ICON.reset}</button>
+    <input type="range" id="s-${s.id}" min="${s.min}" max="${s.max}" step="${s.unit ? .5 : .01}" ${TRACKS[s.id] ? `style="--track:${TRACKS[s.id]}"` : ""}>
+    ${s.low || s.high ? `<div class="ends"><span>${s.low ?? ""}</span><span>${s.high ?? ""}</span></div>` : ""}</div>`).join("") +
+    `<div class="row"><button id="group-random">Randomize this part</button><button id="group-reset">Reset this part</button></div>`;
+  refresh();
+}
+function refresh() {
+  for (const s of shown.filter((e) => e.group === group)) {
+    const v = now.values[s.id], input = $("s-" + s.id), shut = locks.has(s.id), lock = document.querySelector(`[data-lock=${s.id}]`);
+    input.value = v;
+    $("o-" + s.id).textContent = read(s, v);
+    input.setAttribute("aria-valuetext", read(s, v));
+    lock.innerHTML = shut ? ICON.shut : ICON.open;
+    lock.setAttribute("aria-pressed", shut);
+    lock.setAttribute("aria-label", "Lock " + s.label.toLowerCase());
+    lock.title = shut ? "Locked: randomize and reset leave it alone" : "Lock";
+  }
+  if ($("name").value !== now.name) $("name").value = now.name;
+  $("undo").disabled = !past.length;
+  $("redo").disabled = !future.length;
+  $("before").setAttribute("aria-pressed", comparing);
+  $("view-body").setAttribute("aria-pressed", zoomTo < .5);
+  $("view-face").setAttribute("aria-pressed", zoomTo >= .5);
+}
+// Every finished change becomes one step of the history.
+function commit() {
+  if (!same(settled, now.values)) {
+    past.push(settled);
+    if (past.length > 200) past.shift();
+    future = [];
+    settled = { ...now.values };
+  }
+  keep();
+  refresh();
+}
+function change(values, done = true) {
+  comparing = false;
+  now.values = B.clampValues(table, { ...now.values, ...values }).values;
+  draw();
+  if (done) commit(); else refresh();
+}
+function step(from, to) {
+  if (!from.length) return;
+  to.push(settled);
+  settled = from.pop();
+  now.values = { ...settled };
+  comparing = false;
+  draw();
+  keep();
+  refresh();
+}
+const free = (list) => list.filter((s) => !locks.has(s.id));
+const roll = (list) => Object.fromEntries(free(list).map((s) => [s.id, s.min + (s.max - s.min) * (Math.random() + Math.random()) / 2]));
+const plain = (list) => Object.fromEntries(free(list).map((s) => [s.id, s.default]));
+const here = () => shown.filter((s) => s.group === group);
+function load(character) {
+  now = clean(character);
+  change({});
+  before = { ...now.values };
+}
+function drawSaves() {
+  $("saves").replaceChildren(...saves.map((c, i) => {
+    const row = document.createElement("div"), open = document.createElement("button"), remove = document.createElement("button");
+    row.className = "saved";
+    open.textContent = c.name || "Unnamed";
+    open.onclick = () => { load(c); say(`${c.name || "Unnamed"} is back.`); };
+    remove.textContent = "Delete";
+    remove.setAttribute("aria-label", `Delete ${c.name || "Unnamed"}`);
+    remove.onclick = () => {
+      if (remove.dataset.sure) { saves.splice(i, 1); keep(); drawSaves(); return; }
+      remove.dataset.sure = 1; remove.textContent = "Really delete?";
+      setTimeout(() => { delete remove.dataset.sure; remove.textContent = "Delete"; }, 4000);
+    };
+    row.append(open, remove);
+    return row;
+  }));
+}
+function pick(id, focus) {
+  group = id;
+  zoomTo = FACE_GROUPS.includes(id) ? 1 : 0;
+  drawSliders();
+  if (focus) $("tab-" + id).focus();
+  keep();
+  paint();
+}
+
+$("tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) pick(b.id.slice(4)); };
+$("tabs").onkeydown = (e) => {
+  const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!move) return;
+  e.preventDefault();
+  pick(groups[(groups.findIndex((g) => g.id === group) + move + groups.length) % groups.length].id, true);
+};
+$("sliders").oninput = (e) => change({ [e.target.id.slice(2)]: +e.target.value }, false);
+$("sliders").onchange = commit;
+$("sliders").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.lock) { const id = b.dataset.lock; if (!locks.delete(id)) locks.add(id); keep(); refresh(); }
+  else if (b.dataset.reset) change({ [b.dataset.reset]: byId[b.dataset.reset].default });
+  else change(b.id === "group-random" ? roll(here()) : plain(here()));
+};
+$("undo").onclick = () => step(past, future);
+$("redo").onclick = () => step(future, past);
+$("random").onclick = () => change(roll(shown));
+$("reset").onclick = () => change(plain(shown));
+$("name").oninput = () => { now.name = $("name").value; keep(); };
+$("looks").innerHTML = LOOKS.map(([label], i) => `<button data-look="${i}">${label}</button>`).join("");
+$("looks").onclick = (e) => { const i = e.target.dataset.look; if (i !== undefined) change({ ...B.defaults(table), ...LOOKS[i][1] }); };
+$("save").onclick = () => {
+  const copy = clean({ ...now, name: now.name.trim() }), i = saves.findIndex((c) => c.name === copy.name);
+  if (i >= 0) saves[i] = copy; else saves.push(copy);
+  before = { ...now.values };
+  say(keep() ? `${copy.name || "Unnamed"} is saved.` : "This browser can't save. Export the character instead.");
+  drawSaves();
+};
+$("lights").innerHTML = Object.entries(LIGHTS).map(([id, l]) => `<button data-light="${id}">${l.label}</button>`).join("");
+const markLight = () => { for (const b of $("lights").children) b.setAttribute("aria-pressed", b.dataset.light === light); };
+$("lights").onclick = (e) => { if (e.target.dataset.light) { light = e.target.dataset.light; markLight(); keep(); paint(); } };
+$("view-body").onclick = () => { zoomTo = 0; refresh(); paint(); };
+$("view-face").onclick = () => { zoomTo = 1; refresh(); paint(); };
+$("turn").onclick = () => { cam.spin = !cam.spin; $("turn").setAttribute("aria-pressed", cam.spin); paint(); };
+$("before").onclick = () => { comparing = !comparing; say(comparing ? "Before your changes" : ""); draw(); refresh(); };
+
+const touches = new Map();
+let pinch = 0;
+const tilt = (dx, dy) => { cam.yaw -= dx * .008; cam.pitch = Math.max(-.25, Math.min(1.1, cam.pitch + dy * .006)); paint(); };
+const zoom = (by) => { zoomTo = Math.max(0, Math.min(1.25, zoomTo + by)); refresh(); paint(); };
+canvas.onpointerdown = (e) => { canvas.setPointerCapture(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; };
+canvas.onpointermove = (e) => {
+  const old = touches.get(e.pointerId);
+  if (!old) return;
+  touches.set(e.pointerId, [e.clientX, e.clientY]);
+  if (touches.size === 1) return tilt(e.clientX - old[0], e.clientY - old[1]);
+  const [a, b] = [...touches.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+  if (pinch) zoom((d - pinch) * .005);
+  pinch = d;
+};
+canvas.onpointerup = canvas.onpointercancel = (e) => { touches.delete(e.pointerId); pinch = 0; };
+canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoom(-Math.sign(e.deltaY) * .1); }, { passive: false });
+canvas.onkeydown = (e) => {
+  const act = { ArrowLeft: () => tilt(-20, 0), ArrowRight: () => tilt(20, 0), ArrowUp: () => tilt(0, 14), ArrowDown: () => tilt(0, -14), "+": () => zoom(.1), "-": () => zoom(-.1) }[e.key];
+  if (act) { e.preventDefault(); act(); }
+};
+addEventListener("keydown", (e) => {
+  if (!(e.ctrlKey || e.metaKey) || $("dialog").open || e.target.matches("input[type=text],textarea")) return;
+  const key = e.key.toLowerCase();
+  if (key === "z" || key === "y") { e.preventDefault(); key === "y" || e.shiftKey ? step(future, past) : step(past, future); }
+});
+
+// ---- export and import, in the file format of the game's editor
+let downloads = null, sharing = false;
+window.claude?.use?.("downloads").then((d) => { downloads = d; $("download").hidden = !sharing || !d; }, () => {});
+function openDialog(out) {
+  sharing = out;
+  $("dialog-title").textContent = out ? "Export character" : "Import character";
+  $("dialog-text").textContent = out ? "This code is the whole character. Paste it in Import to bring it back on any device." : "Paste a character code, or choose a character file.";
+  $("code").value = out ? B.writePreset(table, now) : "";
+  $("code").readOnly = out;
+  $("file").hidden = out;
+  $("file").value = "";
+  $("download").hidden = !out || !downloads;
+  $("act").textContent = out ? "Copy code" : "Import";
+  $("dialog-say").textContent = "";
+  $("dialog").showModal();
+}
+$("share").onclick = () => openDialog(true);
+$("open").onclick = () => openDialog(false);
+$("file").onchange = async () => { const f = $("file").files[0]; if (f) $("code").value = f.size < 1e5 ? await f.text() : ""; };
+$("act").onclick = async () => {
+  if (sharing) {
+    try { await navigator.clipboard.writeText($("code").value); $("dialog-say").textContent = "Copied."; }
+    catch { $("code").select(); $("dialog-say").textContent = "Press Ctrl+C to copy the selected code."; }
+    return;
+  }
+  const got = B.readPreset(table, $("code").value);
+  if (got.error) { $("dialog-say").textContent = got.error; return; }
+  load(got);
+  $("dialog").close();
+  say(got.moved ? "Imported. Some values were outside the limits and have been adjusted." : "Imported.");
+};
+$("download").onclick = async () => {
+  try { await downloads.save({ filename: "immortal.json", data: $("code").value }); $("dialog-say").textContent = "Saved as immortal.json."; }
+  catch { $("dialog-say").textContent = "The file was not saved. You can copy the code instead."; }
+};
+
+// ---- begin
+zoomTo = cam.zoom = FACE_GROUPS.includes(group) ? 1 : 0;
+drawSliders();
+drawSaves();
+markLight();
+try {
+  if (!gl) throw new Error("no WebGL 2");
+  setup();
+  const resized = new ResizeObserver(paint);
+  resized.observe(canvas);
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); gpu = null; });
+  canvas.addEventListener("webglcontextrestored", () => { setup(); if (mesh) upload(); paint(); });
+  draw();
+} catch (error) {
+  console.error(error);
+  say("This browser can't show 3D graphics. Try a recent version of Chrome, Edge, Firefox or Safari.");
+}
+}
+</script>
+</body>
+</html>

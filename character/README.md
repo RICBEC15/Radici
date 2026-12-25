@@ -22,6 +22,21 @@ Units are centimeters and the axes are Unreal's: X forward (the character faces 
 Z up, feet on Z = 0. Triangles are wound so that (v1 - v0) x (v2 - v0) points out of the body;
 the Unreal stage swaps two corners because Unreal draws the opposite side.
 
+## The browser editor (`web/`)
+
+An editor for the player's character, the Immortal, that opens in any recent browser, with no
+Unreal and no installation. It uses the same slider table and writes the same preset files, so
+a character exported here as `immortal.json` loads in the Unreal editor from `Radici/Saved/Characters/`.
+
+| File | What it does |
+|---|---|
+| `web/index.html` | The page: sliders, locks, undo and redo, randomize, before/after, four lights, saved characters, export and import |
+| `web/body.js` | A JavaScript version of the presets and the placeholder body. The C++ stays the reference: change it first, then this file |
+| `web/check.mjs` | Compares the two bodies on eight characters, and checks the adult-only limits: `node character/web/check.mjs build-character/radici_char_mesh` |
+| `web/build.mjs` | Writes `web/dist/character-editor.html`, a single file with everything inside |
+
+The page covers the Immortal in underwear only: sliders marked `hidden` in the table are not shown.
+
 ## Build and test
 
 Requirements: CMake 3.20+ and a C++20 compiler (Visual Studio 2022, Xcode 15+, GCC 12+ or Clang 15+).
