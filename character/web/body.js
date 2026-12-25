@@ -1,12 +1,35 @@
 // The player character in the browser: slider table, presets and the placeholder body.
 //
 // A hand-made JavaScript version of character/src (params.cpp, sdf.cpp, body.cpp, mesher.cpp), for
-// the Immortal only. C++ stays the reference: check.mjs compares the two, so when the C++ body
-// changes this file has to follow. No DOM here: the page runs it in a worker, the check in Node.
+// the Immortal and for Saelith. C++ stays the reference for the body: check.mjs compares the two,
+// so when the C++ body changes this file has to follow. The styles (hair types, outfits, hats and
+// eyelashes) exist only here for now. No DOM: the page runs this in workers, the check in Node.
 const RadiciBody = (() => {
-  const SURFACES = ["skin", "lips", "hair", "cloth", "sclera", "iris", "pupil"];
-  const [SKIN, LIPS, HAIR, CLOTH, SCLERA, IRIS, PUPIL] = SURFACES.keys();
-  const HEAD = 1, NECK = 2, CHEST = 3, BELLY = 4, PELVIS = 5, ARM = 6, HAND = 7, LEG = 8, FOOT = 9;
+  // The first seven surfaces are those of the C++ core (cloth is the underwear); the rest are styles.
+  const SURFACES = ["skin", "lips", "hair", "cloth", "sclera", "iris", "pupil", "outfit", "trim", "shoe", "hat", "lash"];
+  const [SKIN, LIPS, HAIR, CLOTH, SCLERA, IRIS, PUPIL, OUTFIT, TRIM, SHOE, HAT, LASH] = SURFACES.keys();
+  const HEAD = 1, NECK = 2, CHEST = 3, BELLY = 4, PELVIS = 5, ARM = 6, HAND = 7, LEG = 8, FOOT = 9, GARMENT = 10;
+  const bits = (...regions) => regions.reduce((m, r) => m | (1 << r), 0);
+
+  // ---- styles. Each entry starts with its label. Hair: length and volume, which set the two hair
+  // sliders. Outfits and hats: how the page shades them (3 cloth, 5 hide, 6 fur, 7 suit, 8 metal, 9 straw).
+  const HAIRS = { shaved: ["Shaved", 0, 0], crop: ["Cropped", 0.15, 0], short: ["Short", 0.28, 0.3], bob: ["Bob", 0.5, 0.5],
+    long: ["Long", 1, 0.2], tail: ["Ponytail", 0.22, 0], knot: ["Top knot", 0.2, 0], braid: ["Braid", 0.3, 0],
+    braids: ["Two braids", 0.3, 0.1], curls: ["Curls", 0.55, 1] };
+  const OUTFITS = { none: ["Underwear", 3, 3], hide: ["Hide wrap", 5, 6], fur: ["Fur tunic", 6, 5], linen: ["Linen tunic", 3, 3],
+    robe: ["Long robe", 3, 3], modern: ["Shirt and trousers", 3, 3], star: ["Star suit", 7, 7] };
+  const HATS = { none: ["None", 3], band: ["Headband", 3], circlet: ["Circlet", 8], cap: ["Fur cap", 6], hood: ["Hood", 3], straw: ["Straw hat", 9] };
+  const LASHES = { none: ["None"], natural: ["Natural", 14, 0.38, 0.3, 0, 1], long: ["Long", 16, 0.62, 0.45, 6, 1],
+    thick: ["Thick", 26, 0.5, 0.4, 9, 1.6], curled: ["Curled", 18, 0.55, 1, 0, 1], winged: ["Winged", 18, 0.45, 0.5, 0, 1.2] };
+  const own = (map, id, other) => (typeof id === "string" && Object.hasOwn(map, id) ? id : other);
+  const hex = (c, other) => (typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : other);
+  // A style with nothing chosen is the plain C++ body: hair by the sliders, underwear, no hat, no lashes.
+  function cleanStyle(s) {
+    s = s && typeof s === "object" ? s : {};
+    return { hair: own(HAIRS, s.hair, ""), outfit: own(OUTFITS, s.outfit, "none"), outfitColor: hex(s.outfitColor, "#8c6a4a"),
+      hat: own(HATS, s.hat, "none"), hatColor: hex(s.hatColor, "#6e4b32"), lashes: own(LASHES, s.lashes, "none") };
+  }
+  const materials = (style) => { const s = cleanStyle(style); return [0, 1, 2, 3, 4, 4, 4, OUTFITS[s.outfit][1], OUTFITS[s.outfit][2], 5, HATS[s.hat][1], 10]; };
   const UNION = 0, SUBTRACT = 1, GROW = 2;
   const ELLIPSOID = 0, CONE = 1, BOX = 2;
   const DEG = Math.PI / 180;
@@ -33,7 +56,7 @@ const RadiciBody = (() => {
       return { ...s, min: lo, max: hi, default: clamp(who.defaults?.[s.id] ?? s.default, lo, hi), enabled: !(who.exclude ?? []).includes(s.id) };
     });
     const palette = (kind) => params.palettes[who.palettes[kind]];
-    return { character: who.id, groups: params.groups, sliders, palettes: { skin: palette("skin"), eyes: palette("eyes"), hair: palette("hair") } };
+    return { character: who.id, label: who.label, name: who.name ?? "", elf: !!who.elf, groups: params.groups, sliders, palettes: { skin: palette("skin"), eyes: palette("eyes"), hair: palette("hair") } };
   }
   const defaults = (table) => Object.fromEntries(table.sliders.map((s) => [s.id, s.default]));
 
@@ -50,18 +73,19 @@ const RadiciBody = (() => {
     return { values: out, moved };
   }
   // The preset file the Unreal editor reads and writes (architecture doc 12.4).
-  const writePreset = (table, { name, values, fromPhoto }) => JSON.stringify({
+  // "style" is an extra the C++ reader skips for now.
+  const writePreset = (table, { name, values, fromPhoto, style }) => JSON.stringify({
     kind: "radici.character", schema: 1, character: table.character, name, fromPhoto: !!fromPhoto,
-    values: clampValues(table, values).values,
+    values: clampValues(table, values).values, style: cleanStyle(style),
   }, null, 2);
   function readPreset(table, text) {
     let root;
     try { root = JSON.parse(text); } catch { return { error: "This is not a character code. Copy the whole text and try again." }; }
     if (!root || root.kind !== "radici.character") return { error: "This is not a Radici character." };
     if (root.schema !== 1) return { error: "This character was made with a different version of the editor." };
-    if (root.character !== table.character) return { error: "This character is not the Immortal." };
+    if (root.character !== table.character) return { error: "This code is for the other character.", other: true };
     const { values, moved } = clampValues(table, root.values && typeof root.values === "object" ? root.values : {});
-    return { name: typeof root.name === "string" ? root.name.slice(0, 40) : "", values, moved, fromPhoto: root.fromPhoto === true };
+    return { name: typeof root.name === "string" ? root.name.slice(0, 40) : "", values, moved, fromPhoto: root.fromPhoto === true, style: cleanStyle(root.style) };
   }
 
   const toLinear = (c) => (c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4));
@@ -70,7 +94,10 @@ const RadiciBody = (() => {
     const lower = min(floor(at), stops.length - 2);
     return [0, 1, 2].map((c) => lerp(toLinear(stops[lower][c] / 255), toLinear(stops[lower + 1][c] / 255), at - lower));
   }
-  function colors(table, v) {
+  // One linear color per surface, in the order of SURFACES.
+  function colors(table, v, style) {
+    const st = cleanStyle(style), fromHex = (h) => [1, 3, 5].map((i) => toLinear(parseInt(h.slice(i, i + 2), 16) / 255));
+    const outfit = fromHex(st.outfitColor);
     const skin = paletteColor(table.palettes.skin, v.skin_tone);
     const warm = max(v.skin_undertone, 0), cool = max(-v.skin_undertone, 0);
     skin[0] *= 1 + 0.04 * warm + 0.06 * cool;
@@ -78,7 +105,8 @@ const RadiciBody = (() => {
     skin[2] *= 1 - 0.10 * warm + 0.04 * cool;
     const hair = paletteColor(table.palettes.hair, v.hair_color).map((c) => lerp(c, 0.42, clamp(v.hair_gray, 0, 1)));
     return [skin, [skin[0] * 0.92, skin[1] * 0.58, skin[2] * 0.60], hair, [0.105, 0.098, 0.092], [0.80, 0.77, 0.72],
-      paletteColor(table.palettes.eyes, v.eye_color), [0.004, 0.004, 0.004]];
+      paletteColor(table.palettes.eyes, v.eye_color), [0.004, 0.004, 0.004],
+      outfit, outfit.map((c) => c * 0.4 + 0.012), [0.05, 0.032, 0.022], fromHex(st.hatColor), hair.map((c) => c * 0.1)];
   }
 
   // ---- shapes (sdf.cpp)
@@ -120,7 +148,7 @@ const RadiciBody = (() => {
       bound = p.c; radius = p.kind === BOX ? len(p.r) : max(...p.r);
     }
     const o = p.kind === CONE ? p.a : p.c;
-    return { kind: p.kind, op: p.op, surface: p.surface, region: p.region, blend: p.blend, thickness: p.thickness,
+    return { kind: p.kind, op: p.op, surface: p.surface, region: p.region, blend: p.blend, thickness: p.thickness, mask: p.mask | 0, flat: !!p.flat,
       ox: o[0], oy: o[1], oz: o[2], xx: p.ax[0], xy: p.ax[1], xz: p.ax[2], yx: p.ay[0], yy: p.ay[1], yz: p.ay[2],
       zx: p.az[0], zy: p.az[1], zz: p.az[2], rx: p.r[0], ry: p.r[1], rz: p.r[2], rounding: p.rounding,
       bax: ba[0], bay: ba[1], baz: ba[2], ra: p.ra, rb: p.rb, l2, rr, a2: l2 - rr * rr, il2: l2 ? 1 / l2 : 0,
@@ -172,7 +200,7 @@ const RadiciBody = (() => {
         d = smin(d, e, p.blend);
       } else if (p.op === SUBTRACT) {
         d = smax(d, -e, p.blend);
-      } else {
+      } else if (!p.mask || (p.mask >> hitRegion) & 1) { // a grown layer may be limited to some body regions
         const grown = smax(d - p.thickness, e, p.blend);
         if (grown < d) { hitSurface = p.surface; d = grown; }
       }
@@ -181,7 +209,7 @@ const RadiciBody = (() => {
   }
 
   // ---- the figure (body.cpp). Units are cm; X forward, Z up, feet on Z = 0.
-  function makeFigure(v) {
+  function makeFigure(v, elf = false) {
     const S = v.height, fem = clamp(v.body_base, 0, 1);
     const headH = S * 0.130 * (1 + 0.05 * v.head_size);
     const shoulderZ = S - headH - S * 0.045 * (1 + 0.25 * v.neck_length);
@@ -192,8 +220,8 @@ const RadiciBody = (() => {
     const head = (x, y, z) => [origin[0] + x * hs, origin[1] + y * hs * hw, origin[2] + z * hs];
     const eyeY = 3.15 * (1 + 0.07 * v.eye_spacing);
     return { S, fem, headH, crotch, torso, hs, hw, origin, head, navelZ: crotch + 0.40 * torso, bustZ: crotch + 0.74 * torso,
-      hipHalf: S * lerp(0.096, 0.104, fem), eyeR: 1.2 * hs * (1 + 0.08 * v.eye_size),
-      eyes: [head(6.15, eyeY, 0.3), head(6.15, -eyeY, 0.3)], top: fem >= 0.5, brow: v.brow_thickness };
+      hipHalf: S * lerp(0.096, 0.104, fem), eyeR: 1.3 * hs * (1 + 0.08 * v.eye_size),
+      eyes: [head(6.15, eyeY, 0.3), head(6.15, -eyeY, 0.3)], top: fem >= 0.5, brow: v.brow_thickness, elf };
   }
 
   function addTorso(g, f, v) {
@@ -202,7 +230,7 @@ const RadiciBody = (() => {
     const at = (t) => crotch + torso * t;
     const fat = v.body_fat, muscle = v.muscle, frame = 1 + 0.06 * v.frame;
     const fatG = 1 + 0.35 * (fat - 0.3), muscleG = 1 + 0.30 * (muscle - 0.35);
-    const shoulder = S * mf(0.1175, 0.110) * frame * (1 + 0.08 * v.shoulder_width);
+    const shoulder = f.shoulder = S * mf(0.1175, 0.110) * frame * (1 + 0.08 * v.shoulder_width);
     const chest = S * mf(0.088, 0.080) * frame * (1 + 0.08 * v.chest_width) * sqrt(fatG);
     const chestD = S * mf(0.064, 0.058) * (1 + 0.10 * v.chest_depth) * pow(fatG, 0.8);
     const waist = S * mf(0.080, 0.069) * (1 + 0.10 * v.waist_width) * pow(fatG, 1.3);
@@ -240,7 +268,11 @@ const RadiciBody = (() => {
     for (const side of [1, -1]) {
       g.ellipsoid([-hipD * 0.52, side * hip * 0.44, crotch + 0.058 * S], [S * 0.044 * glute, S * 0.048 * glute, S * 0.058 * glute], S * 0.03, PELVIS);
     }
-    g.cone(add(neckBase, [0, 0, -0.01 * S]), f.head(-2, 0, -7.2), neckR, neckR * 0.95, S * 0.02, NECK);
+    // The neck in two parts: the lower one grows out of the shoulders here; the upper one joins the head after the face
+    // (addHead), with a tighter blend, so the jaw keeps its edge instead of melting into the neck.
+    const neckFrom = add(neckBase, [0, 0, -0.01 * S]), neckTo = f.head(-2, 0, -7.2), neckMid = neckFrom.map((a, i) => lerp(a, neckTo[i], 0.4));
+    g.cone(neckFrom, neckMid, neckR, neckR * 0.98, S * 0.02, NECK);
+    f.neck = [neckMid, neckTo, neckR * 0.98, neckR * 0.95];
 
     // Arms in a relaxed A pose.
     const armScale = 1 + 0.04 * v.arm_length, upper = S * 0.186 * armScale, fore = S * 0.146 * armScale;
@@ -286,17 +318,24 @@ const RadiciBody = (() => {
     }
   }
 
-  function addHead(g, f, v) {
+  function addHead(g, f, v, st) {
     // Head-local units: a 23 cm head, x forward from the ear line, z up from mid-head.
     const { hs: s, fem } = f, masc = 1 - fem, H = f.head;
     const R = (x, y, z, k = 1) => [x * s * k, y * s * f.hw * k, z * s * k];
-    const jaw = 1 + 0.10 * v.jaw_width + 0.05 * masc, chinL = v.chin_length, chinP = v.chin_projection;
+    const jaw = 1 + 0.10 * v.jaw_width + 0.05 * masc - 0.05 * fem, chinL = v.chin_length, chinP = v.chin_projection;
     g.ellipsoid(H(-1, 0, 2.3), R(9.6, 7.4, 9.2), 0, HEAD);
     g.ellipsoid(H(3.4, 0, -3.2), R(5.4, 4.9, 5.6), 2.4 * s, HEAD);
+    // The jaw is an arch: from under each ear it runs forward before it turns in to the chin.
+    const angle = [-1.4, (4.05 - 0.12 * fem) * jaw, -6.6, 1.35 + 0.25 * masc];
+    const chinEnd = [6.2 - 0.5 * fem + 0.6 * chinP, (1.4 - 0.4 * fem) * jaw, -9.8 + 0.4 * fem - 0.8 * chinL, 1.35 - 0.3 * fem];
+    const bend = [lerp(angle[0], chinEnd[0], 0.8), chinEnd[1] + 1.0, lerp(angle[2], chinEnd[2], 0.62), chinEnd[3] * 0.9];
     for (const side of [1, -1]) {
-      g.cone(H(-1.4, side * 4.3 * jaw, -6.6), H(6.2 + 0.6 * chinP, side * 1.6 * jaw, -10 - 0.8 * chinL), (1.6 + 0.25 * masc) * s, 1.5 * s, 2.2 * s, HEAD);
+      g.cone(H(angle[0], side * angle[1], angle[2]), H(bend[0], side * bend[1], bend[2]), angle[3] * s, bend[3] * s, 2.2 * s, HEAD);
+      g.cone(H(bend[0], side * bend[1], bend[2]), H(chinEnd[0], side * chinEnd[1], chinEnd[2]), bend[3] * s, chinEnd[3] * s, 2.2 * s, HEAD);
     }
-    g.ellipsoid(H(6.7 + 0.8 * chinP, 0, -9.9 + 0.3 * fem - 0.8 * chinL), R(2, 2.3 * jaw, 1.9 - 0.2 * fem), 1.6 * s, HEAD);
+    // A feminine chin is smaller and stays behind the lips; a pad keeps the fold under the lower lip shallow.
+    g.ellipsoid(H(6.45 - 0.5 * fem + 0.8 * chinP, 0, -9.7 + 0.4 * fem - 0.8 * chinL), R(1.9 - 0.2 * fem, 2.1 * jaw - 0.5 * fem, 1.75 - 0.2 * fem), 1.6 * s, HEAD);
+    g.ellipsoid(H(6.2 - 0.3 * fem, 0, -8.4), R(1.4, 1.9, 1.2), 1.6 * s, HEAD);
     const cheek = 1 + 0.30 * v.cheek_fullness, bones = 1 + 0.40 * v.cheekbones;
     for (const side of [1, -1]) {
       g.ellipsoid(H(4, side * 3.5, -3.6), R(1.8, 1.7, 2.1, cheek), 2.4 * s, HEAD);
@@ -310,43 +349,86 @@ const RadiciBody = (() => {
     g.ellipsoid(H(9.7 + proj, 0, -3.8 + tip), R(0.95, 1.1 * noseW, 0.9, nose), 0.6 * s, HEAD);
     for (const side of [1, -1]) g.ellipsoid(H(8.5, side * 1.35 * noseW * nose, -4.25), R(0.85, 0.7 * noseW, 0.62, nose), 0.6 * s, HEAD);
 
+    g.cone(f.neck[0], f.neck[1], f.neck[2], f.neck[3], 0.9 * s, NECK);
+
     const lips = 1 + 0.25 * v.lip_fullness + 0.10 * fem, mouth = 1 + 0.12 * v.mouth_width;
-    g.ellipsoid(H(7.95, 0, -6.2), R(0.56 * lips, 1.45 * mouth, 0.40 * lips), 0.8 * s, HEAD, LIPS);
-    g.ellipsoid(H(7.85, 0, -7), R(0.64 * lips, 1.35 * mouth, 0.48 * lips), 0.8 * s, HEAD, LIPS);
-    for (const side of [1, -1]) {
-      g.ellipsoid(H(7.7, side * 1.05 * mouth, -6.3), R(0.42 * lips, 1.25 * mouth, 0.30 * lips), 0.6 * s, HEAD, LIPS);
-      g.ellipsoid(H(7.6, side * 0.95 * mouth, -6.95), R(0.48 * lips, 1.15 * mouth, 0.34 * lips), 0.6 * s, HEAD, LIPS);
+    g.ellipsoid(H(7.65, 0, -6.2), R(0.5 * lips, 1.45 * mouth, 0.40 * lips), 0.8 * s, HEAD, LIPS);
+    g.ellipsoid(H(7.55, 0, -7), R(0.56 * lips, 1.35 * mouth, 0.48 * lips), 0.8 * s, HEAD, LIPS);
+    for (const side of [1, -1]) { // the sides turn back more than the face does, so the corners of the mouth sink into the cheeks
+      const turn = [cos(38 * DEG), side * sin(38 * DEG), 0];
+      orient(g.ellipsoid(H(7.15, side * 1.4 * mouth, -6.3), R(0.42 * lips, 1.4 * mouth, 0.30 * lips), 0.6 * s, HEAD, LIPS), [0, 0, 1], turn);
+      orient(g.ellipsoid(H(7.05, side * 1.3 * mouth, -6.95), R(0.48 * lips, 1.3 * mouth, 0.34 * lips), 0.6 * s, HEAD, LIPS), [0, 0, 1], turn);
     }
 
+    // Ears: human ears, or long elf ears made of three flat ellipsoids along the tip direction.
+    const earSize = 1 + 0.10 * v.ear_size;
     for (const side of [1, -1]) {
-      const out = (10 + 12 * v.ear_protrusion) * DEG;
-      orient(g.ellipsoid(H(-1.3, side * (7.1 + 0.5 * v.ear_protrusion), -1), R(1.7, 0.75, 3.1, 1 + 0.10 * v.ear_size), 0.5 * s, HEAD),
-        [-sin(15 * DEG), 0, cos(15 * DEG)], [cos(out), -side * sin(out), 0]);
+      if (!f.elf) {
+        const out = (10 + 12 * v.ear_protrusion) * DEG;
+        orient(g.ellipsoid(H(-1.3, side * (7.1 + 0.5 * v.ear_protrusion), -1), R(1.7, 0.75, 3.1, earSize), 0.5 * s, HEAD),
+          [-sin(15 * DEG), 0, cos(15 * DEG)], [cos(out), -side * sin(out), 0]);
+        continue;
+      }
+      const theta = (42 - 24 * v.ear_tip_angle) * DEG, long = (7 + 8 * v.ear_length) * earSize;
+      const base = H(-1.2, side * 7.2, -1.6), dir = norm([-sin(theta), side * (0.16 + 0.10 * v.ear_protrusion), cos(theta)]);
+      for (const [along, thick, wide, deep] of [[0.16, 0.36, 0.70, 2.3], [0.50, 0.26, 0.55, 1.6], [0.82, 0.17, 0.40, 0.75]]) {
+        orient(g.ellipsoid(add(base, scale(dir, along * long * s)), [deep * s, wide * s, thick * long * s], 0.8 * s, HEAD), dir, [cos(theta), 0, sin(theta)]);
+      }
+      g.ellipsoid(H(-1.2, side * 7.15, -3.9), R(0.9, 0.6, 1.1, earSize), 0.6 * s, HEAD);
     }
 
     // The eye opening: an almond cut through the skin in front of each eyeball.
     f.eyes.forEach((eye, i) => {
       const side = i ? -1 : 1, r = f.eyeR;
-      const almond = g.ellipsoid(add(eye, [r * 0.95, 0, 0]), [r * 0.80, r * 1.22, r * (0.40 + 0.09 * v.eye_opening)], 0.35 * s, HEAD);
+      const almond = g.ellipsoid(add(eye, [r * 0.95, 0, 0]), [r * 0.80, r * 1.22, r * (0.45 + 0.09 * v.eye_opening)], 0.35 * s, HEAD);
       orient(almond, [0, -side * sin(7 * DEG), cos(7 * DEG)], [1, 0, 0]);
       almond.op = SUBTRACT;
     });
 
     const hair = v.hair_length, vol = v.hair_volume;
-    const capT = 0.12 + 0.9 * clamp(hair / 0.3, 0, 1) * (1 + 0.4 * vol), framing = smoothstep(0.35, 0.65, hair);
+    // A hat that covers the crown flattens the hair under it; a hood hides all that hangs down.
+    const covered = ["cap", "hood", "straw"].includes(st.hat), tucked = st.hat === "hood", framing = smoothstep(0.35, 0.65, hair);
+    const capT = min(0.12 + 0.9 * clamp(hair / 0.3, 0, 1) * (1 + 0.4 * vol), covered ? 0.4 : 9);
+    const hairline = [lerp(0.64, 0.95, framing), 0, lerp(-0.77, -0.31, framing)];
     clip(g.ellipsoid(H(-1, 0, 2.4), R(9.6 + capT, 7.4 + capT, 9.2 + capT), 0.3 * s, HEAD, HAIR),
       [lerp(0.64, 0.95, framing), 0, lerp(-0.77, -0.31, framing)], H(7.2, 0, 7.4), 0.5 * s);
-    if (hair > 0.3) {
+    if (hair > 0.3 && !tucked) {
       const t = (hair - 0.3) / 0.7;
       g.ellipsoid(H(-6.9, 0, 1 - 13 * t), R(3.4 + 0.6 * vol, 6.6 * (1 + 0.12 * vol), 6 + 15 * t), 2 * s, HEAD, HAIR);
     }
-    if (hair > 0.45) {
+    if (hair > 0.45 && !tucked) {
       const t = (hair - 0.45) / 0.55;
       for (const side of [1, -1]) {
         orient(g.ellipsoid(H(-3.4, side * (6.9 + 0.3 * vol), -1 - 7 * t), R(2.6, 1.1 + 0.3 * vol, 4.5 + 8 * t), 1.6 * s, HEAD, HAIR), [0.25, 0, 1], [1, 0, 0]);
       }
     }
-    const beard = v.beard;
+    // Hair types add their own shapes to the cap above.
+    const lock = (x, y, z, rx, ry, rz, blend = 0.5) => g.ellipsoid(H(x, y, z), R(rx, ry, rz), blend * s, HEAD, HAIR);
+    const plait = (from, to) => { // a row of knots that overlap and get smaller
+      for (let i = 0; i < 15; i++) {
+        const t = i / 14, w = 1 - 0.4 * t;
+        lock(lerp(from[0], to[0], t), lerp(from[1], to[1], t) + (i % 2 ? 0.35 : -0.35), lerp(from[2], to[2], t), from[3] * w, from[3] * w * 1.1, from[3] * w * 1.1, 0.5);
+      }
+    };
+    if (!tucked) {
+      // Hair that hangs loose frames the face: a lock in front of each ear covers the corner of the jaw.
+      if (st.hair === "long" || st.hair === "bob") for (const side of [1, -1]) {
+        const half = st.hair === "long" ? 5.9 : 5;
+        orient(lock(1.7, side * 5.6, 0.6 - half, 2.5, 1, half, 0.9), [0.04, -side * 0.03, 1], [1, 0, 0]);
+      }
+      if (st.hair === "tail") {
+        lock(-10, 0, 3.4, 1.7, 1.9, 1.7, 0.6);
+        g.cone(H(-10.4, 0, 3), H(-12.6, 0, -4), 1.9 * s, 1.5 * s, 0.5 * s, HEAD, HAIR);
+        g.cone(H(-12.6, 0, -4), H(-11.6, 0, -15), 1.5 * s, 0.7 * s, 0.5 * s, HEAD, HAIR);
+      }
+      if (st.hair === "knot") covered ? lock(-9.4, 0, -3, 2.6, 3, 2.6, 0.6) : lock(-2.5, 0, 12.6, 3.1, 3.1, 2.5, 0.9);
+      // Braids hang clear of the back and of the chest, so they lie over the clothes instead of sinking into them.
+      if (st.hair === "braid") plait([-10, 0, -1, 1.9], [-15, 0, -24]);
+      if (st.hair === "braids") for (const side of [1, -1]) plait([-2, side * 7.6, -5, 1.6], [11.2, side * 6.5, -24]);
+      if (st.hair === "curls" && !covered) clip(lock(-1.6, 0, 3.2, 11.4, 9.6, 10.6), hairline, H(7.6, 0, 7.6), 0.8 * s);
+      if (st.hair === "short" && !covered) lock(3.2, 0, 9.7, 4.6, 5.6, 2.1, 1.6);
+    }
+    const beard = f.elf ? 0 : v.beard;
     if (beard > 0.05) {
       const zone = g.ellipsoid(H(2.6, 0, -8.6), R(8.2, 7.4, 6), 0.35 * s, HEAD, HAIR);
       zone.op = GROW; zone.thickness = (0.10 + 0.9 * beard) * s;
@@ -367,7 +449,7 @@ const RadiciBody = (() => {
       if (lx < 4.5 || ly < 0.9 || ly > 5.1) return SKIN;
       const t = (ly - 0.9) / 4.2;
       const half = (0.40 - 0.20 * t) * (1 + 0.45 * f.brow) * (0.85 + 0.15 * (1 - f.fem));
-      return abs(lz - (2.55 + 0.75 * t - 0.65 * t * t)) < half ? HAIR : SKIN;
+      return !f.pixelBrows && abs(lz - (2.55 + 0.75 * t - 0.65 * t * t)) < half ? HAIR : SKIN;
     }
     if (region === PELVIS || region === BELLY || region === LEG) {
       const line = f.crotch - 0.025 * f.S + 0.075 * f.S * smoothstep(0.15, 1, abs(y) / f.hipHalf);
@@ -396,7 +478,9 @@ const RadiciBody = (() => {
   function nearby(prims, ox, oy, oz, cell) {
     const half = 0.5 * N * cell, diag = half * 1.7320508, cx = ox + half, cy = oy + half, cz = oz + half;
     const slack = 2 * cell + 0.5;
-    const gap = prims.map((p) => sqrt((cx - p.bx) ** 2 + (cy - p.by) ** 2 + (cz - p.bz) ** 2) - p.radius - diag);
+    // Flat prims are the unrotated boxes of clothing: their own box is a much tighter bound than a sphere.
+    const gap = prims.map((p) => (p.flat ? Math.hypot(max(abs(cx - p.bx) - p.rx, 0), max(abs(cy - p.by) - p.ry, 0), max(abs(cz - p.bz) - p.rz, 0))
+      : sqrt((cx - p.bx) ** 2 + (cy - p.by) ** 2 + (cz - p.bz) ** 2) - p.radius) - diag);
     let near = [], reach = 0;
     for (let pass = 0; pass < 8; pass++) {
       near = prims.filter((p, i) => gap[i] < 1.25 * p.blend + reach + slack);
@@ -411,7 +495,7 @@ const RadiciBody = (() => {
   function buildBlock(near, f, ox, oy, oz, cell) {
     const half = 0.5 * N * cell;
     if (abs(evaluate(near, ox + half, oy + half, oz + half)) > 1.75 * half * 1.7320508 + cell) return null;
-    const out = { pos: [], nrm: [], cls: [] };
+    const out = { pos: [], nrm: [], cls: [], ao: [] };
 
     const d = new Float32Array(C * C * C);
     let inside = false, outside = false;
@@ -460,13 +544,19 @@ const RadiciBody = (() => {
       out.nrm.push(gx / l, gy / l, gz / l);
       evaluate(near, x, y, z);
       out.cls.push(classify(f, x, y, z));
+      // Ambient light: how much of the space just outside this point is filled by the shapes.
+      let filled = 0;
+      for (const [h, weight] of [[1, 0.45], [2.5, 0.33], [6, 0.22]]) {
+        filled += weight * (1 - clamp(evaluate(near, x + (gx / l) * h, y + (gy / l) * h, z + (gz / l) * h) / (h * min(l, 1)), 0, 1));
+      }
+      out.ao.push(1 - filled);
     }
-    return { d, vertex, pos: new Float32Array(out.pos), nrm: new Float32Array(out.nrm), cls: new Uint8Array(out.cls) };
+    return { d, vertex, pos: new Float32Array(out.pos), nrm: new Float32Array(out.nrm), cls: new Uint8Array(out.cls), ao: new Float32Array(out.ao) };
   }
 
   // Triangles whose corners disagree on the surface are split twice, so borders look smooth.
   function refine(prims, f, out, tris) {
-    const { pos, nrm, cls } = out;
+    const { pos, nrm, cls, ao } = out;
     const classAt = (x, y, z) => { evaluate(prims, x, y, z); return classify(f, x, y, z); };
     for (let level = 0; level < 2; level++) {
       const middles = new Map(), next = [];
@@ -480,6 +570,7 @@ const RadiciBody = (() => {
         pos.push(...p);
         nrm.push(...norm([0, 1, 2].map((c) => nrm[a * 3 + c] + nrm[b * 3 + c])));
         cls.push(classAt(...p));
+        ao.push((ao[a] + ao[b]) * 0.5);
         middles.set(key, m);
         return m;
       };
@@ -522,11 +613,129 @@ const RadiciBody = (() => {
     }
   }
 
-  function shapesOf(values) {
-    const f = makeFigure(values), g = new Shapes();
+  // ---- outfits, hats and eyelashes (web only for now)
+  // Clothes are layers grown over the body between two heights, limited to some body regions. A
+  // skirt first fills the gap between the legs; a gown is a solid of its own.
+  function addOutfit(g, f, id) {
+    if (id === "none") return;
+    const { S, crotch } = f, at = (t) => crotch + f.torso * t;
+    // "top" is above the shoulders: a layer that leaves out the neck region ends in a neckline of its own.
+    const hips = crotch + 0.088 * S, ankle = 0.045 * S, waist = at(0.47), neck = at(0.955), top = at(1.09), thigh = crotch - 0.10 * S;
+    const TORSO = bits(CHEST, BELLY, PELVIS), LEGS = bits(BELLY, PELVIS, LEG, GARMENT);
+    const layer = (surface, thickness, lo, hi, mask, wide = 90) =>
+      Object.assign(g.box([0, 0, (lo + hi) / 2], [45, wide, (hi - lo) / 2], 0, 0.5, 0), { op: GROW, surface, thickness, mask, flat: true });
+    const between = (hem) => { g.box([0, 0, (hem + crotch) / 2 + 0.02 * S], [0.04 * S, f.hipHalf * 0.5, (crotch - hem) / 2 + 0.03 * S], 0.02 * S, 0.02 * S, GARMENT).surface = OUTFIT; };
+    const belt = (z, surface) => layer(surface, 0.45, z - 0.011 * S, z + 0.011 * S, TORSO | bits(GARMENT));
+    const shoes = (surface = SHOE, top = ankle * 0.9, thickness = 0.5) => layer(surface, thickness, -9, top, bits(FOOT, LEG));
+    if (id === "hide") { // a wrap skirt with a fur hem, and a band across the chest on feminine bodies
+      between(thigh);
+      layer(OUTFIT, 1.1, thigh, hips + 0.012 * S, LEGS);
+      layer(TRIM, 0.7, thigh, thigh + 0.022 * S, LEGS);
+      if (f.top) layer(OUTFIT, 1, f.bustZ - 0.055 * S, f.bustZ + 0.05 * S, bits(CHEST, BELLY));
+      belt(hips, SHOE);
+    }
+    if (id === "fur") { // a tunic to the thighs that goes over one shoulder, a belt and boots
+      between(thigh);
+      const high = at(1.06), low = at(0.8), slope = Math.atan2(high - low, 2 * f.shoulder);
+      clip(layer(OUTFIT, 1.6, thigh, top, TORSO | bits(LEG, GARMENT)), [0, -sin(slope), cos(slope)], [0, f.shoulder, high], 0.5);
+      belt(waist, TRIM);
+      shoes(TRIM, 0.17 * S, 0.9);
+    }
+    if (id === "linen") { // trousers, a long-sleeved tunic to the thighs over them, a belt and shoes
+      layer(TRIM, 0.7, ankle + 0.01 * S, hips, LEGS);
+      between(thigh);
+      layer(OUTFIT, 0.9, thigh, top, TORSO | bits(ARM, LEG, GARMENT));
+      belt(waist, SHOE);
+      shoes();
+    }
+    if (id === "robe") { // long sleeves and a skirt to the floor, held by a sash
+      clip(g.cone([-1, 0, hips], [-1, 0, 1], f.hipHalf * 0.82, f.hipHalf * 1.3, 0.03 * S, GARMENT, OUTFIT), [0, 0, -1], [0, 0, 1.2]);
+      layer(OUTFIT, 1, 1.2, top, TORSO | bits(ARM, LEG, GARMENT));
+      belt(waist, TRIM);
+    }
+    if (id === "modern") { // a short-sleeved shirt, trousers and shoes
+      layer(TRIM, 0.7, ankle + 0.005 * S, hips + 0.01 * S, LEGS);
+      layer(OUTFIT, 0.7, hips - 0.03 * S, top, TORSO | bits(ARM), f.shoulder + 0.04 * S);
+      shoes();
+    }
+    if (id === "star") { // a suit from the collar to the ankles, with boots, gloves and a belt
+      layer(OUTFIT, 0.8, ankle, neck + 0.035 * S, TORSO | bits(NECK, ARM, LEG));
+      shoes(TRIM, 0.19 * S, 0.6);
+      layer(TRIM, 0.4, 0.3 * S, 0.62 * S, bits(HAND));
+      belt(waist, TRIM);
+    }
+  }
+
+  function addHat(g, f, id) {
+    const s = f.hs, H = f.head, R = (x, y, z) => [x * s, y * s * f.hw, z * s];
+    if (id === "band" || id === "circlet") { // a band grown over the forehead and the hair, lower at the back
+      const thin = id === "circlet", band = g.box(H(-1, 0, thin ? 4.6 : 5.3), R(13, 11, thin ? 0.42 : 0.95), 0, 0.2 * s, 0);
+      orient(band, [thin ? -0.3 : -0.16, 0, 1], [1, 0, 0]);
+      Object.assign(band, { op: GROW, surface: HAT, thickness: (thin ? 0.22 : 0.3) * s, mask: bits(HEAD) });
+    }
+    if (id === "cap") clip(g.ellipsoid(H(-1, 0, 2.5), R(10.5, 8.4, 10.1), 0.3 * s, HEAD, HAT), [0.3, 0, -0.95], H(0, 0, 3.4), 0.7 * s);
+    if (id === "hood") { // open at the face, with a collar and a short cape that lies on the shoulders
+      clip(g.ellipsoid(H(-1.8, 0, 1.4), R(11.4, 9.3, 11.4), 0.4 * s, HEAD, HAT), [1, 0, -0.2], H(3, 0, 0), 1.2 * s);
+      g.cone(H(-2.5, 0, -7), [-1.5, 0, f.crotch + f.torso], 7.5 * s, 7.2 * s, 1.5 * s, GARMENT, HAT);
+      const low = f.crotch + f.torso * 0.84, high = f.crotch + f.torso * 1.14;
+      Object.assign(g.box([0, 0, (low + high) / 2], [45, f.shoulder + 0.05 * f.S, (high - low) / 2], 0, 0.5, 0),
+        { op: GROW, surface: HAT, thickness: 1.5 * s, mask: bits(CHEST, BELLY, ARM, NECK, GARMENT), flat: true });
+    }
+    if (id === "straw") { // a dome and a wide brim
+      clip(g.ellipsoid(H(-1, 0, 5.2), R(9.9, 8.5, 8.4), 0.3 * s, HEAD, HAT), [0, 0, -1], H(0, 0, 5.4), 0.4 * s);
+      g.ellipsoid(H(-1, 0, 5.6), R(18, 17, 0.7), 1 * s, HEAD, HAT);
+    }
+  }
+
+  // Eyelashes are thin strips rooted on the edge of each eye opening. The edge is found by probing
+  // the shapes: going out from the middle of the eye, it is where skin first stands in front of it.
+  function addLashes(part, prims, f, v, kind) {
+    const [, count, long, curl, lower, wide] = LASHES[kind];
+    if (!count) return;
+    const r = f.eyeR, c7 = cos(7 * DEG), s7 = sin(7 * DEG), ry = 1.22 * r, rz = (0.45 + 0.09 * v.eye_opening) * r;
+    f.eyes.forEach((eye, i) => {
+      const side = i ? -1 : 1, Y = [0, c7, side * s7], Z = [0, -side * s7, c7]; // the opening is tilted: its outer corner is higher
+      const near = prims.filter((p) => p.flat || Math.hypot(eye[0] - p.bx, eye[1] - p.by, eye[2] - p.bz) - p.radius < 4 * r);
+      const front = (y, z) => { // the first surface met when coming from in front of the face
+        let x = eye[0] + 3 * r;
+        for (let k = 0; k < 30 && x > eye[0]; k++) { const d = evaluate(near, x, y, z); if (d < 0.01) break; x -= max(d, 0.03); }
+        return x;
+      };
+      const lash = (a, length, lift) => {
+        const u = side * cos(a) * ry, w = sin(a) * rz, at = (t) => [eye[1] + t * (u * Y[1] + w * Z[1]), eye[2] + t * (u * Y[2] + w * Z[2])];
+        const open = (t) => front(...at(t)) < eye[0] + 0.55 * r;
+        let lo = 0.45, hi = 0;
+        for (let t = 0.55; t < 1.75 && !hi; t += 0.1) open(t) ? (lo = t) : (hi = t);
+        if (!hi) return;
+        for (let k = 0; k < 5; k++) { const mid = (lo + hi) / 2; open(mid) ? (lo = mid) : (hi = mid); }
+        const [y, z] = at(hi), root = [front(y, z) - 0.02, y, z];
+        const out = norm(add([0.8, 0, 0], scale(norm([0, u * Y[1] + w * Z[1], u * Y[2] + w * Z[2]]), 0.6)));
+        const along = norm([0, -side * sin(a) * ry * Y[1] + cos(a) * rz * Z[1], -side * sin(a) * ry * Y[2] + cos(a) * rz * Z[2]]);
+        const half = 0.03 * r * wide, mid = add(add(root, scale(out, length * 0.55)), [0, 0, lift * length * 0.2]);
+        const tip = add(add(root, scale(out, length)), [0, 0, lift * length * 0.6]), first = part.pos.length / 3;
+        for (const q of [add(root, scale(along, half)), sub(root, scale(along, half)), add(mid, scale(along, half * 0.6)), sub(mid, scale(along, half * 0.6)), tip]) {
+          part.pos.push(...q);
+          part.nrm.push(...out);
+        }
+        for (const t of [0, 1, 3, 0, 3, 2, 2, 3, 4, 0, 3, 1, 0, 2, 3, 2, 4, 3]) part.idx.push(first + t); // both faces
+      };
+      for (let k = 0; k < count; k++) { // from the outer corner to the inner one
+        const t = k / (count - 1);
+        lash((14 + 140 * t) * DEG, long * r * (0.6 + 0.4 * sin(t * Math.PI)) * (kind === "winged" ? 1.9 - 1.2 * t : 1), curl);
+      }
+      for (let k = 0; k < lower; k++) lash(-(30 + (110 * k) / (lower - 1)) * DEG, long * r * 0.4, -0.5);
+    });
+  }
+
+  // A character is { values, elf, style, pixelBrows }: pixelBrows leaves the eyebrows to the page's shader.
+  function shapesOf({ values, elf, style, pixelBrows }) {
+    const st = cleanStyle(style), f = makeFigure(values, elf), g = new Shapes();
     addTorso(g, f, values);
-    addHead(g, f, values);
-    f.key = [f.S, f.crotch, f.hipHalf, f.bustZ, f.fem, f.hs, f.hw].join();
+    addHead(g, f, values, st);
+    addOutfit(g, f, st.outfit);
+    addHat(g, f, st.hat);
+    f.pixelBrows = !!pixelBrows;
+    f.key = [f.S, f.crotch, f.hipHalf, f.bustZ, f.fem, f.hs, f.hw, f.pixelBrows].join();
     const prims = g.prims.map(finalize);
     for (const p of prims) p.key = Object.values(p).join();
     return { f, prims };
@@ -552,8 +761,8 @@ const RadiciBody = (() => {
     return { lo, bx, by, bz, count: bx * by * bz };
   }
   // Returns [[slot, block], ...] for the blocks of this part that hold a piece of the surface.
-  function buildPart(values, cell, part = 0, parts = 1) {
-    const { f, prims } = shapesOf(values), { lo, bx, by, count } = gridOf(prims, cell), size = N * cell, found = [];
+  function buildPart(who, cell, part = 0, parts = 1) {
+    const { f, prims } = shapesOf(who), { lo, bx, by, count } = gridOf(prims, cell), size = N * cell, found = [];
     for (let slot = part; slot < count; slot += parts) {
       const i = slot % bx, j = floor(slot / bx) % by, k = floor(slot / (bx * by));
       const block = cachedBlock(prims, f, slot, lo[0] + i * size, lo[1] + j * size, lo[2] + k * size, cell);
@@ -563,16 +772,17 @@ const RadiciBody = (() => {
   }
 
   // Returns { sections: [{surface, positions, normals, indices}], layout, missing }.
-  const build = (values, cell) => assemble(values, cell, buildPart(values, cell));
-  function assemble(values, cell, found) {
-    const { f, prims } = shapesOf(values), { bx, by, bz, count } = gridOf(prims, cell);
-    const blocks = new Array(count).fill(null), base = new Int32Array(count), out = { pos: [], nrm: [], cls: [] };
+  const build = (who, cell) => assemble(who, cell, buildPart(who, cell));
+  function assemble(who, cell, found) {
+    const { f, prims } = shapesOf(who), { bx, by, bz, count } = gridOf(prims, cell);
+    const blocks = new Array(count).fill(null), base = new Int32Array(count), out = { pos: [], nrm: [], cls: [], ao: [] };
     for (const [slot, block] of found.sort((a, b) => a[0] - b[0])) {
       blocks[slot] = block;
       base[slot] = out.cls.length;
       for (const c of block.cls) out.cls.push(c);
       for (const c of block.pos) out.pos.push(c);
       for (const c of block.nrm) out.nrm.push(c);
+      for (const c of block.ao) out.ao.push(c);
     }
 
     let tris = [], missing = 0;
@@ -605,7 +815,7 @@ const RadiciBody = (() => {
     const refined = refine(prims, f, out, tris);
     tris = refined.tris;
 
-    const parts = SURFACES.map(() => ({ pos: [], nrm: [], idx: [], map: new Map() }));
+    const parts = SURFACES.map(() => ({ pos: [], nrm: [], idx: [], own: [], ao: [], map: new Map() }));
     refined.kinds.forEach((kind, t) => {
       const part = parts[kind];
       for (let c = 0; c < 3; c++) {
@@ -615,18 +825,28 @@ const RadiciBody = (() => {
           part.map.set(v, (m = part.pos.length / 3));
           part.pos.push(out.pos[v * 3], out.pos[v * 3 + 1], out.pos[v * 3 + 2]);
           part.nrm.push(out.nrm[v * 3], out.nrm[v * 3 + 1], out.nrm[v * 3 + 2]);
+          part.own.push(out.cls[v]);
+          part.ao.push(out.ao[v]);
         }
         part.idx.push(m);
       }
     });
     for (const eye of f.eyes) addEye(parts, eye, f.eyeR);
+    addLashes(parts[LASH], prims, f, who.values, cleanStyle(who.style).lashes);
+    // "classes" is each point's own surface: a triangle on a border has corners of two surfaces, and
+    // the page blends their colors, which softens hairlines, lips and hems. "light" is the ambient light.
     const sections = [];
     parts.forEach((p, surface) => {
-      if (p.idx.length) sections.push({ surface, positions: new Float32Array(p.pos), normals: new Float32Array(p.nrm), indices: new Uint32Array(p.idx) });
+      if (!p.idx.length) return;
+      while (p.own.length < p.pos.length / 3) { p.own.push(surface); p.ao.push(1); }
+      sections.push({ surface, positions: new Float32Array(p.pos), normals: new Float32Array(p.nrm), indices: new Uint32Array(p.idx),
+        classes: new Float32Array(p.own), light: new Float32Array(p.ao) });
     });
-    return { sections, missing, layout: { height: f.S, headHeight: f.headH, head: f.origin, brows: [f.hs, f.hw, (1 + 0.45 * f.brow) * (0.85 + 0.15 * (1 - f.fem))] } };
+    const face = [f.hs, f.hw, (1 + 0.45 * f.brow) * (0.85 + 0.15 * (1 - f.fem)), 1 + 0.12 * who.values.mouth_width];
+    return { sections, missing, layout: { height: f.S, headHeight: f.headH, head: f.origin, face, eyes: f.eyes.flat(), eyeRadius: f.eyeR } };
   }
 
-  return { SURFACES, loadTable, defaults, clampValues, writePreset, readPreset, colors, proportions, build, buildPart, assemble, shapesOf, evaluate };
+  return { SURFACES, HAIRS, OUTFITS, HATS, LASHES, cleanStyle, materials, loadTable, defaults, clampValues, writePreset, readPreset, colors,
+    proportions, build, buildPart, assemble, shapesOf, evaluate };
 })();
 if (typeof module !== "undefined") module.exports = RadiciBody;

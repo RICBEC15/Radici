@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Radici character editor</title>
-<meta name="claude:search" content="Character creator for the player's hero in the game Radici, the Immortal. Shape an adult body, face, skin, eyes, hair and beard with sliders and see the 3D figure change on a dark red stage, under daylight, firelight, studio or night light. Undo, lock, randomize, compare, save several characters and copy or download them. Also known as a character customizer or avatar editor.">
+<meta name="claude:search" content="Character creator for the game Radici: style the Immortal, the player's hero, and Saelith the elf. Choose hair type, hair color, eye color, eyelashes, clothes from several ages and a hat, and see the 3D figure change on a dark red stage under daylight, firelight, studio or night light. Also body and face sliders, undo, randomize, compare, saved characters, export and import. Also known as a character customizer, avatar maker or dress-up editor.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&display=swap">
 <style>
@@ -12,27 +12,34 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow:hidden}
 h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1.1}
-h1{font-size:32px}h2{font-size:22px}
+h1{font-size:32px}h2{font-size:21px}
 p{margin:0}
-button,input,textarea{font:inherit;color:inherit}
-button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer}
 button:hover:not(:disabled){border-color:var(--soft)}
 button:disabled{opacity:.4;cursor:default}
 button[aria-pressed=true],button[aria-selected=true],.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #app{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,34vw,430px);height:100%}
 #stage{position:relative;overflow:hidden}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 50%,#0008)}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-#tools{position:absolute;inset:auto 0 0;padding:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;pointer-events:none}
+#tools{position:absolute;z-index:1;inset:auto 0 0;padding:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;pointer-events:none}
 #tools>*{pointer-events:auto}
-.set{display:flex}.set button{border-radius:0;margin-left:-1px}.set button:first-child{border-radius:8px 0 0 8px;margin:0}.set button:last-child{border-radius:0 8px 8px 0}
-#say{position:absolute;inset:16px 16px auto;text-align:center;pointer-events:none;text-shadow:0 1px 4px #000}
+.set{display:flex}.set button{flex:1 1 auto;border-radius:0;margin-left:-1px}.set button:first-child{border-radius:8px 0 0 8px;margin:0}.set button:last-child{border-radius:0 8px 8px 0}
+#say{position:absolute;z-index:1;inset:16px 16px auto;text-align:center;pointer-events:none;text-shadow:0 1px 4px #000}
 #panel{background:var(--panel);overflow-y:auto;padding:20px 20px 40px;display:flex;flex-direction:column;gap:18px}
 .row{display:flex;flex-wrap:wrap;gap:8px}.row>button{flex:1 1 auto}
 label.field{display:grid;gap:4px;color:var(--soft)}
-input[type=text],textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
-#tabs{display:flex;flex-wrap:wrap;gap:6px}#tabs button{padding:0 12px}
+input[type=text],textarea,select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+#tabs{display:flex;gap:6px}#tabs button{flex:1 1 auto;padding:0 6px}
+section{display:grid;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.swatches button{width:44px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.swatches button[aria-pressed=true]{border-color:var(--panel);box-shadow:0 0 0 3px var(--accent)}
 .slider{display:grid;grid-template-columns:minmax(0,1fr) auto 44px 44px;align-items:center;column-gap:4px;border-top:1px solid var(--line);padding:4px 0 8px}
 .slider output{font-variant-numeric:tabular-nums;color:var(--soft);padding-right:4px}
 .slider button{padding:0;border-color:transparent;background:none;color:var(--soft);display:grid;place-items:center}
@@ -45,7 +52,7 @@ input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;ba
 input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--track)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;border:3px solid var(--panel);background:var(--accent)}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;border:3px solid var(--panel);background:var(--accent)}
-section{display:grid;gap:10px}
+#saves{display:grid;gap:8px}
 .saved{display:flex;gap:8px}.saved button:first-child{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .soft{color:var(--soft)}
 dialog{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:20px}
@@ -53,7 +60,7 @@ dialog::backdrop{background:#000a}
 dialog form{display:grid;gap:14px}
 textarea{height:180px;font:14px/1.4 ui-monospace,monospace;resize:vertical}
 @media(max-width:660px){
-  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:48% minmax(0,1fr)}
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:46% minmax(0,1fr)}
   #tools{padding:8px;gap:6px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}#tools>*{flex:none}
   #panel{padding:16px 16px 32px}h1{font-size:27px}
 }
@@ -62,25 +69,25 @@ textarea{height:180px;font:14px/1.4 ui-monospace,monospace;resize:vertical}
 <body>
 <div id="app">
   <main id="stage">
-    <canvas id="view" tabindex="0" role="img" aria-label="The Immortal in 3D. Drag to turn, scroll to zoom, or use the arrow keys."></canvas>
+    <canvas id="view" tabindex="0" role="img" aria-label="The character in 3D. Drag to turn, scroll to zoom, or use the arrow keys."></canvas>
     <p id="say" role="status">Shaping the body…</p>
     <div id="tools">
-      <div class="set" role="group" aria-label="View"><button id="view-body" aria-pressed="true">Whole body</button><button id="view-face" aria-pressed="false">Face</button></div>
+      <div class="set" role="group" aria-label="View"><button id="view-body" aria-pressed="false">Whole body</button><button id="view-face" aria-pressed="false">Face</button></div>
       <div class="set" role="group" aria-label="Light" id="lights"></div>
       <button id="turn" aria-pressed="false">Turntable</button>
       <button id="before" aria-pressed="false">Show before</button>
     </div>
   </main>
   <aside id="panel">
-    <h1>The Immortal</h1>
-    <label class="field" for="name">Name<input id="name" type="text" maxlength="40" autocomplete="off" placeholder="What will they call you?"></label>
+    <div class="set" id="who" role="group" aria-label="Character"></div>
+    <h1 id="title"></h1>
+    <label class="field" id="name-field" for="name">Name<input id="name" type="text" maxlength="40" autocomplete="off" placeholder="What will they call you?"></label>
     <div class="row"><button id="undo">Undo</button><button id="redo">Redo</button><button id="random">Randomize</button><button id="reset">Reset</button></div>
-    <div id="tabs" role="tablist" aria-label="Part of the body"></div>
-    <section id="sliders" role="tabpanel"></section>
-    <section><h2>Starting looks</h2><div class="row" id="looks"></div></section>
+    <div id="tabs" role="tablist" aria-label="What to change"></div>
+    <section id="pane" role="tabpanel"></section>
     <section>
       <h2>Your characters</h2>
-      <div id="saves" style="display:grid;gap:8px"></div>
+      <div id="saves"></div>
       <div class="row"><button id="save" class="main">Save character</button><button id="share">Export</button><button id="open">Import</button></div>
       <p class="soft">Saved in this browser only. Export a character to keep it or to open it in the game's editor.</p>
     </section>
@@ -98,44 +105,52 @@ textarea{height:180px;font:14px/1.4 ui-monospace,monospace;resize:vertical}
 <script>
 {
 const $ = (id) => document.getElementById(id);
-const B = RadiciBody, table = B.loadTable(JSON.parse($("params").textContent));
-// The hidden sliders of the table belong to the game's own editor: this page never shows them.
-const shown = table.sliders.filter((s) => s.enabled && !s.hidden);
-const groups = table.groups.filter((g) => shown.some((s) => s.group === g.id));
-const byId = Object.fromEntries(shown.map((s) => [s.id, s]));
-const FACE_GROUPS = ["head", "face", "colors", "hair"], COLORS = ["skin_tone", "skin_undertone", "eye_color", "hair_color", "hair_gray"];
+const B = RadiciBody, params = JSON.parse($("params").textContent);
+const tables = { immortal: B.loadTable(params, "immortal"), elf: B.loadTable(params, "elf") };
+// These four sliders are set by the choices of hair type, hair color and eye color, so they are not shown as sliders.
+const CHOSEN = ["hair_length", "hair_volume", "hair_color", "eye_color"], SWATCH = { hair_color: "hair", eye_color: "eyes" };
+const COLORS = ["skin_tone", "skin_undertone", "eye_color", "hair_color", "hair_gray"];
+const DYES = [["Hide", "#8c6a4a"], ["Bone", "#d9cdb4"], ["Ochre", "#b8862f"], ["Rust", "#9a4a2b"], ["Madder", "#8e2f3a"], ["Moss", "#566b3a"], ["Pine", "#2f5a4a"],
+  ["Indigo", "#2f4a7a"], ["Sky", "#6a9cc0"], ["Plum", "#5d3a66"], ["Charcoal", "#2c2a2b"], ["Snow", "#eeeeea"], ["Gold", "#c9a24a"], ["Silver", "#b9bcc4"]];
+const FRESH = { immortal: { hair: "short", outfit: "hide", outfitColor: "#8c6a4a", hat: "none", hatColor: "#6e4b32", lashes: "natural" },
+  elf: { hair: "long", outfit: "robe", outfitColor: "#2f5a4a", hat: "circlet", hatColor: "#c9a24a", lashes: "long" } };
+const TABS = [["hair", "Hair"], ["eyes", "Eyes"], ["clothes", "Clothes"], ["hat", "Hat"], ["body", "Body"]];
+const FACE_PARTS = ["head", "face", "hair", "elf"];
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const KEY = "radici.immortal.v1";
 
-// ---- state
-const LOOKS = [
-  ["Balanced", {}],
-  ["Hunter", { height: 184, muscle: .62, body_fat: .18, frame: .2, shoulder_width: .3, jaw_width: .3, skin_tone: .55, eye_color: .1, hair_color: .08, hair_length: .5, beard: .45, brow_ridge: .3 }],
-  ["Gatherer", { body_base: 1, height: 168, body_fat: .36, beard: 0, skin_tone: .72, eye_color: .05, hair_color: .03, hair_length: .75, hair_volume: .6, lip_fullness: .5, nose_width: .4, cheekbones: .3 }],
-  ["Runner", { body_base: .85, height: 176, muscle: .45, body_fat: .15, frame: -.4, leg_length: .6, beard: 0, skin_tone: .9, eye_color: .02, hair_color: 0, hair_length: .12, cheekbones: .6, neck_length: .4 }],
-  ["Stone bearer", { height: 192, muscle: .85, body_fat: .5, frame: .8, shoulder_width: .6, neck_thickness: .6, skin_tone: .2, eye_color: .75, hair_color: .55, hair_length: .3, beard: .8, nose_size: .4 }],
-  ["Elder", { height: 172, muscle: .25, body_fat: .3, skin_tone: .4, eye_color: .85, hair_gray: .9, hair_length: .65, beard: .9, cheek_fullness: -.6, nose_size: .3, brow_thickness: .5 }],
-];
-const fresh = () => ({ name: "", values: B.defaults(table), fromPhoto: false });
-const clean = (c) => ({ name: String(c?.name ?? "").slice(0, 40), values: B.clampValues(table, c?.values ?? {}).values, fromPhoto: c?.fromPhoto === true });
+// ---- state: one character in the making for each of the two, each with its own history
+const shown = (id) => tables[id].sliders.filter((s) => s.enabled && !s.hidden && !CHOSEN.includes(s.id));
+const partsOf = (id) => tables[id].groups.filter((g) => shown(id).some((s) => s.group === g.id));
+const hairValues = (hair) => (B.HAIRS[hair] ? { hair_length: B.HAIRS[hair][1], hair_volume: B.HAIRS[hair][2] } : {});
+const snap = (c) => ({ values: { ...c.values }, style: { ...c.style } });
+const fresh = (id) => ({ character: id, name: tables[id].name, fromPhoto: false, style: { ...FRESH[id] }, values: { ...B.defaults(tables[id]), ...hairValues(FRESH[id].hair) } });
+function clean(c, id = c?.character) { // anything saved or imported: values back inside their limits, styles checked
+  id = Object.hasOwn(tables, id) ? id : "immortal";
+  return { character: id, name: String(c?.name ?? "").slice(0, 40), fromPhoto: c?.fromPhoto === true,
+    values: B.clampValues(tables[id], c?.values ?? {}).values, style: c?.style ? B.cleanStyle(c.style) : { ...FRESH[id], hair: "" } };
+}
 let kept = {};
 try { kept = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch {}
-kept = window.claude?.hot?.data?.now ? window.claude.hot.data : kept;
-let now = kept.now ? clean(kept.now) : fresh();
-let saves = Array.isArray(kept.saves) ? kept.saves.map(clean) : [];
-let locks = new Set(Array.isArray(kept.locks) ? kept.locks.filter((id) => byId[id]) : []);
-let group = groups.some((g) => g.id === kept.group) ? kept.group : groups[0].id;
-let light = kept.light ?? "daylight";
-let past = [], future = [], settled = { ...now.values }, before = { ...now.values }, comparing = false;
-const state = () => ({ now, saves, locks: [...locks], group, light });
+if (window.claude?.hot?.data?.chars) kept = window.claude.hot.data;
+const chars = {};
+for (const id of Object.keys(tables)) { // the first version of this page saved only the Immortal, as "now"
+  const was = kept.chars?.[id] ?? (id === "immortal" ? kept.now : null), now = was ? clean(was, id) : fresh(id);
+  chars[id] = { now, past: [], future: [], settled: snap(now), before: snap(now) };
+}
+let who = Object.hasOwn(tables, kept.who) ? kept.who : "immortal";
+let saves = (Array.isArray(kept.saves) ? kept.saves : []).map((c) => clean(c));
+let locks = new Set(Array.isArray(kept.locks) ? kept.locks : []);
+let tab = TABS.some((t) => t[0] === kept.tab) ? kept.tab : "hair", part = kept.part ?? kept.group ?? "overall";
+let light = kept.light ?? "daylight", comparing = false;
+const state = () => ({ who, chars: { immortal: chars.immortal.now, elf: chars.elf.now }, saves, locks: [...locks], tab, part, light });
 window.claude?.hot?.snapshot?.(state);
 function keep() {
   try { localStorage.setItem(KEY, JSON.stringify(state())); return true; } catch { return false; }
 }
-const same = (a, b) => table.sliders.every((s) => a[s.id] === b[s.id]);
 
 // ---- the body: several workers share each build; a coarse draft first, finer once you stop
-const code = $("body-code").textContent + `;onmessage=({data:{id,values,cell,part,parts}})=>postMessage({id,found:RadiciBody.buildPart(values,cell,part,parts)});`;
+const code = $("body-code").textContent + `;onmessage=({data:{id,who,cell,part,parts}})=>postMessage({id,found:RadiciBody.buildPart(who,cell,part,parts)});`;
 let workers = [];
 try {
   const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
@@ -153,44 +168,47 @@ for (const w of workers) {
   };
   w.onerror = (e) => { e.preventDefault(); workers = []; busy = null; if (wanted) start(); };
 }
-function finish({ values, cell, found }) {
-  showBody(B.assemble(values, cell, found));
-  $("say").textContent = "";
+function finish({ who: made, cell, found }) {
+  showBody(B.assemble(made, cell, found));
+  if ($("say").textContent.startsWith("Shaping")) $("say").textContent = "";
   if (wanted) return start();
   const finer = cell > 1 ? 1 : cell > 0.6 ? 0.6 : 0;
-  if (finer) timer = setTimeout(() => { wanted = { values, cell: finer }; start(); }, finer === 1 ? 120 : 700);
+  if (finer) timer = setTimeout(() => { wanted = { who: made, cell: finer }; start(); }, finer === 1 ? 120 : 700);
 }
 function start() {
   if (busy || !wanted) return;
-  const { values, cell } = wanted;
+  const { who: making, cell } = wanted;
   wanted = null;
-  if (!workers.length) return finish({ values, cell, found: B.buildPart(values, cell) });
-  busy = { id: ++job, values, cell, found: [], left: workers.length };
-  workers.forEach((w, part) => w.postMessage({ id: job, values, cell, part, parts: workers.length }));
+  if (!workers.length) return finish({ who: making, cell, found: B.buildPart(making, cell) });
+  busy = { id: ++job, who: making, cell, found: [], left: workers.length };
+  workers.forEach((w, part) => w.postMessage({ id: job, who: making, cell, part, parts: workers.length }));
 }
 let shape = "";
 function draw() {
-  const values = { ...(comparing ? before : now.values) };
-  colors = B.colors(table, values).flat();
+  const c = comparing ? chars[who].before : chars[who].now, t = tables[who], st = c.style;
+  colors = B.colors(t, c.values, st).flat();
+  mats = [...B.materials(st), 0, 0, 0, 15];
+  curl = st.hair === "curls" ? 1 : 0;
   paint();
-  const next = table.sliders.filter((s) => !COLORS.includes(s.id)).map((s) => values[s.id]).join();
+  const next = who + t.sliders.filter((s) => !COLORS.includes(s.id)).map((s) => c.values[s.id]) + [st.hair, st.outfit, st.hat, st.lashes];
   if (next === shape) return;
   shape = next;
   clearTimeout(timer);
-  wanted = { values, cell: 2 };
+  wanted = { who: { elf: t.elf, values: { ...c.values }, style: { ...st }, pixelBrows: true }, cell: 2 };
   start();
 }
 
-// ---- the stage (WebGL 2): one key light with a shadow, a fill, a rim and the sky
+// ---- the stage (WebGL 2): a key light with a soft shadow, a fill, a rim, the sky, and the body's own ambient light
 const LIGHTS = {
-  daylight: { label: "Daylight", key: [.7, .55, .75], keyColor: [2.5, 2.3, 2.05], fill: [.5, -.8, .2], fillColor: [.35, .42, .5], rimColor: [.5, .6, .7], sky: [.42, .45, .5], ground: [.22, .13, .1], back: [.36, .12, .085] },
-  firelight: { label: "Firelight", key: [.8, .45, -.12], keyColor: [3.2, 1.35, .42], fill: [.3, -.8, .3], fillColor: [.16, .1, .12], rimColor: [.2, .3, .5], sky: [.09, .08, .12], ground: [.32, .12, .04], back: [.13, .03, .018] },
-  studio: { label: "Studio", key: [.75, -.6, .5], keyColor: [2.3, 2.25, 2.2], fill: [.6, .8, .1], fillColor: [.8, .78, .76], rimColor: [1, 1, 1], sky: [.36, .35, .35], ground: [.2, .18, .17], back: [.2, .065, .055] },
-  night: { label: "Night", key: [.4, .7, .7], keyColor: [.55, .75, 1.15], fill: [.5, -.8, .1], fillColor: [.08, .1, .18], rimColor: [.35, .55, .9], sky: [.07, .09, .16], ground: [.04, .03, .05], back: [.02, .018, .04] },
+  daylight: { label: "Daylight", key: [.73, -.16, .67], keyColor: [1.3, 1.18, 1.02], fill: [.4, .85, .25], fillColor: [.15, .17, .2], rim: [-.65, .6, .45], rimColor: [.8, .74, .62], sky: [.2, .22, .26], ground: [.12, .075, .06], back: [.12, .032, .024] },
+  firelight: { label: "Firelight", key: [.85, -.35, -.1], keyColor: [1.9, .8, .24], fill: [.3, .8, .3], fillColor: [.05, .035, .05], rim: [-.6, .65, .45], rimColor: [.14, .22, .42], sky: [.035, .03, .05], ground: [.16, .06, .02], back: [.05, .012, .008] },
+  studio: { label: "Studio", key: [.72, -.25, .6], keyColor: [1.25, 1.22, 1.2], fill: [.6, .8, .1], fillColor: [.26, .25, .25], rim: [-.7, .5, .5], rimColor: [.9, .9, .9], sky: [.14, .14, .14], ground: [.08, .075, .07], back: [.055, .018, .015] },
+  night: { label: "Night", key: [.55, -.4, .72], keyColor: [.34, .48, .75], fill: [.5, .8, .1], fillColor: [.025, .035, .07], rim: [-.6, .65, .45], rimColor: [.25, .38, .7], sky: [.03, .04, .075], ground: [.015, .012, .022], back: [.008, .008, .02] },
 };
 if (!LIGHTS[light]) light = "daylight";
 const canvas = $("view"), gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
-let colors = new Array(21).fill(0), layout = { height: 180, headHeight: 23, head: [0, 0, 168], brows: [1, 1, 1] }, count = 0, queued = false;
+let colors = new Array(36).fill(0), mats = new Array(16).fill(0), curl = 0, count = 0, queued = false, feet = [4, 9, 4, -9];
+let layout = { height: 180, headHeight: 23, head: [0, 0, 168], face: [1, 1, 1, 1], eyes: [6, 3, 168, 6, -3, 168], eyeRadius: 1.3 };
 const cam = { yaw: .45, pitch: .06, zoom: 0, spin: false }; // zoom 0 = whole body, 1 = face
 let zoomTo = 0;
 const norm = (a) => { const l = Math.hypot(...a) || 1; return a.map((c) => c / l); };
@@ -198,46 +216,107 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const mul = (a, b) => { const o = []; for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o.push(a[r] * b[c * 4] + a[r + 4] * b[c * 4 + 1] + a[r + 8] * b[c * 4 + 2] + a[r + 12] * b[c * 4 + 3]); return o; };
 const look = (eye, at) => { const z = norm(eye.map((c, i) => c - at[i])), x = norm(cross([0, 0, 1], z)), y = cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]; };
+// Each point carries its triangle's surface, its own surface (borders blend the two colors) and its ambient light.
+// Hair is apart: A is the blend of the other colors and Hh the share of hair, so its border can follow the strands.
+// "stuff" says how each surface is shaded: 0 skin, 1 lips, 2 hair, 3 cloth, 4 eye, 5 hide, 6 fur, 7 suit, 8 metal, 9 straw, 10 lash, 15 floor.
+const VERTEX = `
+layout(location=0) in vec3 pos;layout(location=1) in vec3 nrm;layout(location=2) in vec3 extra;
+uniform mat4 cam,sun;uniform vec3 colors[16];out vec3 P,N,A;out vec4 L;out float AO,Hh;flat out int K;
+void main(){P=pos;N=nrm;K=int(extra.x);Hh=extra.y==2.?1.:0.;A=colors[int(extra.y)]*(1.-Hh);AO=extra.z;L=sun*vec4(pos+nrm*.5,1.);gl_Position=cam*vec4(pos,1.);}`;
+const FRAGMENT = `
+in vec3 P,N,A;in vec4 L;in float AO,Hh;flat in int K;out vec4 o;
+uniform vec3 head,eyes[2],eye,key,keyC,fill,fillC,rimD,rimC,sky,ground,back,colors[16];uniform vec4 face,feet;uniform int stuff[16];uniform float curl,eyeR;
+uniform sampler2DShadow shadow;
+float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+  mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float d2(vec3 a){return dot(a,a);}
+float grain(){return fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));}
+float lit(){vec3 s=L.xyz*.5+.5;if(any(greaterThan(abs(L.xyz),vec3(1.))))return 1.;float a=0.,turn=grain()*6.2832;
+ for(int i=0;i<12;i++){float g=turn+float(i)*2.4,r=sqrt((float(i)+.5)/12.)*3.2/1024.;a+=texture(shadow,vec3(s.xy+vec2(cos(g),sin(g))*r,s.z-.0012));}
+ return a/12.;}
+vec3 tone(vec3 c){float l=max(c.r,max(c.g,c.b)),m=l<.6?l:1.-.4*exp((.6-l)/.4);
+ c=mix(c*(m/max(l,1e-4)),vec3(m),smoothstep(.9,3.,l)*.6);return pow(max(c,0.),vec3(1./2.2))+(grain()-.5)/255.;}
+float weave(vec2 u){return sin(u.x*28.)*sin(u.y*28.);}
+void main(){vec3 n=normalize(N),v=normalize(eye-P),h=normalize(key+v);float px=length(fwidth(P)),s=lit();int m=stuff[K];
+ if(m==15){float r=length(P.xy)/170.;vec2 a=(P.xy-feet.xy)*vec2(.6,1.),b=(P.xy-feet.zw)*vec2(.6,1.);
+  float under=max(1.-.5*exp(-dot(a,a)/60.)-.5*exp(-dot(b,b)/60.),.3)*(1.-.22*exp(-dot(P.xy,P.xy)/1800.));
+  vec3 c=back*((ground+sky)*1.3*under+keyC*max(key.z,.12)*.55*s);o=vec4(tone(mix(c,back,smoothstep(.25,1.,r))),1.);return;}
+ // Head-local coordinates, as in body.js: x forward, y to the side, z up, in units of a 23 cm head.
+ // The edge of the hair is found per pixel, so it frays along the strands instead of following the triangles.
+ // Against skin it frays; against a hat or a collar it stays a clean line.
+ vec3 hp=vec3(normalize(P.xy-head.xy+1e-4)*22.,P.z*.12),other=A/max(1.-Hh,.02),sk=other-colors[0];float hh=Hh;
+ if(Hh>.002&&Hh<.998)hh=smoothstep(.42,.58,Hh+(noise(hp*vec3(2.,2.,9.))-.5)*.8*step(dot(sk,sk),.0004));
+ if(hh>.5)m=2;else if(m==2)m=0;
+ vec3 c=mix(other,colors[2],hh),wrap=vec3(0.),spec=vec3(0.),sheen=vec3(0.),glow=vec3(0.),q=(P-head)/face.x;q.y/=face.y;
+ float gloss=30.,shine=.04,rim=1.,ay=abs(q.y),fine=clamp(1.5-px*8.,0.,1.);
+ if(m==0){float brow=0.; // skin: eyebrows per pixel with the band of classify(), blush, a darker eye socket, mottling
+  if(q.x>4.5&&ay>.5&&ay<5.5){float t=(ay-.9)/4.2,off=abs(q.z-(2.55+.75*t-.65*t*t));
+   if(off<1.)brow=smoothstep(.1,-.1,off-(.4-.2*t)*face.z)*smoothstep(.8,1.1,ay)*smoothstep(5.2,4.9,ay)*(.55+.45*noise(vec3((ay+q.z)*9.,(ay-q.z)*2.,1.)));}
+  float cheek=exp(-d2((vec3(q.x,ay,q.z)-vec3(6.4,4.,-2.6))/vec3(2.6,2.2,1.8))),nose=exp(-d2((q-vec3(9.8,0.,-3.6))/1.3));
+  float socket=exp(-d2((vec3(q.x,ay,q.z)-vec3(6.6,3.15,.5))/vec3(1.6,2.3,1.3)));
+  c=mix(c,c*vec3(1.08,.84,.82),min(cheek*.24+nose*.22,1.))*(1.-.16*socket)*(.95+.1*(noise(P*.8)*.6+noise(P*2.9)*.4));
+  vec3 ev=P-(P.y>0.?eyes[0]:eyes[1]);c=mix(c,c*vec3(.42,.27,.25),smoothstep(1.3,1.02,length(ev)/eyeR)*.9); // inside the eyelids
+  c=mix(mix(c,colors[2]*.75,smoothstep(.02,.4,Hh)*(1.-hh)),colors[2]*.6,brow); // the roots of the hair shade the skin
+  wrap=vec3(.3,.16,.1);gloss=26.;shine=.09*(1.-brow)*(1.-smoothstep(0.,.3,Hh))*(1.+(.8*noise(P*11.)-.4)*fine);}
+ else if(m==1){float seam=smoothstep(.16,.02,abs(q.z+6.56))*smoothstep(1.5*face.w,.9*face.w,ay); // lips, with the line between them
+  c*=(.9+.14*noise(vec3(q.y*7.,q.z*1.2,4.)))*(1.-.55*seam);wrap=vec3(.3,.1,.06);gloss=60.;shine=.16*(1.-seam);}
+ else if(m==2){ // hair: strands run down from the crown; curls are lumps
+  float strand=mix(noise(hp*.28)*.4+noise(hp)*.35+mix(.125,noise(hp*vec3(3.1,3.1,2.)+9.)*.25,fine),noise(P*1.1)*.55+noise(P*2.7)*.45,curl);
+  vec3 t=normalize(cross(n,cross(vec3(0.,0.,1.),n))+1e-4);
+  if(curl>.5){vec3 lump=vec3(noise(P*2.3+3.),noise(P*2.3+11.),noise(P*2.3+19.))-.5;t=normalize(t+lump*2.5);n=normalize(n+lump*.8);strand=.42+.16*strand;}
+  c*=.55+.9*strand;float lift=strand-.5,d1=dot(normalize(t+n*(.1+lift*.6)),h),e1=dot(normalize(t+n*(lift*.6-.3)),h);
+  spec=(mix(vec3(.16),c,.3)*pow(max(1.-d1*d1,0.),30.)+c*.9*pow(max(1.-e1*e1,0.),8.))*smoothstep(-.2,.3,dot(n,key));wrap=vec3(.3);shine=0.;}
+ else if(m==4){vec3 d=normalize(P-(P.y>0.?eyes[0]:eyes[1])); // eyes per pixel: iris fibers, dark rim, pupil, lid shadow, catchlight
+  float a=acos(clamp(d.x,-1.,1.))*57.3,t=a/30.;vec2 r=normalize(d.yz+1e-5);
+  float fib=noise(vec3(r*8.,t*1.5))*.6+noise(vec3(r*21.,t*3.+7.))*.4;
+  vec3 ic=mix(colors[5]*(.45+1.1*fib),colors[5]*1.7+vec3(.05,.035,.01),smoothstep(.62,.3,t)*.45);
+  ic*=mix(1.,.22,smoothstep(.72,1.,t))*(1.+.5*t*dot(r,-normalize(key.yz+1e-5)));
+  c=mix(colors[4]*mix(vec3(1.),vec3(.9,.68,.66),smoothstep(34.,70.,a)*.6),ic,smoothstep(31.,29.,a));
+  c=mix(c,vec3(.003),smoothstep(12.5,10.5,a))*mix(.5,1.,smoothstep(.36,-.05,d.z))*.85*(1.-.5*smoothstep(.55,1.,abs(d.y)));
+  vec3 cl=normalize(v+vec3(0.,0.,.55)+cross(vec3(0.,0.,1.),v)*.3);
+  glow=(sky+keyC*.4)*1.3*pow(max(dot(n,normalize(cl+v)),0.),260.);gloss=220.;shine=1.4;rim=0.;}
+ else if(m==3){vec3 w=n*n; // woven cloth: threads up close, uneven dye from afar
+  c*=(1.+.16*fine*(weave(P.yz)*w.x+weave(P.xz)*w.y+weave(P.xy)*w.z))*(.88+.24*noise(P*.35));
+  wrap=vec3(.15);shine=.015;gloss=12.;sheen=c*.35*pow(1.-max(dot(n,v),0.),3.);}
+ else if(m==5){float g=noise(P*3.); // hide and leather
+  c*=.72+.4*noise(P*.5)+.16*g;wrap=vec3(.1);gloss=18.;shine=.07*(.5+g);}
+ else if(m==6){vec3 fp=vec3(P.xy*5.,P.z*.9);float f1=noise(fp),f2=noise(fp*2.3+3.); // fur: tufts that hang down
+  c*=.5+.9*(f1*.6+f2*.4);n=normalize(n+(vec3(f1,f2,noise(fp+7.))-.5)*.7);
+  wrap=vec3(.4);shine=0.;sheen=c*.5*pow(1.-max(dot(n,v),0.),2.);}
+ else if(m==7){float seam=smoothstep(.478,.496,abs(fract(P.z/19.)-.5)); // a suit of smooth cloth with seams
+  c*=(.92+.08*sin(P.z*9.)*fine)*(1.-.25*seam);gloss=45.;shine=.3;sheen=mix(c,vec3(.6,.75,1.),.5)*.5*pow(1.-max(dot(n,v),0.),4.);}
+ else if(m==8){vec3 r=reflect(-v,n); // metal: it mirrors the sky, the ground and the lights
+  float rk=max(dot(r,key),0.);vec3 env=mix(ground,sky,smoothstep(-.3,.5,r.z))*2.6+keyC*(pow(rk,5.)*.9+pow(rk,60.)*3.)*s;
+  env+=fillC*pow(max(dot(r,fill),0.),4.)*1.5+rimC*pow(max(dot(r,rimD),0.),8.);
+  o=vec4(tone(c*env*(.4+.6*AO)),1.);return;}
+ else if(m==9){vec2 e=P.xy-head.xy;float turn=atan(e.y,e.x),f=clamp(2.-px*7.,0.,1.); // straw, braided in a spiral
+  c*=mix(.89,.74+.3*(sin(length(e)*11.+turn)*.5+.5)*(.75+.25*sin(turn*40.)),f);gloss=20.;shine=.05;}
+ else{o=vec4(tone(c*(mix(ground,sky,.5)+keyC*.3)),1.);return;} // eyelashes
+ // The key light with its shadow, the sky, a fill, and a light from behind that outlines the dark side.
+ float nl=dot(n,key),nv=max(dot(n,v),0.),nr=dot(n,rimD),fr=pow(1.-nv,3.);vec3 occ=mix(vec3(AO),vec3(1.),wrap*.6);
+ vec3 direct=max((nl+wrap)/(1.+wrap),0.)*mix(vec3(s),vec3(1.),wrap*.4);
+ vec3 a=c*(mix(ground,sky,n.z*.5+.5)*occ+keyC*direct+fillC*max(dot(n,fill)*.7+.3,0.)*(.4+.6*occ)+rimC*rim*pow(max(nr,0.),1.5)*(.12+.88*pow(1.-nv,1.5))*occ);
+ a+=keyC*s*(spec+shine*(1.+4.*fr)*pow(max(dot(n,h),0.),gloss))*step(0.,nl)+sheen*(sky+keyC*(.25+.75*s)*max(nl*.5+.5,0.))*AO;
+ a+=rimC*rim*AO*(fr*(.1+c*.4)+shine*1.2*pow(max(dot(n,normalize(rimD+v)),0.),gloss)*step(0.,nr));
+ o=vec4(tone(a*mix(.72,1.,smoothstep(0.,head.z*.7,P.z))+glow),1.);}`;
 let gpu = null;
 function setup() {
   const program = (vs, fs) => {
-    const p = gl.createProgram();
+    const p = gl.createProgram(), found = {};
     for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
       const s = gl.createShader(type);
-      gl.shaderSource(s, "#version 300 es\nprecision highp float;precision highp sampler2DShadow;\n" + src);
+      gl.shaderSource(s, "#version 300 es\nprecision highp float;precision highp int;precision highp sampler2DShadow;\n" + src);
       gl.compileShader(s);
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s));
       gl.attachShader(p, s);
     }
     gl.linkProgram(p);
-    return { p, u: (n) => gl.getUniformLocation(p, n) };
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p));
+    return { p, u: (n) => (found[n] ??= gl.getUniformLocation(p, n)) };
   };
-  const main = program(`
-layout(location=0) in vec3 pos;layout(location=1) in vec3 nrm;layout(location=2) in float kind;
-uniform mat4 cam,sun;out vec3 P,N;out vec4 L;flat out int K;
-void main(){P=pos;N=nrm;K=int(kind);L=sun*vec4(pos+nrm*.5,1.);gl_Position=cam*vec4(pos,1.);}`, `
-in vec3 P,N;in vec4 L;flat in int K;out vec4 o;
-uniform vec3 head,brows,colors[7],eye,key,keyC,fill,fillC,rimC,sky,ground,back;uniform sampler2DShadow shadow;
-float lit(){vec3 s=L.xyz*.5+.5;if(any(greaterThan(abs(L.xyz),vec3(1))))return 1.;float a=0.;
- for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)a+=texture(shadow,vec3(s.xy+vec2(i,j)*1.3/1024.,s.z-.0025));return a/9.;}
-vec3 tone(vec3 c){c*=.5;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
-void main(){vec3 n=normalize(N),v=normalize(eye-P),h=normalize(key+v);float s=lit();
- if(K==7){float r=length(P.xy)/170.;vec3 c=back*.62*(ground+sky+keyC*max(key.z,.12)*.42*s);
-  o=vec4(tone(mix(c,back,smoothstep(.25,1.,r))),1);return;}
- // Eyebrows per pixel, with the band of classify() in body.js: the mesh alone is too coarse for them.
- int k=K;float brow=0.;vec3 q=(P-head)/brows.x;q.y=abs(q.y/brows.y);
- if((k==0||k==2)&&q.x>4.5&&q.y>.5&&q.y<5.5){float t=(q.y-.9)/4.2,off=abs(q.z-(2.55+.75*t-.65*t*t));
-  if(off<1.){k=0;brow=smoothstep(.07,-.07,off-(.4-.2*t)*brows.z)*smoothstep(.8,1.,q.y)*smoothstep(5.2,5.,q.y);}}
- vec3 c=mix(colors[k],colors[2],brow);float gloss=30.,shine=.05;vec3 wrap=vec3(0);
- if(k<=1){wrap=vec3(.32,.12,.07);if(K==1){gloss=50.;shine=.11;}}
- if(k==2){float f=sin(P.y*21.+sin(P.z*1.3)*1.2+P.x*8.)*sin(P.y*13.-P.x*17.+P.z)*.5+.5;c*=.88+.2*f;gloss=18.;shine=.06;}
- if(K==3)shine=.01;
- if(K>=4){gloss=260.;shine=1.1;}
- float nl=dot(n,key);vec3 d=max((nl+wrap)/(1.+wrap),0.)*mix(vec3(s),vec3(1),wrap*.35);
- vec3 a=c*(mix(ground,sky,n.z*.5+.5)+keyC*d+fillC*max(dot(n,fill)*.7+.3,0.));
- a+=keyC*s*shine*pow(max(dot(n,h),0.),gloss)*step(0.,nl);
- float e=pow(1.-max(dot(n,v),0.),3.);if(K<4)a+=rimC*e*(.12+c*.5)*(n.z*.4+.6);
- o=vec4(tone(a),1);}`);
+  const main = program(VERTEX, FRAGMENT);
   const depth = program(`layout(location=0) in vec3 pos;uniform mat4 sun;void main(){gl_Position=sun*vec4(pos,1.);}`, `void main(){}`);
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -255,11 +334,11 @@ void main(){vec3 n=normalize(N),v=normalize(eye-P),h=normalize(key+v);float s=li
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-    [[3, 0], [3, 12], [1, 24]].forEach(([n, at], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 28, at); });
+    for (let i = 0; i < 3; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); }
     return { vao, vbo, ibo };
   };
   const body = buffers(), floor = buffers(), R = 900;
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([[-R, -R], [R, -R], [R, R], [-R, R]].flatMap(([x, y]) => [x, y, 0, 0, 0, 1, 7])), gl.STATIC_DRAW);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([[-R, -R], [R, -R], [R, R], [-R, R]].flatMap(([x, y]) => [x, y, 0, 0, 0, 1, 15, 15, 1])), gl.STATIC_DRAW);
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array([0, 1, 2, 0, 2, 3]), gl.STATIC_DRAW);
   gl.enable(gl.DEPTH_TEST);
   gl.enable(gl.CULL_FACE);
@@ -276,15 +355,20 @@ function upload() {
   let vertices = 0;
   count = 0;
   for (const s of mesh.sections) { vertices += s.positions.length / 3; count += s.indices.length; }
-  const data = new Float32Array(vertices * 7), index = new Uint32Array(count);
+  const data = new Float32Array(vertices * 9), index = new Uint32Array(count), low = [0, 0, 0, 0, 0, 0];
   let v = 0, i = 0;
   for (const s of mesh.sections) {
-    const first = v;
-    for (let k = 0; k < s.positions.length; k += 3, v++) {
-      data.set([s.positions[k], s.positions[k + 1], s.positions[k + 2], s.normals[k], s.normals[k + 1], s.normals[k + 2], s.surface], v * 7);
+    const first = v, p = s.positions, q = s.normals;
+    for (let k = 0, j = 0; k < p.length; k += 3, j++, v++) {
+      const at = v * 9;
+      data[at] = p[k]; data[at + 1] = p[k + 1]; data[at + 2] = p[k + 2];
+      data[at + 3] = q[k]; data[at + 4] = q[k + 1]; data[at + 5] = q[k + 2];
+      data[at + 6] = s.surface; data[at + 7] = s.classes[j]; data[at + 8] = s.light[j];
+      if (p[k + 2] < 3) { const side = p[k + 1] > 0 ? 0 : 3; low[side] += p[k]; low[side + 1] += p[k + 1]; low[side + 2]++; }
     }
     for (const at of s.indices) index[i++] = at + first;
   }
+  if (low[2] && low[5]) feet = [low[0] / low[2], low[1] / low[2], low[3] / low[5], low[4] / low[5]]; // where the floor is darkest
   gl.bindVertexArray(gpu.body.vao);
   gl.bindBuffer(gl.ARRAY_BUFFER, gpu.body.vbo);
   gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
@@ -299,13 +383,15 @@ function frame(t) {
   if (cam.spin) cam.yaw += dt * .6;
   const gap = zoomTo - cam.zoom;
   cam.zoom = calm.matches || Math.abs(gap) < .004 ? zoomTo : cam.zoom + gap * Math.min(1, dt * 9);
-  const ratio = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, Math.round(canvas.clientWidth * ratio)), h = Math.max(1, Math.round(canvas.clientHeight * ratio));
+  const cw = canvas.clientWidth || 1, ch = canvas.clientHeight || 1, ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.2e6 / (cw * ch)));
+  const w = Math.max(1, Math.round(cw * ratio)), h = Math.max(1, Math.round(ch * ratio));
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   const L = LIGHTS[light], H = layout.height, z = cam.zoom, tan = Math.tan(.23), aspect = w / h;
-  const wide = Math.max(H * .6, H * .32 / aspect), close = Math.max(layout.headHeight * .85, layout.headHeight * .62 / aspect);
+  const band = Math.min(.3, $("tools").offsetHeight / ch);
+  const wide = Math.max(H * .6 / (1 - band), H * .32 / aspect), close = Math.max(layout.headHeight * .85, layout.headHeight * .62 / aspect);
   const reach = wide * Math.pow(close / wide, z), dist = reach / tan;
   const share = (reach - close) / (wide - close || 1);
-  const at = [layout.head[0] * (1 - share), 0, (H * .45) * share + (layout.head[2] - layout.headHeight * .12) * (1 - share)];
+  const at = [layout.head[0] * (1 - share), 0, (H * .47 - band * wide) * share + (layout.head[2] - layout.headHeight * .12) * (1 - share)];
   const eye = [at[0] + dist * Math.cos(cam.pitch) * Math.cos(cam.yaw), dist * Math.cos(cam.pitch) * Math.sin(cam.yaw), Math.max(3, at[2] + dist * Math.sin(cam.pitch))];
   const near = Math.max(5, dist - 160), far = dist + 1400, f = 1 / tan;
   const camera = mul([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0], look(eye, at));
@@ -319,19 +405,26 @@ function frame(t) {
   gl.useProgram(gpu.depth.p);
   gl.uniformMatrix4fv(gpu.depth.u("sun"), false, sun);
   gl.bindVertexArray(gpu.body.vao);
+  gl.cullFace(gl.FRONT); // the faces turned away from the light, so that lit faces never shadow themselves
   if (count) gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
+  gl.cullFace(gl.BACK);
 
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gl.viewport(0, 0, w, h);
-  const tone = (l, c = l * .5) => Math.pow(Math.min(1, c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14)), 1 / 2.2);
-  gl.clearColor(...L.back.map((c) => tone(c)), 1);
+  gl.clearColor(...L.back.map((c) => Math.pow(c, 1 / 2.2)), 1);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   const { p, u } = gpu.main;
   gl.useProgram(p);
   gl.uniformMatrix4fv(u("cam"), false, camera);
   gl.uniformMatrix4fv(u("sun"), false, sun);
   gl.uniform3fv(u("colors"), colors);
-  for (const [n, c] of Object.entries({ eye, key, head: layout.head, brows: layout.brows, keyC: L.keyColor, fill: norm(L.fill), fillC: L.fillColor, rimC: L.rimColor, sky: L.sky, ground: L.ground, back: L.back })) gl.uniform3fv(u(n), c);
+  gl.uniform3fv(u("eyes"), layout.eyes);
+  gl.uniform1iv(u("stuff"), mats);
+  gl.uniform4fv(u("face"), layout.face);
+  gl.uniform4fv(u("feet"), feet);
+  gl.uniform1f(u("curl"), curl);
+  gl.uniform1f(u("eyeR"), layout.eyeRadius);
+  for (const [n, c] of Object.entries({ eye, key, head: layout.head, keyC: L.keyColor, fill: norm(L.fill), fillC: L.fillColor, rimD: norm(L.rim), rimC: L.rimColor, sky: L.sky, ground: L.ground, back: L.back })) gl.uniform3fv(u(n), c);
   if (count) {
     gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
     gl.bindVertexArray(gpu.floor.vao);
@@ -340,32 +433,78 @@ function frame(t) {
   if (cam.spin || cam.zoom !== zoomTo) paint();
 }
 
-// ---- the panel
+// ---- the panel: choices of style first, the sliders of the body last
 const ICON = {
   open: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V7a3 3 0 0 1 6 0"/></svg>',
   shut: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg>',
   reset: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.5 10a7 7 0 1 1-.5 4"/></svg>',
 };
-const say = (text) => { $("say").textContent = text; };
+// Names of the palette colors of data/character/params.json, in their order.
+const NAMES = {
+  immortal: { hair: ["Black", "Dark brown", "Brown", "Chestnut", "Auburn", "Copper", "Dark blond", "Blond", "Platinum", "White"],
+    eyes: ["Dark brown", "Brown", "Amber", "Hazel", "Green", "Blue", "Light blue", "Gray"] },
+  elf: { hair: ["Black", "Dark brown", "Chestnut", "Copper", "Blond", "Platinum", "Silver", "White"],
+    eyes: ["Brown", "Amber", "Emerald", "Sapphire", "Light blue", "Violet", "Gold", "Silver"] },
+};
+const PARTS = { colors: "Skin", hair: "Eyebrows and beard" }, FACE_VIEW = { hair: .8, eyes: 1.15, hat: .8 };
+let quiet = 0;
+function say(text, stay) {
+  $("say").textContent = text;
+  clearTimeout(quiet);
+  if (text && !stay) quiet = setTimeout(() => { $("say").textContent = ""; }, 5000);
+}
+const me = () => chars[who];
 const read = (s, v) => s.unit ? `${Math.round(v)} ${s.unit}` : s.min < 0 ? `${v > .004 ? "+" : ""}${Math.round(v * 100)}` : `${Math.round(v * 100)}`;
-const gradient = (stops) => `linear-gradient(90deg,${stops.map((c) => `rgb(${c})`).join()})`;
-const TRACKS = { skin_tone: gradient(table.palettes.skin), eye_color: gradient(table.palettes.eyes), hair_color: gradient(table.palettes.hair) };
+const same = (a, b) => tables[who].sliders.every((s) => a.values[s.id] === b.values[s.id]) && Object.keys(a.style).every((k) => a.style[k] === b.style[k]);
+const sliderOf = (id) => tables[who].sliders.find((s) => s.id === id);
+// The sliders on screen: gray hair under the hair colors, and one part of the body at a time.
+const onScreen = () => tab === "hair" ? [sliderOf("hair_gray")] : tab === "body" ? shown(who).filter((s) => s.group === part && s.id !== "hair_gray") : [];
+const viewOf = () => FACE_VIEW[tab] ?? (tab === "body" && FACE_PARTS.includes(part) ? 1 : 0);
 
-function drawSliders() {
-  const g = groups.find((e) => e.id === group);
-  $("tabs").innerHTML = groups.map((e) => `<button role="tab" id="tab-${e.id}" aria-controls="sliders" aria-selected="${e.id === group}" tabindex="${e.id === group ? 0 : -1}">${e.label}</button>`).join("");
-  $("sliders").setAttribute("aria-labelledby", "tab-" + group);
-  $("sliders").innerHTML = shown.filter((s) => s.group === group).map((s) => `<div class="slider">
+const heading = (text) => `<h2>${text}</h2>`;
+const choices = (kind, map, label) => `<div class="grid" role="group" aria-label="${label}">${Object.entries(map).map(([id, [text]]) => `<button data-style="${kind}" data-id="${id}">${text}</button>`).join("")}</div>`;
+const dyes = (kind, label) => `<div id="dye" data-for="${kind.replace("Color", "")}">${heading(label)}<div class="swatches" role="group" aria-label="${label}">${DYES.map(([name, hex]) => `<button data-style="${kind}" data-id="${hex}" style="background:${hex}" aria-label="${name}" title="${name}"></button>`).join("")}</div></div>`;
+function stops(slider, label) {
+  const kind = SWATCH[slider], palette = tables[who].palettes[kind], names = NAMES[who]?.[kind] ?? [];
+  return `<div class="swatches" role="group" aria-label="${label}">${palette.map((c, i) => { const name = names.length === palette.length ? names[i] : `Color ${i + 1}`;
+    return `<button data-value="${slider}" data-at="${i}" style="background:rgb(${c})" aria-label="${name}" title="${name}"></button>`; }).join("")}</div>`;
+}
+function sliderRow(s) {
+  const track = s.id === "skin_tone" ? `style="--track:linear-gradient(90deg,${tables[who].palettes.skin.map((c) => `rgb(${c})`).join()})"` : "";
+  return `<div class="slider">
     <label for="s-${s.id}">${s.label}</label><output id="o-${s.id}" for="s-${s.id}"></output>
     <button data-lock="${s.id}"></button><button data-reset="${s.id}" aria-label="Reset ${s.label.toLowerCase()}" title="Reset">${ICON.reset}</button>
-    <input type="range" id="s-${s.id}" min="${s.min}" max="${s.max}" step="${s.unit ? .5 : .01}" ${TRACKS[s.id] ? `style="--track:${TRACKS[s.id]}"` : ""}>
-    ${s.low || s.high ? `<div class="ends"><span>${s.low ?? ""}</span><span>${s.high ?? ""}</span></div>` : ""}</div>`).join("") +
-    `<div class="row"><button id="group-random">Randomize this part</button><button id="group-reset">Reset this part</button></div>`;
+    <input type="range" id="s-${s.id}" min="${s.min}" max="${s.max}" step="${s.unit ? .5 : .01}" ${track}>
+    ${s.low || s.high ? `<div class="ends"><span>${s.low ?? ""}</span><span>${s.high ?? ""}</span></div>` : ""}</div>`;
+}
+function drawPane() {
+  const t = tables[who], parts = partsOf(who);
+  if (!parts.some((p) => p.id === part)) part = parts[0].id;
+  $("who").innerHTML = Object.entries(tables).map(([id, e]) => `<button data-who="${id}" aria-pressed="${id === who}">${e.name || e.label}</button>`).join("");
+  $("title").textContent = t.label;
+  $("name-field").firstChild.textContent = t.name ? "Name of this look" : "Name";
+  $("name").placeholder = t.name || "What will they call you?";
+  $("tabs").innerHTML = TABS.map(([id, label]) => `<button role="tab" id="tab-${id}" aria-controls="pane" aria-selected="${id === tab}" tabindex="${id === tab ? 0 : -1}">${label}</button>`).join("");
+  $("pane").setAttribute("aria-labelledby", "tab-" + tab);
+  $("pane").innerHTML = {
+    hair: () => heading("Hair type") + choices("hair", B.HAIRS, "Hair type") + heading("Hair color") + stops("hair_color", "Hair color") + sliderRow(sliderOf("hair_gray")),
+    eyes: () => heading("Eye color") + stops("eye_color", "Eye color") + heading("Eyelashes") + choices("lashes", B.LASHES, "Eyelashes"),
+    clothes: () => heading("Clothes") + choices("outfit", B.OUTFITS, "Clothes") + dyes("outfitColor", "Color of the clothes"),
+    hat: () => heading("Hat") + choices("hat", B.HATS, "Hat") + dyes("hatColor", "Color of the hat"),
+    body: () => `<label class="field" for="part">Part of the body<select id="part">${parts.map((p) => `<option value="${p.id}"${p.id === part ? " selected" : ""}>${(who === "elf" && p.id === "hair" ? "Eyebrows" : PARTS[p.id]) ?? p.label}</option>`).join("")}</select></label>` +
+      onScreen().map(sliderRow).join("") + `<div class="row"><button id="part-random">Randomize this part</button><button id="part-reset">Reset this part</button></div>`,
+  }[tab]();
   refresh();
 }
 function refresh() {
-  for (const s of shown.filter((e) => e.group === group)) {
-    const v = now.values[s.id], input = $("s-" + s.id), shut = locks.has(s.id), lock = document.querySelector(`[data-lock=${s.id}]`);
+  const c = me(), now = c.now, t = tables[who];
+  for (const b of $("pane").querySelectorAll("[data-style]")) b.setAttribute("aria-pressed", now.style[b.dataset.style] === b.dataset.id);
+  for (const b of $("pane").querySelectorAll("[data-value]")) {
+    b.setAttribute("aria-pressed", Math.round(now.values[b.dataset.value] * (t.palettes[SWATCH[b.dataset.value]].length - 1)) === +b.dataset.at);
+  }
+  if ($("dye")) $("dye").hidden = now.style[$("dye").dataset.for] === "none";
+  for (const s of onScreen()) {
+    const v = now.values[s.id], input = $("s-" + s.id), shut = locks.has(s.id), lock = $("pane").querySelector(`[data-lock=${s.id}]`);
     input.value = v;
     $("o-" + s.id).textContent = read(s, v);
     input.setAttribute("aria-valuetext", read(s, v));
@@ -375,56 +514,80 @@ function refresh() {
     lock.title = shut ? "Locked: randomize and reset leave it alone" : "Lock";
   }
   if ($("name").value !== now.name) $("name").value = now.name;
-  $("undo").disabled = !past.length;
-  $("redo").disabled = !future.length;
+  $("undo").disabled = !c.past.length;
+  $("redo").disabled = !c.future.length;
   $("before").setAttribute("aria-pressed", comparing);
   $("view-body").setAttribute("aria-pressed", zoomTo < .5);
   $("view-face").setAttribute("aria-pressed", zoomTo >= .5);
 }
-// Every finished change becomes one step of the history.
+// Every finished change becomes one step of the character's own history.
 function commit() {
-  if (!same(settled, now.values)) {
-    past.push(settled);
-    if (past.length > 200) past.shift();
-    future = [];
-    settled = { ...now.values };
+  const c = me();
+  if (!same(c.settled, c.now)) {
+    c.past.push(c.settled);
+    if (c.past.length > 200) c.past.shift();
+    c.future = [];
+    c.settled = snap(c.now);
   }
   keep();
   refresh();
 }
-function change(values, done = true) {
+function change({ values, style }, done = true) {
+  const now = me().now;
+  if (comparing) say("");
   comparing = false;
-  now.values = B.clampValues(table, { ...now.values, ...values }).values;
+  if (values) now.values = B.clampValues(tables[who], { ...now.values, ...values }).values;
+  if (style) now.style = B.cleanStyle({ ...now.style, ...style });
   draw();
   if (done) commit(); else refresh();
 }
 function step(from, to) {
-  if (!from.length) return;
-  to.push(settled);
-  settled = from.pop();
-  now.values = { ...settled };
+  const c = me();
+  if (!c[from].length) return;
+  c[to].push(c.settled);
+  c.settled = c[from].pop();
+  Object.assign(c.now, snap(c.settled));
   comparing = false;
   draw();
   keep();
   refresh();
 }
+const all = (id) => tables[id].sliders.filter((s) => s.enabled && !s.hidden);
 const free = (list) => list.filter((s) => !locks.has(s.id));
 const roll = (list) => Object.fromEntries(free(list).map((s) => [s.id, s.min + (s.max - s.min) * (Math.random() + Math.random()) / 2]));
 const plain = (list) => Object.fromEntries(free(list).map((s) => [s.id, s.default]));
-const here = () => shown.filter((s) => s.group === group);
-function load(character) {
-  now = clean(character);
-  change({});
-  before = { ...now.values };
+const any = (list) => list[Math.floor(Math.random() * list.length)];
+// A whole new character: a style and a body that go together (no beard on a feminine body, gray hair now and then).
+function rollAll() {
+  const t = tables[who], hair = any(Object.keys(B.HAIRS)), stop = (kind) => { const n = t.palettes[kind].length; return Math.floor(Math.random() * n) / (n - 1); };
+  const values = roll(shown(who).filter((s) => s.id !== "hair_gray")), open = (id) => !locks.has(id);
+  if (who === "immortal" && open("body_base")) values.body_base = Math.random() < .5 ? Math.random() * .25 : 1 - Math.random() * .25;
+  if ((values.body_base ?? me().now.values.body_base) > .5 && open("beard")) values.beard = 0;
+  if (open("hair_gray")) values.hair_gray = Math.random() < .8 ? 0 : Math.random();
+  return { values: { ...values, ...hairValues(hair), hair_color: stop("hair"), eye_color: stop("eyes") },
+    style: { hair, lashes: any(Object.keys(B.LASHES)), outfit: any(Object.keys(B.OUTFITS).slice(1)), outfitColor: any(DYES)[1],
+      hat: Math.random() < .5 ? "none" : any(Object.keys(B.HATS).slice(1)), hatColor: any(DYES)[1] } };
 }
+// A saved or imported character takes the place of the one in the making; Undo brings that one back.
+function load(character) {
+  who = character.character;
+  Object.assign(me().now, clean(character));
+  comparing = false;
+  zoomTo = viewOf();
+  drawPane();
+  draw();
+  commit();
+  me().before = snap(me().now);
+}
+const titleOf = (c) => (c.name || "Unnamed") + (tables[c.character].name && c.name !== tables[c.character].name ? ` · ${tables[c.character].name}` : "");
 function drawSaves() {
   $("saves").replaceChildren(...saves.map((c, i) => {
     const row = document.createElement("div"), open = document.createElement("button"), remove = document.createElement("button");
     row.className = "saved";
-    open.textContent = c.name || "Unnamed";
-    open.onclick = () => { load(c); say(`${c.name || "Unnamed"} is back.`); };
+    open.textContent = titleOf(c);
+    open.onclick = () => { load(c); say(`${titleOf(c)} is back.`); };
     remove.textContent = "Delete";
-    remove.setAttribute("aria-label", `Delete ${c.name || "Unnamed"}`);
+    remove.setAttribute("aria-label", `Delete ${titleOf(c)}`);
     remove.onclick = () => {
       if (remove.dataset.sure) { saves.splice(i, 1); keep(); drawSaves(); return; }
       remove.dataset.sure = 1; remove.textContent = "Really delete?";
@@ -435,42 +598,66 @@ function drawSaves() {
   }));
 }
 function pick(id, focus) {
-  group = id;
-  zoomTo = FACE_GROUPS.includes(id) ? 1 : 0;
-  drawSliders();
+  tab = id;
+  zoomTo = viewOf();
+  drawPane();
   if (focus) $("tab-" + id).focus();
   keep();
   paint();
 }
 
+$("who").onclick = (e) => {
+  const id = e.target.dataset.who;
+  if (!id || id === who) return;
+  who = id;
+  comparing = false;
+  say("");
+  zoomTo = viewOf();
+  drawPane();
+  draw();
+  keep();
+  $("who").querySelector("[aria-pressed=true]").focus();
+};
 $("tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) pick(b.id.slice(4)); };
 $("tabs").onkeydown = (e) => {
   const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
   if (!move) return;
   e.preventDefault();
-  pick(groups[(groups.findIndex((g) => g.id === group) + move + groups.length) % groups.length].id, true);
+  pick(TABS[(TABS.findIndex((t) => t[0] === tab) + move + TABS.length) % TABS.length][0], true);
 };
-$("sliders").oninput = (e) => change({ [e.target.id.slice(2)]: +e.target.value }, false);
-$("sliders").onchange = commit;
-$("sliders").onclick = (e) => {
+$("pane").oninput = (e) => { if (e.target.type === "range") change({ values: { [e.target.id.slice(2)]: +e.target.value } }, false); };
+$("pane").onchange = (e) => {
+  if (e.target.type === "range") return commit();
+  if (e.target.id !== "part") return;
+  part = e.target.value;
+  zoomTo = viewOf();
+  drawPane();
+  $("part").focus();
+  keep();
+  paint();
+};
+$("pane").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.lock) { const id = b.dataset.lock; if (!locks.delete(id)) locks.add(id); keep(); refresh(); }
-  else if (b.dataset.reset) change({ [b.dataset.reset]: byId[b.dataset.reset].default });
-  else change(b.id === "group-random" ? roll(here()) : plain(here()));
+  const d = b.dataset;
+  if (d.style === "hair") change({ style: { hair: d.id }, values: hairValues(d.id) });
+  else if (d.style) change({ style: { [d.style]: d.id } });
+  else if (d.value) change({ values: { [d.value]: d.at / (tables[who].palettes[SWATCH[d.value]].length - 1) } });
+  else if (d.lock) { if (!locks.delete(d.lock)) locks.add(d.lock); keep(); refresh(); }
+  else if (d.reset) change({ values: { [d.reset]: sliderOf(d.reset).default } });
+  else if (b.id === "part-random") change({ values: roll(onScreen()) });
+  else if (b.id === "part-reset") change({ values: plain(onScreen()) });
 };
-$("undo").onclick = () => step(past, future);
-$("redo").onclick = () => step(future, past);
-$("random").onclick = () => change(roll(shown));
-$("reset").onclick = () => change(plain(shown));
-$("name").oninput = () => { now.name = $("name").value; keep(); };
-$("looks").innerHTML = LOOKS.map(([label], i) => `<button data-look="${i}">${label}</button>`).join("");
-$("looks").onclick = (e) => { const i = e.target.dataset.look; if (i !== undefined) change({ ...B.defaults(table), ...LOOKS[i][1] }); };
+$("undo").onclick = () => step("past", "future");
+$("redo").onclick = () => step("future", "past");
+$("random").onclick = () => change(rollAll());
+$("reset").onclick = () => change({ style: { ...FRESH[who] }, values: { ...plain(all(who)), ...hairValues(FRESH[who].hair) } });
+$("name").oninput = () => { me().now.name = $("name").value; keep(); };
 $("save").onclick = () => {
-  const copy = clean({ ...now, name: now.name.trim() }), i = saves.findIndex((c) => c.name === copy.name);
+  const c = me(), copy = clean({ ...c.now, name: c.now.name.trim() }), i = saves.findIndex((s) => s.character === who && s.name === copy.name);
   if (i >= 0) saves[i] = copy; else saves.push(copy);
-  before = { ...now.values };
-  say(keep() ? `${copy.name || "Unnamed"} is saved.` : "This browser can't save. Export the character instead.");
+  c.before = snap(c.now);
+  say(keep() ? `${titleOf(copy)} is saved.` : "This browser can't save. Export the character instead.");
   drawSaves();
 };
 $("lights").innerHTML = Object.entries(LIGHTS).map(([id, l]) => `<button data-light="${id}">${l.label}</button>`).join("");
@@ -479,7 +666,7 @@ $("lights").onclick = (e) => { if (e.target.dataset.light) { light = e.target.da
 $("view-body").onclick = () => { zoomTo = 0; refresh(); paint(); };
 $("view-face").onclick = () => { zoomTo = 1; refresh(); paint(); };
 $("turn").onclick = () => { cam.spin = !cam.spin; $("turn").setAttribute("aria-pressed", cam.spin); paint(); };
-$("before").onclick = () => { comparing = !comparing; say(comparing ? "Before your changes" : ""); draw(); refresh(); };
+$("before").onclick = () => { comparing = !comparing; say(comparing ? "Before your changes" : "", true); draw(); refresh(); };
 
 const touches = new Map();
 let pinch = 0;
@@ -504,17 +691,18 @@ canvas.onkeydown = (e) => {
 addEventListener("keydown", (e) => {
   if (!(e.ctrlKey || e.metaKey) || $("dialog").open || e.target.matches("input[type=text],textarea")) return;
   const key = e.key.toLowerCase();
-  if (key === "z" || key === "y") { e.preventDefault(); key === "y" || e.shiftKey ? step(future, past) : step(past, future); }
+  if (key === "z" || key === "y") { e.preventDefault(); key === "y" || e.shiftKey ? step("future", "past") : step("past", "future"); }
 });
 
 // ---- export and import, in the file format of the game's editor
 let downloads = null, sharing = false;
 window.claude?.use?.("downloads").then((d) => { downloads = d; $("download").hidden = !sharing || !d; }, () => {});
+const fileName = () => `${tables[who].name.toLowerCase() || who}.json`;
 function openDialog(out) {
   sharing = out;
   $("dialog-title").textContent = out ? "Export character" : "Import character";
   $("dialog-text").textContent = out ? "This code is the whole character. Paste it in Import to bring it back on any device." : "Paste a character code, or choose a character file.";
-  $("code").value = out ? B.writePreset(table, now) : "";
+  $("code").value = out ? B.writePreset(tables[who], me().now) : "";
   $("code").readOnly = out;
   $("file").hidden = out;
   $("file").value = "";
@@ -532,20 +720,22 @@ $("act").onclick = async () => {
     catch { $("code").select(); $("dialog-say").textContent = "Press Ctrl+C to copy the selected code."; }
     return;
   }
-  const got = B.readPreset(table, $("code").value);
-  if (got.error) { $("dialog-say").textContent = got.error; return; }
-  load(got);
+  // The code says which of the two characters it is.
+  let id = who, got = B.readPreset(tables[id], $("code").value);
+  if (got.other) { id = Object.keys(tables).find((e) => e !== who); got = B.readPreset(tables[id], $("code").value); }
+  if (got.error) { $("dialog-say").textContent = got.other ? "This character is neither the Immortal nor Saelith." : got.error; return; }
+  load({ ...got, character: id });
   $("dialog").close();
   say(got.moved ? "Imported. Some values were outside the limits and have been adjusted." : "Imported.");
 };
 $("download").onclick = async () => {
-  try { await downloads.save({ filename: "immortal.json", data: $("code").value }); $("dialog-say").textContent = "Saved as immortal.json."; }
+  try { await downloads.save({ filename: fileName(), data: $("code").value }); $("dialog-say").textContent = `Saved as ${fileName()}.`; }
   catch { $("dialog-say").textContent = "The file was not saved. You can copy the code instead."; }
 };
 
 // ---- begin
-zoomTo = cam.zoom = FACE_GROUPS.includes(group) ? 1 : 0;
-drawSliders();
+zoomTo = cam.zoom = viewOf();
+drawPane();
 drawSaves();
 markLight();
 try {
@@ -558,7 +748,7 @@ try {
   draw();
 } catch (error) {
   console.error(error);
-  say("This browser can't show 3D graphics. Try a recent version of Chrome, Edge, Firefox or Safari.");
+  say("This browser can't show 3D graphics. Try a recent version of Chrome, Edge, Firefox or Safari.", true);
 }
 }
 </script>

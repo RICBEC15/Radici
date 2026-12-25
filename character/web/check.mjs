@@ -1,4 +1,4 @@
-// Proves that body.js makes the same Immortal as the C++ core.
+// Proves that body.js makes the same Immortal and the same Saelith as the C++ core.
 //   node check.mjs path/to/radici_char_mesh
 // Builds default, extreme and random characters with both and compares surfaces, borders and colors.
 import { execFile } from "node:child_process";
@@ -12,7 +12,7 @@ import { promisify } from "node:util";
 const here = dirname(fileURLToPath(import.meta.url));
 const paramsPath = join(here, "../../data/character/params.json");
 const Body = createRequire(import.meta.url)("./body.js");
-const table = Body.loadTable(JSON.parse(readFileSync(paramsPath, "utf8")));
+const params = JSON.parse(readFileSync(paramsPath, "utf8")), table = Body.loadTable(params), elf = Body.loadTable(params, "elf");
 const tool = process.argv[2];
 if (!tool) { console.error("usage: node check.mjs path/to/radici_char_mesh"); process.exit(2); }
 
@@ -21,9 +21,10 @@ const check = (ok, what) => { if (!ok) { failures++; console.log("FAIL " + what)
 
 let seed = 7;
 const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
-const at = (pick) => Object.fromEntries(table.sliders.map((s) => [s.id, s.enabled ? s.min + (s.max - s.min) * pick(s) : s.default]));
-const cases = { default: Body.defaults(table), lowest: at(() => 0), highest: at(() => 1) };
-for (let i = 1; i <= 5; i++) cases["random " + i] = at(random);
+const at = (pick, t = table) => Object.fromEntries(t.sliders.map((s) => [s.id, s.enabled ? s.min + (s.max - s.min) * pick(s) : s.default]));
+const cases = [["default", table, Body.defaults(table)], ["lowest", table, at(() => 0)], ["highest", table, at(() => 1)],
+  ["random 1", table, at(random)], ["random 2", table, at(random)],
+  ["elf default", elf, Body.defaults(elf)], ["elf highest", elf, at(() => 1, elf)], ["elf random", elf, at(random, elf)]];
 
 function readMesh(file) {
   const data = readFileSync(file), view = new DataView(data.buffer, data.byteOffset, data.length);
@@ -41,13 +42,14 @@ function readMesh(file) {
 
 const folder = mkdtempSync(join(tmpdir(), "radici-"));
 try {
-  await Promise.all(Object.entries(cases).map(async ([name, values], n) => {
+  await Promise.all(cases.map(async ([name, t, values], n) => {
+    const who = { values, elf: t.elf }; // no style: the plain body of the C++ core
     const presetFile = join(folder, n + ".json"), meshFile = join(folder, n + ".bin");
-    writeFileSync(presetFile, Body.writePreset(table, { name: "Check", values }));
+    writeFileSync(presetFile, Body.writePreset(t, { name: "Check", values }));
     const { stderr } = await promisify(execFile)(tool, ["--params", paramsPath, "--preset", presetFile, "--cell", "1", "--threads", "1", "--out", meshFile]);
     check(!stderr, `${name}: the C++ reader complains: ${stderr}`);
-    const native = readMesh(meshFile), web = Body.build(values, 1), colors = Body.colors(table, values);
-    const { prims } = Body.shapesOf(values);
+    const native = readMesh(meshFile), web = Body.build(who, 1), colors = Body.colors(t, values);
+    const { prims } = Body.shapesOf(who);
     check(web.missing === 0, `${name}: holes in the mesh`);
     check(native.length === web.sections.length, `${name}: ${web.sections.length} surfaces instead of ${native.length}`);
     for (const a of native) {
@@ -88,5 +90,17 @@ const wild = Body.readPreset(table, JSON.stringify({ kind: "radici.character", s
 check(wild.values.height === 150 && wild.values.head_size === 1 && wild.values.muscle === 0.35, "out-of-range values are not pulled back");
 check(wild.fromPhoto && JSON.parse(Body.writePreset(table, wild)).fromPhoto, "the photo mark is lost");
 check(Body.readPreset(table, "hello").error && Body.readPreset(table, '{"kind":"radici.character","schema":1,"character":"elf"}').error, "bad codes are accepted");
+// Styles exist only here: every hair type, outfit, hat and lash kind must give a closed body and its surface.
+const kinds = [Body.HAIRS, Body.OUTFITS, Body.HATS, Body.LASHES].map(Object.keys);
+for (let i = 0; i < 10; i++) {
+  const [hair, outfit, hat, lashes] = kinds.map((k) => k[i % k.length]), t = i % 2 ? elf : table;
+  const made = Body.build({ values: Body.defaults(t), elf: t.elf, style: { hair, outfit, hat, lashes }, pixelBrows: true }, 2.5);
+  const has = (surface) => made.sections.some((s) => Body.SURFACES[s.surface] === surface);
+  check(made.missing === 0, `style ${i}: holes in the mesh`);
+  check(has("outfit") === (outfit !== "none") && has("hat") === (hat !== "none") && has("lash") === (lashes !== "none"), `style ${i}: ${outfit}, ${hat} or ${lashes} lashes missing`);
+  check(made.sections.every((s) => s.classes.length === s.positions.length / 3 && s.light.every((l) => l >= 0 && l <= 1)), `style ${i}: bad point data`);
+}
+const styled = Body.readPreset(elf, Body.writePreset(elf, { name: "S", values: Body.defaults(elf), style: { hair: "braids", outfit: "constructor", hatColor: "#ABCDEF", lashes: 3 } }));
+check(styled.style.hair === "braids" && styled.style.outfit === "none" && styled.style.hatColor === "#abcdef" && styled.style.lashes === "none", "styles are not kept or not checked");
 console.log(failures ? `${failures} failures` : "all checks pass");
 process.exit(failures ? 1 : 0);

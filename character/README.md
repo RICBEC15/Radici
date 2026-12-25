@@ -24,18 +24,21 @@ the Unreal stage swaps two corners because Unreal draws the opposite side.
 
 ## The browser editor (`web/`)
 
-An editor for the player's character, the Immortal, that opens in any recent browser, with no
-Unreal and no installation. It uses the same slider table and writes the same preset files, so
-a character exported here as `immortal.json` loads in the Unreal editor from `Radici/Saved/Characters/`.
+An editor for the player's character, the Immortal, and for Saelith, that opens in any recent browser,
+with no Unreal and no installation. It uses the same slider table and writes the same preset files, so
+a character exported here as `immortal.json` or `saelith.json` loads in the Unreal editor from
+`Radici/Saved/Characters/`.
 
 | File | What it does |
 |---|---|
-| `web/index.html` | The page: sliders, locks, undo and redo, randomize, before/after, four lights, saved characters, export and import |
-| `web/body.js` | A JavaScript version of the presets and the placeholder body. The C++ stays the reference: change it first, then this file |
-| `web/check.mjs` | Compares the two bodies on eight characters, and checks the adult-only limits: `node character/web/check.mjs build-character/radici_char_mesh` |
+| `web/index.html` | The page: the choice of character, hair type and color, eye color and eyelashes, clothes, hats, the body sliders with locks, undo and redo, randomize, before/after, four lights, saved characters, export and import |
+| `web/body.js` | A JavaScript version of the presets and the placeholder body, plus the hair types, clothes, hats and eyelashes. For the body the C++ stays the reference: change it first, then this file |
+| `web/check.mjs` | Compares the two bodies on eight characters, and checks the adult-only limits and the styles: `node character/web/check.mjs build-character/radici_char_mesh` |
 | `web/build.mjs` | Writes `web/dist/character-editor.html`, a single file with everything inside |
 
-The page covers the Immortal in underwear only: sliders marked `hidden` in the table are not shown.
+Hair types, clothes, hats and eyelashes exist only in the browser for now. The page writes them in the
+preset as an extra `style` object, which the C++ reader ignores, so the game still shows the body in
+underwear. Sliders marked `hidden` in the table are not shown on the page.
 
 ## Build and test
 
