@@ -6,7 +6,7 @@ function RadiciView(THREE, W, G, canvas, quality) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: quality === "high", powerPreference: "high-performance" });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = quality === "high" ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(58, 1, 0.08, 1600);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(58, 1, 0.1, 6000);
   scene.fog = new THREE.FogExp2(0x9fb0b8, 0.006);
   const sun = new THREE.DirectionalLight(0xffffff, 3), sky = new THREE.HemisphereLight(0xffffff, 0x443322, 1);
   sun.castShadow = true; sun.shadow.mapSize.set(q.shadow, q.shadow);
@@ -58,7 +58,7 @@ float f2(vec2 p){return n2(p)*.5+n2(p*2.1+7.)*.27+n2(p*4.3+3.)*.15+n2(p*9.1)*.08
       const x = i * W.STEP - W.HALF, z = j * W.STEP - W.HALF, h = W.heights[j * N + i], s = W.slope(x, z), g = W.tall[j * N + i];
       pos.push(x, h, z);
       const c = col(0.2, 0.15, 0.075).lerp(col(0.24, 0.175, 0.062), clamp(g)).lerp(col(0.1, 0.105, 0.035), 0.75 * smooth(0.45, 0.7, noise(x * 0.03 + 9, z * 0.03)));
-      c.lerp(col(0.2, 0.185, 0.165), smooth(0.62, 1, s)).lerp(col(0.085, 0.066, 0.045), smooth(0.75, 0.1, h)).lerp(col(0.05, 0.05, 0.04), smooth(0, -0.8, h));
+      c.lerp(col(0.4, 0.36, 0.29), smooth(0.7, 1.15, s)).lerp(col(0.085, 0.066, 0.045), smooth(0.75, 0.1, h)).lerp(col(0.05, 0.05, 0.04), smooth(0, -0.8, h));
       c.lerp(col(0.15, 0.125, 0.095), 1 - smooth(6, 12, hypot(x - CRAG.x - 1, z - CRAG.z)));
       c.lerp(col(0.25, 0.18, 0.115), 0.9 * (1 - smooth(W.MUD.r * 0.75, W.MUD.r * 1.25, hypot(x - W.MUD.x, (z - W.MUD.z) * 0.7))) * smooth(-0.1, 0.15, h));
       colors.push(c.r, c.g, c.b);
@@ -66,6 +66,8 @@ float f2(vec2 p){return n2(p)*.5+n2(p*2.1+7.)*.27+n2(p*4.3+3.)*.15+n2(p*9.1)*.08
     }
     const whole = geometry(pos, idx, colors), soil = stuff({}, `
       {float a=f2(wp.xz*.35),b=n2(wp.xz*3.1),c=n2(wp.xz*13.);diffuseColor.rgb*=.62+.5*a+.25*b+.2*c;
+      float steep=smoothstep(.8,.62,normalize(cross(dFdx(wp),dFdy(wp))).y);if(steep>0.){float u=wp.x+wp.z,bed=n2(vec2(u*.05,wp.y*.9))*.6+n2(vec2(u*.12+7.,wp.y*2.6))*.4,stain=f2(vec2(u*.35,wp.y*.06)); // limestone: beds, dark ledges, stains that run down
+       diffuseColor.rgb*=mix(1.,(.45+.95*bed)*(.55+.75*stain),steep);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.07,.085,.03),steep*.75*smoothstep(.62,.74,f2(wp.xz*.12+wp.y*.1)));}
       float wet=smoothstep(.5,.05,wp.y);diffuseColor.rgb*=1.-.35*wet;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.13,.12,.105)*(.6+.8*c),smoothstep(.62,.8,n2(wp.xz*11.+4.))*smoothstep(1.2,.5,wp.y)*smoothstep(.36,.5,wp.y+step(30.,length(wp.xz-vec2(${W.MUD.x.toFixed(1)},${W.MUD.z.toFixed(1)})))*9.)*.6);}`);
     // in tiles, so that the ones out of view are not drawn
     for (let tj = 0; tj < 10; tj++) for (let ti = 0; ti < 10; ti++) {
@@ -73,33 +75,37 @@ float f2(vec2 p){return n2(p)*.5+n2(p*2.1+7.)*.27+n2(p*4.3+3.)*.15+n2(p*9.1)*.08
       for (const k of ["position", "normal", "color"]) g.setAttribute(k, whole.getAttribute(k));
       for (let j = tj * size; j < (tj + 1) * size; j++) for (let i = ti * size; i < (ti + 1) * size; i++) for (let e = 0; e < 6; e++) part.push(idx[(j * (N - 1) + i) * 6 + e]);
       g.setIndex(part);
-      const x = (ti + 0.5) * size * W.STEP - W.HALF, z = (tj + 0.5) * size * W.STEP - W.HALF;
-      g.boundingSphere = new THREE.Sphere(new V3(x, 15, z), 50);
+      const x = (ti + 0.5) * size * W.STEP - W.HALF, z = (tj + 0.5) * size * W.STEP - W.HALF; let lo = 1e9, hi = -1e9;
+      for (const k of part) { const y = pos[k * 3 + 1]; lo = min(lo, y); hi = max(hi, y); }
+      g.boundingSphere = new THREE.Sphere(new V3(x, (lo + hi) / 2, z), hypot(size * W.STEP * 0.72, (hi - lo) / 2));
       const m = new THREE.Mesh(g, soil); m.receiveShadow = true; scene.add(m);
     }
   }
-  // ---- mountains around the valley, already faded by distance
-  const far = { value: col(0.6, 0.7, 0.75) }, farLight = { value: col(1, 1, 1) };
-  for (const [radius, tall, haze, seed] of [[430, 95, 0.55, 3], [760, 210, 0.76, 17]]) {
-    const pos = [], idx = [], n = 160, rows = 7;
-    for (let j = 0; j <= rows; j++) for (let i = 0; i <= n; i++) {
-      const a = (i / n) * 2 * PI, k = j / rows, peak = (0.25 + 1.2 * fbm(cos(a) * 3.2 + seed, sin(a) * 3.2 + seed, 0, 5) ** 1.3) * tall, r = radius + (rows - j) * -14 + 25 * noise(i * 0.6, j * 0.9 + seed);
-      pos.push(cos(a) * r, -12 + peak * k ** 1.25 * (0.86 + 0.28 * noise(i * 0.5, j * 0.8 + seed)), sin(a) * r);
-      if (i < n && j < rows) { const o = j * (n + 1) + i; idx.push(o, o + n + 1, o + 1, o + 1, o + n + 1, o + n + 2); }
+  // ---- the real hills beyond the map, to three kilometres, already faded by distance
+  const far = { value: col(0.6, 0.7, 0.75) }, farLight = { value: col(1, 1, 1) }, haze = { value: 0.002 };
+  {
+    const { half, n, heights: H } = W.FAR, step = (2 * half) / (n - 1), pos = [], idx = [], inside = (x, z) => max(abs(x), abs(z)) < W.HALF - 1;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = i * step - half, z = j * step - half; pos.push(x, H[j * n + i] - clamp((W.HALF - max(abs(x), abs(z))) * 0.1, 0, 5), z); }
+    for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) {
+      const x = i * step - half, z = j * step - half, o = j * n + i;
+      if (inside(x, z) && inside(x + step, z + step)) continue;
+      idx.push(o, o + n, o + 1, o + 1, o + n, o + n + 1);
     }
-    scene.add(new THREE.Mesh(geometry(pos, idx), new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { uFar: far, uSun: farLight, uDir: { value: sun.position }, uHaze: { value: haze }, uNoise: grain },
+    scene.add(new THREE.Mesh(geometry(pos, idx), new THREE.ShaderMaterial({ uniforms: { uFar: far, uSun: farLight, uDir: { value: sun.position }, uFog: haze, uNoise: grain },
       vertexShader: "varying vec3 P,N;void main(){P=position;N=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-      fragmentShader: `varying vec3 P,N;uniform vec3 uFar,uSun,uDir;uniform float uHaze;${NOISE}
-void main(){vec3 n=normalize(cross(dFdx(P),dFdy(P)));n*=n.y<0.?-1.:1.;float snow=smoothstep(46.,78.,P.y+26.*f2(P.xz*.04)-12.)*smoothstep(.2,.6,n.y+.2*f2(P.xy*.08));
-vec3 c=mix(vec3(.13,.115,.1)*(.6+.8*f2(P.xy*.05)),vec3(.8,.84,.9),snow)*uSun*(.35+.75*max(dot(n,normalize(uDir)),0.));
-gl_FragColor=vec4(mix(c,uFar,uHaze+(1.-uHaze)*smoothstep(40.,-12.,P.y)),1.);
+      fragmentShader: `varying vec3 P,N;uniform vec3 uFar,uSun,uDir;uniform float uFog;${NOISE}
+void main(){vec3 n=normalize(N);float a=f2(P.xz*.012),b=f2(P.xz*.05+9.),d=distance(P,cameraPosition),steep=smoothstep(.86,.7,n.y);
+vec3 c=mix(vec3(.21,.165,.07),vec3(.13,.125,.045),b);c=mix(c,vec3(.03,.045,.022)*(.6+.9*n2(P.xz*.14)),smoothstep(.44,.6,a+.16*(b-.5))*smoothstep(1.5,7.,P.y)*.9);
+c=mix(c,vec3(.4,.36,.29)*(.5+.8*n2(vec2((P.x+P.z)*.03,P.y*.5))),steep);c*=uSun*(.3+.8*max(dot(n,normalize(uDir)),0.));
+c=mix(c,uFar*.85,smoothstep(1.4,.5,P.y));
+gl_FragColor=vec4(mix(uFar,c,.8*exp(-d*uFog*.17)),1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }` })));
   }
   // ---- the sky: sun, moon, stars, slow clouds
   const skyU = { uNoise: grain, uTop: { value: col(0, 0, 0) }, uLow: far, uSunC: { value: col(1, 1, 1) }, uSunD: { value: new V3() }, uMoonD: { value: new V3(-0.45, 0.62, -0.36).normalize() }, uNight: { value: 0 }, uTime: time };
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(1200, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: skyU,
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(5000, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: skyU,
     vertexShader: "varying vec3 D;void main(){D=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
     fragmentShader: `varying vec3 D;uniform vec3 uTop,uLow,uSunC,uSunD,uMoonD;uniform float uNight,uTime;${NOISE}
 void main(){vec3 d=normalize(D);float up=max(d.y,0.);vec3 c=mix(uLow,uTop,pow(smoothstep(-.02,.75,d.y),.55));
@@ -119,14 +125,14 @@ gl_FragColor=vec4(c,1.);
   const data = new Float32Array(W.N * W.N * 4);
   for (let i = 0; i < W.N * W.N; i++) { data[i * 4] = W.heights[i]; data[i * 4 + 1] = W.tall[i]; }
   const map = new THREE.DataTexture(data, W.N, W.N, THREE.RGBAFormat, THREE.FloatType); map.needsUpdate = true;
-  const GROUND = `uniform highp sampler2D uMap;vec2 ground(vec2 p){vec2 u=clamp((p+${W.HALF}.)/${W.STEP}.,0.,${W.N - 2}.),f=fract(u);ivec2 i=ivec2(u);
+  const GROUND = `uniform highp sampler2D uMap;vec2 ground(vec2 p){vec2 u=clamp((p+${W.HALF.toFixed(2)})/${W.STEP.toFixed(3)},0.,${W.N - 2}.),f=fract(u);ivec2 i=ivec2(u);
 return mix(mix(texelFetch(uMap,i,0).xy,texelFetch(uMap,i+ivec2(1,0),0).xy,f.x),mix(texelFetch(uMap,i+ivec2(0,1),0).xy,texelFetch(uMap,i+ivec2(1,1),0).xy,f.x),f.y);}`;
 
   // ---- water
   const water = { uNoise: grain, uMap: { value: map }, uTime: time, uTop: skyU.uTop, uLow: far, uSunC: skyU.uSunC, uSunD: skyU.uSunD, uMoonD: skyU.uMoonD, uNight: skyU.uNight };
   {
     const pos = [], idx = [], n = 110;
-    for (let j = 0; j <= n; j++) { const z = -W.HALF + (j / n) * 2 * W.HALF; for (const o of [-14, 14 + 26 * (1 - smooth(8, 26, abs(z - W.MUD.z)))]) pos.push(W.riverX(z) + o, 0, z); if (j < n) idx.push(j * 2, j * 2 + 2, j * 2 + 1, j * 2 + 1, j * 2 + 2, j * 2 + 3); }
+    for (let j = 0; j <= n; j++) { const z = -W.HALF + (j / n) * 2 * W.HALF; for (const o of [-W.BANK - 11, W.BANK + 11 + 24 * (1 - smooth(8, 26, abs(z - W.MUD.z)))]) pos.push(W.riverX(z) + o, 0, z); if (j < n) idx.push(j * 2, j * 2 + 2, j * 2 + 1, j * 2 + 1, j * 2 + 2, j * 2 + 3); }
     const m = new THREE.Mesh(geometry(pos, idx), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: water, vertexShader: "varying vec3 P;void main(){P=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
       fragmentShader: `varying vec3 P;uniform vec3 uTop,uLow,uSunC,uSunD,uMoonD;uniform float uTime,uNight;${GROUND}${NOISE}
 void main(){float depth=-ground(P.xz).x;if(depth<0.)discard;vec3 v=normalize(cameraPosition-P);float dist=length(cameraPosition-P);vec2 a=P.xz*vec2(1.6,.8)+vec2(0.,uTime*.8);
@@ -135,7 +141,7 @@ vec3 n=normalize(vec3(g.x*1.1,1.+dist*.03,g.y*1.1)),r=reflect(-v,n);r.y=abs(r.y)
 vec3 s=mix(uLow,uTop,pow(smoothstep(0.,.7,r.y),.6)),deep=mix(vec3(.05,.075,.06),vec3(.012,.03,.034),smoothstep(0.,1.4,depth))*(uLow*1.4+.02);
 vec3 c=mix(deep,s,clamp(f,0.,1.));c+=uSunC*pow(max(dot(r,uSunD),0.),240.)*7.*(1.-uNight)+vec3(.6,.75,1.)*pow(max(dot(r,uMoonD),0.),160.)*1.6*uNight;
 float foam=smoothstep(.07,.0,depth+.06*n2(P.xz*4.+uTime*.5)-.03)*.3;c+=foam*uLow*.7;
-gl_FragColor=vec4(mix(c,uLow,1.-exp(-pow(dist*.0055,2.))),clamp(smoothstep(0.,.5,depth)*.55+.4*f+.32,0.,.97)*smoothstep(0.,.06,depth));
+gl_FragColor=vec4(mix(c,uLow,1.-exp(-pow(dist*.0025,2.))),clamp(smoothstep(0.,.5,depth)*.55+.4*f+.32,0.,.97)*smoothstep(0.,.06,depth));
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }` }));
@@ -439,7 +445,7 @@ float up=normalize(cross(dFdx(wp),dFdy(wp))).y;float li=smoothstep(.55,.75,f2(p.
     let i = 0;
     while (i < DAY.length - 2 && DAY[i + 1][0] < hour) i++;
     const a = DAY[i], b = DAY[i + 1], t = clamp((hour - a[0]) / (b[0] - a[0])), mix = (n) => a[n].map((v, k) => lerp(v, b[n][k], t)), dark = hour < 5.7 || hour > 19.5;
-    skyU.uTop.value.setRGB(...mix(1)); far.value.setRGB(...mix(2)); scene.fog.color.copy(far.value); scene.fog.density = lerp(a[7], b[7], t); skyU.uSunC.value.setRGB(...mix(3));
+    skyU.uTop.value.setRGB(...mix(1)); far.value.setRGB(...mix(2)); scene.fog.color.copy(far.value); scene.fog.density = lerp(a[7], b[7], t) * 0.45; haze.value = scene.fog.density; skyU.uSunC.value.setRGB(...mix(3));
     sun.color.setRGB(...mix(3)); sun.intensity = lerp(a[4], b[4], t); sky.color.setRGB(...mix(5)); sky.groundColor.setRGB(...mix(6)); sky.intensity = 2.1;
     farLight.value.copy(sun.color).multiplyScalar(sun.intensity * 0.32).add(sky.color); renderer.toneMappingExposure = lerp(a[8], b[8], t);
     skyU.uNight.value = max(1 - smooth(4.9, 5.9, hour), smooth(19.2, 20.4, hour));

@@ -1,7 +1,7 @@
 // The rules of the first two missions of Era 1, First Light (E1-M01) and The Cold Night (E1-M02), without any
 // drawing: the page calls step() and shows the state; check.mjs plays them with a bot.
 const RadiciGame = ((W) => {
-  const { sin, cos, abs, min, max, hypot, atan2, PI } = Math, { clamp, smooth, height, grass, CRAG, SLOTS, MUD, riverX } = W;
+  const { sin, cos, abs, min, max, hypot, atan2, PI } = Math, { clamp, smooth, height, grass, CRAG, SLOTS, MUD, BANK, riverX } = W;
   const CARRY = { branch: 6, straw: 3, stone: 6 }, NEED = { branch: 6, straw: 3 };
   const turnTo = (a, b) => ((b - a + PI * 3) % (PI * 2) + PI * 2) % (PI * 2) - PI;
   const TRACKS = Array.from({ length: 16 }, (_, i) => ({ x: MUD.x + 7 - i * 0.62 + 0.8 * sin(i * 0.4), z: MUD.z + 6 - i * 0.85, side: i % 2 ? 1 : -1 }));
@@ -27,7 +27,7 @@ const RadiciGame = ((W) => {
   const night = (s) => s.hour > 19.3 || s.hour < 5.6;
   const filled = (s) => s.slots.filter(Boolean).length;
   const inRiver = (x, z) => height(x, z) < -0.05;
-  const waterEdge = (x, z) => height(x, z) < 0.32 && abs(x - riverX(z)) < 11;
+  const waterEdge = (x, z) => height(x, z) < 0.32 && abs(x - riverX(z)) < BANK + 8;
 
   // What the act button would do here: the nearest useful thing, or null.
   function prompt(s) {
@@ -60,7 +60,7 @@ const RadiciGame = ((W) => {
     const n = filled(s), have = min(6, n + s.bag.branch), hay = min(3, s.beds + s.bag.straw), at = { x: CRAG.x - 3, z: CRAG.z };
     const inside = W.inHollow(s.p.x, s.p.z);
     switch (s.stage) {
-      case "water": return { title: "Find water", lines: [["Drink at the river, west of here", false]], at: { x: riverX(s.p.z) + 6, z: s.p.z } };
+      case "water": return { title: "Find water", lines: [["Drink at the river, west of here", false]], at: { x: riverX(s.p.z) + BANK + 1, z: s.p.z } };
       case "gather": {
         const near = (kind) => s.items.filter((i) => !i.taken && i.kind === kind).sort((a, b) => hypot(a.x - s.p.x, a.z - s.p.z) - hypot(b.x - s.p.x, b.z - s.p.z))[0];
         const lines = [[`Branches ${have} of 6`, have >= 6], [`Dry grass ${hay} of 3`, hay >= 3], ["Find the dry hollow in the eastern rocks", !!s.seen.hollow]];
@@ -197,7 +197,7 @@ const RadiciGame = ((W) => {
         break;
       }
       case "unseen":
-        if (s.stageT > 5 && once(s, "flee")) { for (const h of s.hyenas) { h.mood = "flee"; h.t = 99; h.tx = CRAG.x - 150; h.tz = CRAG.z - 60 + h.n * 22; } say(s, "whine"); say(s, "line", { text: "They are not running from you." }); }
+        if (s.stageT > 5 && once(s, "flee")) { for (const h of s.hyenas) { h.mood = "flee"; h.t = 99; h.tx = CRAG.x - 60 - h.n * 14; h.tz = CRAG.z - 170; } say(s, "whine"); say(s, "line", { text: "They are not running from you." }); }
         if (s.stageT > 7) { const k = clamp((s.stageT - 7) / 11); s.unseen = { x: CRAG.x - 11 - 9 * sin(k * PI), z: CRAG.z + 42 - 84 * k, r: 1.8 }; }
         if (s.stageT > 19) { s.unseen = null; s.wind = 0.3; s.hour = 5; stage(s, "dawn"); }
         break;
@@ -235,7 +235,9 @@ const RadiciGame = ((W) => {
     if (p.speed < 0.02) p.speed = 0;
     if (len > 0.05 && !p.act) p.yaw += clamp(turnTo(p.yaw, atan2(input.x, input.z)), -dt * 11, dt * 11);
     p.stamina = clamp(p.stamina + dt * (run ? -8.5 : p.speed < 0.5 ? 16 : 9), 0, 100);
-    const [x, z] = W.collide(p.x + sin(p.yaw) * p.speed * dt, p.z + cos(p.yaw) * p.speed * dt, 0.34, p.crouch ? 0.8 : 1.45);
+    let [x, z] = W.collide(p.x + sin(p.yaw) * p.speed * dt, p.z + cos(p.yaw) * p.speed * dt, 0.34, p.crouch ? 0.8 : 1.45);
+    const cliff = (a, b) => height(a, b) > 1 && height(a, b) - height(p.x, p.z) > 1.05 * hypot(a - p.x, b - p.z) + 1e-4; // too steep to walk up: slide along it
+    if (cliff(x, z)) { if (!cliff(x, p.z)) z = p.z; else if (!cliff(p.x, z)) x = p.x; else { x = p.x; z = p.z; } }
     p.moved = hypot(x - p.x, z - p.z); p.x = x; p.z = z;
     const ground = max(height(x, z), -1.05);
     if (input.jump && !p.air && !p.act && !p.crouch && depth < 0.4) { p.air = true; p.vy = 4.3; say(s, "jump"); }

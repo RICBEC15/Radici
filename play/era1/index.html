@@ -62,9 +62,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:n
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:3px 18px;width:100%;color:var(--soft)}.keys b{color:var(--ink);font-weight:700}
 #stats{display:grid;grid-template-columns:auto auto;gap:2px 22px;font-size:19px}#stats b{font-weight:700;text-align:right}
-dialog{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:10px;background:#1d140e;color:var(--ink);padding:20px;user-select:text;-webkit-user-select:text}
-dialog::backdrop{background:#000a}dialog form{display:grid;gap:14px}dialog a{color:var(--fire)}
-textarea{width:100%;height:150px;padding:10px;font:16px/1.4 ui-monospace,monospace;color:inherit;background:#0f0a07;border:1px solid var(--line);border-radius:6px;resize:vertical}
+#people{padding:0;pointer-events:auto;display:grid;grid-template-rows:auto minmax(0,1fr);background:#2b1110;z-index:3}
+#people header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#140808;border-bottom:1px solid var(--line)}#people header p{flex:1;font-size:16px;line-height:1.25;color:var(--soft)}#people header b{color:var(--ink)}
+#people-room,#people iframe{width:100%;height:100%;border:0;display:block}
 #touch button{position:absolute;pointer-events:auto;width:66px;height:66px;padding:0;border-radius:50%;background:#1d140e99;touch-action:none}
 #touch [data-t=act]{right:24px;bottom:120px;width:80px;height:80px}#touch [data-t=crouch]{right:116px;bottom:140px}#touch [data-t=throw]{right:28px;bottom:216px}#touch [data-t=pause]{right:20px;top:20px;width:52px;height:52px}
 #stick{position:absolute;left:26px;bottom:150px;width:120px;height:120px;border-radius:50%;border:2px solid var(--line);background:#0004}#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#f6ead888}
@@ -95,7 +95,7 @@ textarea{width:100%;height:150px;padding:10px;font:16px/1.4 ui-monospace,monospa
     <button id="go" class="big-button" disabled>Shaping the valley…</button>
     <button id="continue" class="big-button" disabled>Continue</button>
     <button id="saves" class="big-button">Saves</button>
-    <button id="hero" class="big-button">My Immortal</button>
+    <button id="hero" class="big-button">Characters</button>
     <button id="settings" class="big-button">Settings</button>
     <p class="note" id="say" role="status"></p>
   </div>
@@ -113,6 +113,7 @@ textarea{width:100%;height:150px;padding:10px;font:16px/1.4 ui-monospace,monospa
     <label class="set">Sound <input type="checkbox" id="sound"></label>
     <div class="set">Graphics <span class="row" id="quality" role="group" aria-label="Graphics"></span></div>
     <div class="keys" id="keys"><span><b>W A S D</b> walk</span><span><b>Mouse</b> look</span><span><b>Shift</b> run</span><span><b>C</b> crouch</span><span><b>Hold E</b> use</span><span><b>F or click</b> throw a stone</span><span><b>Space</b> jump</span><span><b>V</b> first person</span><span><b>M</b> sound</span><span><b>Esc</b> main screen</span></div>
+    <p class="note">The land is real: the river Vézère near La Madeleine, Dordogne, France. Heights: IGN, RGE ALTI, Licence Ouverte Etalab 2.0.</p>
     <button class="big-button back">Back</button>
   </div>
 </main>
@@ -123,15 +124,14 @@ textarea{width:100%;height:150px;padding:10px;font:16px/1.4 ui-monospace,monospa
   <div id="stats"></div>
   <div class="row"><button id="again" class="main">Play again</button><button id="home">Main screen</button></div>
 </section>
-<dialog id="dialog"><form method="dialog">
-  <h2>My Immortal</h2>
-  <p>In the <a href="https://claude.ai/artifact/GKsLFA3FtZJS1qen3pVxyK" target="_blank" rel="noopener">character editor</a>, press Export and copy the code. Paste it here.</p>
-  <textarea id="code" aria-label="Character code" spellcheck="false"></textarea>
-  <p id="dialog-say" role="status"></p>
-  <div class="row"><button id="wear" type="button" class="main">Use this character</button><button id="usual" type="button">Back to the usual one</button><button>Close</button></div>
-</form></dialog>
+<section id="people" class="layer" hidden aria-label="Characters">
+  <header><p><b>Characters.</b> The Immortal is who you play. Saelith is kept for when you meet her.</p><button id="people-back">Back</button><button id="people-done" class="main">Done</button></header>
+  <div id="people-room"></div>
+</section>
 <script type="application/json" id="params">/*PARAMS*/</script>
 <script id="body-code">/*BODY*/</script>
+<script type="application/json" id="editor">/*EDITOR*/</script>
+<script>/*LAND*/</script>
 <script>/*WORLD*/</script>
 <script>/*GAME*/</script>
 <script>/*AUDIO*/</script>
@@ -143,6 +143,8 @@ let kept = {};
 try { kept = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch {}
 if (window.claude?.hot?.data?.kept) kept = window.claude.hot.data.kept;
 window.claude?.hot?.snapshot?.(() => ({ kept }));
+if (kept.map !== "madeleine") { delete kept.save; delete kept.slots; kept.map = "madeleine"; } // saves from the invented valley do not fit the real one
+if (kept.hero) { try { const old = JSON.parse(kept.hero); kept.people = { who: "immortal", chars: { immortal: { character: "immortal", name: old.name, values: old.values, style: old.style } } }; } catch {} delete kept.hero; } // a pasted code, from before
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); return true; } catch { return false; } };
 let quality = ["low", "medium", "high"].includes(kept.quality) ? kept.quality : "medium";
 let s = null, view = null, playing = false, film = null, hour = 14.2, lineT = 0, first = !!kept.first, crouch = false, slow = 0, frames = 0;
@@ -151,11 +153,10 @@ A.mute(kept.muted === true);
 
 // ---- the character: built by the editor's own code, in workers so the page stays alive
 const table = B.loadTable(JSON.parse($("params").textContent), "immortal"), USUAL = { hair: "short", outfit: "hide", outfitColor: "#8c6a4a", hat: "none", hatColor: "#6e4b32", lashes: "natural" };
-let building = 0;
-function shapeHero(code) {
-  const preset = code ? B.readPreset(table, code) : null;
-  if (preset?.error) return preset.error;
-  const values = preset ? preset.values : { ...B.defaults(table), hair_length: B.HAIRS.short[1], hair_volume: B.HAIRS.short[2] }, style = preset?.style?.hair !== undefined ? preset.style : USUAL;
+let building = 0, worn = "";
+function shapeHero(someone) { // { values, style } from the character editor, or nothing for the usual one
+  worn = JSON.stringify(someone ?? null);
+  const values = someone ? B.clampValues(table, someone.values ?? {}).values : { ...B.defaults(table), hair_length: B.HAIRS.short[1], hair_volume: B.HAIRS.short[2] }, style = someone?.style ? B.cleanStyle(someone.style) : USUAL;
   const who = { values, elf: false, style }, cell = 1.5, job = ++building, found = [];
   const done = () => { if (job !== building) return; view.setHero(B.assemble(who, cell, found), B.colors(table, values, style), B.shapesOf(who).f); ready(); };
   const alone = () => { found.length = 0; found.push(...B.buildPart(who, cell)); done(); };
@@ -164,11 +165,11 @@ function shapeHero(code) {
     const parts = clamp((navigator.hardwareConcurrency || 2) - 1, 1, 3); let left = parts, broke = false;
     for (let part = 0; part < parts; part++) { const w = new Worker(url); w.onmessage = ({ data }) => { found.push(...data); w.terminate(); if (!--left && !broke) done(); }; w.onerror = (e) => { e.preventDefault(); if (!broke) { broke = true; alone(); } }; w.postMessage({ who, cell, part, parts }); }
   } catch { setTimeout(alone, 30); }
-  return "";
 }
 let warm = 0, built = false;
 const begun = () => !!s?.seconds && s.stage !== "wake" && s.stage !== "end";
-function ready() { built = true; warm = 3; entry(); }
+let starting = false;
+function ready() { built = true; warm = 3; entry(); if (starting) { starting = false; reset(); play(); } }
 // what the main screen offers right now
 function entry() { const g = $("go"); g.disabled = !built; g.textContent = built ? "Play" : g.textContent; g.dataset.sure = ""; $("continue").disabled = !built || !begun(); $("say").textContent = touching ? "During the game, press II to come back here." : "During the game, press Esc to come back here."; }
 function panel(id) { for (const p of ["pMain", "pSaves", "pSettings"]) $(p).hidden = p !== id; if (id === "pMain") entry(); if (id === "pSaves") drawSlots(); $("menu").scrollTop = 0; }
@@ -186,7 +187,7 @@ function card(big, small, seconds = 4) { const c = $("card"); c.children[0].text
 function line(text) { $("line").textContent = text; $("line").style.opacity = 1; lineT = 3 + text.length * 0.05; }
 const ease = (k) => k * k * (3 - 2 * k), mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 function waking() {
-  const y = W.height(0, 0), begin = () => { $("lids").hidden = true; black(0); G.stage(s, "water"); A.play("mission"); card("First Light", "Era 1, the Band"); line("Thirst. There is water somewhere to the west."); };
+  const y = W.height(0, 0), begin = () => { $("lids").hidden = true; black(0); G.stage(s, "water"); A.play("mission"); card("First Light", "Era 1, the Band. A bend of the Vézère"); line("Thirst. There is water somewhere to the west."); };
   if (calm) return begin();
   $("lids").hidden = false; lids(0); black(0);
   const at = (eye, to, roll = 0) => { view.film = { eye, at: to, roll, hide: true, fov: 62 }; }, low = [0.2, y + 0.24, 0], up = [0, y + 1.65, 0];
@@ -216,7 +217,7 @@ function play() {
 }
 function pause() { if (!playing || s.stage === "end") return; playing = false; $("menu").hidden = false; $("hud").hidden = true; $("touch").hidden = true; panel("pMain"); A.pause(); document.exitPointerLock?.(); $("continue").focus(); }
 function reset() { delete kept.save; keep(); film = null; s = G.create(); hour = s.hour; crouch = false; cam.yaw = -Math.PI / 2; cam.pitch = -0.08; if (view) view.film = null; $("line").style.opacity = 0; }
-$("go").onclick = () => { const g = $("go"); if (begun() && !g.dataset.sure) { g.dataset.sure = "1"; g.textContent = "Start over?"; $("say").textContent = "Your current game will be lost, unless it is in Saves. Press again to start over."; return; } reset(); play(); };
+$("go").onclick = () => { const g = $("go"); if (begun() && !g.dataset.sure) { g.dataset.sure = "1"; g.textContent = "Start over?"; $("say").textContent = "Your current game will be lost, unless it is in Saves. Press again to start over."; return; } openPeople(true); };
 $("continue").onclick = play; $("again").onclick = () => { $("end").hidden = true; reset(); play(); };
 $("home").onclick = () => { $("end").hidden = true; reset(); $("menu").hidden = false; panel("pMain"); $("go").focus(); };
 $("saves").onclick = () => panel("pSaves"); $("settings").onclick = () => panel("pSettings");
@@ -251,9 +252,31 @@ $("sound").onchange = () => { kept.muted = !$("sound").checked; A.mute(kept.mute
 
 for (const [id, name] of [["low", "Low"], ["medium", "Medium"], ["high", "High"]]) { const b = document.createElement("button"); b.textContent = name; b.id = "q-" + id; b.onclick = () => setQuality(id, true); $("quality").append(b); }
 function setQuality(id, chosen) { quality = id; if (chosen) { kept.quality = id; keep(); } view?.setQuality(id); fit(); for (const q of ["low", "medium", "high"]) $("q-" + q).setAttribute("aria-pressed", q === id); }
-$("hero").onclick = () => { $("code").value = kept.hero || ""; $("dialog-say").textContent = ""; $("dialog").showModal(); };
-const wear = (code) => { const wrong = shapeHero(code); $("dialog-say").textContent = wrong; if (wrong) return; if (code) kept.hero = code; else delete kept.hero; keep(); $("dialog").close(); built = false; $("go").textContent = "Shaping the body…"; $("go").disabled = $("continue").disabled = true; };
-$("wear").onclick = () => wear($("code").value.trim() || "?"); $("usual").onclick = () => wear("");
+
+
+// ---- the characters: the editor of character/web, whole, in a frame of its own. It thinks it is being reloaded, so
+// it takes the characters we hand it, and gives them back when asked.
+let forGame = false;
+function openPeople(start) {
+  forGame = start;
+  $("people-done").textContent = start ? "Start the game" : "Done"; $("people").hidden = false; $("menu").hidden = true;
+  const data = JSON.stringify(kept.people ?? null).replaceAll("<", "\\u003c"), frame = document.createElement("iframe");
+  const bridge = `<script>{let ask=()=>null;window.claude={hot:{data:${data},snapshot:(f)=>{ask=f}}};addEventListener("message",(e)=>{if(e.source===parent&&e.data==="radici:people")parent.postMessage({radici:"people",people:ask()},"*")})}<\/script>`;
+  frame.title = "Character editor"; frame.allow = "clipboard-write";
+  frame.srcdoc = JSON.parse($("editor").textContent).replace("<head>", () => "<head>" + bridge).replace("/*PARAMS" + "*/", () => $("params").textContent).replace("/*BODY" + "*/", () => $("body-code").textContent);
+  $("people-room").replaceChildren(frame); frame.focus();
+}
+function closePeople() { $("people-room").replaceChildren(); $("people").hidden = true; $("menu").hidden = false; panel("pMain"); $("go").focus(); }
+$("hero").onclick = () => openPeople(false); $("people-back").onclick = closePeople;
+$("people-done").onclick = () => $("people-room").firstChild?.contentWindow.postMessage("radici:people", "*");
+addEventListener("message", (e) => {
+  if (!e.data || e.data.radici !== "people" || !e.data.people || e.source !== $("people-room").firstChild?.contentWindow) return;
+  kept.people = e.data.people; keep(); closePeople(); starting = forGame;
+  const me = kept.people.chars.immortal;
+  if (built && JSON.stringify({ values: me.values, style: me.style }) === worn) return ready();
+  built = false; $("go").textContent = "Shaping the body…"; $("go").disabled = $("continue").disabled = true;
+  shapeHero({ values: me.values, style: me.style });
+});
 
 // ---- keys, mouse, touch
 const toss = () => { if (playing && !film) G.throwStone(s, cam.yaw, cam.pitch); };
@@ -356,7 +379,7 @@ function tick(now) {
     return;
   }
   view.draw(s, { ...cam, first, film: view.film, hour }, dt);
-  A.update(s, dt, { river: Math.max(0, Math.abs(s.p.x - W.riverX(s.p.z)) - 5), night: G.night(s), film: !!film, inside: W.inHollow(s.p.x, s.p.z) });
+  A.update(s, dt, { river: Math.max(0, Math.abs(s.p.x - W.riverX(s.p.z)) - W.BANK), night: G.night(s), film: !!film, inside: W.inHollow(s.p.x, s.p.z) });
 }
 const fit = () => view?.resize(innerWidth, innerHeight);
 addEventListener("resize", fit);
@@ -369,7 +392,7 @@ try {
   await new Promise((r) => setTimeout(r, 30));
   view = RadiciView(THREE, W, G, $("view"), quality);
   setQuality(quality); black(0); requestAnimationFrame(tick);
-  if (shapeHero(kept.hero)) shapeHero("");
+  const me = kept.people?.chars?.immortal; shapeHero(me ? { values: me.values, style: me.style } : null);
 } catch (e) { console.error(e); black(0); $("go").textContent = "Cannot start"; $("say").textContent = "This browser cannot draw the 3D valley. Try an updated Chrome, Edge or Firefox, with hardware acceleration on."; }
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.dev = { get s() { return s; }, set s(v) { s = v; }, get view() { return view; }, G, W, cam, keys, play, setHour: (h) => { s.hour = hour = h; }, crouch: (v) => (crouch = v), skip: () => { if (film) { film.n = film.steps.length - 1; film.t = 99; } }, stats: () => view.renderer.info.render,
   run(sec, i = {}) { crouch = !!i.crouch; if (i.yaw !== undefined) { cam.yaw = i.yaw; s.p.yaw = i.face ?? i.yaw; } if (i.pitch !== undefined) cam.pitch = i.pitch; for (let n = 0; n < sec * 30; n++) { s.p.crouch = crouch; G.step(s, { x: 0, z: 0, ...i }, 1 / 30); if (n % 3 === 0 || n > sec * 30 - 3) view.draw(s, { ...cam, first, hour: (hour = s.hour) }, 0.1); } heard(); hud(0.01); },

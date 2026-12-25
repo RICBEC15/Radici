@@ -47,8 +47,10 @@ before meeting Saelith, the elf (§9).
 ## 3. The world of Era 1
 
 ### 3.1 Region
-- One procedural region (~16 × 16 km) cut from the planet generator, so later eras build cities on the same
-  ground. 4–7 biomes: river valley, steppe, forest edge, coast, karst hills with caves, volcanic field, wetland.
+- **A real place on Earth** (decided 2026-12-25; before, a procedural region): the Vézère valley in the Dordogne,
+  France, around La Madeleine, from measured heights. ~16 × 16 km, so later eras build cities on the same ground. The
+  coast and the volcanic field below are not there in reality and need another real place or a journey.
+  4–7 biomes: river valley, steppe, forest edge, coast, karst hills with caves, volcanic field, wetland.
 - Points of interest come from geology and ecology: flint outcrops, obsidian (rare), ochre, pyrite, salt licks,
   natural fires (lightning, volcanic vents), caves, fords, fruit groves, shellfish beaches.
 - Each band's foraging range has its own set of **materials** (flint 70% of bands, ochre 50%, pyrite 25%,

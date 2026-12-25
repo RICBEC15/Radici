@@ -1,6 +1,7 @@
-// The valley where the Immortal wakes: heights, rocks, trees and things to pick up. No drawing here, so the
-// game rules and the tests can use it without a screen. Metres; x east, y up, z south. The river level is y = 0.
-const RadiciWorld = (() => {
+// The valley where the Immortal wakes: a real bend of the Vézère, in the Dordogne (land.js), with rocks, trees and
+// things to pick up. No drawing here, so the game rules and the tests can use it without a screen.
+// Metres; x east, y up, z south. The river level is y = 0.
+const RadiciWorld = ((LAND) => {
   const { sin, cos, abs, min, max, floor, sqrt, hypot } = Math;
   const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), lerp = (a, b, t) => a + (b - a) * t;
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -16,21 +17,20 @@ const RadiciWorld = (() => {
   const fbm = (x, y, z = 0, n = 4) => { let s = 0, a = 0.5; for (let i = 0; i < n; i++) { s += a * noise(x, y, z); x = x * 2.03 + 11.3; y = y * 2.03 + 5.7; z *= 2.03; a *= 0.5; } return s; };
 
   // ---- the ground
-  const HALF = 220, STEP = 2, N = (2 * HALF) / STEP + 1, EDGE = 176;
-  const riverX = (z) => -58 + 14 * sin(z * 0.018) + 6 * sin(z * 0.047 + 1);
-  const CRAG = { x: 74, z: -46, y: 5 };
-  const MUD = { x: riverX(58) + 17, z: 58, r: 13 };
-  function rawHeight(x, z) {
-    const d = abs(x - riverX(z)), r = hypot(x, z);
-    let h = 2.2 + 8 * fbm(x * 0.011 + 7, z * 0.011 + 3, 0, 4) + 0.7 * noise(x * 0.09, z * 0.09);
-    h += smooth(140, 215, r) * (26 + 22 * noise(x * 0.02, z * 0.02 + 9)) * smooth(10, 60, d);
+  const { half: HALF, n: N, heights: REAL } = LAND.near, STEP = (2 * HALF) / (N - 1), EDGE = 215, BANK = 13; // BANK: half the width of the river
+  const riverX = (z) => { const v = clamp((z + HALF) / STEP, 0, N - 1.001), j = floor(v); return lerp(LAND.river[j], LAND.river[j + 1], v - j); };
+  const CRAG = { x: 105, z: -40, y: 12.2 };
+  const MUD = { x: riverX(58) + BANK + 11, z: 58, r: 13 };
+  function rawHeight(x, z, real) { // the measured ground, plus small bumps, the bed of the river and a level place for the crag
+    const d = abs(x - riverX(z));
+    let h = max(real, 1.2) + 0.5 * noise(x * 0.09, z * 0.09) + 0.5 * noise(x * 0.03, z * 0.03) - 0.4;
     h = lerp(h, CRAG.y, 1 - smooth(13, 34, hypot(x - CRAG.x, z - CRAG.z)));
-    h = lerp(-1.7 + 0.5 * noise(x * 0.2, z * 0.2), h, smooth(3.5, 30, d) * 0.92 + 0.08 * smooth(3.5, 9, d));
+    h = lerp(-1.7 + 0.5 * noise(x * 0.2, z * 0.2), h, smooth(BANK - 2, BANK + 11, d));
     const m = 1 - smooth(MUD.r * 0.6, MUD.r * 1.5, hypot(x - MUD.x, (z - MUD.z) * 0.7));
-    return d > 5.5 ? lerp(h, 0.22 + 0.12 * noise(x * 0.5, z * 0.5), m) : h;
+    return d > BANK ? lerp(h, 0.22 + 0.12 * noise(x * 0.5, z * 0.5), m) : h;
   }
   const heights = new Float32Array(N * N), tall = new Float32Array(N * N); // tall: how high the grass stands, in metres
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) heights[j * N + i] = rawHeight(i * STEP - HALF, j * STEP - HALF);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) heights[j * N + i] = rawHeight(i * STEP - HALF, j * STEP - HALF, REAL[j * N + i]);
   function sample(grid, x, z) {
     const u = clamp((x + HALF) / STEP, 0, N - 1.001), v = clamp((z + HALF) / STEP, 0, N - 1.001), i = floor(u), j = floor(v), a = u - i, b = v - j, o = j * N + i;
     return lerp(lerp(grid[o], grid[o + 1], a), lerp(grid[o + N], grid[o + N + 1], a), b);
@@ -76,20 +76,20 @@ const RadiciWorld = (() => {
   // ---- trees, stones and things to pick up
   const rnd = random(20261225), trees = [], rocks = [], reeds = [], items = [];
   const clear = (x, z, r, list) => list.every((o) => hypot(o.x - x, o.z - z) > r + (o.r || 0));
-  const dead = [[34, -26, 1.2], [50, -66, 0.4], [26, 14, 2.5], [-22, -24, 4]].map(([x, z, turn], kind) => ({ x, z, y: height(x, z), turn, kind, r: 0.42, size: 1 + 0.12 * kind, dead: true }));
+  const dead = [[58, -20, 1.2], [78, -70, 0.4], [40, 20, 2.5], [-32, -30, 4]].map(([x, z, turn], kind) => ({ x, z, y: height(x, z), turn, kind, r: 0.42, size: 1 + 0.12 * kind, dead: true }));
   trees.push(...dead);
-  for (let n = 0; n < 5000 && trees.length < 150; n++) {
-    const x = (rnd() * 2 - 1) * 205, z = (rnd() * 2 - 1) * 205, y = height(x, z), wood = smooth(0.42, 0.62, noise(x * 0.022 + 80, z * 0.022)) + smooth(95, 170, hypot(x, z)) * 0.6;
+  for (let n = 0; n < 9000 && trees.length < 170; n++) {
+    const x = (rnd() * 2 - 1) * 250, z = (rnd() * 2 - 1) * 250, y = height(x, z), wood = smooth(0.42, 0.62, noise(x * 0.022 + 80, z * 0.022)) + smooth(110, 200, hypot(x, z)) * 0.5;
     if (rnd() > wood || y < 1.4 || hypot(x, z) < 26 || hypot(x - CRAG.x, z - CRAG.z) < 21 || slope(x, z) > 0.7 || !clear(x, z, 3.4, trees)) continue;
     trees.push({ x, z, y, turn: rnd() * 6.28, kind: floor(rnd() * 3), size: 0.75 + rnd() * 0.65, r: 0.38, tint: rnd() });
   }
   for (let n = 0; n < 900 && rocks.length < 64; n++) {
-    const z = (rnd() * 2 - 1) * 190, bank = n % 2, x = bank ? riverX(z) + (rnd() < 0.5 ? -1 : 1) * (5 + rnd() * 6) : (rnd() * 2 - 1) * 190, size = bank ? 0.3 + rnd() * 0.7 : 0.5 + rnd() * rnd() * 2.2;
+    const z = (rnd() * 2 - 1) * 190, bank = n % 2, x = bank ? riverX(z) + (rnd() < 0.5 ? -1 : 1) * (BANK - 1 + rnd() * 8) : (rnd() * 2 - 1) * 210, size = bank ? 0.3 + rnd() * 0.7 : 0.5 + rnd() * rnd() * 2.2;
     if (hypot(x, z) < 7 || hypot(x - CRAG.x, z - CRAG.z) < 13 || hypot(x - MUD.x, z - MUD.z) < MUD.r || !clear(x, z, size + 1, trees) || !clear(x, z, size + 1, rocks)) continue;
     rocks.push({ x, z, y: height(x, z) - size * 0.25, turn: rnd() * 6.28, kind: floor(rnd() * 3), size, r: size * 0.85 });
   }
   for (let n = 0; n < 4000 && reeds.length < 420; n++) {
-    const z = (rnd() * 2 - 1) * 200, x = riverX(z) + (rnd() < 0.5 ? -1 : 1) * (5 + rnd() * 5), y = height(x, z);
+    const z = (rnd() * 2 - 1) * 200, x = riverX(z) + (rnd() < 0.5 ? -1 : 1) * (BANK - 2 + rnd() * 7), y = height(x, z);
     if (y < -0.7 || y > 0.45 || noise(z * 0.07, x > riverX(z) ? 3 : 8) < 0.45 || hypot(x - MUD.x, z - MUD.z) < MUD.r + 1) continue;
     reeds.push({ x, z, y, turn: rnd() * 6.28, size: 0.7 + rnd() * 0.6 });
   }
@@ -104,11 +104,11 @@ const RadiciWorld = (() => {
   const around = (cx, cz, a, b) => { const t = rnd() * 6.283, r = a + rnd() * (b - a); return [cx + cos(t) * r, cz + sin(t) * r]; };
   drop("branch", 15, (i) => around(dead[i % 3].x, dead[i % 3].z, 1.2, 6));
   drop("branch", 4, () => around(CRAG.x - 14, CRAG.z, 2, 13), 4);
-  drop("straw", 6, () => around(20, -14, 2, 26), 6);
+  drop("straw", 6, () => around(45, -14, 2, 26), 6);
   drop("straw", 4, () => around(CRAG.x - 20, CRAG.z + 4, 2, 12), 5);
-  drop("stone", 9, () => { const z = -34 + rnd() * 74; return [riverX(z) + 7 + rnd() * 5, z]; }, 3);
+  drop("stone", 9, () => { const z = -34 + rnd() * 74; return [riverX(z) + BANK + 5 + rnd() * 7, z]; }, 3);
   drop("stone", 6, () => around(CRAG.x - 9, CRAG.z, 1, 7), 1.5);
-  drop("berries", 7, (i) => (i < 4 ? around(-26, 8, 2, 20) : around(40, -36, 6, 22)), 6);
+  drop("berries", 7, (i) => (i < 4 ? around(-40, 8, 2, 22) : around(66, -34, 6, 22)), 6);
 
   // Pushes a circle of radius r out of trunks, boulders and the crag. Returns [x, z].
   function collide(x, z, r, tallness = 1.2) {
@@ -161,6 +161,6 @@ const RadiciWorld = (() => {
     return { positions: new Float32Array(pos), indices: new Uint32Array(idx) };
   }
 
-  return { HALF, STEP, N, EDGE, CRAG, MUD, SLOTS, heights, tall, height, slope, grass, riverX, crag, inHollow, collide, trees, rocks, reeds, items, surface, noise, fbm, hash, random, clamp, lerp, smooth };
-})();
+  return { HALF, STEP, N, EDGE, BANK, FAR: LAND.far, CRAG, MUD, SLOTS, heights, tall, height, slope, grass, riverX, crag, inHollow, collide, trees, rocks, reeds, items, surface, noise, fbm, hash, random, clamp, lerp, smooth };
+})(typeof RadiciLand !== "undefined" ? RadiciLand : require("./land.js"));
 if (typeof module !== "undefined") module.exports = RadiciWorld;
