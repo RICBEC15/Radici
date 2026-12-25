@@ -279,6 +279,7 @@ addEventListener("message", (e) => {
 });
 
 // ---- keys, mouse, touch
+const flip = (id) => { $(id).checked = !$(id).checked; $(id).onchange(); }; // a hidden box does not report a click
 const toss = () => { if (playing && !film) G.throwStone(s, cam.yaw, cam.pitch); };
 addEventListener("keydown", (e) => {
   if (!playing || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -287,8 +288,8 @@ addEventListener("keydown", (e) => {
     if (film && ["Space", "Enter", "KeyE"].includes(e.code) && s.stage === "wake") { film.t = 99; return; }
     if (e.code === "KeyC") crouch = !crouch;
     if (e.code === "KeyF") toss();
-    if (e.code === "KeyV") { $("first").click(); }
-    if (e.code === "KeyM") $("sound").click();
+    if (e.code === "KeyV") flip("first");
+    if (e.code === "KeyM") flip("sound");
     if (e.code === "Escape" || e.code === "KeyP") pause();
   }
   keys.add(e.code);
