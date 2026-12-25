@@ -259,8 +259,8 @@ made: that step is fiction and the encyclopedia says so. The game's price for it
 | **The node network** | The human copy of what the ancients built. The Gardener has noticed it (E8-M28). |
 | **No route** | Opens a few times from SR 706, then closes for good in SR 708 (E8-W04). |
 
-**What it changes for the story.** For the first time since SR 620 the Immortal can stand under the Sun again, and the
-price is a planet. It gives no shortcut to the unknown planet or to the resurrection, and
+**What it changes for the story.** For the first time since SR 620 the Immortal stands close to the Sun again, and the
+price is a planet. In runs with ships that jump or warp, the door is what lets people who cannot afford a ship go home. It gives no shortcut to the unknown planet or to the resurrection, and
 the Seeker's Light and the Price (Section 4) are untouched.
 
 *Sources:* S. Armstrong, A. Sandberg, "Eternity in six hours" (2013),
@@ -555,17 +555,17 @@ The first crewed test flight comes back with one person missing. Search the ship
 *Twist:* The missing navigator is there, but nine days older than the rest of the crew.
 
 **E8-W02 · One Hour of the Sun ★** · SR 706 · `lightlag_crisis` / strategy · 25 min · lead: Dr. Talin Rhee (C362)  
-A message four and a half years old: the Crown is nearly finished, and on a named day it will pour one hour of its light into the near mouth, once. There is no time to answer. With Dr. Talin Rhee, prepare the far mouth, the colony's power and the crews to be ready at that exact hour, on old data.  
+A message four and a half years old: the Crown is nearly finished, and on a named day it will pour one hour of its light into the near mouth. A swarm that size takes years to line up, so nobody can stop it or move the day, whatever road the run has opened since. With Dr. Talin Rhee, prepare the far mouth, the colony's power and the crews to be ready at that exact hour, on old data.  
 *Twist:* The hour comes and nothing happens. The far mouth's clock is eighty days behind, because it aged less while it crossed at a tenth of light speed: its hour is still to come, and everything must be kept ready until then.
 
-**E8-F16 · Film · The Last Iron, the First Door** (6 min, SR 706). Two places, one hour. At the Sun, the last ingot of iron leaves Mercury and the Choir stops singing; more mirrors than anyone can count turn together. At the Twin Sun, a ring that has slept for eighty-six years fills with a sphere of other stars. Through it, for the first time since *Threshold* left, people at Second Hearth see the Sun, wearing a crown of gold. The wormhole is open.
+**E8-F16 · Film · The Last Iron, the First Door** (6 min, SR 706). Two places, one hour. At the Sun, the last ingot of iron leaves Mercury and the Choir stops singing; more mirrors than anyone can count turn together. At the Twin Sun, a ring that has slept for eighty-six years fills with a sphere of other stars. Through it the people of Second Hearth, most of them born there, look straight at the Sun, wearing a crown of gold. The wormhole is open.
 
 **E8-W03 · Eleven Steps ★** · SR 706 · `escape_the_hazard` / action · 24 min · lead: Selka (C361)  
 Four light-years in eleven steps. Selka and the Immortal are the first to cross, and the throat is narrowing: the hour is shorter than promised. Move from handhold to handhold through bent light, free the supply sled that is blocking the throat, and bring the crew behind you out before it closes to a point.  
 *Twist:* Halfway through, the Immortal can see both suns at once and hears the Choir singing on the other side: Era 1's song, the one that said goodbye in SR 620.
 
 **E8-S05 · The Empty Orbit ★** · SR 706 · `memorial` / talk · 24 min · lead: Ister Maran (Mercury Choir)  
-Home again after eighty-six years, and a planet is missing. Where Mercury was, only its rock is left, gathered into a small dark world the Choir calls the Cinder. With Ister Maran, Tove's great-granddaughter, name what was taken and what it bought, and say goodbye to a planet.  
+Close to the Sun again after eighty-six years, and a planet is missing. Where Mercury was, only its rock is left, gathered into a small dark world the Choir calls the Cinder. With Ister Maran, Tove's great-granddaughter, name what was taken and what it bought, and say goodbye to a planet.  
 *Twist:* The Choir kept one thing back: a bell cast from the last iron of Mercury, for the Immortal to carry. Its note is the first note of the Era 1 song.
 
 **E8-W04 · Who Guards the Door** · SR 708 · `hidden_enemy` / stealth · 24 min · lead: the Immortal  
