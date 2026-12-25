@@ -438,6 +438,8 @@ Build the 100-gigawatt laser array on the far side of Home's moon, in compressed
 Launch day: one thousand gram-sized sails ride the beam for ten minutes each. Phase the emitters, watch the sails' heat, and keep every sail on its line before the window closes.  
 *Twist:* One sail tears on the first pulse; the rest must be re-aimed in the same window.
 
+**E8-F03 · Film · The Light Fleet** (3 min, SR 589). A thousand points of light leave the Solar System at a fifth of light speed. The Immortal watches from the array's ridge. Twenty-two years to the Twin Sun, four more for the answer to come back.
+
 **E8-S01 · The Choir's Planet ★** · SR 591 · `win_a_skeptic` / talk · 24 min · lead: Tove Maran (Mercury Choir, C343)  
 The laser array has shown how little light Home really has to spend. The plan: take all of Mercury's iron, two thirds of the planet, and turn it into a swarm of solar collectors around the Sun, the Crown. But Mercury is somebody's home. Ask Tove Maran, first voice of the Mercury Choir, to let her world be taken apart.  
 *Twist:* The Choir says yes on one condition: no hand, not even the Immortal's, may ever turn the whole swarm on one point. They will build the lock themselves, and they do not say where.
@@ -445,8 +447,6 @@ The laser array has shown how little light Home really has to spend. The plan: t
 **E8-S02 · Ahead of the Sunrise** · SR 593 · `crossing` / action · 24 min · lead: Tove Maran  
 On Mercury the day side melts lead and the night side is colder than any winter of Home. Bring the first iron well, a train of crawlers with a drill as long as a street, across the plains to the pole, always inside the narrow strip of twilight, with the sunrise coming behind.  
 *Twist:* The lead crawler breaks down, and the only way to save the drill head is to pull it on foot: Mercury turns so slowly that a walking crowd can stay ahead of the dawn, as long as it never stops.
-
-**E8-F03 · Film · The Light Fleet** (3 min, SR 589). A thousand points of light leave the Solar System at a fifth of light speed. The Immortal watches from the array's ridge. Twenty-two years to the Twin Sun, four more for the answer to come back.
 
 **E8-M09 · The Giant's Breath** · SR 595-605 · `keep_the_flame` / action · 24 min · lead: the Immortal  
 Floating factories in the Giant's upper clouds skim helium-3, the fuel of the fusion starship. Fly the first full tanker up out of the Giant's winds and gravity to the waiting tug without losing the load.  

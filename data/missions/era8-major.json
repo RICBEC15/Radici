@@ -188,6 +188,14 @@
    "summary": "Launch day: one thousand gram-sized sails ride the beam for ten minutes each. Phase the emitters, watch the sails' heat, and keep every sail on its line before the window closes."
   },
   {
+   "id": "E8-F03",
+   "kind": "film",
+   "when": "SR 589",
+   "title": "The Light Fleet",
+   "minutes": 3,
+   "summary": "A thousand points of light leave the Solar System at a fifth of light speed. The Immortal watches from the array's ridge. Twenty-two years to the Twin Sun, four more for the answer to come back."
+  },
+  {
    "id": "E8-S01",
    "kind": "mission",
    "when": "SR 591",
@@ -228,14 +236,6 @@
     "scene": 3
    },
    "summary": "On Mercury the day side melts lead and the night side is colder than any winter of Home. Bring the first iron well, a train of crawlers with a drill as long as a street, across the plains to the pole, always inside the narrow strip of twilight, with the sunrise coming behind."
-  },
-  {
-   "id": "E8-F03",
-   "kind": "film",
-   "when": "SR 589",
-   "title": "The Light Fleet",
-   "minutes": 3,
-   "summary": "A thousand points of light leave the Solar System at a fifth of light speed. The Immortal watches from the array's ridge. Twenty-two years to the Twin Sun, four more for the answer to come back."
   },
   {
    "id": "E8-M09",
