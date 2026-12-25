@@ -46,9 +46,19 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:n
 .lid.up{top:-12%;border-radius:0 0 50% 50%}.lid.low{bottom:-12%;border-radius:50% 50% 0 0}
 #card{display:grid;place-content:center;justify-items:center;text-align:center;opacity:0;transition:opacity 1s;text-shadow:0 2px 20px #000}
 #card .big{font-size:clamp(38px,7vw,64px)}#card p{font-size:20px;color:var(--soft)}
-#menu,#end{pointer-events:auto;overflow-y:auto;display:grid;align-content:end;justify-items:start;gap:14px;padding-inline:clamp(20px,6vw,90px);padding-bottom:clamp(24px,7vh,80px);background:linear-gradient(75deg,#0b0705e8,#0b070570 45%,transparent 75%)}
-#menu h1,#end h1{font-size:clamp(46px,9vw,92px);letter-spacing:.01em}
-#menu>*,#end>*{max-width:560px}
+#end{pointer-events:auto;overflow-y:auto;display:grid;align-content:end;justify-items:start;gap:14px;padding-inline:clamp(20px,6vw,90px);padding-bottom:clamp(24px,7vh,80px);background:linear-gradient(75deg,#0b0705e8,#0b070570 45%,transparent 75%)}
+#end h1{font-size:clamp(46px,9vw,92px);letter-spacing:.01em}
+#end>*{max-width:560px}
+#menu{pointer-events:auto;overflow-y:auto;display:grid;align-items:safe center;justify-content:start;padding-left:max(8vw,20px);background:#000 url(/*SKY*/) 100% 30%/cover no-repeat}
+.panel{width:min(412px,calc(100vw - 40px));padding:26px 34px;text-align:center;border:1px solid #ffc88c40;border-radius:14px;background:#0009;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.panel h1{font-size:46px;letter-spacing:.03em;margin-bottom:16px}.panel h2{font-size:28px;margin-bottom:14px}
+.panel .big-button{display:block;width:100%;min-height:52px;margin:10px 0;font-size:20px;color:#fff;background:#ffaa5a2e;border-color:#ffbe7880;border-radius:8px}
+.panel .big-button:hover:enabled{background:#ffaa5a66}.panel .big-button:disabled{color:#999;background:#50505066;border-color:#555;opacity:1}
+.panel .back{background:#ffffff1a;border-color:#ffffff4d}.panel .back:hover:enabled{background:#ffffff40}
+.note{font-size:16px;color:var(--soft)}
+.slot{display:flex;gap:8px;align-items:center;margin:10px 0;padding:8px 10px;border-radius:8px;background:#ffffff14;text-align:left}.slot p{flex:1;font-size:16px;line-height:1.25}.slot button{padding:0 11px;background:#ffaa5a2e;border-color:#ffbe7880}
+.set{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px;font-size:18px;text-align:left}.set input{accent-color:var(--fire)}.set input[type=range]{width:150px}.set input[type=checkbox]{width:22px;height:22px;margin:0}
+#pSettings,#pSaves{width:min(480px,calc(100vw - 40px))}#quality{gap:6px;flex-wrap:nowrap}#quality button{padding:0 11px}#pSettings .keys{margin:10px 0;text-align:left;font-size:16px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:3px 18px;width:100%;color:var(--soft)}.keys b{color:var(--ink);font-weight:700}
 #stats{display:grid;grid-template-columns:auto auto;gap:2px 22px;font-size:19px}#stats b{font-weight:700;text-align:right}
@@ -59,7 +69,7 @@ textarea{width:100%;height:150px;padding:10px;font:16px/1.4 ui-monospace,monospa
 #touch [data-t=act]{right:24px;bottom:120px;width:80px;height:80px}#touch [data-t=crouch]{right:116px;bottom:140px}#touch [data-t=throw]{right:28px;bottom:216px}#touch [data-t=pause]{right:20px;top:20px;width:52px;height:52px}
 #stick{position:absolute;left:26px;bottom:150px;width:120px;height:120px;border-radius:50%;border:2px solid var(--line);background:#0004}#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#f6ead888}
 .touch #bag{right:auto;left:max(20px,env(safe-area-inset-left));bottom:285px;text-align:left}.touch #hint b::before{content:"•"}
-@media(max-width:620px){#goal{top:56px;max-width:80vw}#goal h2{font-size:20px}#line{font-size:19px;bottom:40%}#compass{width:52vw;margin-left:-26vw}#hint{top:52%}}
+@media(max-width:620px){#menu{justify-content:center;padding-left:20px;background-position:82% 50%}.panel{padding:22px 20px}#goal{top:56px;max-width:80vw}#goal h2{font-size:20px}#line{font-size:19px;bottom:40%}#compass{width:52vw;margin-left:-26vw}#hint{top:52%}}
 </style>
 </head>
 <body>
@@ -80,23 +90,41 @@ textarea{width:100%;height:150px;padding:10px;font:16px/1.4 ui-monospace,monospa
 <div id="lids" class="layer" style="padding:0;overflow:hidden" hidden><div class="lid up"></div><div class="lid low"></div></div>
 <div id="card" class="layer"><div class="big"></div><p></p></div>
 <main id="menu" class="layer">
-  <h1>Radici</h1>
-  <p class="big" style="font-size:26px">Era 1. First Light and The Cold Night</p>
-  <p id="intro">You are the Immortal. You wake on an empty plain with no fire, no words and no one. Find water, close a hollow before dark, and live until morning.</p>
-  <div class="row"><button id="go" class="main" disabled>Shaping the valley…</button><button id="fresh" hidden>Start over</button></div>
-  <div class="row"><button id="hero">Use my Immortal</button><button id="sound" aria-pressed="true">Sound</button><span class="row" id="quality" role="group" aria-label="Graphics"></span></div>
-  <div class="keys" id="keys"><span><b>W A S D</b> walk</span><span><b>Mouse</b> look</span><span><b>Shift</b> run</span><span><b>C</b> crouch</span><span><b>Hold E</b> use</span><span><b>F or click</b> throw a stone</span><span><b>Space</b> jump</span><span><b>V</b> first person</span><span><b>Esc</b> pause</span></div>
-  <p id="say" role="status"></p>
+  <div class="panel" id="pMain">
+    <h1>Radici</h1>
+    <button id="go" class="big-button" disabled>Shaping the valley…</button>
+    <button id="continue" class="big-button" disabled>Continue</button>
+    <button id="saves" class="big-button">Saves</button>
+    <button id="hero" class="big-button">My Immortal</button>
+    <button id="settings" class="big-button">Settings</button>
+    <p class="note" id="say" role="status"></p>
+  </div>
+  <div class="panel" id="pSaves" hidden>
+    <h2>Saves</h2>
+    <div id="slots"></div>
+    <p class="note" id="saves-say" role="status"></p>
+    <button class="big-button back">Back</button>
+  </div>
+  <div class="panel" id="pSettings" hidden>
+    <h2>Settings</h2>
+    <label class="set">Look speed <input type="range" id="sens" min="1" max="10" step="1"></label>
+    <label class="set">Invert up and down <input type="checkbox" id="invert"></label>
+    <label class="set">First person <input type="checkbox" id="first"></label>
+    <label class="set">Sound <input type="checkbox" id="sound"></label>
+    <div class="set">Graphics <span class="row" id="quality" role="group" aria-label="Graphics"></span></div>
+    <div class="keys" id="keys"><span><b>W A S D</b> walk</span><span><b>Mouse</b> look</span><span><b>Shift</b> run</span><span><b>C</b> crouch</span><span><b>Hold E</b> use</span><span><b>F or click</b> throw a stone</span><span><b>Space</b> jump</span><span><b>V</b> first person</span><span><b>M</b> sound</span><span><b>Esc</b> main screen</span></div>
+    <button class="big-button back">Back</button>
+  </div>
 </main>
 <section id="end" class="layer" hidden>
   <p class="big" style="font-size:26px">You lived through the first night</p>
   <h1 style="font-size:clamp(38px,6vw,64px)">The tracks are small</h1>
   <p>Five toes, light steps, and more than one of them. Someone else walks this plain. The next mission, Tracks in the Mud, begins here.</p>
   <div id="stats"></div>
-  <div class="row"><button id="again" class="main">Play again</button></div>
+  <div class="row"><button id="again" class="main">Play again</button><button id="home">Main screen</button></div>
 </section>
 <dialog id="dialog"><form method="dialog">
-  <h2>Use my Immortal</h2>
+  <h2>My Immortal</h2>
   <p>In the <a href="https://claude.ai/artifact/GKsLFA3FtZJS1qen3pVxyK" target="_blank" rel="noopener">character editor</a>, press Export and copy the code. Paste it here.</p>
   <textarea id="code" aria-label="Character code" spellcheck="false"></textarea>
   <p id="dialog-say" role="status"></p>
@@ -115,7 +143,7 @@ let kept = {};
 try { kept = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch {}
 if (window.claude?.hot?.data?.kept) kept = window.claude.hot.data.kept;
 window.claude?.hot?.snapshot?.(() => ({ kept }));
-const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {} };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); return true; } catch { return false; } };
 let quality = ["low", "medium", "high"].includes(kept.quality) ? kept.quality : "medium";
 let s = null, view = null, playing = false, film = null, hour = 14.2, lineT = 0, first = !!kept.first, crouch = false, slow = 0, frames = 0;
 const cam = { yaw: -Math.PI / 2, pitch: -0.08 }, keys = new Set(), touch = { x: 0, z: 0, act: false };
@@ -138,7 +166,12 @@ function shapeHero(code) {
   } catch { setTimeout(alone, 30); }
   return "";
 }
-function ready() { const b = $("go"); b.disabled = false; b.textContent = s?.seconds ? "Continue" : "Wake up"; $("fresh").hidden = !s?.seconds; }
+let warm = 0, built = false;
+const begun = () => !!s?.seconds && s.stage !== "wake" && s.stage !== "end";
+function ready() { built = true; warm = 3; entry(); }
+// what the main screen offers right now
+function entry() { const g = $("go"); g.disabled = !built; g.textContent = built ? "Play" : g.textContent; g.dataset.sure = ""; $("continue").disabled = !built || !begun(); $("say").textContent = touching ? "During the game, press II to come back here." : "During the game, press Esc to come back here."; }
+function panel(id) { for (const p of ["pMain", "pSaves", "pSettings"]) $(p).hidden = p !== id; if (id === "pMain") entry(); if (id === "pSaves") drawSlots(); $("menu").scrollTop = 0; }
 
 // ---- small films: [seconds, function of 0..1] one after the other, then a last step
 function show(steps, end) { film = { steps, end, n: 0, t: 0 }; }
@@ -181,15 +214,45 @@ function play() {
   if (!touching) lock();
   if (s.stage === "wake") waking(); else black(0);
 }
-function pause() { if (!playing || s.stage === "end") return; playing = false; $("menu").hidden = false; $("hud").hidden = true; $("touch").hidden = true; ready(); $("go").textContent = "Continue"; $("fresh").hidden = false; A.pause(); document.exitPointerLock?.(); $("go").focus(); }
+function pause() { if (!playing || s.stage === "end") return; playing = false; $("menu").hidden = false; $("hud").hidden = true; $("touch").hidden = true; panel("pMain"); A.pause(); document.exitPointerLock?.(); $("continue").focus(); }
 function reset() { delete kept.save; keep(); film = null; s = G.create(); hour = s.hour; crouch = false; cam.yaw = -Math.PI / 2; cam.pitch = -0.08; if (view) view.film = null; $("line").style.opacity = 0; }
-$("go").onclick = play; $("fresh").onclick = () => { reset(); play(); }; $("again").onclick = () => { $("end").hidden = true; reset(); play(); };
-$("sound").onclick = () => { kept.muted = !kept.muted; A.mute(kept.muted); keep(); drawSound(); };
-const drawSound = () => $("sound").setAttribute("aria-pressed", !kept.muted); drawSound();
+$("go").onclick = () => { const g = $("go"); if (begun() && !g.dataset.sure) { g.dataset.sure = "1"; g.textContent = "Start over?"; $("say").textContent = "Your current game will be lost, unless it is in Saves. Press again to start over."; return; } reset(); play(); };
+$("continue").onclick = play; $("again").onclick = () => { $("end").hidden = true; reset(); play(); };
+$("home").onclick = () => { $("end").hidden = true; reset(); $("menu").hidden = false; panel("pMain"); $("go").focus(); };
+$("saves").onclick = () => panel("pSaves"); $("settings").onclick = () => panel("pSettings");
+for (const b of $("menu").querySelectorAll(".back")) b.onclick = () => panel("pMain");
+$("menu").addEventListener("keydown", (e) => { if (e.key === "Escape" && $("pMain").hidden) { panel("pMain"); e.stopPropagation(); } });
+
+// ---- three places to keep a game
+const MISSION = { water: "First Light", gather: "First Light", settle: "First Light" };
+function drawSlots() {
+  const slots = (kept.slots ??= [null, null, null]);
+  $("saves-say").textContent = begun() ? "" : "Start or continue a game to save it.";
+  $("slots").replaceChildren(...slots.map((slot, i) => {
+    const row = document.createElement("div"), text = document.createElement("p"), name = document.createElement("b"), add = (label, off, act) => { const b = document.createElement("button"); b.textContent = label; b.disabled = off; b.onclick = () => act(b); row.append(b); return b; };
+    // overwriting and deleting ask for a second press
+    const sure = (b, what, act) => { if (b.dataset.sure) return act(); b.dataset.sure = "1"; b.textContent = "Sure?"; $("saves-say").textContent = `Press again to ${what} slot ${i + 1}.`; };
+    row.className = "slot"; name.textContent = `Slot ${i + 1}`;
+    text.append(name, document.createElement("br"), slot ? `${slot.name}, ${new Date(slot.date).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : "empty"); row.append(text);
+    const save = () => { slots[i] = { date: Date.now(), name: MISSION[s.stage] || "The Cold Night", state: JSON.stringify({ ...s, events: [], thrown: [], checkpoint: null }), checkpoint: s.checkpoint }; const ok = keep(); drawSlots(); $("saves-say").textContent = ok ? `Saved in slot ${i + 1}.` : "Saved until you close this page: the browser does not let the game keep files."; };
+    add("Save", !begun(), (b) => (slot ? sure(b, "replace", save) : save()));
+    add("Load", !slot || !built, () => { reset(); s = G.create(slot.state); s.checkpoint = slot.checkpoint; hour = s.hour; cam.yaw = s.p.yaw; if (slot.checkpoint) { kept.save = slot.checkpoint; keep(); } play(); });
+    add("X", !slot, (b) => sure(b, "delete", () => { slots[i] = null; keep(); drawSlots(); })).setAttribute("aria-label", `Delete slot ${i + 1}`);
+    return row;
+  }));
+}
+
+// ---- settings
+$("sens").value = kept.sens ??= 5; $("invert").checked = !!kept.invert; $("first").checked = first; $("sound").checked = !kept.muted;
+$("sens").oninput = () => { kept.sens = +$("sens").value; keep(); };
+$("invert").onchange = () => { kept.invert = $("invert").checked; keep(); };
+$("first").onchange = () => { kept.first = first = $("first").checked; keep(); };
+$("sound").onchange = () => { kept.muted = !$("sound").checked; A.mute(kept.muted); keep(); };
+
 for (const [id, name] of [["low", "Low"], ["medium", "Medium"], ["high", "High"]]) { const b = document.createElement("button"); b.textContent = name; b.id = "q-" + id; b.onclick = () => setQuality(id, true); $("quality").append(b); }
 function setQuality(id, chosen) { quality = id; if (chosen) { kept.quality = id; keep(); } view?.setQuality(id); fit(); for (const q of ["low", "medium", "high"]) $("q-" + q).setAttribute("aria-pressed", q === id); }
 $("hero").onclick = () => { $("code").value = kept.hero || ""; $("dialog-say").textContent = ""; $("dialog").showModal(); };
-const wear = (code) => { const wrong = shapeHero(code); $("dialog-say").textContent = wrong; if (wrong) return; if (code) kept.hero = code; else delete kept.hero; keep(); $("dialog").close(); $("go").disabled = true; $("go").textContent = "Shaping the body…"; };
+const wear = (code) => { const wrong = shapeHero(code); $("dialog-say").textContent = wrong; if (wrong) return; if (code) kept.hero = code; else delete kept.hero; keep(); $("dialog").close(); built = false; $("go").textContent = "Shaping the body…"; $("go").disabled = $("continue").disabled = true; };
 $("wear").onclick = () => wear($("code").value.trim() || "?"); $("usual").onclick = () => wear("");
 
 // ---- keys, mouse, touch
@@ -201,7 +264,7 @@ addEventListener("keydown", (e) => {
     if (film && ["Space", "Enter", "KeyE"].includes(e.code) && s.stage === "wake") { film.t = 99; return; }
     if (e.code === "KeyC") crouch = !crouch;
     if (e.code === "KeyF") toss();
-    if (e.code === "KeyV") { first = !first; kept.first = first; keep(); }
+    if (e.code === "KeyV") { $("first").click(); }
     if (e.code === "KeyM") $("sound").click();
     if (e.code === "Escape" || e.code === "KeyP") pause();
   }
@@ -212,7 +275,7 @@ addEventListener("blur", () => keys.clear());
 document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
 let locked = false, drag = null;
 document.addEventListener("pointerlockchange", () => { const now = !!document.pointerLockElement; if (locked && !now && !film) pause(); locked = now; });
-const turn = (dx, dy, k) => { cam.yaw -= dx * k; cam.pitch = clamp(cam.pitch - dy * k, -1.15, 1.1); };
+const turn = (dx, dy, k) => { k *= kept.sens / 5; if (kept.invert) dy = -dy; cam.yaw -= dx * k; cam.pitch = clamp(cam.pitch - dy * k, -1.15, 1.1); };
 $("view").addEventListener("pointerdown", (e) => {
   if (!playing) return;
   if (locked) { if (e.button === 0) toss(); return; }
@@ -272,7 +335,7 @@ function heard() {
 }
 
 // ---- the clock: rules at a steady 60 steps a second, drawing as often as the screen can
-let last = 0, owed = 0, idle = 0;
+let last = 0, owed = 0;
 function tick(now) {
   requestAnimationFrame(tick);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
@@ -287,11 +350,9 @@ function tick(now) {
   if (playing) { heard(); hud(dt); }
   const gap = ((s.hour - hour) % 24 + 24) % 24; hour = gap > 0.25 && gap < 23 ? (hour + Math.min(gap, dt * 1.7)) % 24 : s.hour; // long jumps of time pass before your eyes
   view.first = first;
-  if (!playing && !film && $("end").hidden) { // behind the menu: the valley, turning slowly
-    if (now - idle < 40) return;
-    idle = now; s.t += dt;
-    if (!s.seconds) { const a = -1.9 + Math.sin(now * 0.00006) * 0.25, y = W.height(5, 3) + 1.5; view.draw(s, { film: { eye: [5.2, y, 2.6], at: [5.2 + Math.sin(a) * 9, y + 0.5, 2.6 + Math.cos(a) * 9], fov: 50 }, hour: 17.9 }, 0.04); }
-    else view.draw(s, { ...cam, first, hour }, 0.04);
+  if (!playing && !film && $("end").hidden) {
+    if (warm <= 0) return; // the picture covers everything; a few hidden drawings get the valley ready
+    warm--; view.draw(s, { ...cam, first, hour }, 0.04);
     return;
   }
   view.draw(s, { ...cam, first, film: view.film, hour }, dt);
@@ -301,7 +362,7 @@ const fit = () => view?.resize(innerWidth, innerHeight);
 addEventListener("resize", fit);
 try {
   s = G.create(kept.save || undefined);
-  if (kept.save) { s.checkpoint = kept.save; s.events = []; hour = s.hour; $("intro").textContent = "Your last shelter is waiting. Continue from there, or wake up again."; }
+  if (kept.save) { s.checkpoint = kept.save; s.events = []; hour = s.hour; }
 } catch { s = G.create(); }
 try {
   const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js");
