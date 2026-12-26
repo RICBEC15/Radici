@@ -34,7 +34,7 @@ canvas:active{cursor:grabbing}
 .row{display:flex;flex-wrap:wrap;gap:8px}.row>button{flex:1 1 auto}
 label.field{display:grid;gap:4px;color:var(--soft)}
 input[type=text],textarea,select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
-#tabs{display:flex;gap:6px}#tabs button{flex:1 1 auto;padding:0 6px}
+#tabs{display:flex;gap:6px}#tabs button{flex:1 1 auto;padding:0 4px}
 section{display:grid;gap:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
 .swatches{display:flex;flex-wrap:wrap;gap:10px}
@@ -114,7 +114,8 @@ const DYES = [["Hide", "#8c6a4a"], ["Bone", "#d9cdb4"], ["Ochre", "#b8862f"], ["
   ["Indigo", "#2f4a7a"], ["Sky", "#6a9cc0"], ["Plum", "#5d3a66"], ["Charcoal", "#2c2a2b"], ["Snow", "#eeeeea"], ["Gold", "#c9a24a"], ["Silver", "#b9bcc4"]];
 const FRESH = { immortal: { hair: "short", outfit: "hide", outfitColor: "#8c6a4a", hat: "none", hatColor: "#6e4b32", lashes: "natural" },
   elf: { hair: "long", outfit: "robe", outfitColor: "#2f5a4a", hat: "circlet", hatColor: "#c9a24a", lashes: "long" } };
-const TABS = [["hair", "Hair"], ["eyes", "Eyes"], ["clothes", "Clothes"], ["hat", "Hat"], ["body", "Body"]];
+const BEARDS = [["No beard", 0], ["Stubble", .12], ["Short beard", .35], ["Full beard", .8]];
+const TABS = [["hair", "Hair"], ["beard", "Beard"], ["eyes", "Eyes"], ["clothes", "Clothes"], ["hat", "Hat"], ["body", "Body"]];
 const FACE_PARTS = ["head", "face", "hair", "elf"];
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const KEY = "radici.immortal.v1";
@@ -133,6 +134,7 @@ function clean(c, id = c?.character) { // anything saved or imported: values bac
 let kept = {};
 try { kept = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch {}
 if (window.claude?.hot?.data?.chars) kept = window.claude.hot.data;
+const tabsOf = (id) => TABS.filter((t) => t[0] !== "beard" || tables[id].sliders.some((s) => s.id === "beard" && s.enabled));
 const chars = {};
 for (const id of Object.keys(tables)) { // the first version of this page saved only the Immortal, as "now"
   const was = kept.chars?.[id] ?? (id === "immortal" ? kept.now : null), now = was ? clean(was, id) : fresh(id);
@@ -149,40 +151,80 @@ function keep() {
   try { localStorage.setItem(KEY, JSON.stringify(state())); return true; } catch { return false; }
 }
 
-// ---- the body: several workers share each build; a coarse draft first, finer once you stop
-const code = $("body-code").textContent + `;onmessage=({data:{id,who,cell,part,parts}})=>postMessage({id,found:RadiciBody.buildPart(who,cell,part,parts)});`;
-let workers = [];
+// ---- the body: several workers share each build, in small pieces so that a new choice can take over at once.
+// A coarse draft first, then finer. In spare moments the other choices on screen are made ready, and those skip the draft.
+const PIECES = { 2: 1, 1: 4, .6: 24 }; // for each worker, by grid size
+const code = $("body-code").textContent + `;onmessage=({data:{id,who,cell,part,parts,quiet,join}})=>{
+ if(join){const m=RadiciBody.assemble(who,cell,join);return postMessage({id,m},m.sections.flatMap(s=>[s.positions.buffer,s.normals.buffer,s.indices.buffer,s.classes.buffer,s.light.buffer]));}
+ const found=RadiciBody.buildPart(who,cell,part,parts);postMessage({id,found:quiet?[]:found});};`;
+let workers = [], joiner = null; // the joiner puts the pieces of the finest body together, so neither the page nor the others wait
 try {
   const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
   workers = Array.from({ length: Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)) }, () => new Worker(url));
+  joiner = new Worker(url);
 } catch {}
-let job = 0, busy = null, wanted = null, timer = 0;
-for (const w of workers) {
+let job = 0, busy = null, wanted = null, timer = 0, later = null, ready = [], hovered = null;
+const made = new Set(), nameOf = (body) => JSON.stringify(body); // the bodies whose pieces the workers already have at grid size 1
+const give = (w, n) => { // the next piece of the current build for worker n
+  if (busy.next[n] >= busy.parts) return;
+  w.postMessage({ id: busy.id, who: busy.who, cell: busy.cell, part: busy.next[n], parts: busy.parts, quiet: busy.quiet });
+  busy.next[n] += workers.length;
+};
+workers.forEach((w, n) => {
   w.onmessage = ({ data }) => {
     if (!busy || data.id !== busy.id) return;
-    busy.found.push(...data.found);
-    if (--busy.left) return;
+    for (const pair of data.found) busy.found.push(pair);
+    if (--busy.left) return give(w, n);
     const done = busy;
+    if (done.cell === 1) { if (made.size > 200) made.clear(); made.add(nameOf(done.who)); }
+    if (!done.quiet && done.cell < 1) return joiner.postMessage({ id: done.id, who: done.who, cell: done.cell, join: done.found });
     busy = null;
-    finish(done);
+    if (done.quiet) wanted ? start() : prepare(); else finish(done);
   };
-  w.onerror = (e) => { e.preventDefault(); workers = []; busy = null; if (wanted) start(); };
-}
-function finish({ who: made, cell, found }) {
-  showBody(B.assemble(made, cell, found));
+  w.onerror = (e) => { e.preventDefault(); if (!workers.length) return; const lost = busy; workers = []; busy = null; if (!wanted && lost && !lost.quiet) wanted = lost; start(); };
+});
+if (joiner) joiner.onmessage = ({ data }) => { if (busy && data.id === busy.id) { busy = null; shown3d(data.m, .6); } };
+let current = null; // the character being shown
+const finish = ({ who: body, cell, found }) => shown3d(B.assemble(body, cell, found), cell);
+function shown3d(m, cell) {
+  showBody(m);
   if ($("say").textContent.startsWith("Shaping")) $("say").textContent = "";
   if (wanted) return start();
-  const finer = cell > 1 ? 1 : cell > 0.6 ? 0.6 : 0;
-  if (finer) timer = setTimeout(() => { wanted = { who: made, cell: finer }; start(); }, finer === 1 ? 120 : 700);
+  const finer = cell > 1 ? 1 : cell > .6 && workers.length ? .6 : 0;
+  if (finer === 1) { wanted = { who: current, cell: 1 }; start(); }
+  else if (finer) { later = { who: current, cell: finer }; timer = setTimeout(() => { wanted = later; later = null; start(); }, 500); }
+  else prepare();
+}
+function build({ who: making, cell }, quiet = false) {
+  const parts = workers.length * PIECES[cell];
+  busy = { id: ++job, who: making, cell, quiet, found: [], left: parts, parts, next: workers.map((_, n) => n) };
+  workers.forEach(give);
 }
 function start() {
-  if (busy || !wanted) return;
-  const { who: making, cell } = wanted;
+  if (!wanted) return;
+  if (busy && !busy.quiet && busy.cell === 2 && wanted.cell === 2) return; // a draft is nearly done: while a slider moves, each one is shown
+  const next = wanted;
   wanted = null;
-  if (!workers.length) return finish({ who: making, cell, found: B.buildPart(making, cell) });
-  busy = { id: ++job, who: making, cell, found: [], left: workers.length };
-  workers.forEach((w, part) => w.postMessage({ id: job, who: making, cell, part, parts: workers.length }));
+  if (workers.length) build(next); else { busy = null; finish({ ...next, found: B.buildPart(next.who, next.cell) }); }
 }
+// Bodies made ahead: first the choice under the pointer, then the others of this tab.
+function prepare() {
+  if (busy || wanted || !workers.length || document.hidden) return;
+  let next = hovered ?? ready.shift();
+  hovered = null;
+  while (next && made.has(nameOf(next.who))) next = ready.shift();
+  if (next?.cell < 1) { wanted = next; start(); } else if (next) build(next, true);
+}
+const bodyOf = (id, c) => ({ elf: tables[id].elf, values: { ...c.values }, style: { ...c.style }, pixelBrows: true });
+function changed(d) { // the current character with the choice of one button
+  const c = snap(me().now);
+  if (d.beard) c.values.beard = +d.beard;
+  else { c.style[d.style] = d.id; if (d.style === "hair") Object.assign(c.values, hairValues(d.id)); }
+  c.style = B.cleanStyle(c.style);
+  return bodyOf(who, c);
+}
+const shapes = (d) => d.beard || (d.style && !d.style.endsWith("Color")); // colors need no new body
+function queueReady() { const finest = ready.filter((r) => r.cell < 1 && r.who === current); ready = comparing ? finest : [...finest, ...[...$("pane").querySelectorAll("button")].filter((b) => shapes(b.dataset) && b.getAttribute("aria-pressed") !== "true").map((b) => ({ who: changed(b.dataset), cell: 1 }))]; }
 let shape = "";
 function draw() {
   const c = comparing ? chars[who].before : chars[who].now, t = tables[who], st = c.style;
@@ -194,8 +236,11 @@ function draw() {
   if (next === shape) return;
   shape = next;
   clearTimeout(timer);
-  wanted = { who: { elf: t.elf, values: { ...c.values }, style: { ...st }, pixelBrows: true }, cell: 2 };
+  later = null;
+  current = bodyOf(who, c);
+  wanted = { who: current, cell: made.has(nameOf(current)) ? 1 : 2 };
   start();
+  queueReady();
 }
 
 // ---- the stage (WebGL 2): a key light with a soft shadow, a fill, a rim, the sky, and the body's own ambient light
@@ -227,10 +272,8 @@ const FRAGMENT = `
 in vec3 P,N,A;in vec4 L;in float AO,Hh;flat in int K;out vec4 o;
 uniform vec3 head,eyes[2],eye,key,keyC,fill,fillC,rimD,rimC,sky,ground,back,colors[16];uniform vec4 face,feet;uniform int stuff[16];uniform float curl,eyeR;
 uniform sampler2DShadow shadow;
-float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
- return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
-  mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+uniform highp sampler3D cloud; // random values, blended by the graphics card: far quicker to start than computing them here
+float noise(vec3 x){vec3 i=floor(x),f=x-i;return textureLod(cloud,(i+f*f*(3.-2.*f)+.5)/32.,0.).r;}
 float d2(vec3 a){return dot(a,a);}
 float grain(){return fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));}
 float lit(){vec3 s=L.xyz*.5+.5;if(any(greaterThan(abs(L.xyz),vec3(1.))))return 1.;float a=0.,turn=grain()*6.2832;
@@ -324,6 +367,16 @@ function setup() {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
+  const cloud = gl.createTexture(), bytes = new Uint8Array(32 ** 3);
+  let seed = 9;
+  for (let i = 0; i < bytes.length; i++) { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; bytes[i] = seed >>> 24; }
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_3D, cloud);
+  gl.texImage3D(gl.TEXTURE_3D, 0, gl.R8, 32, 32, 32, 0, gl.RED, gl.UNSIGNED_BYTE, bytes);
+  gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.useProgram(main.p);
+  gl.uniform1i(main.u("cloud"), 1);
   const fbo = gl.createFramebuffer();
   gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0);
@@ -446,7 +499,7 @@ const NAMES = {
   elf: { hair: ["Black", "Dark brown", "Chestnut", "Copper", "Blond", "Platinum", "Silver", "White"],
     eyes: ["Brown", "Amber", "Emerald", "Sapphire", "Light blue", "Violet", "Gold", "Silver"] },
 };
-const PARTS = { colors: "Skin", hair: "Eyebrows and beard" }, FACE_VIEW = { hair: .8, eyes: 1.15, hat: .8 };
+const PARTS = { colors: "Skin", hair: "Eyebrows" }, FACE_VIEW = { hair: .8, beard: .9, eyes: 1.15, hat: .8 };
 let quiet = 0;
 function say(text, stay) {
   $("say").textContent = text;
@@ -458,7 +511,7 @@ const read = (s, v) => s.unit ? `${Math.round(v)} ${s.unit}` : s.min < 0 ? `${v 
 const same = (a, b) => tables[who].sliders.every((s) => a.values[s.id] === b.values[s.id]) && Object.keys(a.style).every((k) => a.style[k] === b.style[k]);
 const sliderOf = (id) => tables[who].sliders.find((s) => s.id === id);
 // The sliders on screen: gray hair under the hair colors, and one part of the body at a time.
-const onScreen = () => tab === "hair" ? [sliderOf("hair_gray")] : tab === "body" ? shown(who).filter((s) => s.group === part && s.id !== "hair_gray") : [];
+const onScreen = () => tab === "hair" ? [sliderOf("hair_gray")] : tab === "beard" ? [sliderOf("beard")] : tab === "body" ? shown(who).filter((s) => s.group === part && s.id !== "hair_gray" && s.id !== "beard") : [];
 const viewOf = () => FACE_VIEW[tab] ?? (tab === "body" && FACE_PARTS.includes(part) ? 1 : 0);
 
 const heading = (text) => `<h2>${text}</h2>`;
@@ -480,18 +533,20 @@ function sliderRow(s) {
 function drawPane() {
   const t = tables[who], parts = partsOf(who);
   if (!parts.some((p) => p.id === part)) part = parts[0].id;
+  if (!tabsOf(who).some((t) => t[0] === tab)) tab = "hair";
   $("who").innerHTML = Object.entries(tables).map(([id, e]) => `<button data-who="${id}" aria-pressed="${id === who}">${e.name || e.label}</button>`).join("");
   $("title").textContent = t.label;
   $("name-field").firstChild.textContent = t.name ? "Name of this look" : "Name";
   $("name").placeholder = t.name || "What will they call you?";
-  $("tabs").innerHTML = TABS.map(([id, label]) => `<button role="tab" id="tab-${id}" aria-controls="pane" aria-selected="${id === tab}" tabindex="${id === tab ? 0 : -1}">${label}</button>`).join("");
+  $("tabs").innerHTML = tabsOf(who).map(([id, label]) => `<button role="tab" id="tab-${id}" aria-controls="pane" aria-selected="${id === tab}" tabindex="${id === tab ? 0 : -1}">${label}</button>`).join("");
   $("pane").setAttribute("aria-labelledby", "tab-" + tab);
   $("pane").innerHTML = {
     hair: () => heading("Hair type") + choices("hair", B.HAIRS, "Hair type") + heading("Hair color") + stops("hair_color", "Hair color") + sliderRow(sliderOf("hair_gray")),
+    beard: () => heading("Beard") + `<div class="grid" role="group" aria-label="Beard">${BEARDS.map(([text, v]) => `<button data-beard="${v}">${text}</button>`).join("")}</div>` + sliderRow({ ...sliderOf("beard"), label: "Beard length" }),
     eyes: () => heading("Eye color") + stops("eye_color", "Eye color") + heading("Eyelashes") + choices("lashes", B.LASHES, "Eyelashes"),
     clothes: () => heading("Clothes") + choices("outfit", B.OUTFITS, "Clothes") + dyes("outfitColor", "Color of the clothes"),
     hat: () => heading("Hat") + choices("hat", B.HATS, "Hat") + dyes("hatColor", "Color of the hat"),
-    body: () => `<label class="field" for="part">Part of the body<select id="part">${parts.map((p) => `<option value="${p.id}"${p.id === part ? " selected" : ""}>${(who === "elf" && p.id === "hair" ? "Eyebrows" : PARTS[p.id]) ?? p.label}</option>`).join("")}</select></label>` +
+    body: () => `<label class="field" for="part">Part of the body<select id="part">${parts.map((p) => `<option value="${p.id}"${p.id === part ? " selected" : ""}>${PARTS[p.id] ?? p.label}</option>`).join("")}</select></label>` +
       onScreen().map(sliderRow).join("") + `<div class="row"><button id="part-random">Randomize this part</button><button id="part-reset">Reset this part</button></div>`,
   }[tab]();
   refresh();
@@ -502,6 +557,7 @@ function refresh() {
   for (const b of $("pane").querySelectorAll("[data-value]")) {
     b.setAttribute("aria-pressed", Math.round(now.values[b.dataset.value] * (t.palettes[SWATCH[b.dataset.value]].length - 1)) === +b.dataset.at);
   }
+  for (const b of $("pane").querySelectorAll("[data-beard]")) b.setAttribute("aria-pressed", Math.abs(now.values.beard - b.dataset.beard) < .005);
   if ($("dye")) $("dye").hidden = now.style[$("dye").dataset.for] === "none";
   for (const s of onScreen()) {
     const v = now.values[s.id], input = $("s-" + s.id), shut = locks.has(s.id), lock = $("pane").querySelector(`[data-lock=${s.id}]`);
@@ -601,6 +657,8 @@ function pick(id, focus) {
   tab = id;
   zoomTo = viewOf();
   drawPane();
+  queueReady();
+  prepare();
   if (focus) $("tab-" + id).focus();
   keep();
   paint();
@@ -623,7 +681,8 @@ $("tabs").onkeydown = (e) => {
   const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
   if (!move) return;
   e.preventDefault();
-  pick(TABS[(TABS.findIndex((t) => t[0] === tab) + move + TABS.length) % TABS.length][0], true);
+  const tabs = tabsOf(who);
+  pick(tabs[(tabs.findIndex((t) => t[0] === tab) + move + tabs.length) % tabs.length][0], true);
 };
 $("pane").oninput = (e) => { if (e.target.type === "range") change({ values: { [e.target.id.slice(2)]: +e.target.value } }, false); };
 $("pane").onchange = (e) => {
@@ -643,10 +702,21 @@ $("pane").onclick = (e) => {
   if (d.style === "hair") change({ style: { hair: d.id }, values: hairValues(d.id) });
   else if (d.style) change({ style: { [d.style]: d.id } });
   else if (d.value) change({ values: { [d.value]: d.at / (tables[who].palettes[SWATCH[d.value]].length - 1) } });
+  else if (d.beard) change({ values: { beard: +d.beard } });
   else if (d.lock) { if (!locks.delete(d.lock)) locks.add(d.lock); keep(); refresh(); }
   else if (d.reset) change({ values: { [d.reset]: sliderOf(d.reset).default } });
   else if (b.id === "part-random") change({ values: roll(onScreen()) });
   else if (b.id === "part-reset") change({ values: plain(onScreen()) });
+};
+// The choice under the pointer is made ready before the click.
+$("pane").onpointerover = (e) => {
+  const b = e.target.closest("button");
+  if (!b || !shapes(b.dataset) || b.getAttribute("aria-pressed") === "true") return;
+  hovered = { who: changed(b.dataset), cell: 1 };
+  if (made.has(nameOf(hovered.who))) return void (hovered = null);
+  if (busy && (busy.quiet || busy.cell < 1)) { ready.unshift({ who: busy.who, cell: busy.cell }); busy = null; } // its finished pieces are kept
+  if (later) { clearTimeout(timer); ready.unshift(later); later = null; }
+  prepare();
 };
 $("undo").onclick = () => step("past", "future");
 $("redo").onclick = () => step("future", "past");

@@ -13,9 +13,10 @@ const RadiciBody = (() => {
 
   // ---- styles. Each entry starts with its label. Hair: length and volume, which set the two hair
   // sliders. Outfits and hats: how the page shades them (3 cloth, 5 hide, 6 fur, 7 suit, 8 metal, 9 straw).
-  const HAIRS = { shaved: ["Shaved", 0, 0], crop: ["Cropped", 0.15, 0], short: ["Short", 0.28, 0.3], bob: ["Bob", 0.5, 0.5],
+  const HAIRS = { none: ["No hair", 0, 0], shaved: ["Shaved", 0, 0], crop: ["Cropped", 0.15, 0], short: ["Short", 0.28, 0.3], bob: ["Bob", 0.5, 0.5],
     long: ["Long", 1, 0.2], tail: ["Ponytail", 0.22, 0], knot: ["Top knot", 0.2, 0], braid: ["Braid", 0.3, 0],
-    braids: ["Two braids", 0.3, 0.1], curls: ["Curls", 0.55, 1] };
+    braids: ["Two braids", 0.3, 0.1], curls: ["Curls", 0.55, 1], fade: ["Fade", 0, 0], quiff: ["Quiff", 0.05, 0],
+    undercut: ["Undercut", 0, 0], hawk: ["Faux hawk", 0, 0], fringe: ["Bob with fringe", 0.5, 0.3], buns: ["Space buns", 0.2, 0] };
   const OUTFITS = { none: ["Underwear", 3, 3], hide: ["Hide wrap", 5, 6], fur: ["Fur tunic", 6, 5], linen: ["Linen tunic", 3, 3],
     robe: ["Long robe", 3, 3], modern: ["Shirt and trousers", 3, 3], star: ["Star suit", 7, 7] };
   const HATS = { none: ["None", 3], band: ["Headband", 3], circlet: ["Circlet", 8], cap: ["Fur cap", 6], hood: ["Hood", 3], straw: ["Straw hat", 9] };
@@ -128,6 +129,7 @@ const RadiciBody = (() => {
     if (len(x) < 1e-4) x = cross(z, [0, 1, 0]);
     x = norm(x);
     p.az = z; p.ax = x; p.ay = cross(z, x);
+    return p;
   }
   function clip(p, normal, through, rounding = 0) {
     p.clipped = true; p.n = norm(normal); p.off = dot(p.n, through); p.cb = rounding;
@@ -148,12 +150,17 @@ const RadiciBody = (() => {
       bound = p.c; radius = p.kind === BOX ? len(p.r) : max(...p.r);
     }
     const o = p.kind === CONE ? p.a : p.c;
+    // Half sizes of the box around the shape, along x, y and z.
+    const [ex, ey, ez] = [0, 1, 2].map((i) => {
+      const [x, y, z] = [p.ax[i] * p.r[0], p.ay[i] * p.r[1], p.az[i] * p.r[2]].map(abs);
+      return p.kind === CONE ? max(abs(p.a[i] - bound[i]) + p.ra, abs(p.b[i] - bound[i]) + p.rb) : p.kind === BOX ? x + y + z : sqrt(x * x + y * y + z * z);
+    });
     return { kind: p.kind, op: p.op, surface: p.surface, region: p.region, blend: p.blend, thickness: p.thickness, mask: p.mask | 0, flat: !!p.flat,
       ox: o[0], oy: o[1], oz: o[2], xx: p.ax[0], xy: p.ax[1], xz: p.ax[2], yx: p.ay[0], yy: p.ay[1], yz: p.ay[2],
       zx: p.az[0], zy: p.az[1], zz: p.az[2], rx: p.r[0], ry: p.r[1], rz: p.r[2], rounding: p.rounding,
       bax: ba[0], bay: ba[1], baz: ba[2], ra: p.ra, rb: p.rb, l2, rr, a2: l2 - rr * rr, il2: l2 ? 1 / l2 : 0,
       clipped: p.clipped, nx: p.n[0], ny: p.n[1], nz: p.n[2], off: p.off, cb: p.cb,
-      bx: bound[0], by: bound[1], bz: bound[2], radius };
+      bx: bound[0], by: bound[1], bz: bound[2], ex, ey, ez, radius, inv: p.kind === ELLIPSOID ? max(...p.r) / min(...p.r) : 1 };
   }
   function smin(a, b, k) {
     if (k <= 0) return a < b ? a : b;
@@ -194,7 +201,12 @@ const RadiciBody = (() => {
     let d = 1e9;
     hitSurface = 0; hitRegion = 0;
     for (let i = 0; i < prims.length; i++) {
-      const p = prims[i], e = distance(p, x, y, z);
+      const p = prims[i];
+      // A shape too far away to matter is skipped without measuring it: its distance is at least (gap to its sphere) / inv.
+      const reach = (p.op === UNION ? d + p.blend : p.op === SUBTRACT ? p.blend - d : d) * p.inv + p.radius;
+      const cx = x - p.bx, cy = y - p.by, cz = z - p.bz;
+      if (reach < 0 || cx * cx + cy * cy + cz * cz >= reach * reach) continue;
+      const e = distance(p, x, y, z);
       if (p.op === UNION) {
         if (e < d) { hitSurface = p.surface; hitRegion = p.region; }
         d = smin(d, e, p.blend);
@@ -390,13 +402,13 @@ const RadiciBody = (() => {
     const covered = ["cap", "hood", "straw"].includes(st.hat), tucked = st.hat === "hood", framing = smoothstep(0.35, 0.65, hair);
     const capT = min(0.12 + 0.9 * clamp(hair / 0.3, 0, 1) * (1 + 0.4 * vol), covered ? 0.4 : 9);
     const hairline = [lerp(0.64, 0.95, framing), 0, lerp(-0.77, -0.31, framing)];
-    clip(g.ellipsoid(H(-1, 0, 2.4), R(9.6 + capT, 7.4 + capT, 9.2 + capT), 0.3 * s, HEAD, HAIR),
-      [lerp(0.64, 0.95, framing), 0, lerp(-0.77, -0.31, framing)], H(7.2, 0, 7.4), 0.5 * s);
-    if (hair > 0.3 && !tucked) {
+    const bald = st.hair === "none";
+    if (!bald) clip(g.ellipsoid(H(-1, 0, 2.4), R(9.6 + capT, 7.4 + capT, 9.2 + capT), 0.3 * s, HEAD, HAIR), hairline, H(7.2, 0, 7.4), 0.5 * s);
+    if (hair > 0.3 && !tucked && !bald) {
       const t = (hair - 0.3) / 0.7;
       g.ellipsoid(H(-6.9, 0, 1 - 13 * t), R(3.4 + 0.6 * vol, 6.6 * (1 + 0.12 * vol), 6 + 15 * t), 2 * s, HEAD, HAIR);
     }
-    if (hair > 0.45 && !tucked) {
+    if (hair > 0.45 && !tucked && !bald) {
       const t = (hair - 0.45) / 0.55;
       for (const side of [1, -1]) {
         orient(g.ellipsoid(H(-3.4, side * (6.9 + 0.3 * vol), -1 - 7 * t), R(2.6, 1.1 + 0.3 * vol, 4.5 + 8 * t), 1.6 * s, HEAD, HAIR), [0.25, 0, 1], [1, 0, 0]);
@@ -426,6 +438,23 @@ const RadiciBody = (() => {
       if (st.hair === "braid") plait([-10, 0, -1, 1.9], [-15, 0, -24]);
       if (st.hair === "braids") for (const side of [1, -1]) plait([-2, side * 7.6, -5, 1.6], [11.2, side * 6.5, -24]);
       if (st.hair === "curls" && !covered) clip(lock(-1.6, 0, 3.2, 11.4, 9.6, 10.6), hairline, H(7.6, 0, 7.6), 0.8 * s);
+      // Modern cuts: the sides stay close to the skin and the top has the volume.
+      const top = (p, rounding = 0.5) => clip(p, hairline, H(7.7, 0, 7.5), rounding * s);
+      if (st.hair === "fade" && !covered) top(lock(-0.6, 0, 6.6, 8.7, 6.1, 6.6, 0.5));
+      if (st.hair === "quiff" && !covered) { // rises over the forehead and falls away to the back
+        top(lock(-2.4, 0, 6.4, 8.2, 6.2, 6.4, 0.8));
+        orient(lock(3.2, 0, 10.6, 5.4, 5.3, 2.5, 3), [-0.3, 0, 1], [1, 0, 0.3]);
+      }
+      if (st.hair === "undercut") { // one side shaved, the rest combed over to the other
+        if (!covered) top(orient(lock(-0.6, -1.6, 6.4, 9.3, 7.3, 6.3, 0.5), [0, -0.2, 1], [1, 0, 0]), 0.8);
+        orient(lock(0.4, -7.2, 0.6, 3.6, 1.3, 7.2, 1.2), [0.1, 0.06, 1], [1, 0, 0]);
+      }
+      if (st.hair === "hawk" && !covered) top(lock(-1.2, 0, 3.4, 11.4, 2.3, 11.4, 0.9), 0.9);
+      if (st.hair === "fringe" && !covered) { // cut in a straight line above the eyebrows
+        clip(lock(-1, 0, 2.7, 10.5, 8.1, 9.8, 0.4), [0, 0, -1], H(0, 0, 4), 0.35 * s);
+        for (const side of [1, -1]) orient(lock(1, side * 6.5, -3.8, 3.2, 1.4, 5.6, 1.2), [0.04, -side * 0.03, 1], [1, 0, 0]);
+      }
+      if (st.hair === "buns") for (const side of [1, -1]) covered ? lock(-6.5, side * 5.6, -4, 2.4, 2.4, 2.4, 0.6) : lock(-2.4, side * 6.1, 11, 3, 3, 2.8, 0.7);
       if (st.hair === "short" && !covered) lock(3.2, 0, 9.7, 4.6, 5.6, 2.1, 1.6);
     }
     const beard = f.elf ? 0 : v.beard;
@@ -463,24 +492,28 @@ const RadiciBody = (() => {
   const N = 8, C = N + 1;
   const EDGES = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
 
-  // Blocks whose shapes did not change since the last build are reused: moving a face slider then
-  // costs only the head. The cache holds one block per place and grid size.
-  const cache = new Map();
-  function cachedBlock(prims, f, slot, ox, oy, oz, cell) {
+  // Blocks whose shapes did not change are reused: a new hair type then costs only the head. The cache
+  // keeps the last few versions of each place, so going back to an earlier choice costs almost nothing.
+  const cache = new Map(), KEPT = 24000;
+  function cachedBlock(prims, f, ox, oy, oz, cell) {
     const near = nearby(prims, ox, oy, oz, cell);
-    const key = [ox, oy, oz, f.key, near.some((p) => p.region === HEAD) ? f.brow : "", ...near.map((p) => p.key)].join("|");
-    const place = cell + ":" + slot, old = cache.get(place);
-    if (old && old.key === key) return old.block;
-    const block = near.length ? buildBlock(near, f, ox, oy, oz, cell) : null;
-    cache.set(place, { key, block });
+    if (!near.length) return null;
+    const key = [cell, ox.toFixed(3), oy.toFixed(3), oz.toFixed(3), f.key, near.some((p) => p.region === HEAD) ? f.brow : "", ...near.map((p) => p.key)].join("|");
+    let block = cache.get(key);
+    if (block !== undefined) cache.delete(key); // put back below as the newest
+    else block = buildBlock(near, f, ox, oy, oz, cell);
+    cache.set(key, block);
+    if (cache.size > KEPT) cache.delete(cache.keys().next().value);
     return block;
   }
   function nearby(prims, ox, oy, oz, cell) {
-    const half = 0.5 * N * cell, diag = half * 1.7320508, cx = ox + half, cy = oy + half, cz = oz + half;
+    const half = 0.5 * N * cell, cx = ox + half, cy = oy + half, cz = oz + half;
     const slack = 2 * cell + 0.5;
-    // Flat prims are the unrotated boxes of clothing: their own box is a much tighter bound than a sphere.
-    const gap = prims.map((p) => (p.flat ? Math.hypot(max(abs(cx - p.bx) - p.rx, 0), max(abs(cy - p.by) - p.ry, 0), max(abs(cz - p.bz) - p.rz, 0))
-      : sqrt((cx - p.bx) ** 2 + (cy - p.by) ** 2 + (cz - p.bz) ** 2) - p.radius) - diag);
+    const gap = new Float64Array(prims.length); // between the block and the box around each shape
+    for (let i = 0; i < prims.length; i++) {
+      const p = prims[i], x = max(abs(cx - p.bx) - p.ex - half, 0), y = max(abs(cy - p.by) - p.ey - half, 0), z = max(abs(cz - p.bz) - p.ez - half, 0);
+      gap[i] = sqrt(x * x + y * y + z * z);
+    }
     let near = [], reach = 0;
     for (let pass = 0; pass < 8; pass++) {
       near = prims.filter((p, i) => gap[i] < 1.25 * p.blend + reach + slack);
@@ -497,16 +530,27 @@ const RadiciBody = (() => {
     if (abs(evaluate(near, ox + half, oy + half, oz + half)) > 1.75 * half * 1.7320508 + cell) return null;
     const out = { pos: [], nrm: [], cls: [], ao: [] };
 
-    const d = new Float32Array(C * C * C);
+    // The corners, by eighths of the block: only the eighths near the surface are measured point by point.
+    const d = new Float32Array(C * C * C).fill(NaN), H = N / 2, quarter = half / 2, far = 1.75 * quarter * 1.7320508 + cell;
+    const middles = Array.from({ length: 8 }, (_, e) => evaluate(near, ox + (e & 1) * half + quarter, oy + ((e >> 1) & 1) * half + quarter, oz + (e >> 2) * half + quarter));
     let inside = false, outside = false;
-    for (let k = 0, at = 0; k < C; k++) for (let j = 0; j < C; j++) for (let i = 0; i < C; i++) {
-      const e = evaluate(near, ox + i * cell, oy + j * cell, oz + k * cell);
-      d[at++] = e;
-      if (e < 0) inside = true; else outside = true;
-    }
+    for (const close of [true, false]) middles.forEach((middle, e) => {
+      if (abs(middle) <= far !== close) return;
+      const i0 = (e & 1) * H, j0 = ((e >> 1) & 1) * H, k0 = (e >> 2) * H;
+      for (let k = k0; k <= k0 + H; k++) for (let j = j0; j <= j0 + H; j++) {
+        let value = middle, clear = close ? 0 : 99; // how many more points of the row are as far from the surface as this one
+        for (let i = i0; i <= i0 + H; i++, clear--) {
+          const at = (k * C + j) * C + i;
+          if (d[at] === d[at] && (!close || clear > 0)) continue;
+          if (clear <= 0) { value = evaluate(near, ox + i * cell, oy + j * cell, oz + k * cell); clear = (abs(value) / cell - 1) / 1.75; }
+          d[at] = value;
+          if (value < 0) inside = true; else outside = true;
+        }
+      }
+    });
     if (!inside || !outside) return null;
 
-    const vertex = new Int32Array(N * N * N).fill(-1);
+    const vertex = new Int16Array(N * N * N).fill(-1);
     const eps = max(0.02, cell * 0.1), corner = new Float64Array(8);
     let gx = 0, gy = 0, gz = 0;
     const gradient = (x, y, z) => {
@@ -551,13 +595,37 @@ const RadiciBody = (() => {
       }
       out.ao.push(1 - filled);
     }
-    return { d, vertex, pos: new Float32Array(out.pos), nrm: new Float32Array(out.nrm), cls: new Uint8Array(out.cls), ao: new Float32Array(out.ao) };
+    const quads = []; // the grid edges that cross the surface: each makes four points into two triangles
+    for (let k = 0; k < N; k++) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const at = (k * C + j) * C + i, from = d[at] < 0;
+      for (let axis = 0; axis < 3; axis++) if (from !== d[at + (axis === 0 ? 1 : axis === 1 ? C : C * C)] < 0) quads.push((((k * N + j) * N + i) * 3 + axis) * 2 + +from);
+    }
+    return { quads: Uint16Array.from(quads), vertex, pos: new Float32Array(out.pos), nrm: new Float32Array(out.nrm), cls: new Uint8Array(out.cls), ao: new Float32Array(out.ao) };
+  }
+
+  // What surface a point between two others has, remembered from one build to the next while the shapes near it stay the same.
+  const places = new Map();
+  function placeAt(prims, f, x, y, z) {
+    const size = N, i = floor(x / size), j = floor(y / size), k = floor(z / size), at = ((i + 512) * 1024 + j + 512) * 1024 + k + 512;
+    let place = places.get(at);
+    if (place?.prims === prims) return place;
+    const near = nearby(prims, i * size, j * size, k * size, 1), key = f.key + f.brow + near.map((p) => p.key).join("|");
+    if (place?.key === key) { place.near = near; place.prims = prims; } else places.set(at, (place = { key, near, prims, known: new Map() }));
+    return place;
   }
 
   // Triangles whose corners disagree on the surface are split twice, so borders look smooth.
   function refine(prims, f, out, tris) {
     const { pos, nrm, cls, ao } = out;
-    const classAt = (x, y, z) => { evaluate(prims, x, y, z); return classify(f, x, y, z); };
+    const classAt = (x, y, z) => {
+      const { near, known } = placeAt(prims, f, x, y, z), spot = x + "," + y + "," + z;
+      let kind = known.get(spot);
+      if (kind === undefined) { evaluate(near, x, y, z); known.set(spot, (kind = classify(f, x, y, z))); }
+      return kind;
+    };
+    const whole = [], mixed = []; // most triangles lie on one surface and need no work
+    for (let t = 0; t < tris.length; t += 3) (cls[tris[t]] === cls[tris[t + 1]] && cls[tris[t + 1]] === cls[tris[t + 2]] ? whole : mixed).push(tris[t], tris[t + 1], tris[t + 2]);
+    tris = mixed;
     for (let level = 0; level < 2; level++) {
       const middles = new Map(), next = [];
       const split = (a, b) => {
@@ -565,18 +633,19 @@ const RadiciBody = (() => {
         const key = min(a, b) * 67108864 + max(a, b);
         let m = middles.get(key);
         if (m !== undefined) return m;
-        m = cls.length;
-        const p = [0, 1, 2].map((c) => (pos[a * 3 + c] + pos[b * 3 + c]) * 0.5);
-        pos.push(...p);
-        nrm.push(...norm([0, 1, 2].map((c) => nrm[a * 3 + c] + nrm[b * 3 + c])));
-        cls.push(classAt(...p));
-        ao.push((ao[a] + ao[b]) * 0.5);
+        m = out.size++;
+        const x = (pos[a * 3] + pos[b * 3]) * 0.5, y = (pos[a * 3 + 1] + pos[b * 3 + 1]) * 0.5, z = (pos[a * 3 + 2] + pos[b * 3 + 2]) * 0.5;
+        const n = norm([nrm[a * 3] + nrm[b * 3], nrm[a * 3 + 1] + nrm[b * 3 + 1], nrm[a * 3 + 2] + nrm[b * 3 + 2]]);
+        for (let c = 0; c < 3; c++) nrm[m * 3 + c] = n[c];
+        pos[m * 3] = x; pos[m * 3 + 1] = y; pos[m * 3 + 2] = z;
+        cls[m] = classAt(x, y, z);
+        ao[m] = (ao[a] + ao[b]) * 0.5;
         middles.set(key, m);
         return m;
       };
       for (let t = 0; t < tris.length; t += 3) {
+        if (cls[tris[t]] === cls[tris[t + 1]] && cls[tris[t + 1]] === cls[tris[t + 2]]) { next.push(tris[t], tris[t + 1], tris[t + 2]); continue; }
         const v = [tris[t], tris[t + 1], tris[t + 2]];
-        if (cls[v[0]] === cls[v[1]] && cls[v[1]] === cls[v[2]]) { next.push(v[0], v[1], v[2]); continue; }
         const m = [split(v[0], v[1]), split(v[1], v[2]), split(v[2], v[0])];
         const count = m.filter((e) => e >= 0).length;
         const r = count === 1 ? m.findIndex((e) => e >= 0) : count === 2 ? (m.findIndex((e) => e < 0) + 1) % 3 : 0;
@@ -587,6 +656,7 @@ const RadiciBody = (() => {
       }
       tris = next;
     }
+    for (const v of whole) tris.push(v);
     const kinds = new Uint8Array(tris.length / 3);
     for (let t = 0; t < kinds.length; t++) {
       const a = tris[t * 3], b = tris[t * 3 + 1], c = tris[t * 3 + 2];
@@ -748,7 +818,8 @@ const RadiciBody = (() => {
 
   // The grid around a body, and its blocks. Several workers can share a body: each one builds the
   // blocks of its own part, and assemble() joins them.
-  function gridOf(prims, cell) {
+  // A styled body uses a grid that stays where it is when the shapes change, so its blocks can be reused.
+  function gridOf(prims, cell, fixed) {
     const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], pad = 2 * cell + 0.5;
     for (const p of prims) {
       if (p.op !== UNION) continue;
@@ -757,15 +828,18 @@ const RadiciBody = (() => {
     }
     for (let i = 0; i < 3; i++) { lo[i] -= pad; hi[i] += pad; }
     lo[2] = max(lo[2], -pad);
+    if (fixed) for (let i = 0; i < 3; i++) lo[i] = floor(lo[i] / (N * cell)) * N * cell;
     const [bx, by, bz] = [0, 1, 2].map((i) => ceil(max(1, ceil((hi[i] - lo[i]) / cell)) / N));
-    return { lo, bx, by, bz, count: bx * by * bz };
+    return { lo, bx, by, bz, count: bx * by * bz, first: fixed ? lo.map((c) => Math.round(c / (N * cell))) : [0, 0, 0] };
   }
   // Returns [[slot, block], ...] for the blocks of this part that hold a piece of the surface.
   function buildPart(who, cell, part = 0, parts = 1) {
-    const { f, prims } = shapesOf(who), { lo, bx, by, count } = gridOf(prims, cell), size = N * cell, found = [];
-    for (let slot = part; slot < count; slot += parts) {
+    const { f, prims } = shapesOf(who), { lo, bx, by, count, first } = gridOf(prims, cell, !!who.style), size = N * cell, found = [];
+    for (let slot = 0; slot < count; slot++) {
       const i = slot % bx, j = floor(slot / bx) % by, k = floor(slot / (bx * by));
-      const block = cachedBlock(prims, f, slot, lo[0] + i * size, lo[1] + j * size, lo[2] + k * size, cell);
+      // A place always falls in the same part, so the worker that has its blocks is asked for them again.
+      if ((((i + first[0]) + 3 * (j + first[1]) + 5 * (k + first[2])) % parts + parts) % parts !== part) continue;
+      const block = cachedBlock(prims, f, lo[0] + i * size, lo[1] + j * size, lo[2] + k * size, cell);
       if (block) found.push([slot, block]);
     }
     return found;
@@ -773,16 +847,20 @@ const RadiciBody = (() => {
 
   // Returns { sections: [{surface, positions, normals, indices}], layout, missing }.
   const build = (who, cell) => assemble(who, cell, buildPart(who, cell));
+  let lashesFor = "", lashesMade = null; // the last eyelashes, kept while nothing near the eyes changes
   function assemble(who, cell, found) {
-    const { f, prims } = shapesOf(who), { bx, by, bz, count } = gridOf(prims, cell);
-    const blocks = new Array(count).fill(null), base = new Int32Array(count), out = { pos: [], nrm: [], cls: [], ao: [] };
+    const { f, prims } = shapesOf(who), { bx, by, bz, count } = gridOf(prims, cell, !!who.style);
+    const blocks = new Array(count).fill(null), base = new Int32Array(count);
+    const room = found.reduce((n, [, block]) => n + block.cls.length, 0) * 3 + 1000; // refine() splits a triangle in four, twice, but only along borders
+    const out = { pos: new Float32Array(room * 3), nrm: new Float32Array(room * 3), cls: new Uint8Array(room), ao: new Float32Array(room), size: 0 };
     for (const [slot, block] of found.sort((a, b) => a[0] - b[0])) {
       blocks[slot] = block;
-      base[slot] = out.cls.length;
-      for (const c of block.cls) out.cls.push(c);
-      for (const c of block.pos) out.pos.push(c);
-      for (const c of block.nrm) out.nrm.push(c);
-      for (const c of block.ao) out.ao.push(c);
+      base[slot] = out.size;
+      out.cls.set(block.cls, out.size);
+      out.pos.set(block.pos, out.size * 3);
+      out.nrm.set(block.nrm, out.size * 3);
+      out.ao.set(block.ao, out.size);
+      out.size += block.cls.length;
     }
 
     let tris = [], missing = 0;
@@ -797,32 +875,29 @@ const RadiciBody = (() => {
     const far2 = (a, b) => (pos[a * 3] - pos[b * 3]) ** 2 + (pos[a * 3 + 1] - pos[b * 3 + 1]) ** 2 + (pos[a * 3 + 2] - pos[b * 3 + 2]) ** 2;
     blocks.forEach((block, slot) => {
       if (!block) return;
-      const X = (slot % bx) * N, Y = (floor(slot / bx) % by) * N, Z = floor(slot / (bx * by)) * N, d = block.d;
-      for (let k = 0; k < N; k++) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-        const at = (k * C + j) * C + i, from = d[at] < 0, x = X + i, y = Y + j, z = Z + k;
-        for (let axis = 0; axis < 3; axis++) {
-          if (from === d[at + (axis === 0 ? 1 : axis === 1 ? C : C * C)] < 0) continue;
-          const a = axis === 0 ? vertexOf(x, y - 1, z - 1) : axis === 1 ? vertexOf(x - 1, y, z - 1) : vertexOf(x - 1, y - 1, z);
-          let b = axis === 0 ? vertexOf(x, y, z - 1) : axis === 1 ? vertexOf(x - 1, y, z) : vertexOf(x, y - 1, z);
-          const c = vertexOf(x, y, z);
-          let e = axis === 0 ? vertexOf(x, y - 1, z) : axis === 1 ? vertexOf(x, y, z - 1) : vertexOf(x - 1, y, z);
-          if (a < 0 || b < 0 || c < 0 || e < 0) { missing++; continue; }
-          if (!from) [b, e] = [e, b];
-          if (far2(b, e) < far2(a, c)) tris.push(a, b, e, b, c, e); else tris.push(a, b, c, a, c, e);
-        }
+      const X = (slot % bx) * N, Y = (floor(slot / bx) % by) * N, Z = floor(slot / (bx * by)) * N;
+      for (const quad of block.quads) {
+        const from = quad & 1, axis = (quad >> 1) % 3, at = floor(quad / 6), x = X + (at & 7), y = Y + ((at >> 3) & 7), z = Z + (at >> 6);
+        const a = axis === 0 ? vertexOf(x, y - 1, z - 1) : axis === 1 ? vertexOf(x - 1, y, z - 1) : vertexOf(x - 1, y - 1, z);
+        let b = axis === 0 ? vertexOf(x, y, z - 1) : axis === 1 ? vertexOf(x - 1, y, z) : vertexOf(x, y - 1, z);
+        const c = vertexOf(x, y, z);
+        let e = axis === 0 ? vertexOf(x, y - 1, z) : axis === 1 ? vertexOf(x, y, z - 1) : vertexOf(x - 1, y, z);
+        if (a < 0 || b < 0 || c < 0 || e < 0) { missing++; continue; }
+        if (!from) [b, e] = [e, b];
+        if (far2(b, e) < far2(a, c)) tris.push(a, b, e, b, c, e); else tris.push(a, b, c, a, c, e);
       }
     });
     const refined = refine(prims, f, out, tris);
     tris = refined.tris;
 
-    const parts = SURFACES.map(() => ({ pos: [], nrm: [], idx: [], own: [], ao: [], map: new Map() }));
+    const parts = SURFACES.map(() => ({ pos: [], nrm: [], idx: [], own: [], ao: [], at: null }));
     refined.kinds.forEach((kind, t) => {
-      const part = parts[kind];
+      const part = parts[kind], at = (part.at ??= new Int32Array(out.size).fill(-1));
       for (let c = 0; c < 3; c++) {
         const v = tris[t * 3 + c];
-        let m = part.map.get(v);
-        if (m === undefined) {
-          part.map.set(v, (m = part.pos.length / 3));
+        let m = at[v];
+        if (m < 0) {
+          at[v] = m = part.own.length;
           part.pos.push(out.pos[v * 3], out.pos[v * 3 + 1], out.pos[v * 3 + 2]);
           part.nrm.push(out.nrm[v * 3], out.nrm[v * 3 + 1], out.nrm[v * 3 + 2]);
           part.own.push(out.cls[v]);
@@ -832,7 +907,9 @@ const RadiciBody = (() => {
       }
     });
     for (const eye of f.eyes) addEye(parts, eye, f.eyeR);
-    addLashes(parts[LASH], prims, f, who.values, cleanStyle(who.style).lashes);
+    const lashes = cleanStyle(who.style).lashes, round = placeAt(prims, f, ...f.eyes[0]).key + placeAt(prims, f, ...f.eyes[1]).key + who.values.eye_opening + lashes;
+    if (lashesFor !== round) { lashesFor = round; lashesMade = { pos: [], nrm: [], idx: [] }; addLashes(lashesMade, prims, f, who.values, lashes); }
+    for (const list of ["pos", "nrm", "idx"]) parts[LASH][list] = lashesMade[list].slice();
     // "classes" is each point's own surface: a triangle on a border has corners of two surfaces, and
     // the page blends their colors, which softens hairlines, lips and hems. "light" is the ambient light.
     const sections = [];

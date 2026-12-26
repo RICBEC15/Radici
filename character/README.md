@@ -31,7 +31,7 @@ a character exported here as `immortal.json` or `saelith.json` loads in the Unre
 
 | File | What it does |
 |---|---|
-| `web/index.html` | The page: the choice of character, hair type and color, eye color and eyelashes, clothes, hats, the body sliders with locks, undo and redo, randomize, before/after, four lights, saved characters, export and import |
+| `web/index.html` | The page: the choice of character, hair type (or none) and color, beard, eye color and eyelashes, clothes, hats, the body sliders with locks, undo and redo, randomize, before/after, four lights, saved characters, export and import |
 | `web/body.js` | A JavaScript version of the presets and the placeholder body, plus the hair types, clothes, hats and eyelashes. For the body the C++ stays the reference: change it first, then this file |
 | `web/check.mjs` | Compares the two bodies on eight characters, and checks the adult-only limits and the styles: `node character/web/check.mjs build-character/radici_char_mesh` |
 | `web/build.mjs` | Writes `web/dist/character-editor.html`, a single file with everything inside |

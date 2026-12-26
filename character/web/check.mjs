@@ -92,7 +92,7 @@ check(wild.fromPhoto && JSON.parse(Body.writePreset(table, wild)).fromPhoto, "th
 check(Body.readPreset(table, "hello").error && Body.readPreset(table, '{"kind":"radici.character","schema":1,"character":"elf"}').error, "bad codes are accepted");
 // Styles exist only here: every hair type, outfit, hat and lash kind must give a closed body and its surface.
 const kinds = [Body.HAIRS, Body.OUTFITS, Body.HATS, Body.LASHES].map(Object.keys);
-for (let i = 0; i < 10; i++) {
+for (let i = 0; i < 2 * kinds[0].length; i++) {
   const [hair, outfit, hat, lashes] = kinds.map((k) => k[i % k.length]), t = i % 2 ? elf : table;
   const made = Body.build({ values: Body.defaults(t), elf: t.elf, style: { hair, outfit, hat, lashes }, pixelBrows: true }, 2.5);
   const has = (surface) => made.sections.some((s) => Body.SURFACES[s.surface] === surface);
