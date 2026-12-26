@@ -73,6 +73,11 @@ const RadiciBody = (() => {
     }
     return { values: out, moved };
   }
+  // On 2026-12-26 the Immortal became a young man of 20: characters saved before that take the new starting
+  // values wherever they still had the old ones, and keep everything their player had chosen.
+  const BEFORE_20 = { body_fat: 0.3, muscle: 0.35, beard: 0.3 };
+  const younger = (table, values) => (table.character !== "immortal" || !values ? values
+    : { ...values, ...Object.fromEntries(table.sliders.filter((s) => values[s.id] === BEFORE_20[s.id]).map((s) => [s.id, s.default])) });
   // The preset file the Unreal editor reads and writes (architecture doc 12.4).
   // "style" is an extra the C++ reader skips for now.
   const writePreset = (table, { name, values, fromPhoto, style }) => JSON.stringify({
@@ -232,7 +237,7 @@ const RadiciBody = (() => {
     const head = (x, y, z) => [origin[0] + x * hs, origin[1] + y * hs * hw, origin[2] + z * hs];
     const eyeY = 3.15 * (1 + 0.07 * v.eye_spacing);
     return { S, fem, headH, crotch, torso, hs, hw, origin, head, navelZ: crotch + 0.40 * torso, bustZ: crotch + 0.74 * torso,
-      hipHalf: S * lerp(0.096, 0.104, fem), eyeR: 1.3 * hs * (1 + 0.08 * v.eye_size),
+      hipHalf: S * lerp(0.096, 0.104, fem), eyeR: (1.38 - 0.08 * fem) * hs * (1 + 0.08 * v.eye_size),
       eyes: [head(6.15, eyeY, 0.3), head(6.15, -eyeY, 0.3)], top: fem >= 0.5, brow: v.brow_thickness, elf };
   }
 
@@ -256,7 +261,7 @@ const RadiciBody = (() => {
     g.ellipsoid([-chestD * 0.30, 0, at(0.74)], [chestD * 0.78, chest * (1.02 + 0.08 * muscle), S * 0.085], S * 0.04, CHEST);
     g.ellipsoid([-0.010 * S, 0, at(0.92)], [chestD * 0.70, shoulder * 0.90, S * 0.048], S * 0.04, CHEST);
 
-    const neckR = S * mf(0.034, 0.029) * (1 + 0.12 * v.neck_thickness) * (1 + 0.15 * (muscle - 0.35)) * pow(fatG, 0.3);
+    const neckR = S * mf(0.030, 0.029) * (1 + 0.12 * v.neck_thickness) * (1 + 0.15 * (muscle - 0.35)) * pow(fatG, 0.3);
     const neckBase = [-0.012 * S, 0, at(1.02)];
     for (const side of [1, -1]) {
       g.cone(neckBase, [-0.012 * S, side * (shoulder - 0.012 * S), at(0.965)], neckR * (0.85 + 0.15 * masc), S * 0.022, S * 0.03, CHEST);
@@ -334,36 +339,37 @@ const RadiciBody = (() => {
     // Head-local units: a 23 cm head, x forward from the ear line, z up from mid-head.
     const { hs: s, fem } = f, masc = 1 - fem, H = f.head;
     const R = (x, y, z, k = 1) => [x * s * k, y * s * f.hw * k, z * s * k];
-    const jaw = 1 + 0.10 * v.jaw_width + 0.05 * masc - 0.05 * fem, chinL = v.chin_length, chinP = v.chin_projection;
+    const jaw = 1 + 0.10 * v.jaw_width - 0.04 * masc - 0.05 * fem, chinL = v.chin_length, chinP = v.chin_projection;
     g.ellipsoid(H(-1, 0, 2.3), R(9.6, 7.4, 9.2), 0, HEAD);
     g.ellipsoid(H(3.4, 0, -3.2), R(5.4, 4.9, 5.6), 2.4 * s, HEAD);
     // The jaw is an arch: from under each ear it runs forward before it turns in to the chin.
-    const angle = [-1.4, (4.05 - 0.12 * fem) * jaw, -6.6, 1.35 + 0.25 * masc];
-    const chinEnd = [6.2 - 0.5 * fem + 0.6 * chinP, (1.4 - 0.4 * fem) * jaw, -9.8 + 0.4 * fem - 0.8 * chinL, 1.35 - 0.3 * fem];
+    const angle = [-1.4, (4.05 - 0.12 * fem) * jaw, -6.6, 1.35 + 0.05 * masc];
+    const chinEnd = [6 - 0.3 * fem + 0.6 * chinP, (1.15 - 0.15 * fem) * jaw, -9.55 + 0.15 * fem - 0.8 * chinL, 1.2 - 0.15 * fem];
     const bend = [lerp(angle[0], chinEnd[0], 0.8), chinEnd[1] + 1.0, lerp(angle[2], chinEnd[2], 0.62), chinEnd[3] * 0.9];
     for (const side of [1, -1]) {
       g.cone(H(angle[0], side * angle[1], angle[2]), H(bend[0], side * bend[1], bend[2]), angle[3] * s, bend[3] * s, 2.2 * s, HEAD);
       g.cone(H(bend[0], side * bend[1], bend[2]), H(chinEnd[0], side * chinEnd[1], chinEnd[2]), bend[3] * s, chinEnd[3] * s, 2.2 * s, HEAD);
     }
     // A feminine chin is smaller and stays behind the lips; a pad keeps the fold under the lower lip shallow.
-    g.ellipsoid(H(6.45 - 0.5 * fem + 0.8 * chinP, 0, -9.7 + 0.4 * fem - 0.8 * chinL), R(1.9 - 0.2 * fem, 2.1 * jaw - 0.5 * fem, 1.75 - 0.2 * fem), 1.6 * s, HEAD);
+    g.ellipsoid(H(6.25 - 0.3 * fem + 0.8 * chinP, 0, -9.45 + 0.15 * fem - 0.8 * chinL), R(1.8 - 0.1 * fem, 1.8 * jaw - 0.2 * fem, 1.65 - 0.1 * fem), 1.6 * s, HEAD);
     g.ellipsoid(H(6.2 - 0.3 * fem, 0, -8.4), R(1.4, 1.9, 1.2), 1.6 * s, HEAD);
-    const cheek = 1 + 0.30 * v.cheek_fullness, bones = 1 + 0.40 * v.cheekbones;
+    const cheek = 1 + 0.30 * v.cheek_fullness + 0.08 * masc, bones = 1 + 0.40 * v.cheekbones;
     for (const side of [1, -1]) {
       g.ellipsoid(H(4, side * 3.5, -3.6), R(1.8, 1.7, 2.1, cheek), 2.4 * s, HEAD);
+      g.ellipsoid(H(1.4, side * (4.2 - 0.8 * fem), -3.4), R(3.4, 2, 3.4, cheek), 2.4 * s, HEAD); // the side of the face, so it does not look hollow
       g.ellipsoid(H(4.1, side * 4.9, -1.4), R(1.3, 1.6, 1, bones), 2.2 * s, HEAD);
     }
-    const ridge = 1 + 0.30 * v.brow_ridge + 0.20 * masc;
+    const ridge = 1 + 0.30 * v.brow_ridge;
     g.ellipsoid(H(8.6 - 2 * ridge, 0, 2.7), R(2 * ridge, 5, 1.25), 2.4 * s, HEAD);
 
-    const nose = 1 + 0.15 * v.nose_size + 0.06 * masc, noseW = 1 + 0.15 * v.nose_width, proj = 0.6 * v.nose_projection, tip = 0.5 * v.nose_tip;
-    g.cone(H(7.6, 0, 1), H(9.9 + proj, 0, -3.5 + tip), 0.62 * s * nose, 0.85 * s * nose, 0.9 * s, HEAD);
+    const nose = 1 + 0.15 * v.nose_size - 0.05 * masc, noseW = 1 + 0.15 * v.nose_width, proj = 0.6 * v.nose_projection, tip = 0.5 * v.nose_tip;
+    g.cone(H(7.6, 0, 1), H(9.9 + proj, 0, -3.5 + tip), 0.6 * s * nose, 0.76 * s * nose, 0.9 * s, HEAD);
     g.ellipsoid(H(9.7 + proj, 0, -3.8 + tip), R(0.95, 1.1 * noseW, 0.9, nose), 0.6 * s, HEAD);
-    for (const side of [1, -1]) g.ellipsoid(H(8.5, side * 1.35 * noseW * nose, -4.25), R(0.85, 0.7 * noseW, 0.62, nose), 0.6 * s, HEAD);
+    for (const side of [1, -1]) g.ellipsoid(H(8.5, side * 1.2 * noseW * nose, -4.2), R(0.85, 0.62 * noseW, 0.58, nose), 0.6 * s, HEAD);
 
     g.cone(f.neck[0], f.neck[1], f.neck[2], f.neck[3], 0.9 * s, NECK);
 
-    const lips = 1 + 0.25 * v.lip_fullness + 0.10 * fem, mouth = 1 + 0.12 * v.mouth_width;
+    const lips = 1 + 0.25 * v.lip_fullness + 0.06 + 0.04 * fem, mouth = 1 + 0.12 * v.mouth_width;
     g.ellipsoid(H(7.65, 0, -6.2), R(0.5 * lips, 1.45 * mouth, 0.40 * lips), 0.8 * s, HEAD, LIPS);
     g.ellipsoid(H(7.55, 0, -7), R(0.56 * lips, 1.35 * mouth, 0.48 * lips), 0.8 * s, HEAD, LIPS);
     for (const side of [1, -1]) { // the sides turn back more than the face does, so the corners of the mouth sink into the cheeks
@@ -373,11 +379,20 @@ const RadiciBody = (() => {
     }
 
     // Ears: human ears, or long elf ears made of three flat ellipsoids along the tip direction.
+    // Short hair of a chosen type lies on the head up to a real hairline (at the temples, around the ears and at the
+    // nape), and the ears come out through it. The plain body keeps the simpler cap of the C++ core.
+    const hair = v.hair_length, vol = v.hair_volume, covered = ["cap", "hood", "straw"].includes(st.hat), tucked = st.hat === "hood", bald = st.hair === "none";
+    const capT = min(0.12 + 0.9 * clamp(hair / 0.3, 0, 1) * (1 + 0.4 * vol), covered ? 0.4 : 9), fitted = !!st.hair && !bald && hair <= 0.35, sideT = min(capT, 0.5);
+    if (fitted) {
+      const zone = orient(g.ellipsoid(H(-3.4, 0, 4.2), R(11.6, 11, 8.6), 0.35 * s, HEAD, HAIR), [-0.26, 0, 1], [1, 0, 0]);
+      zone.op = GROW; zone.thickness = sideT * s;
+      clip(zone, [0.88, 0, -0.475], H(7.8, 0, 6), 0.4 * s);
+    }
     const earSize = 1 + 0.10 * v.ear_size;
     for (const side of [1, -1]) {
       if (!f.elf) {
         const out = (10 + 12 * v.ear_protrusion) * DEG;
-        orient(g.ellipsoid(H(-1.3, side * (7.1 + 0.5 * v.ear_protrusion), -1), R(1.7, 0.75, 3.1, earSize), 0.5 * s, HEAD),
+        orient(g.ellipsoid(H(-1.3, side * (7.1 + 0.5 * v.ear_protrusion + (fitted ? 0.7 * sideT : 0)), -1), R(1.7, 0.75, 3.1, earSize), 0.5 * s, HEAD),
           [-sin(15 * DEG), 0, cos(15 * DEG)], [cos(out), -side * sin(out), 0]);
         continue;
       }
@@ -392,18 +407,15 @@ const RadiciBody = (() => {
     // The eye opening: an almond cut through the skin in front of each eyeball.
     f.eyes.forEach((eye, i) => {
       const side = i ? -1 : 1, r = f.eyeR;
-      const almond = g.ellipsoid(add(eye, [r * 0.95, 0, 0]), [r * 0.80, r * 1.22, r * (0.45 + 0.09 * v.eye_opening)], 0.35 * s, HEAD);
+      const almond = g.ellipsoid(add(eye, [r * 0.95, 0, 0]), [r * 0.80, r * 1.22, r * (0.49 - 0.04 * fem + 0.09 * v.eye_opening)], 0.35 * s, HEAD);
       orient(almond, [0, -side * sin(7 * DEG), cos(7 * DEG)], [1, 0, 0]);
       almond.op = SUBTRACT;
     });
 
-    const hair = v.hair_length, vol = v.hair_volume;
     // A hat that covers the crown flattens the hair under it; a hood hides all that hangs down.
-    const covered = ["cap", "hood", "straw"].includes(st.hat), tucked = st.hat === "hood", framing = smoothstep(0.35, 0.65, hair);
-    const capT = min(0.12 + 0.9 * clamp(hair / 0.3, 0, 1) * (1 + 0.4 * vol), covered ? 0.4 : 9);
-    const hairline = [lerp(0.64, 0.95, framing), 0, lerp(-0.77, -0.31, framing)];
-    const bald = st.hair === "none";
-    if (!bald) clip(g.ellipsoid(H(-1, 0, 2.4), R(9.6 + capT, 7.4 + capT, 9.2 + capT), 0.3 * s, HEAD, HAIR), hairline, H(7.2, 0, 7.4), 0.5 * s);
+    const framing = smoothstep(0.35, 0.65, hair);
+    const hairline = fitted ? [0.88, 0, -0.475] : [lerp(0.64, 0.95, framing), 0, lerp(-0.77, -0.31, framing)];
+    if (!bald && !fitted) clip(g.ellipsoid(H(-1, 0, 2.4), R(9.6 + capT, 7.4 + capT, 9.2 + capT), 0.3 * s, HEAD, HAIR), hairline, H(7.2, 0, 7.4), 0.5 * s);
     if (hair > 0.3 && !tucked && !bald) {
       const t = (hair - 0.3) / 0.7;
       g.ellipsoid(H(-6.9, 0, 1 - 13 * t), R(3.4 + 0.6 * vol, 6.6 * (1 + 0.12 * vol), 6 + 15 * t), 2 * s, HEAD, HAIR);
@@ -439,7 +451,7 @@ const RadiciBody = (() => {
       if (st.hair === "braids") for (const side of [1, -1]) plait([-2, side * 7.6, -5, 1.6], [11.2, side * 6.5, -24]);
       if (st.hair === "curls" && !covered) clip(lock(-1.6, 0, 3.2, 11.4, 9.6, 10.6), hairline, H(7.6, 0, 7.6), 0.8 * s);
       // Modern cuts: the sides stay close to the skin and the top has the volume.
-      const top = (p, rounding = 0.5) => clip(p, hairline, H(7.7, 0, 7.5), rounding * s);
+      const top = (p, rounding = 0.5) => clip(p, hairline, H(8.1, 0, 6.1), rounding * s);
       if (st.hair === "fade" && !covered) top(lock(-0.6, 0, 6.6, 8.7, 6.1, 6.6, 0.5));
       if (st.hair === "quiff" && !covered) { // rises over the forehead and falls away to the back
         top(lock(-2.4, 0, 6.4, 8.2, 6.2, 6.4, 0.8));
@@ -455,7 +467,12 @@ const RadiciBody = (() => {
         for (const side of [1, -1]) orient(lock(1, side * 6.5, -3.8, 3.2, 1.4, 5.6, 1.2), [0.04, -side * 0.03, 1], [1, 0, 0]);
       }
       if (st.hair === "buns") for (const side of [1, -1]) covered ? lock(-6.5, side * 5.6, -4, 2.4, 2.4, 2.4, 0.6) : lock(-2.4, side * 6.1, 11, 3, 3, 2.8, 0.7);
-      if (st.hair === "short" && !covered) lock(3.2, 0, 9.7, 4.6, 5.6, 2.1, 1.6);
+      if (st.hair === "short" && !covered) { // fuller on top, with uneven locks that fall on the forehead
+        top(lock(0.8, 0, 6.8, 8.6, 6.9, 6, 1.6));
+        for (const [y, z, tilt, long] of [[-4.4, 6.5, -0.5, 1.9], [-2.3, 6.9, -0.35, 2.3], [0.1, 7, -0.25, 2.1], [2.3, 7.1, 0.3, 2.4], [4.3, 6.5, 0.5, 1.9]]) {
+          orient(lock(7.3 - 0.1 * y * y, y, z, 1.1, 1.35, long, 0.55), [-0.45, tilt, 1], [1, 0, 0.45]);
+        }
+      }
     }
     const beard = f.elf ? 0 : v.beard;
     if (beard > 0.05) {
@@ -478,7 +495,7 @@ const RadiciBody = (() => {
       if (lx < 4.5 || ly < 0.9 || ly > 5.1) return SKIN;
       const t = (ly - 0.9) / 4.2;
       const half = (0.40 - 0.20 * t) * (1 + 0.45 * f.brow) * (0.85 + 0.15 * (1 - f.fem));
-      return !f.pixelBrows && abs(lz - (2.55 + 0.75 * t - 0.65 * t * t)) < half ? HAIR : SKIN;
+      return !f.pixelBrows && abs(lz - (2.6 + 0.6 * t - 0.55 * t * t)) < half ? HAIR : SKIN;
     }
     if (region === PELVIS || region === BELLY || region === LEG) {
       const line = f.crotch - 0.025 * f.S + 0.075 * f.S * smoothstep(0.15, 1, abs(y) / f.hipHalf);
@@ -762,7 +779,7 @@ const RadiciBody = (() => {
   function addLashes(part, prims, f, v, kind) {
     const [, count, long, curl, lower, wide] = LASHES[kind];
     if (!count) return;
-    const r = f.eyeR, c7 = cos(7 * DEG), s7 = sin(7 * DEG), ry = 1.22 * r, rz = (0.45 + 0.09 * v.eye_opening) * r;
+    const r = f.eyeR, c7 = cos(7 * DEG), s7 = sin(7 * DEG), ry = 1.22 * r, rz = (0.49 - 0.04 * f.fem + 0.09 * v.eye_opening) * r;
     f.eyes.forEach((eye, i) => {
       const side = i ? -1 : 1, Y = [0, c7, side * s7], Z = [0, -side * s7, c7]; // the opening is tilted: its outer corner is higher
       const near = prims.filter((p) => p.flat || Math.hypot(eye[0] - p.bx, eye[1] - p.by, eye[2] - p.bz) - p.radius < 4 * r);
@@ -923,7 +940,7 @@ const RadiciBody = (() => {
     return { sections, missing, layout: { height: f.S, headHeight: f.headH, head: f.origin, face, eyes: f.eyes.flat(), eyeRadius: f.eyeR } };
   }
 
-  return { SURFACES, HAIRS, OUTFITS, HATS, LASHES, cleanStyle, materials, loadTable, defaults, clampValues, writePreset, readPreset, colors,
+  return { SURFACES, HAIRS, OUTFITS, HATS, LASHES, cleanStyle, materials, loadTable, defaults, clampValues, younger, writePreset, readPreset, colors,
     proportions, build, buildPart, assemble, shapesOf, evaluate };
 })();
 if (typeof module !== "undefined") module.exports = RadiciBody;

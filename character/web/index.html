@@ -135,6 +135,12 @@ let kept = {};
 try { kept = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch {}
 if (window.claude?.hot?.data?.chars) kept = window.claude.hot.data;
 const tabsOf = (id) => TABS.filter((t) => t[0] !== "beard" || tables[id].sliders.some((s) => s.id === "beard" && s.enabled));
+if (!kept.is20) {
+  const update = (c) => (c?.values && (c.character ?? "immortal") === "immortal" ? { ...c, values: B.younger(tables.immortal, c.values) } : c);
+  if (kept.now) kept.now = update(kept.now);
+  if (kept.chars?.immortal) kept.chars.immortal = update(kept.chars.immortal);
+  if (Array.isArray(kept.saves)) kept.saves = kept.saves.map(update);
+}
 const chars = {};
 for (const id of Object.keys(tables)) { // the first version of this page saved only the Immortal, as "now"
   const was = kept.chars?.[id] ?? (id === "immortal" ? kept.now : null), now = was ? clean(was, id) : fresh(id);
@@ -145,7 +151,7 @@ let saves = (Array.isArray(kept.saves) ? kept.saves : []).map((c) => clean(c));
 let locks = new Set(Array.isArray(kept.locks) ? kept.locks : []);
 let tab = TABS.some((t) => t[0] === kept.tab) ? kept.tab : "hair", part = kept.part ?? kept.group ?? "overall";
 let light = kept.light ?? "daylight", comparing = false;
-const state = () => ({ who, chars: { immortal: chars.immortal.now, elf: chars.elf.now }, saves, locks: [...locks], tab, part, light });
+const state = () => ({ is20: true, who, chars: { immortal: chars.immortal.now, elf: chars.elf.now }, saves, locks: [...locks], tab, part, light });
 window.claude?.hot?.snapshot?.(state);
 function keep() {
   try { localStorage.setItem(KEY, JSON.stringify(state())); return true; } catch { return false; }
@@ -295,16 +301,16 @@ void main(){vec3 n=normalize(N),v=normalize(eye-P),h=normalize(key+v);float px=l
  vec3 c=mix(other,colors[2],hh),wrap=vec3(0.),spec=vec3(0.),sheen=vec3(0.),glow=vec3(0.),q=(P-head)/face.x;q.y/=face.y;
  float gloss=30.,shine=.04,rim=1.,ay=abs(q.y),fine=clamp(1.5-px*8.,0.,1.);
  if(m==0){float brow=0.; // skin: eyebrows per pixel with the band of classify(), blush, a darker eye socket, mottling
-  if(q.x>4.5&&ay>.5&&ay<5.5){float t=(ay-.9)/4.2,off=abs(q.z-(2.55+.75*t-.65*t*t));
+  if(q.x>4.5&&ay>.5&&ay<5.5){float t=(ay-.9)/4.2,off=abs(q.z-(2.6+.6*t-.55*t*t));
    if(off<1.)brow=smoothstep(.1,-.1,off-(.4-.2*t)*face.z)*smoothstep(.8,1.1,ay)*smoothstep(5.2,4.9,ay)*(.55+.45*noise(vec3((ay+q.z)*9.,(ay-q.z)*2.,1.)));}
   float cheek=exp(-d2((vec3(q.x,ay,q.z)-vec3(6.4,4.,-2.6))/vec3(2.6,2.2,1.8))),nose=exp(-d2((q-vec3(9.8,0.,-3.6))/1.3));
   float socket=exp(-d2((vec3(q.x,ay,q.z)-vec3(6.6,3.15,.5))/vec3(1.6,2.3,1.3)));
-  c=mix(c,c*vec3(1.08,.84,.82),min(cheek*.24+nose*.22,1.))*(1.-.16*socket)*(.95+.1*(noise(P*.8)*.6+noise(P*2.9)*.4));
-  vec3 ev=P-(P.y>0.?eyes[0]:eyes[1]);c=mix(c,c*vec3(.42,.27,.25),smoothstep(1.3,1.02,length(ev)/eyeR)*.9); // inside the eyelids
+  c=mix(c,c*vec3(1.08,.84,.82),min(cheek*.24+nose*.22,1.))*(1.-.07*socket)*(.95+.1*(noise(P*.8)*.6+noise(P*2.9)*.4));
+  vec3 ev=P-(P.y>0.?eyes[0]:eyes[1]);c=mix(c,c*vec3(.42,.27,.25),smoothstep(1.18,1.,length(ev)/eyeR)*.8); // inside the eyelids
   c=mix(mix(c,colors[2]*.75,smoothstep(.02,.4,Hh)*(1.-hh)),colors[2]*.6,brow); // the roots of the hair shade the skin
   wrap=vec3(.3,.16,.1);gloss=26.;shine=.09*(1.-brow)*(1.-smoothstep(0.,.3,Hh))*(1.+(.8*noise(P*11.)-.4)*fine);}
  else if(m==1){float seam=smoothstep(.16,.02,abs(q.z+6.56))*smoothstep(1.5*face.w,.9*face.w,ay); // lips, with the line between them
-  c*=(.9+.14*noise(vec3(q.y*7.,q.z*1.2,4.)))*(1.-.55*seam);wrap=vec3(.3,.1,.06);gloss=60.;shine=.16*(1.-seam);}
+  c=mix(c,colors[0],.15)*(.9+.14*noise(vec3(q.y*7.,q.z*1.2,4.)))*(1.-.55*seam);wrap=vec3(.3,.1,.06);gloss=60.;shine=.16*(1.-seam);}
  else if(m==2){ // hair: strands run down from the crown; curls are lumps
   float strand=mix(noise(hp*.28)*.4+noise(hp)*.35+mix(.125,noise(hp*vec3(3.1,3.1,2.)+9.)*.25,fine),noise(P*1.1)*.55+noise(P*2.7)*.45,curl);
   vec3 t=normalize(cross(n,cross(vec3(0.,0.,1.),n))+1e-4);

@@ -393,7 +393,11 @@ try {
   await new Promise((r) => setTimeout(r, 30));
   view = RadiciView(THREE, W, G, $("view"), quality);
   setQuality(quality); black(0); requestAnimationFrame(tick);
-  const me = kept.people?.chars?.immortal; shapeHero(me ? { values: me.values, style: me.style } : null);
+  const me = kept.people?.chars?.immortal;
+  if (me && !kept.people.is20) { // saved before the Immortal became 20
+    me.values = B.younger(table, me.values); kept.people.saves = (kept.people.saves ?? []).map((c) => (c.character === "elf" ? c : { ...c, values: B.younger(table, c.values) })); kept.people.is20 = true; keep();
+  }
+  shapeHero(me ? { values: me.values, style: me.style } : null);
 } catch (e) { console.error(e); black(0); $("go").textContent = "Cannot start"; $("say").textContent = "This browser cannot draw the 3D valley. Try an updated Chrome, Edge or Firefox, with hardware acceleration on."; }
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.dev = { get s() { return s; }, set s(v) { s = v; }, get view() { return view; }, G, W, cam, keys, play, setHour: (h) => { s.hour = hour = h; }, crouch: (v) => (crouch = v), skip: () => { if (film) { film.n = film.steps.length - 1; film.t = 99; } }, stats: () => view.renderer.info.render,
   run(sec, i = {}) { crouch = !!i.crouch; if (i.yaw !== undefined) { cam.yaw = i.yaw; s.p.yaw = i.face ?? i.yaw; } if (i.pitch !== undefined) cam.pitch = i.pitch; for (let n = 0; n < sec * 30; n++) { s.p.crouch = crouch; G.step(s, { x: 0, z: 0, ...i }, 1 / 30); if (n % 3 === 0 || n > sec * 30 - 3) view.draw(s, { ...cam, first, hour: (hour = s.hour) }, 0.1); } heard(); hud(0.01); },

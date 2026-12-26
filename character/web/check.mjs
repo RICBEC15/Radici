@@ -87,7 +87,7 @@ try {
 // Adult-only limits and preset reading, on the JavaScript side.
 for (let i = 0; i < 2000; i++) check(Body.proportions(at(i < 200 ? () => (random() < 0.5 ? 0 : 1) : random)).adult, "a character is not adult");
 const wild = Body.readPreset(table, JSON.stringify({ kind: "radici.character", schema: 1, character: "immortal", fromPhoto: true, values: { height: 90, head_size: 99, unknown: 3, muscle: "x" } }));
-check(wild.values.height === 150 && wild.values.head_size === 1 && wild.values.muscle === 0.35, "out-of-range values are not pulled back");
+check(wild.values.height === 150 && wild.values.head_size === 1 && wild.values.muscle === table.sliders.find((s) => s.id === "muscle").default, "out-of-range values are not pulled back");
 check(wild.fromPhoto && JSON.parse(Body.writePreset(table, wild)).fromPhoto, "the photo mark is lost");
 check(Body.readPreset(table, "hello").error && Body.readPreset(table, '{"kind":"radici.character","schema":1,"character":"elf"}').error, "bad codes are accepted");
 // Styles exist only here: every hair type, outfit, hat and lash kind must give a closed body and its surface.

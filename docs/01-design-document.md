@@ -44,6 +44,7 @@ The simulation gives the game its length; the love story gives it its meaning. E
 ## 2. Player character: the Immortal
 
 - An **immortal human**, fully customizable before the run (see Section 9). Does not age. Can be wounded and "fall"; falling sends them into a long sleep (in-game years) rather than killing them, so mistakes cost *time* and *presence*, not the save.
+- **Age:** the Immortal is a young man of 20 and keeps looking 20 in every era (decided by Riccardo, 2026-12-26).
 - **Why immortal?** Never explained at first. Fragments of the answer appear across the eras (cave paintings of "the one who does not grow old", later scripture, later scientific study of their cells). The final era reveals that the unknown planet where the resurrection happens is connected to the Immortal's origin. This is the backbone of the late-game mystery.
 - **Presence**: the Immortal has a physical location. Influence is strongest where they are and weaker far away (until communication technology spreads their reach). This makes "where do I stand" a strategic choice in every era.
 - **Reputation per culture**: god, prophet, demon, legend, myth, or forgotten. Cultures remember (and distort) what the Immortal did.

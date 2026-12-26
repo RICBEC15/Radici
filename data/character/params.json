@@ -89,7 +89,7 @@
       "name": "",
       "palettes": {"skin": "skin", "eyes": "eyes", "hair": "hair"},
       "exclude": ["ear_length", "ear_tip_angle"],
-      "defaults": {"body_base": 0, "height": 180, "beard": 0.3, "hair_length": 0.25}
+      "defaults": {"body_base": 0, "height": 180, "body_fat": 0.2, "muscle": 0.4, "beard": 0, "hair_length": 0.25}
     },
     {
       "id": "elf",

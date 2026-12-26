@@ -158,7 +158,7 @@ Figure make_figure(const Look& look, const CharacterDef* who) {
     layout.head_center = fig.head_origin;
     layout.body_center = {0.0f, 0.0f, stature * 0.55f};
     const float eye_y = 3.15f * (1.0f + 0.07f * look("eye_spacing"));
-    layout.eye_radius = 1.3f * fig.head_scale * (1.0f + 0.08f * look("eye_size"));
+    layout.eye_radius = (1.38f - 0.08f * fig.fem) * fig.head_scale * (1.0f + 0.08f * look("eye_size"));
     layout.eye_left = fig.head({6.15f, eye_y, 0.3f});
     layout.eye_right = fig.head({6.15f, -eye_y, 0.3f});
     fig.top_garment = fem >= 0.5f;
@@ -174,7 +174,7 @@ bool in_eyebrow(const Figure& fig, Vec3 p) {
     const float lz = rel.z / fig.head_scale;
     if (lx < 4.5f || ly < 0.9f || ly > 5.1f) return false;
     const float t = (ly - 0.9f) / 4.2f;
-    const float center = 2.55f + 0.75f * t - 0.65f * t * t;
+    const float center = 2.6f + 0.6f * t - 0.55f * t * t;
     const float half = (0.40f - 0.20f * t) * (1.0f + 0.45f * fig.brow_thickness) * (0.85f + 0.15f * (1.0f - fig.fem));
     return std::fabs(lz - center) < half;
 }
@@ -226,7 +226,7 @@ UpperNeck add_torso(ShapeList& shapes, const Figure& fig, const Look& look) {
                      stature * 0.04f, kChest);
 
     // Trapezius from the neck base to each shoulder.
-    const float neck_r = stature * mf(0.034f, 0.029f) * (1.0f + 0.12f * look("neck_thickness")) *
+    const float neck_r = stature * mf(0.030f, 0.029f) * (1.0f + 0.12f * look("neck_thickness")) *
                          (1.0f + 0.15f * (muscle - 0.35f)) * std::pow(fat_g, 0.3f);
     const Vec3 neck_base{-0.012f * stature, 0.0f, along(1.02f)};
     for (const float side : {1.0f, -1.0f}) {
@@ -370,7 +370,7 @@ void add_head(ShapeList& shapes, const Figure& fig, const Look& look, const Uppe
     const auto H = [&fig](float x, float y, float z) { return fig.head(Vec3{x, y, z}); };
     const auto R = [&fig, s](float x, float y, float z) { return Vec3{x * s, y * s * fig.head_width, z * s}; };
 
-    const float jaw_w = 1.0f + 0.10f * look("jaw_width") + 0.05f * masc - 0.05f * fem;
+    const float jaw_w = 1.0f + 0.10f * look("jaw_width") - 0.04f * masc - 0.05f * fem;
     const float chin_len = look("chin_length");
     const float chin_proj = look("chin_projection");
 
@@ -379,9 +379,9 @@ void add_head(ShapeList& shapes, const Figure& fig, const Look& look, const Uppe
     shapes.ellipsoid(H(3.4f, 0.0f, -3.2f), R(5.4f, 4.9f, 5.6f), 2.4f * s, kHead);
     // The jaw is an arch: from under each ear it runs forward before it turns in to the chin.
     const float angle_y = (4.05f - 0.12f * fem) * jaw_w;
-    const float angle_r = 1.35f + 0.25f * masc;
-    const Vec3 chin_end{6.2f - 0.5f * fem + 0.6f * chin_proj, (1.4f - 0.4f * fem) * jaw_w, -9.8f + 0.4f * fem - 0.8f * chin_len};
-    const float chin_end_r = 1.35f - 0.3f * fem;
+    const float angle_r = 1.35f + 0.05f * masc;
+    const Vec3 chin_end{6.0f - 0.3f * fem + 0.6f * chin_proj, (1.15f - 0.15f * fem) * jaw_w, -9.55f + 0.15f * fem - 0.8f * chin_len};
+    const float chin_end_r = 1.2f - 0.15f * fem;
     const Vec3 bend{lerp1(-1.4f, chin_end.x, 0.8f), chin_end.y + 1.0f, lerp1(-6.6f, chin_end.z, 0.62f)};
     const float bend_r = chin_end_r * 0.9f;
     for (const float side : {1.0f, -1.0f}) {
@@ -390,37 +390,38 @@ void add_head(ShapeList& shapes, const Figure& fig, const Look& look, const Uppe
                     kHead);
     }
     // A feminine chin is smaller and stays behind the lips; a pad keeps the fold under the lower lip shallow.
-    shapes.ellipsoid(H(6.45f - 0.5f * fem + 0.8f * chin_proj, 0.0f, -9.7f + 0.4f * fem - 0.8f * chin_len),
-                     R(1.9f - 0.2f * fem, 2.1f * jaw_w - 0.5f * fem, 1.75f - 0.2f * fem), 1.6f * s, kHead);
+    shapes.ellipsoid(H(6.25f - 0.3f * fem + 0.8f * chin_proj, 0.0f, -9.45f + 0.15f * fem - 0.8f * chin_len),
+                     R(1.8f - 0.1f * fem, 1.8f * jaw_w - 0.2f * fem, 1.65f - 0.1f * fem), 1.6f * s, kHead);
     shapes.ellipsoid(H(6.2f - 0.3f * fem, 0.0f, -8.4f), R(1.4f, 1.9f, 1.2f), 1.6f * s, kHead);
 
-    const float cheek = 1.0f + 0.30f * look("cheek_fullness");
+    const float cheek = 1.0f + 0.30f * look("cheek_fullness") + 0.08f * masc;
     const float bones = 1.0f + 0.40f * look("cheekbones");
     for (const float side : {1.0f, -1.0f}) {
         shapes.ellipsoid(H(4.0f, side * 3.5f, -3.6f), R(1.8f, 1.7f, 2.1f) * cheek, 2.4f * s, kHead);
+        shapes.ellipsoid(H(1.4f, side * (4.2f - 0.8f * fem), -3.4f), R(3.4f, 2.0f, 3.4f) * cheek, 2.4f * s, kHead); // the side of the face, so it does not look hollow
         shapes.ellipsoid(H(4.1f, side * 4.9f, -1.4f), R(1.3f, 1.6f, 1.0f) * bones, 2.2f * s, kHead);
     }
 
-    // Brow ridge: one soft swelling across the forehead, stronger on masculine faces.
-    const float ridge = 1.0f + 0.30f * look("brow_ridge") + 0.20f * masc;
+    // Brow ridge: one soft swelling across the forehead.
+    const float ridge = 1.0f + 0.30f * look("brow_ridge");
     shapes.ellipsoid(H(8.6f - 2.0f * ridge, 0.0f, 2.7f), R(2.0f * ridge, 5.0f, 1.25f), 2.4f * s, kHead);
 
     // Nose.
-    const float nose = 1.0f + 0.15f * look("nose_size") + 0.06f * masc;
+    const float nose = 1.0f + 0.15f * look("nose_size") - 0.05f * masc;
     const float nose_w = 1.0f + 0.15f * look("nose_width");
     const float proj = 0.6f * look("nose_projection");
     const float tip_up = 0.5f * look("nose_tip");
-    shapes.cone(H(7.6f, 0.0f, 1.0f), H(9.9f + proj, 0.0f, -3.5f + tip_up), 0.62f * s * nose, 0.85f * s * nose, 0.9f * s, kHead);
+    shapes.cone(H(7.6f, 0.0f, 1.0f), H(9.9f + proj, 0.0f, -3.5f + tip_up), 0.6f * s * nose, 0.76f * s * nose, 0.9f * s, kHead);
     shapes.ellipsoid(H(9.7f + proj, 0.0f, -3.8f + tip_up), R(0.95f, 1.1f * nose_w, 0.9f) * nose, 0.6f * s, kHead);
     for (const float side : {1.0f, -1.0f}) {
-        shapes.ellipsoid(H(8.5f, side * 1.35f * nose_w * nose, -4.25f), R(0.85f, 0.7f * nose_w, 0.62f) * nose, 0.6f * s, kHead);
+        shapes.ellipsoid(H(8.5f, side * 1.2f * nose_w * nose, -4.2f), R(0.85f, 0.62f * nose_w, 0.58f) * nose, 0.6f * s, kHead);
     }
 
     // The upper neck joins here, after the face, with a tight blend (see add_torso).
     shapes.cone(neck.from, neck.to, neck.radius_from, neck.radius_to, 0.9f * s, kNeck);
 
     // Lips.
-    const float lips = 1.0f + 0.25f * look("lip_fullness") + 0.10f * fem;
+    const float lips = 1.0f + 0.25f * look("lip_fullness") + 0.06f + 0.04f * fem;
     const float mouth_w = 1.0f + 0.12f * look("mouth_width");
     // Each lip is fuller in the middle and thins towards the corners. The sides turn back more than the face
     // does, so the corners of the mouth sink into the cheeks.
@@ -470,7 +471,7 @@ void add_head(ShapeList& shapes, const Figure& fig, const Look& look, const Uppe
     for (const float side : {1.0f, -1.0f}) {
         const Vec3 eye = side > 0.0f ? layout.eye_left : layout.eye_right;
         sdf::Prim& almond = shapes.ellipsoid(eye + Vec3{r_eye * 0.95f, 0.0f, 0.0f},
-                                             {r_eye * 0.80f, r_eye * 1.22f, r_eye * (0.45f + 0.09f * opening)}, 0.35f * s, kHead);
+                                             {r_eye * 0.80f, r_eye * 1.22f, r_eye * (0.49f - 0.04f * fem + 0.09f * opening)}, 0.35f * s, kHead);
         orient(almond, Vec3{0.0f, -side * std::sin(7.0f * kDegrees), std::cos(7.0f * kDegrees)}, Vec3{1.0f, 0.0f, 0.0f});
         almond.op = sdf::Op::Subtract;
     }
