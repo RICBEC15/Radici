@@ -203,7 +203,8 @@ public:
     int32_t playedMs() const { return playedMs_; }
     int32_t setbacks() const { return setbacks_; }
     int32_t timesSeen() const { return seen_; }
-    MissionPos player() const { return player_; }
+    MissionPos player() const { return player_; }           // at the last step
+    MissionPos heading() const { return input_.at; }        // where the last input put the player
     bool teleported() { bool t = teleported_; teleported_ = false; return t; }  // put the player at player()
     size_t promptEntity() const { return promptEntity_; }   // SIZE_MAX = nothing to use here
     size_t promptObjective() const { return promptObjective_; }

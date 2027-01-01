@@ -26,7 +26,7 @@ MissionPos MissionBot::cover(const MissionRun& run, MissionPos around, int32_t w
 
 MissionInput MissionBot::play(MissionRun& run, int32_t ms) {
     MissionInput in;
-    in.at = run.player();
+    in.at = run.heading();  // short frames add up even between two steps
     if (run.finished()) return in;
 
     const size_t open = run.choiceObjective();
@@ -106,7 +106,7 @@ MissionInput MissionBot::play(MissionRun& run, int32_t ms) {
     }
     if (in.crouch) speed = std::min(speed, kSneak);
 
-    const int32_t dist = missionDistance(run.player(), target);
+    const int32_t dist = missionDistance(in.at, target);
     const int32_t stride = static_cast<int32_t>(static_cast<int64_t>(speed) * ms / 1000);
     if (dist > stopAt) {
         const int32_t go = std::min(stride, dist);

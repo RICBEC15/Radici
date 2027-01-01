@@ -280,16 +280,19 @@ void MissionRun::setback(const std::string& why) {
 
 void MissionRun::advance(const MissionInput& input, int32_t ms) {
     if (finished_ || ms <= 0) return;
+    const MissionPos from = input_.at;
     input_ = input;
     // A hitch or a debugger pause must not fast-forward the mission.
-    pendingMs_ += std::min(ms, 1000);
-    const int32_t steps = pendingMs_ / kMissionStepMs;
-    pendingMs_ -= steps * kMissionStepMs;
-    const MissionPos from = player_;
+    ms = std::min(ms, 1000);
+    const int32_t before = pendingMs_;
+    const int32_t steps = (before + ms) / kMissionStepMs;
+    pendingMs_ = before + ms - steps * kMissionStepMs;
     for (int32_t k = 1; k <= steps && !finished_; ++k) {
-        // The move is spread over the steps, so the speed is right whatever the frame rate.
-        player_ = {from.x + static_cast<int32_t>(static_cast<int64_t>(input.at.x - from.x) * k / steps),
-                   from.y + static_cast<int32_t>(static_cast<int64_t>(input.at.y - from.y) * k / steps)};
+        // Where the player was at the moment of this step, so a walk is never mistaken for a run
+        // because frames and steps don't line up.
+        const int32_t at = k * kMissionStepMs - before;
+        player_ = {from.x + static_cast<int32_t>(static_cast<int64_t>(input.at.x - from.x) * at / ms),
+                   from.y + static_cast<int32_t>(static_cast<int64_t>(input.at.y - from.y) * at / ms)};
         step();
         if (teleported_) break;
     }

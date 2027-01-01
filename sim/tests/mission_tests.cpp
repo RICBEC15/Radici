@@ -162,7 +162,8 @@ TEST(every_phase_is_a_checkpoint_to_resume_from) {
             MissionRun again(def, 42, &run.checkpoint());
             CHECK(again.phaseIndex() == phase);
             CHECK(again.items() == run.items());
-            CHECK(again.clockMs() == run.clockMs());
+            CHECK(again.clockMs() == run.checkpoint().clockMs);
+            CHECK(run.clockMs() - again.clockMs() <= kMissionStepMs);  // an answer opens a phase between two steps
             CHECK(again.player() == run.player());
             playOut(again, {});
             CHECK(again.finished());
@@ -219,6 +220,24 @@ TEST(cover_hides_and_running_does_not) {
     in.at = {13650, 2200};  // 50 cm in a tenth of a second: running
     run.advance(in, 100);
     CHECK(!run.hidden());
+}
+
+TEST(walking_is_never_mistaken_for_running) {
+    const MissionDef def = script(3);
+    for (int32_t frame : {7, 16, 33, 41, 250}) {
+        MissionRun run(def, 42);
+        MissionInput in;
+        in.at = {13100, 2200};
+        run.advance(in, 1000);
+        bool hidden = true;
+        // Walks through the reeds, 3 m/s for 3 s.
+        for (int32_t t = frame; t <= 3000; t += frame) {
+            in.at.x = 13100 + 300 * t / 1000;
+            run.advance(in, frame);
+            if (t > 500) hidden &= run.hidden();
+        }
+        CHECK(hidden);
+    }
 }
 
 TEST(tracks_are_read_in_order) {
