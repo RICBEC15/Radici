@@ -18,7 +18,7 @@ Categories: **Core** (story), **Kin** (elves), **Leader**, **Thinker** (inventor
 
 | Id | Name | Category | Hook |
 |---|---|---|---|
-| C001 | Saelith (player-named) ★ | Core | The elf. Last daughter of a hidden elven line, met wounded during a winter hunt around hour 10. |
+| C001 | Saelith (player-named) ★ | Core | The elf. Last daughter of a hidden elven line, met wounded during a winter hunt around hour 3. |
 | C002 | Aren (player-named) ★ | Core | The son. Defined here, born mid Era 4. |
 | C003 | Vaelor ★ | Kin | Saelith's elder brother, guardian of the grove; distrusts the Immortal for centuries. |
 | C004 | Myrrwen ★ | Kin | Elven grandmother and keeper of songs; one song describes a man who does not age. |

@@ -15,8 +15,13 @@ every individual is simulated at full detail.
 | `include/radici/sim/genome.hpp`, `src/genome.cpp` | 64-gene genome, inheritance with mutation, personality from genes + upbringing |
 | `include/radici/sim/culture.hpp`, `src/culture.cpp` | Memes (techniques, words, beliefs, norms, stories), their variants and lineage, the era 1 discovery table |
 | `include/radici/sim/simulation.hpp`, `src/simulation.cpp` | Population (struct-of-arrays), bands, needs, learning, emergent discovery, taboos, pairing, births, deaths, band splits, fire, neighbour contact, player influence |
+| `include/radici/sim/missions.hpp`, `src/missions.cpp` | Playable missions: the runtime that decides objectives, sight, warmth, checkpoints and endings in fixed 100 ms steps, and the campaign that ties them to the world (1 mission hour = 1 tick) |
+| `src/mission_data.cpp` | Reads and checks the scripts in `data/missions/era1/` ([format](../data/missions/README.md)) |
+| `include/radici/sim/mission_bot.hpp`, `src/mission_bot.cpp` | A simple player that can finish any mission, for tests and unattended runs |
 | `src/save.cpp` | `RDCS` versioned binary saves with a chunk table and per-chunk migrations |
 | `tests/tests.cpp` | Unit tests, determinism tests, save/load round trip, century-long soak tests |
+| `tests/mission_tests.cpp` | Every mission played to its end by the bot, checkpoints, setbacks, endings, saves, broken scripts |
+| `tools/missions.cpp` | Plays the opening as text: `build/radici_missions data/missions/era1` |
 | `tools/headless.cpp` | Balancing runner: plays many seeded worlds and reports when each idea appears |
 
 ### How the simulation works, in short

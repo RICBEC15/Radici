@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "id": "E1-M04",
+  "title": "Gifts at the Stone",
+  "trigger": {"after": ["E1-M03"], "start_hour": 8},
+  "half_size": 260,
+  "spawn": [0, 0],
+  "entities": [
+    {"id": "berries", "kind": "berry_dark", "at": [55, 30], "count": 9, "spread": 24, "radius": 1},
+    {"id": "roots", "kind": "root", "at": [70, -35], "count": 7, "spread": 20, "radius": 1},
+    {"id": "mussels", "kind": "mussel", "at": [95, -60], "count": 7, "spread": 14, "radius": 1, "phases": ["again"]},
+    {"id": "gathering_stone", "kind": "flat_stone", "at": [165, 0], "radius": 2, "uses": 0},
+    {"id": "reeds", "kind": "reeds", "points": [[136, 22], [140, -24]], "radius": 6, "cover": true}
+  ],
+  "agents": [
+    {"id": "young_hunter", "kind": "person", "path": [[250, 40], [205, 12], [168, 2]], "speed_cm_s": 170, "sight": 28, "behaviour": "visit", "on_seen": "withdraw", "phases": ["who"]},
+    {"id": "oru", "kind": "oru", "character": "C006", "path": [[250, -20], [210, -8], [168, 1]], "speed_cm_s": 130, "sight": 26, "behaviour": "visit", "on_seen": "withdraw", "phases": ["her"]},
+    {"id": "oru_waiting", "kind": "oru", "character": "C006", "path": [[168, 1]], "speed_cm_s": 130, "sight": 30, "behaviour": "still", "on_seen": "ignore", "phases": ["face"]}
+  ],
+  "phases": [
+    {"id": "gather", "title": "t_gather", "minutes": {"travel": 1, "play": 3, "talk": 0, "scene": 0}, "say": ["s_idea"],
+     "objectives": [
+       {"id": "berries", "type": "use", "target": "berries", "count": 5, "hold": 3, "gives": {"berry": 1}, "text": "o_berries"},
+       {"id": "roots", "type": "use", "target": "roots", "count": 3, "hold": 5, "gives": {"root": 1}, "text": "o_roots", "say": "s_roots"}]},
+    {"id": "offer", "title": "t_offer", "minutes": {"travel": 1, "play": 1, "talk": 0, "scene": 0}, "say": ["s_stone"],
+     "objectives": [
+       {"id": "lay_first", "type": "use", "target": "gathering_stone", "hold": 4, "takes": {"berry": 5, "root": 3}, "text": "o_lay", "say": "s_laid"},
+       {"id": "hide_first", "type": "reach", "target": "reeds", "after": "lay_first", "text": "o_hide"}]},
+    {"id": "who", "title": "t_who", "minutes": {"travel": 0, "play": 3, "talk": 0, "scene": 0}, "say": ["s_wait"],
+     "objectives": [{"id": "watch_hunter", "type": "watch", "target": "young_hunter", "seconds": 25, "within": 75, "text": "o_who", "say": "s_hunter"}]},
+    {"id": "again", "title": "t_again", "minutes": {"travel": 1, "play": 3, "talk": 0, "scene": 0}, "set_hour": 32, "say": ["s_again"],
+     "objectives": [
+       {"id": "mussels", "type": "use", "target": "mussels", "count": 4, "hold": 4, "gives": {"mussel": 1}, "text": "o_mussels"},
+       {"id": "lay_second", "type": "use", "target": "gathering_stone", "hold": 4, "takes": {"mussel": 4}, "after": "mussels", "text": "o_lay", "say": "s_better"},
+       {"id": "hide_second", "type": "reach", "target": "reeds", "after": "lay_second", "text": "o_hide"}]},
+    {"id": "her", "title": "t_her", "minutes": {"travel": 0, "play": 2, "talk": 0, "scene": 1}, "say": ["s_old"],
+     "objectives": [{"id": "watch_oru", "type": "watch", "target": "oru", "seconds": 30, "within": 75, "text": "o_her", "say": "s_half"}]},
+    {"id": "face", "title": "t_face", "minutes": {"travel": 0, "play": 0, "talk": 0, "scene": 1}, "say": ["s_back"],
+     "objectives": [
+       {"id": "show", "type": "choose", "target": "oru_waiting", "text": "o_face", "options": [
+         {"id": "hands", "text": "c_hands", "say": "s_hands"},
+         {"id": "stick", "text": "c_stick", "say": "s_stick"},
+         {"id": "closer", "text": "c_closer", "say": "s_closer", "ok": false}]}]}
+  ],
+  "endings": [
+    {"id": "gift_returned", "when": {"choice": "show:stick", "max_seen": 1}, "text": "e_stick", "rewards": {"influence": 10, "trust": {"C006": 3, "band": 1}, "skills": ["offering"]}},
+    {"id": "patient", "when": {"max_seen": 0}, "text": "e_patient", "rewards": {"influence": 5, "trust": {"C006": 2, "band": 1}, "skills": ["offering"]}},
+    {"id": "noticed", "text": "e_noticed", "rewards": {"trust": {"C006": 1}, "skills": ["offering"]}}
+  ],
+  "text": {
+    "t_gather": "Something to give",
+    "t_offer": "The flat stone",
+    "t_who": "Who comes",
+    "t_again": "The next morning",
+    "t_her": "The old one",
+    "t_face": "Face to face",
+    "s_idea": "You cannot catch them, and you would not want to. Let them come. Everyone comes for food.",
+    "s_roots": "The stick she dropped works better than your fingers.",
+    "s_stone": "A flat stone, worn smooth by sitting. Shells and husks all around it. This is where they meet.",
+    "s_laid": "You set it out in the middle, where it cannot be an accident.",
+    "s_wait": "Be grass. Be nobody.",
+    "s_hunter": "(Young hunter: a snort, two short barks.) He takes everything, looks at every bush except yours, and runs.",
+    "s_again": "He did not come back with the others. So you will. Something better today: the river is low.",
+    "s_better": "Shells, opened, in a ring. Nobody drops food in a ring.",
+    "s_old": "Someone slower. Grey in her hair, a limp she does not hide. She sits down before she touches anything.",
+    "s_half": "(Oru: a long, low hum.) She eats half. She pushes the other half to your side of the stone. Then she looks straight at the reeds.",
+    "s_back": "The others never came back. She did. She is waiting.",
+    "c_hands": "Show your empty hands",
+    "c_stick": "Give back the digging stick",
+    "c_closer": "Walk right up to her",
+    "s_hands": "(Oru lifts her own hands, palms out. She turns them over, and back.) The first thing anyone has said to you.",
+    "s_stick": "(Oru takes it, smells the wood, and makes a small sound you have not heard before.) She knows whose it is.",
+    "s_closer": "(Oru: teeth, and a hand on a rock.) Too fast. You step back, and she puts the rock down.",
+    "o_berries": "Gather berries",
+    "o_roots": "Dig up roots",
+    "o_lay": "Lay the food on the flat stone",
+    "o_hide": "Hide in the reeds",
+    "o_who": "Stay hidden and see who takes it",
+    "o_mussels": "Gather mussels in the shallows",
+    "o_her": "Stay hidden and watch the old woman",
+    "o_face": "Come out and answer her",
+    "e_stick": "You eat the other half together, a stone's width apart. When she leaves she carries the stick on her shoulder, where anyone can see it.",
+    "e_patient": "You eat the other half together, a stone's width apart. She leaves without hurrying and without looking back. That is a kind of trust.",
+    "e_noticed": "She knows you were in the reeds the whole time, and so did the young one. She lets you eat anyway."
+  }
+}

@@ -26,10 +26,11 @@ constexpr uint32_t kChunkWorld = fourcc("WRLD");
 constexpr uint32_t kChunkLives = fourcc("LIFE");
 constexpr uint32_t kChunkMemes = fourcc("MEME");
 constexpr uint32_t kChunkEvents = fourcc("EVNT");
+constexpr uint32_t kChunkMissions = fourcc("MISN");  // optional: written once a mission was started
 
 // Current version of each chunk. Bump a chunk's version when its layout changes and add a migration below.
 const std::map<uint32_t, uint32_t> kChunkVersions = {
-    {kChunkWorld, 1}, {kChunkLives, 1}, {kChunkMemes, 1}, {kChunkEvents, 1}};
+    {kChunkWorld, 1}, {kChunkLives, 1}, {kChunkMemes, 1}, {kChunkEvents, 1}, {kChunkMissions, 1}};
 
 class Writer {
 public:
@@ -268,6 +269,85 @@ struct SaveCodec {
         }
         return r.ok();
     }
+
+    static void writeStrings(Writer& w, const std::vector<std::string>& v) {
+        w.u32(static_cast<uint32_t>(v.size()));
+        for (const std::string& s : v) w.str(s);
+    }
+    static bool readStrings(Reader& r, std::vector<std::string>& v) {
+        const uint32_t n = r.u32();
+        if (!r.plausible(n, 4)) return false;
+        v.resize(n);
+        for (std::string& s : v) s = r.str();
+        return r.ok();
+    }
+    static void writeCounts(Writer& w, const std::vector<std::pair<std::string, int32_t>>& v) {
+        w.u32(static_cast<uint32_t>(v.size()));
+        for (const auto& [id, n] : v) { w.str(id); w.u32(static_cast<uint32_t>(n)); }
+    }
+    static bool readCounts(Reader& r, std::vector<std::pair<std::string, int32_t>>& v) {
+        const uint32_t n = r.u32();
+        if (!r.plausible(n, 8)) return false;
+        v.resize(n);
+        for (auto& [id, k] : v) { id = r.str(); k = static_cast<int32_t>(r.u32()); }
+        return r.ok();
+    }
+
+    static void writeMissions(const Simulation& s, Writer& w) {
+        const MissionLog& log = s.missionLog_;
+        w.u32(static_cast<uint32_t>(log.records.size()));
+        for (const MissionRecord& m : log.records) {
+            w.u32(m.mission);
+            w.u32(m.ending);
+            w.u64(m.tick);
+            w.u32(m.seconds);
+            w.u16(m.setbacks);
+        }
+        writeCounts(w, log.trust);
+        writeStrings(w, log.skills);
+        const MissionCheckpoint& c = log.checkpoint;
+        w.u32(c.mission);
+        if (c.mission == 0) return;
+        w.u32(c.phase);
+        for (int32_t v : {c.x, c.y, c.clockMs, c.playedMs}) w.u32(static_cast<uint32_t>(v));
+        w.fixed(c.warmth);
+        w.u32(c.setbacks);
+        w.u32(c.seen);
+        writeCounts(w, c.items);
+        w.u32(static_cast<uint32_t>(c.used.size()));
+        for (int32_t v : c.used) w.u32(static_cast<uint32_t>(v));
+        writeStrings(w, c.doneOptional);
+        writeStrings(w, c.choices);
+    }
+
+    static bool readMissions(Simulation& s, Reader& r) {
+        MissionLog& log = s.missionLog_;
+        const uint32_t n = r.u32();
+        if (!r.plausible(n, 22)) return false;
+        log.records.resize(n);
+        for (MissionRecord& m : log.records) {
+            m.mission = r.u32();
+            m.ending = r.u32();
+            m.tick = r.u64();
+            m.seconds = r.u32();
+            m.setbacks = r.u16();
+        }
+        if (!readCounts(r, log.trust) || !readStrings(r, log.skills)) return false;
+        MissionCheckpoint& c = log.checkpoint;
+        c.mission = r.u32();
+        if (c.mission == 0) return r.ok();
+        c.phase = r.u32();
+        for (int32_t* v : {&c.x, &c.y, &c.clockMs, &c.playedMs}) *v = static_cast<int32_t>(r.u32());
+        c.warmth = r.fixed();
+        c.setbacks = r.u32();
+        c.seen = r.u32();
+        if (!readCounts(r, c.items)) return false;
+        const uint32_t used = r.u32();
+        if (!r.plausible(used, 4)) return false;
+        c.used.resize(used);
+        for (int32_t& v : c.used) v = static_cast<int32_t>(r.u32());
+        return readStrings(r, c.doneOptional) && readStrings(r, c.choices);
+    }
 };
 
 std::vector<uint8_t> Simulation::save(uint32_t buildId) const {
@@ -282,6 +362,7 @@ std::vector<uint8_t> Simulation::save(uint32_t buildId) const {
     make(kChunkLives, [&](Writer& w) { SaveCodec::writeLives(*this, w); });
     make(kChunkMemes, [&](Writer& w) { SaveCodec::writeMemes(*this, w); });
     make(kChunkEvents, [&](Writer& w) { SaveCodec::writeEvents(*this, w); });
+    if (!missionLog_.empty()) make(kChunkMissions, [&](Writer& w) { SaveCodec::writeMissions(*this, w); });
 
     Writer out;
     out.u32(kMagic);
@@ -358,6 +439,7 @@ std::optional<Simulation> Simulation::load(const std::vector<uint8_t>& bytes, st
     if (!parse(kChunkMemes, &SaveCodec::readMemes)) return fail("corrupt meme chunk");
     if (!parse(kChunkLives, &SaveCodec::readLives)) return fail("corrupt lives chunk");
     if (!parse(kChunkEvents, &SaveCodec::readEvents)) return fail("corrupt event chunk");
+    if (payloads.count(kChunkMissions) && !parse(kChunkMissions, &SaveCodec::readMissions)) return fail("corrupt mission chunk");
     s.rebuildIndex();
     return s;
 }
