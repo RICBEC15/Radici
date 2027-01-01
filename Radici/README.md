@@ -1,7 +1,8 @@
 # Radici, the Unreal project
 
-The game itself, in Unreal Engine 5 (C++). For now it holds one screen: the **character editor** for
-the Immortal and for Saelith, the elf (design doc section 9, architecture doc section 12).
+The game itself, in Unreal Engine 5 (C++). For now it holds the **character editor** for the Immortal and
+for Saelith, the elf (design doc section 9, architecture doc section 12), and the **first five missions** of
+Era 1 with their opening film.
 
 ## Open it (Windows)
 
@@ -31,7 +32,7 @@ choose *Generate Visual Studio project files*, open `Radici.sln` and build `Radi
 - **Ctrl+S**: shows or hides the hidden *Intimate* sliders at the bottom of the list (breast size for
   both, penis size for the Immortal). Needs the 18+ box.
 - **Start story**: saves both characters and ends creation (the sliders lock; *Back to the editor*
-  undoes it). The world doesn't exist yet, so a card on the stage says where the story would begin.
+  undoes it). **Play** on the card that appears opens the first mission.
 - **Ctrl+D** after Start story: opens the intimate scene shortcut with Saelith, even before they meet.
   Only at Explicit, never with a character made from a photo. She is asked first and can say not now;
   either of you can stop, and Skip always works. The scene itself is not built yet: the card shows
@@ -45,6 +46,29 @@ The body is a **placeholder**: a smooth figure made of simple shapes, in the eng
 The sculpted base bodies, the skin, eye and hair materials, and the morph targets (architecture doc
 12.1 to 12.3) replace it later; the sliders, presets and limits stay.
 
+## The missions
+
+Film *Waking*, then First Light, The Cold Night, Tracks in the Mud, Gifts at the Stone and The Child in the Reeds.
+
+| | Keyboard and mouse | Gamepad |
+|---|---|---|
+| Move, look | W A S D, mouse | sticks |
+| Run, crouch | Shift, C (or hold Ctrl) | left trigger, B |
+| Act | hold E | hold X |
+| Answer | 1 2 3 | D-pad |
+| Continue, skip a film | Enter | A |
+| Pause, controls | P | Menu |
+
+- The player is the Immortal made in the character editor, in a hide tunic. Everything else is a placeholder
+  made of the engine's basic shapes. There is no sound yet: films show what would be heard in brackets.
+- Progress is saved at every checkpoint in `Saved/Story/story.radici`, the simulation's own save format. To start
+  over, hold N in the pause menu (the old story is kept as `.bak`).
+- The rules are in [`../sim`](../sim/README.md), the content in [`../data/missions/era1`](../data/missions/README.md):
+  changing a text, a distance or a goal needs no C++.
+- Unattended check, standalone: `UnrealEditor.exe Radici.uproject
+  /Engine/Maps/Entry?game=/Script/Radici.RadiciMissionGameMode -game -RadiciAutoplay -RadiciSpeed=20
+  -RadiciShots=<folder>`. The bot plays everything, takes a screenshot of every phase, and quits.
+
 ## How it is built
 
 | File | What it does |
@@ -54,6 +78,11 @@ The sculpted base bodies, the skin, eye and hair materials, and the morph target
 | `Source/Radici/RadiciCharacterStage.*` | The studio: floor, dome, four lights, camera, and the body on a turntable as a procedural mesh |
 | `Source/Radici/RadiciCharacterEditorState.*` | The slider table, one preset per character, save and load, the view controls |
 | `Source/Radici/SRadiciCharacterEditor.*` | The panel and the mouse area, in Slate |
+| `Source/Radici/RadiciMissionGameMode.*`, `RadiciMissionController.*` | The story: film, mission, result, next; input, saving, hints |
+| `Source/Radici/RadiciMissionStage.*` | The world of a mission, built at runtime from its script: ground, grass, things, people, sky, camera |
+| `Source/Radici/SRadiciMissionHud.*`, `RadiciMissionView.h` | Goals, subtitles, prompts, choices, film bars and cards, in Slate |
+| `Source/Radici/RadiciBodyMesh.*` | Turns a body from the character core into a mesh, for the editor and the missions |
+| `Source/Radici/SimCore*.cpp` | Compile the simulation core in [`../sim`](../sim/README.md) into the module |
 | `Source/Radici/CharacterCore*.cpp` | Compile the engine-independent core in [`../character`](../character/README.md) into the module |
 
 The sliders, presets, adult-only limits and the body generator live in `character/`, plain C++ with

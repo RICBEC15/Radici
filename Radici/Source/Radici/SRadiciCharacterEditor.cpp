@@ -111,6 +111,7 @@ void SRadiciCharacterEditor::Construct(const FArguments& InArgs)
 {
 	State = InArgs._State;
 	OnQuit = InArgs._OnQuit;
+	OnPlayStory = InArgs._OnPlayStory;
 	StatusText = InArgs._Message;
 	const bool bReady = State.IsValid() && State->IsLoaded();
 

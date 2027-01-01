@@ -3,6 +3,7 @@
 #include "Radici.h"
 #include "RadiciCharacterEditorState.h"
 #include "RadiciCharacterStage.h"
+#include "RadiciMissionGameMode.h"
 #include "SRadiciCharacterEditor.h"
 
 #include "Engine/GameViewportClient.h"
@@ -59,6 +60,13 @@ void ARadiciCharacterEditorController::BeginPlay()
 			if (WeakController.IsValid())
 			{
 				WeakController->ConsoleCommand(TEXT("quit"));
+			}
+		})
+		.OnPlayStory_Lambda([WeakController]()
+		{
+			if (WeakController.IsValid())
+			{
+				ARadiciMissionGameMode::Open(WeakController.Get());
 			}
 		});
 	EditorWidget = NewEditor;

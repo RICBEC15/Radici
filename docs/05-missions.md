@@ -255,10 +255,16 @@ The detailed Era 1 opening (the first ~9 hours as 29 missions and 4 films) is in
 - `data/missions/era<N>-*.json`: mission lists in a reference order (one typical path). Each mission has its six
   axes, its mode, its budget, a summary, and optionally a `chain`, a `condition` (when the simulation offers it)
   and `spine: true` for story missions. Films have `minutes` and optionally `signature: true`.
+- `data/missions/era<N>/`: **playable scripts**, one file per mission or film, named after its id
+  (`era1/e1-m01-first-light.json`). Written so far: the film *Waking* and the first five missions of Era 1. The format
+  is described in `data/missions/README.md`.
+- `sim/` (`missions.hpp`): the rules that play a script: who sees whom, warmth, items, objectives, checkpoints,
+  endings. `tests/mission_tests.cpp` has a bot play every script to its end. The `Radici` Unreal module draws it.
 - `tools/missions/check_missions.py`: checks every list against L1 (budget ≤ 25 min), L2 (film length), V1–V6
   and data completeness, and prints mission count, total hours, average and longest mission.
 - `tools/missions/test_check_missions.py`: breaks the Era 1 data on purpose, one rule at a time, and proves the
-  checker catches each one.
+  checker catches each one. Both also cover the playable scripts (rules S1–S6: they match their entry in the list, a
+  checkpoint at least every 5 minutes, nothing missing, nobody appearing before their time).
 - `.github/workflows/missions.yml`: runs both on every change to mission data.
 - Later (with the Unreal game): the Mission Director in the `Radici` module reads the same data; a soak bot plays
   thousands of simulated runs and checks V1–V8 on the missions the Director actually offers; playtest telemetry

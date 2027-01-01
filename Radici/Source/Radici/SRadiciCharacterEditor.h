@@ -24,6 +24,8 @@ public:
 		// Shown under the buttons at start, e.g. why the slider table could not be read.
 		SLATE_ARGUMENT(FText, Message)
 		SLATE_EVENT(FSimpleDelegate, OnQuit)
+		// "Play" on the story card: leaves the editor for the first mission.
+		SLATE_EVENT(FSimpleDelegate, OnPlayStory)
 	SLATE_END_ARGS()
 
 	void Construct(const FArguments& InArgs);
@@ -46,6 +48,7 @@ private:
 	TSharedPtr<FRadiciCharacterEditorState> State;
 	TSharedPtr<SEditableTextBox> NameBox;
 	FSimpleDelegate OnQuit;
+	FSimpleDelegate OnPlayStory;
 	FText StatusText;
 
 	FSlateColorBrush PanelBrush = FSlateColorBrush(FLinearColor(0.012f, 0.013f, 0.016f, 0.86f));
