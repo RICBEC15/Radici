@@ -110,8 +110,13 @@ MissionInput MissionBot::play(MissionRun& run, int32_t ms) {
     const int32_t stride = static_cast<int32_t>(static_cast<int64_t>(speed) * ms / 1000);
     if (dist > stopAt) {
         const int32_t go = std::min(stride, dist);
-        in.at.x += static_cast<int32_t>(static_cast<int64_t>(target.x - in.at.x) * go / dist);
-        in.at.y += static_cast<int32_t>(static_cast<int64_t>(target.y - in.at.y) * go / dist);
+        // Rounded, not cut: a slow step of 1 cm on a diagonal must still move.
+        auto part = [&](int32_t d) {
+            const int64_t v = static_cast<int64_t>(d) * go * 2;
+            return static_cast<int32_t>((v + (v < 0 ? -dist : dist)) / (2 * static_cast<int64_t>(dist)));
+        };
+        in.at.x += part(target.x - in.at.x);
+        in.at.y += part(target.y - in.at.y);
     } else {
         in.use = true;
     }

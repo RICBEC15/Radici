@@ -146,6 +146,7 @@ TEST(any_frame_rate_works) {
         for (int32_t frame : {7, 16, 33, 250}) {
             MissionRun run(def, 42);
             playOut(run, {}, frame);
+            if (!run.finished()) std::printf("  %s stuck in %s at %d ms frames\n", def.id.c_str(), run.phase().id.c_str(), frame);
             CHECK(run.finished());
         }
     }
