@@ -167,6 +167,25 @@ void test_adult_limits(const ParamTable& table) {
     }
 }
 
+void test_joints(const ParamTable& table) {
+    // Whoever moves the body trusts that the joints are in order and inside it.
+    for (const CharacterDef& who : table.characters) {
+        for (uint64_t seed = 1; seed <= 200; ++seed) {
+            Preset preset = default_preset(table, who);
+            randomize(table, who, seed, preset);
+            const Layout layout = body_layout(table, preset);
+            const Joints& j = layout.joints;
+            EXPECT(0.0f < j.ankle.z && j.ankle.z < j.knee.z && j.knee.z < j.hip.z && j.hip.z < j.spine.z && j.pelvis.z < j.spine.z &&
+                       j.spine.z < j.chest.z && j.chest.z < j.shoulder.z && j.shoulder.z < j.neck.z && j.neck.z < j.head.z && j.head.z < layout.height,
+                   "%s seed %llu: joints out of order", who.id.c_str(), static_cast<unsigned long long>(seed));
+            EXPECT(j.fingertips.z < j.wrist.z && j.wrist.z < j.elbow.z && j.elbow.z < j.shoulder.z && j.fingertips.z > j.knee.z,
+                   "%s seed %llu: arm out of proportion", who.id.c_str(), static_cast<unsigned long long>(seed));
+            EXPECT(j.shoulder.y > 0.0f && j.hip.y > 0.0f && j.toes.x > j.ankle.x, "%s seed %llu: not the left side", who.id.c_str(),
+                   static_cast<unsigned long long>(seed));
+        }
+    }
+}
+
 struct MeshSummary {
     int triangles = 0;
     double volume = 0.0;
@@ -401,6 +420,7 @@ int main(int argc, char** argv) {
     test_table(loaded.table);
     test_presets(loaded.table);
     test_adult_limits(loaded.table);
+    test_joints(loaded.table);
     test_mesh(loaded.table);
     test_every_slider_matters(loaded.table);
     test_block_skipping(loaded.table);

@@ -5,10 +5,12 @@
 #include "RadiciMissionView.h"
 #include "SRadiciMissionHud.h"
 
+#include "Camera/PlayerCameraManager.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerInput.h"
 #include "HAL/FileManager.h"
+#include "HAL/IConsoleManager.h"
 #include "HAL/PlatformMisc.h"
 #include "InputCoreTypes.h"
 #include "Misc/CommandLine.h"
@@ -16,6 +18,8 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
+#include "RHIGlobals.h"
+#include "ShaderCompiler.h"
 #include "UnrealClient.h"
 
 using namespace radici::sim;
@@ -69,9 +73,11 @@ void ARadiciMissionController::BeginPlay()
 		return;
 	}
 	View = MakeShared<FRadiciMissionView>();
+	FParse::Value(FCommandLine::Get(), TEXT("RadiciQuality="), QualityFixed);
 	bAutoplay = FParse::Param(FCommandLine::Get(), TEXT("RadiciAutoplay"));
 	FParse::Value(FCommandLine::Get(), TEXT("RadiciSpeed="), AutoplaySpeed);
 	FParse::Value(FCommandLine::Get(), TEXT("RadiciShots="), ShotFolder);
+	FParse::Value(FCommandLine::Get(), TEXT("RadiciEvery="), ShotEvery);
 
 	FActorSpawnParameters Parameters;
 	Parameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
@@ -84,6 +90,7 @@ void ARadiciMissionController::BeginPlay()
 	}
 	SetInputMode(FInputModeGameOnly());
 	bShowMouseCursor = false;
+	GAreScreenMessagesEnabled = false;  // the engine's own notes, such as shaders being prepared
 
 	FString Error;
 	if (!LoadScripts(Error))
@@ -109,6 +116,15 @@ void ARadiciMissionController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 		}
 		Hud.Reset();
 	}
+	// Inside the Unreal editor these would outlive the game.
+	for (const TPair<FString, float>& Each : QualityBefore)
+	{
+		if (IConsoleVariable* Variable = IConsoleManager::Get().FindConsoleVariable(*Each.Key))
+		{
+			Variable->Set(Each.Value, ECVF_SetByCode);
+		}
+	}
+	GAreScreenMessagesEnabled = true;
 	Super::EndPlay(EndPlayReason);
 }
 
@@ -198,6 +214,7 @@ void ARadiciMissionController::StartOver()
 	Run.reset();
 	LoadWorld();
 	bPaused = false;
+	Stage->Pause(false);
 	StartNext();
 }
 
@@ -214,6 +231,15 @@ void ARadiciMissionController::StartNext()
 	if (!Next)
 	{
 		Screen = EScreen::End;
+		if (!Run)
+		{
+			// The story was over when the game was opened: the last place stands behind the card.
+			Run = std::make_unique<MissionRun>(Campaign.missions().back(), World->world().seed);
+			Stage->BuildWorld(*Run);
+			Place = FVector2D(Run->player().x, Run->player().y);
+			BodyYaw = ViewYaw = 0.0f;
+			Cut();
+		}
 		ShowCard(TEXT("To be continued"), TEXT("The band has a place for you now, or nearly. What Oru decides is the next mission, and it is not built yet."), TEXT("P: menu"));
 		return;
 	}
@@ -238,6 +264,8 @@ void ARadiciMissionController::StartFilm(const FilmDef& Which)
 	const MissionRun Set(*Campaign.next(World->missionLog()), World->world().seed);
 	Stage->BuildWorld(Set);
 	Stage->ShowRun(Set, 0.0f);
+	Stage->Hush(0.0f);  // the film has its own sounds
+	ShotShown = nullptr;
 	View->bFilm = true;
 	UE_LOG(LogRadici, Display, TEXT("Film %s %s"), *ToString(Which.id), *ToString(Which.title));
 }
@@ -248,10 +276,10 @@ void ARadiciMissionController::StartMission()
 	Run = std::make_unique<MissionRun>(Campaign.begin(Def, *World));
 	Screen = EScreen::Mission;
 	Stage->BuildWorld(*Run);
-	Stage->SetPlayerPose(true, 0.0f);
 	View->bPlaying = true;
 	View->bFilm = false;
-	View->Black = 0.0f;
+	View->Black = bAutoplay ? 0.0f : 1.7f;  // longer than it takes to fade: the light settles behind it
+	Cut();
 	View->Mission = FText::FromString(ToString(Def.title));
 	Lines.Reset();
 	LineSeconds = 0.0f;
@@ -283,7 +311,9 @@ void ARadiciMissionController::FinishMission()
 	{
 		Text += TEXT("\n") + Gains;
 	}
-	UE_LOG(LogRadici, Display, TEXT("Mission %s finished: %s after %d s, %d setbacks"), *ToString(Def.id), *ToString(Ending.id), Run->playedMs() / 1000, Run->setbacks());
+	UE_LOG(LogRadici, Display, TEXT("Mission %s finished: %s after %d s, %d setbacks, %.0f frames a second"), *ToString(Def.id), *ToString(Ending.id), Run->playedMs() / 1000, Run->setbacks(), FramesDrawn / FMath::Max(DrawnSeconds, 0.001));
+	FramesDrawn = 0;
+	DrawnSeconds = 0.0;
 	Screen = EScreen::Result;
 	View->bPlaying = false;
 	ShowCard(ToString(Def.title), Text, TEXT("Enter: continue"));
@@ -331,6 +361,7 @@ void ARadiciMissionController::Tick(float DeltaSeconds)
 	{
 		return;
 	}
+	TickQuality(DeltaSeconds);
 	if (NoticeSeconds > 0.0f && (NoticeSeconds -= DeltaSeconds) <= 0.0f)
 	{
 		View->Notice = FText::GetEmpty();
@@ -342,6 +373,7 @@ void ARadiciMissionController::Tick(float DeltaSeconds)
 	else if (AnyPressed({EKeys::P, EKeys::Escape, EKeys::Gamepad_Special_Right}))
 	{
 		bPaused = !bPaused;
+		Stage->Pause(bPaused);
 		StartOverHeld = 0.0f;
 		if (!bPaused)
 		{
@@ -367,13 +399,112 @@ void ARadiciMissionController::Tick(float DeltaSeconds)
 		TickMission(DeltaSeconds);
 		break;
 	case EScreen::Result:
-		if (AnyPressed({EKeys::Enter, EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Bottom}))
+	case EScreen::End:
+		// The world goes on behind the card.
+		if (Run)
+		{
+			Stage->ShowRun(*Run, DeltaSeconds);
+			Stage->SetPlayer(Place, BodyYaw, false, 0.0f, DeltaSeconds);
+			Stage->FollowPlayer(ViewYaw, ViewPitch, DeltaSeconds);
+		}
+		if (Screen == EScreen::Result && AnyPressed({EKeys::Enter, EKeys::SpaceBar, EKeys::Gamepad_FaceButton_Bottom}))
 		{
 			StartNext();
 		}
 		break;
 	default:
 		break;
+	}
+}
+
+// The best picture this computer can draw at a good pace. It starts from the project's settings, or two steps down on a
+// graphics chip inside the processor, and goes down a step when a few seconds in a row are too slow. It never goes back
+// up, so nothing flickers between two looks.
+void ARadiciMissionController::TickQuality(float DeltaSeconds)
+{
+	struct FSetting
+	{
+		const TCHAR* Name;
+		int32 Value;
+	};
+	struct FStep
+	{
+		FSetting Settings[3];
+		float Lines;   // drawn at most; on a bigger screen the rest is filled in
+		float Finish;  // filled in at most; on an even bigger screen that picture is stretched
+	};
+	static const FStep Steps[] = {
+		{{{TEXT("r.AntiAliasingMethod"), 2}, {TEXT("r.Lumen.HardwareRayTracing"), 0}, {TEXT("r.RayTracing.Enable"), 0}}, 1080.0f, 2160.0f},
+		{{{TEXT("r.DynamicGlobalIlluminationMethod"), 0}, {TEXT("r.ReflectionMethod"), 2}, {nullptr, 0}}, 1080.0f, 1440.0f},
+		{{{TEXT("r.Shadow.Virtual.SMRT.RayCountDirectional"), 4}, {TEXT("r.Shadow.Virtual.SMRT.SamplesPerRayDirectional"), 2}, {TEXT("r.SSR.Quality"), 2}}, 800.0f, 1080.0f},
+		{{{TEXT("r.Shadow.Virtual.ResolutionLodBiasDirectional"), 1}, {TEXT("r.SSR.Quality"), 1}, {nullptr, 0}}, 650.0f, 1000.0f}};
+	constexpr int32 Last = UE_ARRAY_COUNT(Steps);
+	constexpr float Enough = 36.0f;  // frames a second
+
+	int32 Wanted = QualityFixed >= 0 ? FMath::Min(QualityFixed, Last) : FMath::Max(QualityStep, GRHIDeviceIsIntegrated ? 2 : 0);
+	QualityWait -= DeltaSeconds;
+#if WITH_EDITOR
+	if (GShaderCompilingManager && GShaderCompilingManager->IsCompiling())
+	{
+		QualityWait = 2.5f;  // the first start of all prepares the materials: slow, but only once
+		QualitySeconds = 0.0f;
+		QualityFrames = 0;
+	}
+#endif
+	if (QualityFixed < 0 && Wanted == QualityStep && QualityStep < Last && QualityWait <= 0.0f && DeltaSeconds < 0.12f)  // longer frames are loading, not drawing
+	{
+		QualitySeconds += DeltaSeconds;
+		++QualityFrames;
+		if (QualitySeconds > 2.5f)
+		{
+			if (QualityFrames < Enough * QualitySeconds)
+			{
+				++Wanted;
+				UE_LOG(LogRadici, Display, TEXT("Picture quality: %.0f frames a second are too few"), QualityFrames / QualitySeconds);
+			}
+			QualitySeconds = 0.0f;
+			QualityFrames = 0;
+		}
+	}
+	const auto Set = [this](const TCHAR* Name, float Value)
+	{
+		if (IConsoleVariable* Variable = IConsoleManager::Get().FindConsoleVariable(Name))
+		{
+			QualityBefore.FindOrAdd(Name, Variable->GetFloat());
+			Variable->Set(Value, ECVF_SetByCode);
+		}
+	};
+	while (QualityStep < Wanted)
+	{
+		for (const FSetting& Setting : Steps[QualityStep].Settings)
+		{
+			if (Setting.Name)
+			{
+				Set(Setting.Name, static_cast<float>(Setting.Value));
+			}
+		}
+		++QualityStep;
+		QualityWait = 2.5f;
+		UE_LOG(LogRadici, Display, TEXT("Picture quality: step %d down"), QualityStep);
+	}
+	FVector2D Window(0.0, 0.0);
+	if (QualityStep > 0 && GEngine && GEngine->GameViewport)
+	{
+		GEngine->GameViewport->GetViewportSize(Window);
+	}
+	if (Window.Y > 0.0)
+	{
+		const FStep& Step = Steps[QualityStep - 1];
+		const float Finish = FMath::Min(Step.Finish, static_cast<float>(Window.Y));
+		const float Percent = 100.0f * FMath::Min(Step.Lines / Finish, 1.0f);
+		const float Stretch = FMath::Max(100.0f * Finish / static_cast<float>(Window.Y), 40.0f);
+		if (!FMath::IsNearlyEqual(Percent, QualityPercent, 0.5f) || !FMath::IsNearlyEqual(Stretch, QualityStretch, 0.5f))
+		{
+			QualityPercent = Percent;
+			QualityStretch = Stretch;
+			Set(TEXT("r.ScreenPercentage"), Percent);
+			Set(TEXT("r.SecondaryScreenPercentage.GameViewport"), Stretch);
+		}
 	}
 }
 
@@ -390,6 +521,15 @@ void ARadiciMissionController::TickPause()
 	if (StartOverHeld > 1.5f)
 	{
 		StartOver();
+	}
+}
+
+// Nothing of the last picture may shine through the next one.
+void ARadiciMissionController::Cut()
+{
+	if (PlayerCameraManager)
+	{
+		PlayerCameraManager->SetGameCameraCutThisFrame();
 	}
 }
 
@@ -421,14 +561,12 @@ void ARadiciMissionController::TickFilm(float DeltaSeconds)
 	}
 	const float Length = Shot->ms / 1000.0f;
 	const float Along = FMath::SmoothStep(0.0f, 1.0f, Into / Length);
-	auto Point = [Along](const int32_t (&A)[3], const int32_t (&B)[3])
+	Stage->ShowShot(*Shot, Along, DeltaSeconds);
+	if (ShotShown != Shot)
 	{
-		return FMath::Lerp(FVector(A[0], A[1], A[2]), FVector(B[0], B[1], B[2]), static_cast<double>(Along));
-	};
-	const float Lying = Shot->body == "lying" ? 90.0f : Shot->body == "rising" ? 90.0f * (1.0f - Along) : 0.0f;
-	Stage->SetPlayerPose(!Shot->body.empty(), Lying);
-	Stage->SetFilmView(Point(Shot->from, Shot->to), Point(Shot->aimFrom, Shot->aimTo));
-	Stage->SetHour(Shot->look == "sunrise" ? 6.3f + 0.5f * Along : 5.9f);
+		ShotShown = Shot;
+		Cut();
+	}
 	float Black = Shot->look == "black" ? 1.0f : 0.0f;
 	if (Shot->fadeInMs > 0)
 	{
@@ -448,28 +586,43 @@ void ARadiciMissionController::TickMission(float DeltaSeconds)
 	if (Run->teleported())
 	{
 		Place = FVector2D(Run->player().x, Run->player().y);
+		Cut();
 	}
 
 	float Speed = 0.0f;
 	MissionInput Input;
 	if (bAutoplay)
 	{
-		// Many small steps per frame: the same rules, only faster.
-		for (float Left = DeltaSeconds * AutoplaySpeed * 1000.0f; Left >= kMissionStepMs && !Run->finished(); Left -= kMissionStepMs)
+		// Many small steps per frame when it goes faster than the clock: the same rules.
+		for (int32 Left = FMath::Max(1, FMath::RoundToInt32(DeltaSeconds * AutoplaySpeed * 1000.0f)); Left > 0 && !Run->finished();)
 		{
-			Input = Bot.play(*Run, kMissionStepMs);
+			const int32 Step = FMath::Min<int32>(Left, kMissionStepMs);
+			Left -= Step;
+			Input = Bot.play(*Run, Step);
 			const FVector2D Move = FVector2D(Input.at.x, Input.at.y) - FVector2D(Run->player().x, Run->player().y);
-			if (Move.SizeSquared() > 1.0)
+			if (!Move.IsZero())
 			{
 				BodyYaw = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(Move.Y, Move.X)));
-				Speed = WalkSpeed;
+				Speed = FMath::Min(static_cast<float>(Move.Size()) * 1000.0f / Step, RunSpeed);
 			}
-			Run->advance(Input, kMissionStepMs);
+			Run->advance(Input, Step);
 			Campaign.sync(*Run, *World);
 			ReadEvents();
 		}
 		Place = FVector2D(Run->player().x, Run->player().y);
-		ViewYaw = FMath::FixedTurn(ViewYaw, BodyYaw, 140.0f * DeltaSeconds);
+		// It looks where it goes or, hidden, at whoever it hides from.
+		float Wanted = BodyYaw;
+		double Nearest = 9000.0;
+		for (size_t Index = 0; Run->hidden() && Index < Run->agents().size(); ++Index)
+		{
+			const FVector2D To = FVector2D(Run->agents()[Index].at.x, Run->agents()[Index].at.y) - Place;
+			if (Run->agentPresent(Index) && To.Size() < Nearest)
+			{
+				Nearest = To.Size();
+				Wanted = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)));
+			}
+		}
+		ViewYaw = FMath::FixedTurn(ViewYaw, Wanted, 140.0f * DeltaSeconds);
 		bCrouch = Input.crouch;
 	}
 	else
@@ -498,7 +651,7 @@ void ARadiciMissionController::TickMission(float DeltaSeconds)
 		{
 			Speed = static_cast<float>(Amount) * (Input.crouch ? CrouchSpeed : bRun ? RunSpeed : WalkSpeed);
 			const FVector2D Direction = Wish.GetSafeNormal().GetRotated(ViewYaw);
-			Place += Direction * Speed * DeltaSeconds;
+			Place = Stage->Walk(Place, Place + Direction * Speed * DeltaSeconds);
 			BodyYaw = FMath::FixedTurn(BodyYaw, static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(Direction.Y, Direction.X))), 540.0f * DeltaSeconds);
 		}
 		const double Edge = Run->def().halfSize;
@@ -519,6 +672,7 @@ void ARadiciMissionController::TickMission(float DeltaSeconds)
 				if (AnyPressed({Keys[Option][0], Keys[Option][1], Keys[Option][2]}))
 				{
 					Run->choose(Id, Option);
+					Stage->PlaySound(TEXT("ui_choice"), 0.5f);
 					break;
 				}
 			}
@@ -529,9 +683,12 @@ void ARadiciMissionController::TickMission(float DeltaSeconds)
 	}
 
 	PhaseSeconds += DeltaSeconds;
+	View->Black = FMath::Max(View->Black - DeltaSeconds * 0.8f, 0.0f);
+	++FramesDrawn;
+	DrawnSeconds += DeltaSeconds;
 	Stage->ShowRun(*Run, DeltaSeconds);
 	Stage->SetPlayer(Place, BodyYaw, bCrouch || Input.crouch, Speed, DeltaSeconds);
-	Stage->FollowPlayer(ViewYaw, ViewPitch);
+	Stage->FollowPlayer(ViewYaw, ViewPitch, DeltaSeconds);
 	TickLines(DeltaSeconds);
 	if (Run->finished())
 	{
@@ -546,6 +703,7 @@ void ARadiciMissionController::ReadEvents()
 	for (const MissionEvent& Event : Run->takeEvents())
 	{
 		const FString Key = ToString(Event.key);
+		Stage->Hear(*Run, Event);
 		switch (Event.kind)
 		{
 		case MissionEventKind::Say:
@@ -557,7 +715,7 @@ void ARadiciMissionController::ReadEvents()
 			{
 				UE_LOG(LogRadici, Display, TEXT("  phase %s at %d s"), *Key, Run->playedMs() / 1000);
 				PendingShot = ToString(Run->def().id) + TEXT("-") + Key;
-				PendingShotDelay = 0.6f;
+				PendingShotDelay = 1.0f;
 			}
 			break;
 		case MissionEventKind::Checkpoint:
@@ -567,6 +725,7 @@ void ARadiciMissionController::ReadEvents()
 			NoticeSeconds = 2.5f;
 			break;
 		case MissionEventKind::Setback:
+			View->Black = bAutoplay ? 0.0f : 1.0f;
 			Say(Key == TEXT("cold") ? TEXT("The cold takes your legs. You wake up where you last felt safe.") : TEXT("Teeth, weight, then nothing. You wake up where you last felt safe. The wound is already closing."));
 			break;
 		default:
@@ -715,16 +874,24 @@ void ARadiciMissionController::TickAutoplay(float DeltaSeconds)
 		TakeShot(PendingShot);
 		PendingShot.Reset();
 	}
+	else if (ShotEvery > 0.0f && Screen == EScreen::Mission && (ShotWait += DeltaSeconds) >= ShotEvery)
+	{
+		ShotWait = 0.0f;
+		TakeShot(ToString(Run->def().id) + TEXT("-") + ToString(Run->phase().id));
+	}
 	if (Screen == EScreen::Film)
 	{
-		// One picture in the middle of every shot, at a tenth of the time.
+		// Three pictures of every shot, in an eighth of the time.
 		float Start = 0.0f;
 		for (const FilmShot& Shot : Film->shots)
 		{
-			const float Middle = Start + Shot.ms / 2000.0f;
-			if (FilmSeconds < Middle && FilmSeconds + DeltaSeconds * 8.0f >= Middle)
+			for (const float Part : {0.15f, 0.45f, 0.75f})
 			{
-				TakeShot(TEXT("film-") + ToString(Shot.id));
+				const float Moment = Start + Part * Shot.ms / 1000.0f;
+				if (FilmSeconds < Moment && FilmSeconds + DeltaSeconds * 8.0f >= Moment)
+				{
+					TakeShot(TEXT("film-") + ToString(Shot.id));
+				}
 			}
 			Start += Shot.ms / 1000.0f;
 		}

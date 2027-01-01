@@ -8,7 +8,7 @@ public class Radici : ModuleRules
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore" });
-		PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore", "ProceduralMeshComponent" });
+		PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore", "ProceduralMeshComponent", "RHI" });
 
 		// The engine-independent character core lives in character/ at the repository root, with its
 		// own tests. The CharacterCore*.cpp files compile its sources into this module.

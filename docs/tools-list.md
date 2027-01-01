@@ -1,6 +1,6 @@
 # Tools list: every program needed to make Radici
 
-Checked on 2026-12-07. Everything is for a Windows PC that meets the hardware section at the end. Versions move: when a newer hotfix of the same version appears (for example 5.8.5), take it; do **not** jump to a new major version (5.9, a new Visual Studio) without checking with Claude first.
+Checked on 2026-12-07; Unreal and its compiler checked again on 2027-01-01, when the project moved to 5.9. Everything is for a Windows PC that meets the hardware section at the end. Versions move: when a newer hotfix of the same version appears (for example 5.9.1), take it; do **not** jump to a new major version (5.10, a new Visual Studio) without checking with Claude first.
 
 Legend: **Now** = install before the first Unreal build. **Later** = install only when the phase that needs it starts; Claude will say when.
 
@@ -9,12 +9,12 @@ Legend: **Now** = install before the first Unreal build. **Later** = install onl
 | # | Program | Version | What it is for | Cost |
 |---|---|---|---|---|
 | 1 | **Epic Games Launcher** | latest | Downloads and updates Unreal Engine | Free |
-| 2 | **Unreal Engine** | **5.8** (latest hotfix, 5.8.4 on 2026-12-07) | The game engine: graphics, physics, animation, audio (MetaSounds), the character editors | Free; Epic takes 5% only on revenue above $1M per game, and Radici is free |
+| 2 | **Unreal Engine** | **5.9** (5.9.0 on 2027-01-01). The models and materials in `Radici/Content` were saved with 5.9, so 5.8 cannot open them | The game engine: graphics, physics, animation, audio (MetaSounds), the character editors | Free; Epic takes 5% only on revenue above $1M per game, and Radici is free |
 | 3 | **Visual Studio Community 2026** | 18.x, with the **MSVC Build Tools v14.50** component | Compiles the C++ code of the game. Workloads: *Game development with C++* (tick *Unreal Engine installer*) and *Desktop development with C++* (tick the latest *Windows 11 SDK*). In *Individual components* also tick *MSVC Build Tools for x64/x86 (v14.50)* | Free |
 | 4 | **GitHub Desktop** | latest | Downloads the project from GitHub and sends back changes with clicks. It includes Git and Git LFS (needed for big 3D files) | Free |
 | 5 | **Graphics driver** | latest | NVIDIA cards: *NVIDIA Studio Driver* (via the NVIDIA App). AMD cards: *AMD Software: Adrenalin Edition*. Old integrated graphics: Windows Update | Free |
 
-Why the v14.50 compiler: Epic recommends Visual Studio 2026 with MSVC 14.50 for Unreal 5.8 (14.50 is the toolset 5.8 was mastered with). From Visual Studio 18.6 the default compiler is 14.51, which fails to compile Unreal 5.8 (a header was removed) and Epic did not fix it in 5.8 hotfixes. So install 14.50 alongside it. At the first Unreal build Claude pins the build to 14.50 (and checks it is the one used). Visual Studio 2022 17.14 (MSVC 14.44) also works if ever needed.
+Why the v14.50 compiler: Unreal 5.9 asks for MSVC 14.50 (Visual Studio 2026) or 14.44 (Visual Studio 2022 17.14), and refuses 14.51, the default from Visual Studio 18.6, because it makes wrong code (the list is in the engine, `Engine/Config/Windows/Windows_SDK.json`). So install 14.50 alongside it. Either of the two is fine: the build of 2027-01-01 was made and tested with Visual Studio 2022 and 14.44. Unreal picks the right one by itself and writes it at the start of the build log.
 
 Already installed: **Ollama** (drafting text such as character backstories during development) and **Node.js** (content scripts in `tools/`).
 
@@ -34,7 +34,7 @@ Already installed: **Ollama** (drafting text such as character backstories durin
 
 | Program | What it is for | Cost |
 |---|---|---|
-| A Mac with Apple Silicon + **Xcode** (the version Epic lists for 5.8) | Building and testing the macOS version | Xcode free; the Mac is hardware |
+| A Mac with Apple Silicon + **Xcode** (the version Epic lists for 5.9) | Building and testing the macOS version | Xcode free; the Mac is hardware |
 | **Apple Developer Program** | Signing and notarizing the Mac build so it opens without warnings | $99 per year |
 
 ## 4. Not needed
@@ -46,7 +46,7 @@ Already installed: **Ollama** (drafting text such as character backstories durin
 
 ## Hardware needed to run the Unreal editor
 
-Epic's recommendation for Unreal 5.8 on Windows: quad-core CPU at 2.5 GHz or faster, 32 GB RAM, a DirectX 12 graphics card with 8 GB VRAM or more. Radici's graphics (Lumen, Nanite, virtual shadow maps) need at least an AMD Radeon RX 6000, NVIDIA RTX 2000 or Intel Arc A-series card. The RTX 4090 is the graphics target. Plan for at least 200 GB free on a fast SSD.
+Epic's recommendation for Unreal 5 on Windows: quad-core CPU at 2.5 GHz or faster, 32 GB RAM, a DirectX 12 graphics card with 8 GB VRAM or more. Radici's graphics (Lumen, Nanite, virtual shadow maps) need at least an AMD Radeon RX 6000, NVIDIA RTX 2000 or Intel Arc A-series card. The RTX 4090 is the graphics target. Plan for at least 200 GB free on a fast SSD.
 
 Laptops with integrated graphics (for example AMD A8 with Radeon R5) cannot run the editor usefully. On such a PC, the tools above can stay installed for when a suitable PC is available.
 

@@ -38,6 +38,13 @@ struct MeshSection {
     std::vector<uint32_t> indices;  // triangles; (v1 - v0) x (v2 - v0) points outwards
 };
 
+// Where the body bends, for whoever makes it move. The limbs are the left ones (+y); mirror y for the right.
+struct Joints {
+    Vec3 pelvis{}, spine{}, chest{}, neck{}, head{};
+    Vec3 shoulder{}, elbow{}, wrist{}, fingertips{};
+    Vec3 hip{}, knee{}, ankle{}, toes{};
+};
+
 // Key points of the generated body, for framing the camera and for the proportion checks.
 struct Layout {
     float height = 0.0f;       // top of the head, cm
@@ -48,6 +55,7 @@ struct Layout {
     Vec3 eye_left{};
     Vec3 eye_right{};
     float eye_radius = 0.0f;
+    Joints joints;
 };
 
 struct BuildOptions {

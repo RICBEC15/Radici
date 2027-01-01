@@ -75,6 +75,7 @@ ARadiciCharacterStage::ARadiciCharacterStage()
 	// behind and a weak bounce from below. Only the key casts shadows. The camera looks along -X, so
 	// +Y is on the left of the screen.
 	KeyLight = MakeLight(TEXT("KeyLight"), FRotator(-35.0, -138.0, 0.0), 10.0f, FLinearColor(1.0f, 0.95f, 0.88f), true);
+	KeyLight->SetForwardShadingPriority(1);  // the one light that counts where only one can
 	FillLight = MakeLight(TEXT("FillLight"), FRotator(-14.0, 135.0, 0.0), 3.5f, FLinearColor(0.86f, 0.91f, 1.0f), false);
 	RimLight = MakeLight(TEXT("RimLight"), FRotator(-39.0, -27.0, 0.0), 6.0f, FLinearColor(0.95f, 0.97f, 1.0f), false);
 	BounceLight = MakeLight(TEXT("BounceLight"), FRotator(73.0, 180.0, 0.0), 1.2f, FLinearColor(1.0f, 0.9f, 0.8f), false);

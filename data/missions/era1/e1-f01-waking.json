@@ -11,7 +11,7 @@
     {"id": "grass", "seconds": 18, "look": "dawn", "sound": "Dry stems ticking in the wind.", "caption": "Grass. Frost on every blade.",
      "camera": [[-80, -60, 28], [-60, 60, 34]], "aim": [[300, 0, 30], [320, 40, 40]]},
     {"id": "hands", "body": "lying", "seconds": 16, "look": "dawn", "sound": "Fingers closing on soil.", "caption": "These hands are yours. Nothing else here is.",
-     "camera": [[-140, 0, 110], [-120, 30, 130]], "aim": [[30, 0, 10], [40, 0, 20]]},
+     "camera": [[-190, -6, 92], [-184, 10, 100]], "aim": [[-104, 0, 46], [-100, 0, 44]]},
     {"id": "rise", "body": "rising", "seconds": 20, "look": "dawn", "sound": "Breath, effort, feet finding the ground.", "caption": "",
      "camera": [[-220, 120, 60], [-420, 220, 190]], "aim": [[0, 0, 60], [0, 0, 120]]},
     {"id": "plain", "body": "standing", "seconds": 24, "look": "sunrise", "sound": "The wind opens up. No voice answers it.", "caption": "No fire. No smoke. No one.",

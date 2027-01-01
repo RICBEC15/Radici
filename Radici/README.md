@@ -7,8 +7,9 @@ Era 1 with their opening film.
 ## Open it (Windows)
 
 1. Install what the [architecture doc, section 1](../docs/02-technical-architecture.md#what-riccardo-must-install-windows-pc)
-   lists: Unreal Engine 5.8 from the Epic Games Launcher and Visual Studio 2022 with "Game development with C++".
-2. Clone this repository (GitHub Desktop works).
+   lists: Unreal Engine 5.9 from the Epic Games Launcher and Visual Studio 2022 or 2026 with "Game development with C++".
+2. Clone this repository with GitHub Desktop, which also brings the models and sounds (Git LFS). With plain Git, run
+   `git lfs install` first. Do not use *Download ZIP*: it leaves those files out.
 3. Double-click `Radici/Radici.uproject`. Unreal asks to build the missing `Radici` module: answer **Yes**.
    The first build takes a few minutes, and the first launch compiles shaders for a while longer.
 4. When the editor is open, press **Play** (or Alt+P).
@@ -59,15 +60,22 @@ Film *Waking*, then First Light, The Cold Night, Tracks in the Mud, Gifts at the
 | Continue, skip a film | Enter | A |
 | Pause, controls | P | Menu |
 
-- The player is the Immortal made in the character editor, in a hide tunic. Everything else is a placeholder
-  made of the engine's basic shapes. There is no sound yet: films show what would be heard in brackets.
+- The player is the Immortal made in the character editor, dressed at the start of each mission in a hide tunic and
+  a fur. The people, the children, the hyenas, the plants, the tools and every sound are original, made by the scripts
+  in [`../tools/art`](../tools/art/README.md). Films also say what is heard, in brackets, for who plays without sound.
+- The time of day is the mission's own clock, 50 seconds for an hour: the sun, the moon, the frost, the birds and the
+  crickets follow it.
+- If a computer is too slow for the full picture, the game goes down one step at a time until it runs well; on a
+  graphics chip inside the processor it starts two steps down. `-RadiciQuality=<0 to 4>` keeps one step (0 is the
+  best).
 - Progress is saved at every checkpoint in `Saved/Story/story.radici`, the simulation's own save format. To start
   over, hold N in the pause menu (the old story is kept as `.bak`).
 - The rules are in [`../sim`](../sim/README.md), the content in [`../data/missions/era1`](../data/missions/README.md):
   changing a text, a distance or a goal needs no C++.
 - Unattended check, standalone: `UnrealEditor.exe Radici.uproject
   /Engine/Maps/Entry?game=/Script/Radici.RadiciMissionGameMode -game -RadiciAutoplay -RadiciSpeed=20
-  -RadiciShots=<folder>`. The bot plays everything, takes a screenshot of every phase, and quits.
+  -RadiciShots=<folder>`. The bot plays everything, takes a screenshot of every phase, and quits. `-RadiciEvery=<seconds>`
+  adds pictures in between. The log says how each mission ended and how many frames a second it ran at.
 
 ## How it is built
 
@@ -79,7 +87,13 @@ Film *Waking*, then First Light, The Cold Night, Tracks in the Mud, Gifts at the
 | `Source/Radici/RadiciCharacterEditorState.*` | The slider table, one preset per character, save and load, the view controls |
 | `Source/Radici/SRadiciCharacterEditor.*` | The panel and the mouse area, in Slate |
 | `Source/Radici/RadiciMissionGameMode.*`, `RadiciMissionController.*` | The story: film, mission, result, next; input, saving, hints |
-| `Source/Radici/RadiciMissionStage.*` | The world of a mission, built at runtime from its script: ground, grass, things, people, sky, camera |
+| `Source/Radici/RadiciMissionStage.*` | The world of a mission, built at runtime from its script: things, people and what they do, light by the hour, sounds, camera |
+| `Source/Radici/RadiciLand.*`, `RadiciMeadow.*` | The shape of the ground, with its water and mud; the grass that grows around the camera |
+| `Source/Radici/RadiciPuppet.*` | Movement without recorded animations: walk, run, crouch, dig, sit, lie, get up, for people and animals |
+| `Source/Radici/RadiciFigure.*` | A person or an animal of the band's world: its model, moved by a puppet |
+| `Source/Radici/RadiciImmortal.*` | The player: the body from the character core, with hands, clothes, fur and hair made to measure |
+| `Source/Radici/RadiciSounds.*`, `RadiciArt.*` | Sounds (loops, variants, distance); finding models, materials and sounds by name |
+| `Content/Era1` | Models, textures, materials and sounds, made by [`../tools/art`](../tools/art/README.md) |
 | `Source/Radici/SRadiciMissionHud.*`, `RadiciMissionView.h` | Goals, subtitles, prompts, choices, film bars and cards, in Slate |
 | `Source/Radici/RadiciBodyMesh.*` | Turns a body from the character core into a mesh, for the editor and the missions |
 | `Source/Radici/SimCore*.cpp` | Compile the simulation core in [`../sim`](../sim/README.md) into the module |

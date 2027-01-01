@@ -204,7 +204,7 @@ TSharedRef<SWidget> SRadiciMissionHud::MakeFilm()
 		+ SOverlay::Slot()
 		[
 			SNew(SBorder).BorderImage(&BlackBrush)
-			.BorderBackgroundColor_Lambda([this]() { return FSlateColor(FLinearColor(1.0f, 1.0f, 1.0f, View->Black)); })
+			.BorderBackgroundColor_Lambda([this]() { return FSlateColor(FLinearColor(1.0f, 1.0f, 1.0f, FMath::Min(View->Black, 1.0f))); })
 			.Visibility_Lambda([this]() { return Show(View->Black > 0.0f); })
 		]
 		+ SOverlay::Slot().VAlign(VAlign_Top) [ Bar() ]

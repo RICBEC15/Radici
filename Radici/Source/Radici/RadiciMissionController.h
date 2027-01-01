@@ -50,6 +50,7 @@ private:
 	void FinishMission();
 
 	void TickFilm(float DeltaSeconds);
+	void Cut();
 	void TickMission(float DeltaSeconds);
 	void TickPause();
 	void ReadEvents();
@@ -61,7 +62,10 @@ private:
 	bool AnyDown(std::initializer_list<FKey> Keys) const;
 	FString HintTo(const radici::sim::MissionObjectiveDef& Objective) const;
 
-	// An unattended run for checks: -RadiciAutoplay [-RadiciSpeed=20] [-RadiciShots=<folder>]
+	// -RadiciQuality=<0 to 4> keeps one step of picture quality; without it the game finds its own.
+	void TickQuality(float DeltaSeconds);
+
+	// An unattended run for checks: -RadiciAutoplay [-RadiciSpeed=20] [-RadiciShots=<folder>] [-RadiciEvery=<seconds>]
 	void TickAutoplay(float DeltaSeconds);
 	void TakeShot(const FString& Name);
 
@@ -81,6 +85,7 @@ private:
 	float StartOverHeld = 0.0f;
 
 	const radici::sim::FilmDef* Film = nullptr;
+	const radici::sim::FilmShot* ShotShown = nullptr;
 	float FilmSeconds = 0.0f;
 
 	FVector2D Place = FVector2D::ZeroVector;
@@ -93,12 +98,19 @@ private:
 	float NoticeSeconds = 0.0f;
 	float PhaseSeconds = 0.0f;
 
+	int32 QualityFixed = -1, QualityStep = 0, QualityFrames = 0;
+	float QualityWait = 4.0f, QualitySeconds = 0.0f, QualityPercent = 0.0f, QualityStretch = 0.0f;
+	TMap<FString, float> QualityBefore;  // the settings it found
+
 	bool bAutoplay = false;
 	float AutoplaySpeed = 20.0f;
 	FString ShotFolder;
+	float ShotEvery = 0.0f, ShotWait = 0.0f;
 	FString PendingShot;
 	float PendingShotDelay = 0.0f;
 	int32 ShotsTaken = 0;
 	float AutoplayWait = 0.0f;
+	int32 FramesDrawn = 0;
+	double DrawnSeconds = 0.0;
 	radici::sim::MissionBot Bot{{true, false, false, 1}};
 };

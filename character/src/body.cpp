@@ -126,6 +126,39 @@ void clip(sdf::Prim& prim, Vec3 normal, Vec3 through, float rounding = 0.0f) {
     prim.clip_blend = rounding;
 }
 
+Vec3 on_side(Vec3 left, float side) { return {left.x, left.y * side, left.z}; }
+
+// The arms hang in a relaxed A pose, the legs stand straight under the hips.
+Joints place_joints(const Figure& fig, const Look& look) {
+    const float stature = fig.stature;
+    const auto mf = [&fig](float masculine, float feminine) { return lerp1(masculine, feminine, fig.fem); };
+    const float frame = 1.0f + 0.06f * look("frame");
+    const float fat_g = 1.0f + 0.35f * (look("body_fat") - 0.3f);
+    const float shoulder_z = stature - fig.layout.head_height - stature * 0.045f * (1.0f + 0.25f * look("neck_length"));
+    const auto along = [&](float t) { return fig.crotch_z + (shoulder_z - fig.crotch_z) * t; };
+    const float shoulder_half = stature * mf(0.1175f, 0.110f) * frame * (1.0f + 0.08f * look("shoulder_width"));
+    const float hip_half = fig.hip_half * frame * (1.0f + 0.08f * look("hip_width")) * std::pow(fat_g, 0.8f);
+    const float arm_scale = 1.0f + 0.04f * look("arm_length");
+    const float foot_len = stature * 0.152f * (1.0f + 0.05f * look("foot_size"));
+
+    Joints j;
+    j.pelvis = {-0.004f * stature, 0.0f, along(0.17f)};
+    j.spine = {0.0f, 0.0f, along(0.42f)};
+    j.chest = {0.0f, 0.0f, along(0.66f)};
+    j.neck = {-0.012f * stature, 0.0f, along(1.02f)};
+    j.head = fig.head({-2.0f, 0.0f, -7.2f});
+    j.shoulder = {-0.010f * stature, shoulder_half - 0.02f * stature, along(0.93f)};
+    j.elbow = j.shoulder + normalized({0.06f, std::sin(27.0f * kDegrees), -std::cos(27.0f * kDegrees)}) * (stature * 0.186f * arm_scale);
+    j.wrist = j.elbow + normalized({0.16f, std::sin(21.0f * kDegrees), -std::cos(21.0f * kDegrees)}) * (stature * 0.146f * arm_scale);
+    j.fingertips = j.wrist + normalized({0.10f, std::sin(18.0f * kDegrees), -std::cos(18.0f * kDegrees)}) *
+                                 (stature * 0.108f * (1.0f + 0.06f * look("hand_size")));
+    j.hip = {0.0f, hip_half * 0.50f, fig.crotch_z + 0.045f * stature};
+    j.knee = {0.006f * stature, hip_half * 0.42f, fig.crotch_z * 0.605f};
+    j.ankle = {-0.004f * stature, hip_half * 0.40f, stature * 0.045f};
+    j.toes = {j.ankle.x + foot_len * 0.79f, hip_half * 0.40f + 0.004f * stature, 0.0f};
+    return j;
+}
+
 Figure make_figure(const Look& look, const CharacterDef* who) {
     Figure fig;
     fig.elf = who && who->elf;
@@ -163,6 +196,7 @@ Figure make_figure(const Look& look, const CharacterDef* who) {
     layout.eye_right = fig.head({6.15f, -eye_y, 0.3f});
     fig.top_garment = fem >= 0.5f;
     fig.brow_thickness = look("brow_thickness");
+    layout.joints = place_joints(fig, look);
     return fig;
 }
 
@@ -260,20 +294,18 @@ void add_torso(ShapeList& shapes, const Figure& fig, const Look& look) {
     shapes.cone(neck_base + Vec3{0.0f, 0.0f, -0.01f * stature}, neck_top, neck_r, neck_r * 0.95f, stature * 0.02f, kNeck);
 
     // Arms in a relaxed A pose.
-    const float arm_scale = 1.0f + 0.04f * look("arm_length");
-    const float upper_len = stature * 0.186f * arm_scale;
-    const float fore_len = stature * 0.146f * arm_scale;
+    const Joints& joints = fig.layout.joints;
+    const float upper_len = length(joints.elbow - joints.shoulder);
+    const float fore_len = length(joints.wrist - joints.elbow);
     const float hand_scale = 1.0f + 0.06f * look("hand_size");
     const float hand_len = stature * 0.108f * hand_scale;
     const float arm_g = (1.0f + 0.10f * look("arm_girth")) * std::pow(fat_g, 0.9f) * (1.0f + 0.25f * (muscle - 0.35f) * (0.5f + masc));
     for (const float side : {1.0f, -1.0f}) {
-        const Vec3 joint{-0.010f * stature, side * (shoulder_half - 0.02f * stature), along(0.93f)};
-        const float a1 = 27.0f * kDegrees;
-        const Vec3 dir_upper = normalized({0.06f, side * std::sin(a1), -std::cos(a1)});
-        const Vec3 elbow = joint + dir_upper * upper_len;
-        const float a2 = 21.0f * kDegrees;
-        const Vec3 dir_fore = normalized({0.16f, side * std::sin(a2), -std::cos(a2)});
-        const Vec3 wrist = elbow + dir_fore * fore_len;
+        const Vec3 joint = on_side(joints.shoulder, side);
+        const Vec3 elbow = on_side(joints.elbow, side);
+        const Vec3 wrist = on_side(joints.wrist, side);
+        const Vec3 dir_upper = normalized(elbow - joint);
+        const Vec3 dir_fore = normalized(wrist - elbow);
 
         // Deltoid.
         shapes.ellipsoid(joint + Vec3{0.0f, side * 0.012f * stature, -0.008f * stature},
@@ -293,7 +325,7 @@ void add_torso(ShapeList& shapes, const Figure& fig, const Look& look) {
         orient(forearm, dir_fore, Vec3{1.0f, 0.0f, 0.0f});
 
         // Hand: palm and fingers as rounded boxes, palm facing the thigh, plus a thumb.
-        const Vec3 dir_hand = normalized({0.10f, side * std::sin(18.0f * kDegrees), -std::cos(18.0f * kDegrees)});
+        const Vec3 dir_hand = normalized(on_side(joints.fingertips, side) - wrist);
         const Vec3 palm_normal = normalized(Vec3{0.0f, -side, 0.0f} - dir_hand * dot(Vec3{0.0f, -side, 0.0f}, dir_hand));
         const float hand_w = stature * mf(0.0245f, 0.0225f) * hand_scale;
         const float hand_t = stature * mf(0.0085f, 0.0075f) * hand_scale * std::sqrt(fat_g);
@@ -312,14 +344,13 @@ void add_torso(ShapeList& shapes, const Figure& fig, const Look& look) {
     // Legs.
     const float leg_g = (1.0f + 0.10f * look("thigh_girth")) * fat_g * (1.0f + 0.15f * (muscle - 0.35f));
     const float calf_g = (1.0f + 0.10f * look("calf_girth")) * std::pow(fat_g, 0.7f) * (1.0f + 0.2f * (muscle - 0.35f));
-    const float knee_z = crotch_z * 0.605f;
     const float ankle_z = stature * 0.045f;
     const float foot_scale = 1.0f + 0.05f * look("foot_size");
     const float foot_len = stature * 0.152f * foot_scale;
     for (const float side : {1.0f, -1.0f}) {
-        const Vec3 hip{0.0f, side * hip_half * 0.50f, crotch_z + 0.045f * stature};
-        const Vec3 knee{0.006f * stature, side * hip_half * 0.42f, knee_z};
-        const Vec3 ankle{-0.004f * stature, side * hip_half * 0.40f, ankle_z};
+        const Vec3 hip = on_side(joints.hip, side);
+        const Vec3 knee = on_side(joints.knee, side);
+        const Vec3 ankle = on_side(joints.ankle, side);
         const float r_hip = stature * mf(0.050f, 0.054f) * leg_g;
         const float r_knee = stature * mf(0.0300f, 0.0290f) * std::sqrt(leg_g);
         const float r_ankle = stature * mf(0.0165f, 0.0150f);

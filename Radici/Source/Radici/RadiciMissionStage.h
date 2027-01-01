@@ -3,6 +3,9 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 
+#include "RadiciImmortal.h"
+#include "RadiciLand.h"
+
 #include "radici/sim/missions.hpp"
 
 #include "RadiciMissionStage.generated.h"
@@ -10,19 +13,22 @@
 class UCameraComponent;
 class UDirectionalLightComponent;
 class UExponentialHeightFogComponent;
-class UHierarchicalInstancedStaticMeshComponent;
+class UInstancedStaticMeshComponent;
 class UMaterialInstanceDynamic;
-class UMaterialInterface;
+class UMaterialParameterCollection;
 class UProceduralMeshComponent;
+class URadiciFigure;
+class URadiciMeadow;
+class URadiciSounds;
 class USceneComponent;
 class USkyAtmosphereComponent;
 class USkyLightComponent;
-class UStaticMesh;
+class UStaticMeshComponent;
 
 /**
- * The world of one mission, built at runtime from its script: the plain, the grass, everything the script
- * places, the people and animals, the Immortal, the sky and the camera. It only draws; the rules are in
- * the simulation core. The shapes are placeholders until the real models exist.
+ * The world of one mission, built at runtime from its script: the land, the grass, everything the script
+ * places, the people and animals, the Immortal, the sky, the sounds and the camera. It only shows; the
+ * rules are in the simulation core. The models and the sounds are in Content/Era1.
  */
 UCLASS()
 class RADICI_API ARadiciMissionStage : public AActor
@@ -36,28 +42,81 @@ public:
 	void BuildWorld(const radici::sim::MissionRun& Run);
 	/** Moves and shows everything as the run says. */
 	void ShowRun(const radici::sim::MissionRun& Run, float DeltaSeconds);
+	/** Something happened in the run: lets it be heard. */
+	void Hear(const radici::sim::MissionRun& Run, const radici::sim::MissionEvent& Event);
 
 	void SetPlayer(const FVector2D& Place, float Yaw, bool bCrouch, float Speed, float DeltaSeconds);
-	/** 0 = standing, 90 = lying on the back. */
-	void SetPlayerPose(bool bVisible, float LyingDegrees);
-	void FollowPlayer(float ViewYaw, float ViewPitch);
-	void SetFilmView(const FVector& From, const FVector& Aim);
-	void SetHour(float Hour);
+	/** Where a step ends: rocks and huts stop the player, who slides along them. */
+	FVector2D Walk(const FVector2D& From, const FVector2D& To);
+	void FollowPlayer(float ViewYaw, float ViewPitch, float DeltaSeconds);
 
-	double HeightAt(double X, double Y) const;
+	/** One frame of a film, Along from 0 to 1 in the shot. */
+	void ShowShot(const radici::sim::FilmShot& Shot, float Along, float DeltaSeconds);
+
+	void PlaySound(const FString& Name, float Volume = 1.0f);
+	void Hush(float Seconds);
+	void Pause(bool bPause);
 
 private:
-	enum class EShape : uint8 { Cube, Sphere, Cylinder, Cone };
+	/** What one thing of the script looks like. */
+	struct FThing
+	{
+		USceneComponent* Group = nullptr;
+		USceneComponent* Fresh = nullptr;     // goes away when it is taken...
+		USceneComponent* Left = nullptr;      // ...and leaves this
+		USceneComponent* Marker = nullptr;
+		TArray<USceneComponent*> Layers;      // of a wall, one more each time
+		int32 Used = 0;
+		int32 Shown = -1;                     // what is visible now, to change it only when needed
+	};
+	struct FBird
+	{
+		UStaticMeshComponent* Body = nullptr;
+		UStaticMeshComponent* Wings[2] = {nullptr, nullptr};
+		FVector From = FVector::ZeroVector, To = FVector::ZeroVector, Spot = FVector::ZeroVector;
+		float Way = 1.0f;                     // 1 = on the ground
+		float Wait = 0.0f;
+	};
+	enum class EHeld : uint8 { Nothing, Staff, Spear, Digger };
+	/** A person, an animal or a flock. */
+	struct FBeing
+	{
+		USceneComponent* Group = nullptr;
+		URadiciFigure* Figure = nullptr;
+		UStaticMeshComponent* Held = nullptr;
+		EHeld Holding = EHeld::Nothing;
+		TArray<FBird> Birds;
+		FVector2D Place = FVector2D::ZeroVector;
+		double Yaw = 0.0, Speed = 0.0;
+		float Clock = 0.0f, Voice = 4.0f;     // seconds here, and until the next sound
+		float HandsUp = 0.0f;
+		bool bThere = false, bFled = false;
+		radici::sim::AgentMood Mood = radici::sim::AgentMood::Calm;
+	};
 
-	UStaticMesh* MeshOf(EShape Shape) const;
-	UMaterialInstanceDynamic* Tint(const FLinearColor& Color);
-	USceneComponent* MakeGroup(const FVector& Location, float Yaw);
-	void AddPart(USceneComponent* Group, EShape Shape, const FVector& Location, const FVector& SizeCm, const FLinearColor& Color, const FRotator& Rotation = FRotator::ZeroRotator);
-	UHierarchicalInstancedStaticMeshComponent* MakeField(EShape Shape, const FLinearColor& Color, float CullDistance);
-	void DressEntity(USceneComponent* Group, const FString& Kind, float Radius, FRandomStream& Random);
-	void DressAgent(USceneComponent* Group, const FString& Kind);
-	void BuildPlayer();
 	void Keep(USceneComponent* Component);
+	USceneComponent* MakeGroup(const FVector& Location, double Yaw);
+	UStaticMeshComponent* Put(USceneComponent* Group, const FString& Model, const FVector& Offset = FVector::ZeroVector, double Yaw = 0.0, const FVector& Scale = FVector::OneVector);
+	/** The same, standing on the ground wherever it is. Offset in the group's space. */
+	UStaticMeshComponent* Stand(USceneComponent* Group, const FString& Model, const FVector2D& Offset, double Yaw = 0.0, double Scale = 1.0);
+	UInstancedStaticMeshComponent* MakeField(const FString& Model, double CullDistance, bool bShadow);
+	void LayGround();
+	void Dress(const radici::sim::MissionRun& Run, size_t Index, FRandomStream& Random);
+	void GrowReeds(const radici::sim::MissionRun& Run, FRandomStream& Random);
+	void Scatter(const radici::sim::MissionRun& Run, FRandomStream& Random);
+	void Call(const radici::sim::MissionRun& Run, size_t Index, FRandomStream& Random);
+
+	void ShowThings(const radici::sim::MissionRun& Run, float DeltaSeconds);
+	void ShowBeing(const radici::sim::MissionRun& Run, size_t Index, float DeltaSeconds);
+	void Direct(const radici::sim::MissionRun& Run, size_t Index, FBeing& Being, double& Facing, float DeltaSeconds);
+	void ShowFlock(FBeing& Being, float DeltaSeconds);
+	void HoldTool(FBeing& Being);
+	void Listen(const radici::sim::MissionRun& Run, float Hour);
+	void Step(const FVector& Place, double Speed, bool bSoft, float Volume);
+	void SetHour(float Hour);
+	void SetFilmView(const FVector& From, const FVector& Aim);
+	void Surround();
+	void SetWorld(const TCHAR* Name, float Value);
 
 	UPROPERTY()
 	TObjectPtr<USceneComponent> SceneRoot;
@@ -70,39 +129,46 @@ private:
 	UPROPERTY()
 	TObjectPtr<UDirectionalLightComponent> Sun;
 	UPROPERTY()
+	TObjectPtr<UDirectionalLightComponent> Moon;
+	UPROPERTY()
 	TObjectPtr<USkyLightComponent> Sky;
 	UPROPERTY()
 	TObjectPtr<USkyAtmosphereComponent> Atmosphere;
 	UPROPERTY()
 	TObjectPtr<UExponentialHeightFogComponent> Fog;
-
 	UPROPERTY()
-	TObjectPtr<UMaterialInterface> BaseMaterial;
+	TObjectPtr<UStaticMeshComponent> Dome;
 	UPROPERTY()
-	TObjectPtr<UStaticMesh> CubeMesh;
+	TObjectPtr<UStaticMeshComponent> Water;
 	UPROPERTY()
-	TObjectPtr<UStaticMesh> SphereMesh;
+	TObjectPtr<URadiciMeadow> Meadow;
 	UPROPERTY()
-	TObjectPtr<UStaticMesh> CylinderMesh;
+	TObjectPtr<URadiciSounds> Sounds;
 	UPROPERTY()
-	TObjectPtr<UStaticMesh> ConeMesh;
+	TObjectPtr<UMaterialInstanceDynamic> DomeLook;
 	UPROPERTY()
-	TMap<FColor, TObjectPtr<UMaterialInstanceDynamic>> Tints;
+	TObjectPtr<UMaterialParameterCollection> World;
+	UPROPERTY()
+	TObjectPtr<UStaticMesh> Ball;
 
 	// Everything made for the current mission, destroyed by the next BuildWorld.
 	UPROPERTY()
 	TArray<TObjectPtr<USceneComponent>> Made;
-	UPROPERTY()
-	TArray<TObjectPtr<USceneComponent>> EntityGroups;
-	UPROPERTY()
-	TArray<TObjectPtr<USceneComponent>> EntityMarkers;
-	UPROPERTY()
-	TArray<TObjectPtr<USceneComponent>> AgentGroups;
 
-	TArray<FVector2D> Hills;
+	TArray<FThing> Things;
+	TArray<FBeing> Beings;
+	FRadiciLand Land;
+	FRadiciImmortal Immortal;
+
+	FRadiciAction Doing;        // what the player is busy with
+	FVector2D DoingAt = FVector2D::ZeroVector;
+	bool bDoing = false;
 	FVector PlayerPlace = FVector::ZeroVector;
-	float PlayerYaw = 0.0f;
-	float StepPhase = 0.0f;
-	float CrouchAmount = 0.0f;
-	float EyeHeight = 165.0f;
+	double PlayerYaw = 0.0;
+	double CameraAway = 380.0, CameraLift = 0.0;
+	double Crouched = 0.0;
+	double PassSide = 1.0, PassUntil = 0.0;  // the side on which the player goes around a stone
+	bool bJustBuilt = true;
+	FString ShotHeard;
+	TMap<FName, float> WorldNow;
 };
