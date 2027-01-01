@@ -437,7 +437,7 @@ bool FRadiciCharacterEditorState::StartStory(FText& OutMessage)
 		}
 	}
 	bStoryStarted = true;
-	OutMessage = FText::FromString(TEXT("Both characters saved. The story would begin here."));
+	OutMessage = FText::FromString(TEXT("Both characters saved."));
 	return true;
 }
 

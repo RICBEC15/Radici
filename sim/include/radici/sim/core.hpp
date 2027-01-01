@@ -102,6 +102,8 @@ enum class SystemId : uint32_t {
     Influence = 10,
     Founding = 11,
     Taboo = 12,
+    // 13-15 are taken by Era 2 (PR #7).
+    Mission = 16,  // where a mission's scattered things lie
 };
 
 class Pcg32 {

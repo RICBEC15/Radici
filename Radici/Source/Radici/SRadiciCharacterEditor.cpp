@@ -615,7 +615,7 @@ TSharedRef<SWidget> SRadiciCharacterEditor::MakeStoryCard()
 					{
 						return State->HasSceneCard()
 							? State->SceneText()
-							: FText::FromString(TEXT("The story begins here (the world isn't built yet). Ctrl+D opens the intimate scene shortcut with Saelith."));
+							: FText::FromString(TEXT("Both characters are saved. The story opens with the Immortal alone on the plain. Progress is kept: you can stop at any time and continue from here."));
 					})
 					.AutoWrapText(true)
 					.Font(RadiciEditorLook::Font(11.0f))
@@ -668,6 +668,16 @@ TSharedRef<SWidget> SRadiciCharacterEditor::MakeStoryCard()
 								State->BackToEditor();
 								StatusText = FText::GetEmpty();
 							})
+						]
+					]
+					+ SHorizontalBox::Slot()
+					.AutoWidth()
+					.Padding(FMargin(6.0f, 0.0f, 0.0f, 0.0f))
+					[
+						SNew(SBox)
+						.Visibility_Lambda([this]() { return State->IsStoryStarted() && !State->HasSceneCard() ? EVisibility::Visible : EVisibility::Collapsed; })
+						[
+							MakeButton(FText::FromString(TEXT("Play")), [this]() { OnPlayStory.ExecuteIfBound(); })
 						]
 					]
 				]

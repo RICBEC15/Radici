@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "E1-M01",
+  "title": "First Light",
+  "trigger": {"film": "E1-F01", "after": [], "start_hour": 5},
+  "half_size": 360,
+  "spawn": [0, 0],
+  "entities": [
+    {"id": "lone_stone", "kind": "stone", "at": [45, 5], "radius": 3},
+    {"id": "stream", "kind": "water", "at": [120, -55], "radius": 6, "uses": 0},
+    {"id": "dark_berries", "kind": "berry_dark", "at": [165, 30], "count": 10, "spread": 32, "radius": 1},
+    {"id": "pale_berries", "kind": "berry_pale", "at": [150, 15], "count": 5, "spread": 25, "radius": 1},
+    {"id": "rise", "kind": "hill", "at": [235, 110], "radius": 7},
+    {"id": "wet_hollow", "kind": "hollow_wet", "at": [285, 75], "radius": 4},
+    {"id": "dry_hollow", "kind": "hollow_dry", "at": [300, 165], "radius": 4, "uses": 0, "cover": true},
+    {"id": "branches", "kind": "branch", "at": [275, 145], "count": 12, "spread": 26, "radius": 1},
+    {"id": "dry_grass", "kind": "grass", "at": [315, 140], "count": 8, "spread": 20, "radius": 1}
+  ],
+  "agents": [
+    {"id": "birds", "kind": "bird", "path": [[165, 30], [185, 45], [150, 50]], "speed_cm_s": 180, "sight": 9, "behaviour": "patrol", "on_seen": "ignore", "phases": ["hunger"]}
+  ],
+  "phases": [
+    {"id": "stand", "title": "t_stand", "minutes": {"travel": 1, "play": 1, "talk": 0, "scene": 1}, "say": ["s_wake", "s_walk"],
+     "objectives": [{"id": "to_stone", "type": "reach", "target": "lone_stone", "text": "o_stone", "say": "s_stone"}]},
+    {"id": "thirst", "title": "t_thirst", "minutes": {"travel": 1, "play": 2, "talk": 0, "scene": 0}, "say": ["s_thirst"],
+     "objectives": [
+       {"id": "find_water", "type": "reach", "target": "stream", "text": "o_water"},
+       {"id": "drink", "type": "use", "target": "stream", "count": 3, "hold": 4, "after": "find_water", "text": "o_drink", "say": "s_drink"}]},
+    {"id": "hunger", "title": "t_hunger", "minutes": {"travel": 0, "play": 4, "talk": 0, "scene": 0}, "say": ["s_hunger"],
+     "objectives": [
+       {"id": "watch_birds", "type": "reach", "target": "birds", "optional": true, "text": "o_birds", "say": "s_birds"},
+       {"id": "taste_pale", "type": "use", "target": "pale_berries", "count": 1, "hold": 2, "optional": true, "text": "o_pale", "say": "s_pale"},
+       {"id": "eat", "type": "use", "target": "dark_berries", "count": 6, "hold": 3, "text": "o_eat", "say": "s_eat"}]},
+    {"id": "high_ground", "title": "t_high", "minutes": {"travel": 2, "play": 2, "talk": 0, "scene": 0}, "say": ["s_high"],
+     "objectives": [
+       {"id": "climb", "type": "reach", "target": "rise", "text": "o_climb", "say": "s_climb"},
+       {"id": "try_wet", "type": "use", "target": "wet_hollow", "hold": 3, "after": "climb", "text": "o_wet", "say": "s_wet"},
+       {"id": "try_dry", "type": "use", "target": "dry_hollow", "hold": 3, "after": "try_wet", "text": "o_dry", "say": "s_dry"}]},
+    {"id": "roof", "title": "t_roof", "minutes": {"travel": 0, "play": 3, "talk": 0, "scene": 0}, "say": ["s_roof"],
+     "objectives": [
+       {"id": "cut", "type": "use", "target": "branches", "count": 6, "hold": 2, "gives": {"branch": 1}, "text": "o_branches"},
+       {"id": "pull", "type": "use", "target": "dry_grass", "count": 3, "hold": 2, "gives": {"grass": 1}, "text": "o_grass"},
+       {"id": "lay", "type": "use", "target": "dry_hollow", "count": 3, "hold": 5, "takes": {"branch": 2, "grass": 1}, "after": "cut", "text": "o_lay", "say": "s_lay"}]}
+  ],
+  "endings": [
+    {"id": "before_dark", "when": {"before_hour": 20}, "text": "e_before", "rewards": {"skills": ["shelter"]}},
+    {"id": "after_dark", "text": "e_after", "rewards": {"skills": ["shelter"]}}
+  ],
+  "text": {
+    "t_stand": "Stand",
+    "t_thirst": "Thirst",
+    "t_hunger": "Hunger",
+    "t_high": "High ground",
+    "t_roof": "A roof",
+    "s_wake": "The sun is not up yet. Your breath hangs in front of you.",
+    "s_walk": "Your legs remember walking. Nothing else about this place is familiar.",
+    "s_stone": "One stone, taller than you, with lichen on its north side. Something to measure the day by.",
+    "s_thirst": "You hear it before you see it: water, down the slope.",
+    "s_drink": "So cold it hurts your teeth. The shaking stops.",
+    "s_hunger": "Bushes, two kinds. Birds are busy in one and leave the other alone.",
+    "s_birds": "They take only the dark ones. They have done this longer than you have.",
+    "s_pale": "Bitter. You spit until your mouth goes numb. Not those.",
+    "s_eat": "Sweet, and full of seeds. Your hands are purple to the wrist.",
+    "s_high": "The shadows have turned around. Night will be worse than the morning. Find a place to lie, from somewhere you can see.",
+    "s_climb": "Grass to the edge of the world. Two dips in the ground out of the wind: one near, one farther, under a ledge.",
+    "s_wet": "Your hand sinks in. Water runs through here whenever it rains.",
+    "s_dry": "Dust. A roof of rock on one side, open on the other. This one.",
+    "s_roof": "It only needs to be closed on one side before the light goes.",
+    "s_lay": "Branches first, then grass, pressed down with your knees. It holds.",
+    "o_stone": "Walk to the standing stone",
+    "o_water": "Follow the sound of water",
+    "o_drink": "Drink",
+    "o_birds": "Go and see what the birds eat",
+    "o_pale": "Taste a pale berry",
+    "o_eat": "Eat dark berries",
+    "o_climb": "Climb the rise and look around",
+    "o_wet": "Feel the ground in the near hollow",
+    "o_dry": "Feel the ground under the ledge",
+    "o_branches": "Gather fallen branches",
+    "o_grass": "Pull dry grass",
+    "o_lay": "Close the open side of the hollow",
+    "e_before": "You crawl in while there is still colour in the sky. By the time it is gone, you are out of the wind.",
+    "e_after": "You finish by touch, in the dark, with stiff fingers. It is not a good roof. It is a roof."
+  }
+}

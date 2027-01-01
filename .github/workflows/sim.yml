@@ -6,9 +6,9 @@ name: sim
 on:
   push:
     branches: [main]
-    paths: ["sim/**", ".github/workflows/sim.yml"]
+    paths: ["sim/**", "character/src/json.cpp", "character/include/**", "data/missions/**", ".github/workflows/sim.yml"]
   pull_request:
-    paths: ["sim/**", ".github/workflows/sim.yml"]
+    paths: ["sim/**", "character/src/json.cpp", "character/include/**", "data/missions/**", ".github/workflows/sim.yml"]
 
 jobs:
   build-and-test:

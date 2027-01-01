@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "E1-M05",
+  "title": "The Child in the Reeds",
+  "trigger": {"after": ["E1-M04"], "start_hour": 16},
+  "half_size": 320,
+  "spawn": [0, 0],
+  "entities": [
+    {"id": "camp_edge", "kind": "camp", "at": [70, -45], "radius": 6},
+    {"id": "marsh_edge", "kind": "reeds_edge", "at": [130, 25], "radius": 6},
+    {"id": "signs", "kind": "sign_child", "points": [[142, 34], [163, 52], [184, 46], [203, 64]], "radius": 1, "ordered": true, "phases": ["marsh", "signs"]},
+    {"id": "reeds", "kind": "reeds", "points": [[150, 50], [176, 36], [196, 80], [222, 58], [240, 92], [262, 66]], "radius": 6, "cover": true}
+  ],
+  "agents": [
+    {"id": "oru", "kind": "oru", "character": "C006", "path": [[12, 3]], "speed_cm_s": 130, "sight": 20, "behaviour": "still", "on_seen": "ignore", "phases": ["marsh"]},
+    {"id": "searcher", "kind": "person", "path": [[95, 0], [120, 40], [110, 80], [85, 40]], "speed_cm_s": 170, "sight": 20, "behaviour": "patrol", "on_seen": "ignore"},
+    {"id": "hollo", "kind": "child", "character": "C026", "path": [[222, 58], [240, 92], [262, 66]], "speed_cm_s": 230, "sight": 12, "behaviour": "hide", "on_seen": "ignore",
+     "phases": ["dark", "why", "home"], "behaviour_in": {"why": "still", "home": "follow"}}
+  ],
+  "phases": [
+    {"id": "marsh", "title": "t_marsh", "minutes": {"travel": 2, "play": 2, "talk": 0, "scene": 0}, "say": ["s_cries", "s_oru"],
+     "objectives": [{"id": "to_marsh", "type": "reach", "target": "marsh_edge", "text": "o_marsh", "say": "s_marsh"}]},
+    {"id": "signs", "title": "t_signs", "minutes": {"travel": 1, "play": 3, "talk": 0, "scene": 0}, "say": ["s_signs"],
+     "objectives": [{"id": "follow", "type": "use", "target": "signs", "count": 4, "hold": 4, "text": "o_follow", "say": "s_circles"}]},
+    {"id": "dark", "title": "t_dark", "minutes": {"travel": 0, "play": 4, "talk": 0, "scene": 0}, "say": ["s_hum"],
+     "objectives": [{"id": "approach", "type": "reach", "target": "hollo", "text": "o_approach", "say": "s_found"}]},
+    {"id": "why", "title": "t_why", "minutes": {"travel": 0, "play": 0, "talk": 1, "scene": 1}, "say": ["s_why"],
+     "objectives": [
+       {"id": "calm", "type": "choose", "target": "hollo", "text": "o_calm", "options": [
+         {"id": "sit", "text": "c_sit", "say": "s_sit"},
+         {"id": "eyes", "text": "c_eyes", "say": "s_eyes"},
+         {"id": "grab", "text": "c_grab", "say": "s_grab", "ok": false}]}]},
+    {"id": "home", "title": "t_home", "minutes": {"travel": 0, "play": 3, "talk": 0, "scene": 1}, "say": ["s_home"],
+     "objectives": [{"id": "bring", "type": "lead", "agent": "hollo", "target": "camp_edge", "text": "o_bring", "say": "s_bring"}]}
+  ],
+  "endings": [
+    {"id": "his_secret", "when": {"before_hour": 24, "choice": "calm:eyes"}, "text": "e_secret", "rewards": {"influence": 15, "trust": {"C026": 3, "C006": 1, "band": 2}}},
+    {"id": "home_in_time", "when": {"before_hour": 24}, "text": "e_time", "rewards": {"influence": 10, "trust": {"C026": 2, "C006": 1, "band": 2}}},
+    {"id": "deep_night", "text": "e_night", "rewards": {"influence": 5, "trust": {"C026": 2, "band": 1}}}
+  ],
+  "text": {
+    "t_marsh": "Cries at dusk",
+    "t_signs": "A small path",
+    "t_dark": "In the reeds",
+    "t_why": "Not lost",
+    "t_home": "The way back",
+    "s_cries": "Voices from their camp, all of them at once. The same sound, over and over, thrown at the marsh.",
+    "s_oru": "(Oru holds her hand flat, at the height of a child. Then she points at the reeds. Then at you.)",
+    "s_marsh": "The reeds close over your head. Behind you the calling goes on. It is not a kind sound.",
+    "s_signs": "Someone light came through here. Bent stems, not broken. He was being careful.",
+    "s_circles": "The trail goes round, and round again, past the same pool. Lost people walk straight. He did not want to be followed.",
+    "s_hum": "A hum, very low, the kind you make to keep yourself company. It stops when you step on a stem. Go softly.",
+    "s_found": "A boy, knees to his chin, eyes wide open so the dark cannot surprise him.",
+    "s_why": "The calling comes closer. He does not answer it. He pulls the reeds tighter. He is not lost. He is hiding from them.",
+    "c_sit": "Sit down in the mud beside him",
+    "c_eyes": "Point at the dark, then cover your own eyes",
+    "c_grab": "Take him by the arm",
+    "s_sit": "(Hollo looks at you for a while. Then he moves over, to make room.)",
+    "s_eyes": "(Hollo stares. He covers his eyes too, and peeks, and sees you peeking. A hiccup that is nearly a laugh.) They mocked him for this. You did not.",
+    "s_grab": "(Hollo: a scream with no sound in it.) You let go at once. He does not run. There is nowhere darker to go.",
+    "s_home": "He takes two of your fingers. Walk slowly. If you leave him behind, he will stop.",
+    "s_bring": "(The calling stops. A man laughs, and nobody laughs with him.) The boy does not let go until he has to.",
+    "o_marsh": "Go to the edge of the marsh",
+    "o_follow": "Follow the signs through the reeds",
+    "o_approach": "Get close to the humming. Crouch, or he will move",
+    "o_calm": "Show him he is safe with you",
+    "o_bring": "Bring him back to the edge of the camp",
+    "e_secret": "At the edge of the camp he turns and covers his eyes at you, quickly, so no one else sees. You have a secret with someone.",
+    "e_time": "He walks the last steps by himself, with his back very straight. Oru looks at his muddy knees, and at yours.",
+    "e_night": "It is full dark when you come out of the reeds. He walked through all of it holding on to you. Nobody is laughing now."
+  }
+}

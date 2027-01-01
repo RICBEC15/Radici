@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "E1-M02",
+  "title": "The Cold Night",
+  "trigger": {"after": ["E1-M01"], "start_hour": 20},
+  "half_size": 120,
+  "spawn": [0, 2],
+  "warmth": {"start": 70, "drain": 9, "layer": "windbreak", "per_layer": 2},
+  "entities": [
+    {"id": "dry_hollow", "kind": "hollow_dry", "at": [0, 0], "radius": 4, "cover": true, "warm": 5},
+    {"id": "windbreak", "kind": "windbreak", "at": [3, 0], "radius": 3, "uses": 0},
+    {"id": "branches", "kind": "branch", "at": [28, 14], "count": 12, "spread": 16, "radius": 1},
+    {"id": "dry_grass", "kind": "grass", "at": [-24, 12], "count": 8, "spread": 14, "radius": 1},
+    {"id": "boulders", "kind": "boulder", "points": [[14, 10], [34, 26], [40, 2], [-18, 22], [-30, 0], [10, -24]], "radius": 4, "cover": true},
+    {"id": "where_they_stood", "kind": "trampled_grass", "at": [22, -30], "radius": 3, "phases": ["dawn"]}
+  ],
+  "agents": [
+    {"id": "hyena_old", "kind": "hyena", "path": [[60, -30], [22, -14], [-16, -12], [-34, 24], [8, 34], [48, 12], [95, -90]], "speed_cm_s": 190, "sight": 16,
+     "behaviour": "patrol", "on_seen": "attack", "phases": ["eyes", "wind", "silence"], "behaviour_in": {"silence": "flee"}},
+    {"id": "hyena_lame", "kind": "hyena", "path": [[-50, 50], [-14, 30], [18, 30], [46, 0], [16, -20], [-40, -20], [-100, -95]], "speed_cm_s": 150, "sight": 14,
+     "behaviour": "patrol", "on_seen": "attack", "phases": ["eyes", "wind", "silence"], "behaviour_in": {"silence": "flee"}}
+  ],
+  "phases": [
+    {"id": "wall", "title": "t_wall", "minutes": {"travel": 1, "play": 4, "talk": 0, "scene": 0}, "say": ["s_wind", "s_need"],
+     "objectives": [
+       {"id": "branches", "type": "use", "target": "branches", "count": 4, "hold": 2, "gives": {"branch": 1}, "text": "o_branches"},
+       {"id": "grass", "type": "use", "target": "dry_grass", "count": 2, "hold": 2, "gives": {"grass": 1}, "text": "o_grass"},
+       {"id": "build", "type": "use", "target": "windbreak", "count": 2, "hold": 6, "takes": {"branch": 2, "grass": 1}, "after": "branches", "text": "o_build", "say": "s_build"}]},
+    {"id": "eyes", "title": "t_eyes", "minutes": {"travel": 0, "play": 4, "talk": 0, "scene": 0}, "say": ["s_laugh", "s_hide"],
+     "objectives": [{"id": "stay_hidden", "type": "endure", "seconds": 200, "text": "o_hide"}]},
+    {"id": "wind", "title": "t_gust", "minutes": {"travel": 0, "play": 3, "talk": 0, "scene": 0}, "say": ["s_gust"],
+     "objectives": [
+       {"id": "fetch", "type": "use", "target": "branches", "count": 2, "hold": 2, "gives": {"branch": 1}, "text": "o_fetch"},
+       {"id": "mend", "type": "use", "target": "windbreak", "count": 1, "hold": 6, "takes": {"branch": 2}, "after": "fetch", "text": "o_mend", "say": "s_mend"}]},
+    {"id": "silence", "title": "t_silence", "minutes": {"travel": 0, "play": 1, "talk": 0, "scene": 1}, "say": ["s_silence", "s_run"],
+     "objectives": [{"id": "listen", "type": "endure", "seconds": 45, "text": "o_listen", "say": "s_nothing"}]},
+    {"id": "dawn", "title": "t_dawn", "minutes": {"travel": 0, "play": 2, "talk": 0, "scene": 0}, "set_hour": 30, "say": ["s_dawn"],
+     "objectives": [{"id": "look", "type": "use", "target": "where_they_stood", "hold": 4, "text": "o_look", "say": "s_look"}]}
+  ],
+  "endings": [
+    {"id": "untouched", "when": {"max_setbacks": 0}, "text": "e_untouched", "rewards": {"skills": ["windbreak", "stillness"]}},
+    {"id": "marked", "text": "e_marked", "rewards": {"skills": ["windbreak"]}}
+  ],
+  "text": {
+    "t_wall": "Against the wind",
+    "t_eyes": "Eyes in the dark",
+    "t_gust": "The wind takes its share",
+    "t_silence": "Silence",
+    "t_dawn": "Dawn",
+    "s_wind": "The wind turned with the dark. It comes straight into the hollow now.",
+    "s_need": "Something to stop it. Then stay low, and stay warm.",
+    "s_build": "You lean on it. It leans back. The air behind it is almost still.",
+    "s_laugh": "A laugh, out in the grass. Another answers from the other side. Not people.",
+    "s_hide": "Two pairs of eyes, low and wide apart. They know something is here. They do not know where.",
+    "s_gust": "A gust lifts the top of your wall and throws it into the night. The cold walks in.",
+    "s_mend": "Done. Your hands have stopped feeling the bark.",
+    "s_silence": "The laughing stops. All at once, in the middle of a breath.",
+    "s_run": "They run. Not at you. Past you, bellies low, away from something behind them.",
+    "s_nothing": "You look where they were looking. Grass. Stars. Nothing at all.",
+    "s_dawn": "Grey, then gold. You are still here.",
+    "s_look": "Their tracks come this far and stop in a line, side by side, as if at a wall. Nothing else has walked here.",
+    "o_branches": "Gather branches",
+    "o_grass": "Pull dry grass",
+    "o_build": "Build a windbreak",
+    "o_hide": "Stay hidden while the hyenas search",
+    "o_fetch": "Crawl out for more branches, from cover to cover",
+    "o_mend": "Mend the windbreak",
+    "o_listen": "Do not move",
+    "o_look": "Look at the place they ran from",
+    "e_untouched": "You stand up slowly, whole, and very tired. Whatever it was, it did not come for you. Or it did, and it changed its mind.",
+    "e_marked": "There is blood on your arm and it has already stopped. By the time the sun is up, the skin is closed. You look at it for a long time."
+  }
+}

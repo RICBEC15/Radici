@@ -75,6 +75,101 @@ CASES = {"L1": break_l1, "L2": break_l2, "V1": break_v1, "V2": break_v2, "V3": b
          "V4": break_v4, "V5": break_v5, "V6": break_v6, "V7": break_v7}
 
 
+# Playable scripts: each case breaks one file of data/missions/era1 (file prefix, what to change).
+def script_title(s):
+    s["title"] = "Another Title"
+
+
+def script_budget(s):
+    s["phases"][0]["minutes"]["play"] += 1
+
+
+def script_film_length(s):
+    s["shots"][0]["seconds"] += 5
+
+
+def script_checkpoint(s):
+    a, b = s["phases"][0]["minutes"], s["phases"][1]["minutes"]
+    moved = b["play"]
+    a["play"], b["play"] = a["play"] + moved, 0
+
+
+def script_target(s):
+    s["phases"][0]["objectives"][0]["target"] = "nowhere"
+
+
+def script_phase(s):
+    s["agents"][0]["phases"] = ["supper"]
+
+
+def script_missing_text(s):
+    del s["text"][s["phases"][0]["title"]]
+
+
+def script_left_over_text(s):
+    s["text"]["s_forgotten"] = "Nobody says this."
+
+
+def script_all_optional(s):
+    for o in s["phases"][0]["objectives"]:
+        o["optional"] = True
+
+
+def script_ending(s):
+    s["endings"][-1]["when"] = {"max_seen": 0}
+
+
+def script_saelith(s):
+    s["text"][s["phases"][0]["title"]] = "An elf in the reeds"
+
+
+def script_lead(s):
+    for a in s["agents"]:
+        a.pop("character", None)
+
+
+def script_trigger(s):
+    s["trigger"]["after"] = []
+
+
+def script_film(s):
+    s["trigger"].pop("film")
+
+
+SCRIPT_CASES = [
+    ("S1", "e1-m01", script_title), ("S1", "e1-m03", script_budget), ("S1", "e1-f01", script_film_length),
+    ("S2", "e1-m02", script_checkpoint),
+    ("S3", "e1-m01", script_target), ("S3", "e1-m04", script_phase), ("S3", "e1-m05", script_missing_text),
+    ("S3", "e1-m03", script_left_over_text), ("S3", "e1-m04", script_all_optional), ("S3", "e1-m02", script_ending),
+    ("S4", "e1-m05", script_saelith), ("S4", "e1-m04", script_lead),
+    ("S5", "e1-m03", script_trigger), ("S5", "e1-m01", script_film),
+]
+
+
+def check_scripts():
+    failures = 0
+    cases = [(rule, prefix, breaker.__name__, breaker) for rule, prefix, breaker in SCRIPT_CASES]
+    cases.append(("S6", "e1-m03", "script_gap", None))  # the file goes missing
+    for rule, prefix, name, breaker in cases:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp) / "missions"
+            shutil.copytree(DATA, tmp)
+            path = next((tmp / "era1").glob(prefix + "-*.json"))
+            if breaker:
+                script = json.loads(path.read_text(encoding="utf-8"))
+                breaker(script)
+                path.write_text(json.dumps(script), encoding="utf-8")
+            else:
+                path.unlink()
+            code, out = run(tmp)
+            caught = code == 1 and f" {rule} " in out
+            print(f"{rule} {name}: {'caught' if caught else 'NOT CAUGHT'}")
+            if not caught:
+                print(out)
+                failures += 1
+    return failures
+
+
 def load_checker():
     import importlib.util
     spec = importlib.util.spec_from_file_location("check_missions", CHECKER)
@@ -129,6 +224,7 @@ def main():
             if not caught:
                 print(out)
                 failures += 1
+    failures += check_scripts()
     sys.exit(1 if failures else 0)
 
 

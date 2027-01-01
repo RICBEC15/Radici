@@ -14,6 +14,8 @@ public class Radici : ModuleRules
 		// own tests. The CharacterCore*.cpp files compile its sources into this module.
 		string RepositoryRoot = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "..", ".."));
 		PrivateIncludePaths.Add(Path.Combine(RepositoryRoot, "character", "include"));
+		// The simulation core in sim/ comes in the same way, through the SimCore*.cpp files.
+		PrivateIncludePaths.Add(Path.Combine(RepositoryRoot, "sim", "include"));
 
 		// Each core source must stay its own translation unit: a unity build would merge their
 		// file-local helpers.

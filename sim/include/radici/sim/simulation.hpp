@@ -4,6 +4,7 @@
 #include "radici/sim/core.hpp"
 #include "radici/sim/culture.hpp"
 #include "radici/sim/genome.hpp"
+#include "radici/sim/mission_log.hpp"
 
 #include <optional>
 #include <unordered_map>
@@ -137,6 +138,12 @@ public:
     bool calm(uint16_t band);                 // soothe the band: lowers Resistance
     bool giftFire(uint16_t band);             // personal act: hand the band a burning branch
 
+    // --- Missions (missions.hpp) -------------------------------------------
+    // What a mission's ending does to a band. Influence and Resistance stay in 0..1.
+    bool missionReward(uint16_t band, Fixed influence, Fixed resistance);
+    MissionLog& missionLog() { return missionLog_; }
+    const MissionLog& missionLog() const { return missionLog_; }
+
     // --- Read access ------------------------------------------------------
     const WorldState& world() const { return world_; }
     const Population& pop() const { return pop_; }
@@ -189,6 +196,7 @@ private:
     std::vector<DiscoveryDef> discoveries_;
     std::vector<Event> events_;
     std::vector<size_t> deadToday_;
+    MissionLog missionLog_;
 
     // Derived caches, rebuilt every day and after load. Never saved.
     std::unordered_map<LifeId, size_t> index_;

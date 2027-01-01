@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "E1-M03",
+  "title": "Tracks in the Mud",
+  "trigger": {"after": ["E1-M02"], "start_hour": 7},
+  "half_size": 420,
+  "spawn": [0, 0],
+  "entities": [
+    {"id": "mud_edge", "kind": "mud", "at": [110, 15], "radius": 6},
+    {"id": "signs", "kind": "sign", "points": [[118, 20], [134, 26], [152, 22]], "radius": 1, "ordered": true},
+    {"id": "fork", "kind": "fork", "at": [172, 30], "radius": 3},
+    {"id": "broken_reeds", "kind": "reed_broken", "points": [[205, 62], [232, 84], [258, 92]], "radius": 1, "ordered": true, "phases": ["fork", "small"]},
+    {"id": "small_prints", "kind": "print_small", "points": [[276, 104], [290, 112], [303, 124]], "radius": 1, "ordered": true, "phases": ["small", "sighting"]},
+    {"id": "reed_ring", "kind": "reed_ring", "at": [286, 126], "radius": 1, "phases": ["small"]},
+    {"id": "reeds", "kind": "reeds", "points": [[322, 130], [326, 146]], "radius": 6, "cover": true},
+    {"id": "open_mud", "kind": "mud", "at": [342, 138], "radius": 3, "phases": ["sighting"]},
+    {"id": "digging_stick", "kind": "digging_stick", "at": [362, 140], "radius": 1, "phases": ["run"]}
+  ],
+  "agents": [
+    {"id": "gatherer", "kind": "person", "path": [[364, 142], [410, 230]], "speed_cm_s": 160, "sight": 22, "behaviour": "still", "on_seen": "withdraw", "phases": ["sighting", "run"], "behaviour_in": {"run": "flee"}},
+    {"id": "child_tall", "kind": "child", "path": [[360, 148], [404, 232]], "speed_cm_s": 140, "sight": 18, "behaviour": "still", "on_seen": "ignore", "phases": ["sighting", "run"], "behaviour_in": {"run": "flee"}},
+    {"id": "child_small", "kind": "child", "path": [[367, 136], [412, 224]], "speed_cm_s": 120, "sight": 18, "behaviour": "still", "on_seen": "ignore", "phases": ["sighting", "run"], "behaviour_in": {"run": "flee"}}
+  ],
+  "phases": [
+    {"id": "mud", "title": "t_mud", "minutes": {"travel": 2, "play": 2, "talk": 0, "scene": 0}, "say": ["s_river"],
+     "objectives": [
+       {"id": "to_mud", "type": "reach", "target": "mud_edge", "text": "o_mud", "say": "s_mud"},
+       {"id": "read", "type": "use", "target": "signs", "count": 3, "hold": 4, "after": "to_mud", "text": "o_read", "say": "s_read"}]},
+    {"id": "fork", "title": "t_fork", "minutes": {"travel": 2, "play": 2, "talk": 0, "scene": 0}, "say": ["s_fork"],
+     "objectives": [
+       {"id": "pick", "type": "choose", "target": "fork", "text": "o_pick", "options": [
+         {"id": "hooves", "text": "c_hooves", "say": "s_hooves", "ok": false},
+         {"id": "deep", "text": "c_deep", "say": "s_deep", "ok": false},
+         {"id": "toes", "text": "c_toes", "say": "s_toes"}]},
+       {"id": "reeds", "type": "use", "target": "broken_reeds", "count": 3, "hold": 3, "after": "pick", "text": "o_reeds", "say": "s_reeds"}]},
+    {"id": "small", "title": "t_small", "minutes": {"travel": 1, "play": 2, "talk": 0, "scene": 0}, "say": ["s_near"],
+     "objectives": [
+       {"id": "ring", "type": "use", "target": "reed_ring", "hold": 2, "optional": true, "text": "o_ring", "say": "s_ring"},
+       {"id": "measure", "type": "use", "target": "small_prints", "count": 3, "hold": 4, "text": "o_measure", "say": "s_measure"}]},
+    {"id": "sighting", "title": "t_sighting", "minutes": {"travel": 1, "play": 2, "talk": 0, "scene": 1}, "say": ["s_voices"],
+     "objectives": [
+       {"id": "watch", "type": "watch", "target": "gatherer", "seconds": 30, "within": 50, "text": "o_watch", "say": "s_watch"},
+       {"id": "step_out", "type": "reach", "target": "open_mud", "after": "watch", "text": "o_step", "say": "s_step"}]},
+    {"id": "run", "title": "t_run", "minutes": {"travel": 0, "play": 0, "talk": 0, "scene": 1}, "say": ["s_run"],
+     "objectives": [{"id": "stick", "type": "use", "target": "digging_stick", "hold": 2, "text": "o_stick", "say": "s_stick"}]}
+  ],
+  "endings": [
+    {"id": "gentle", "when": {"max_seen": 0}, "text": "e_gentle", "rewards": {"trust": {"band": 1}, "skills": ["tracking"]}},
+    {"id": "startled", "text": "e_startled", "rewards": {"skills": ["tracking"]}}
+  ],
+  "text": {
+    "t_mud": "The mudflat",
+    "t_fork": "Two trails",
+    "t_small": "Small feet",
+    "t_sighting": "The first sighting",
+    "t_run": "Gone",
+    "s_river": "The stream widens into flats of grey mud. Mud remembers.",
+    "s_mud": "The whole morning is written here: birds, a fox, something heavy that came to drink.",
+    "s_read": "Dung, still warm inside. A heel. Five toes. You put your own foot beside it. The same shape.",
+    "s_fork": "The ground is trampled where two trails cross.",
+    "c_hooves": "Follow the split hooves",
+    "c_deep": "Follow the deep round pads",
+    "c_toes": "Follow the bare toes",
+    "s_hooves": "Deer. They go to the far bank, in no hurry. Not what you are looking for.",
+    "s_deep": "Too heavy, and the claws are out. You do not want to meet the end of this trail.",
+    "s_toes": "Toes, pushed deep at the front. Whoever made these was running, or playing.",
+    "s_reeds": "Snapped at the height of your hip. Something was pulled out and eaten: the white part, the sweet part.",
+    "s_near": "The edges of the prints are still wet. They were here while you were reading.",
+    "s_ring": "A ring of twisted reed, too small for your hand. Someone made this for no reason at all.",
+    "s_measure": "Your palm covers the whole foot. These are not small hunters. They are children.",
+    "s_voices": "Sounds ahead. Not words. Clicks, a hum, a laugh that is nothing like the hyenas.",
+    "s_watch": "A woman digs with a stick. Two children pull at the same root and fall over when it comes. Your chest hurts and you do not know why.",
+    "s_step": "You stand up and walk out of the reeds with your hands open.",
+    "s_run": "One sharp bark from the woman. The children are already running. In three breaths there is only moving grass.",
+    "s_stick": "A digging stick, its point hardened by use. The wood is still warm where she held it.",
+    "o_mud": "Go down to the mudflat",
+    "o_read": "Read the signs in the mud",
+    "o_pick": "Choose which trail to follow",
+    "o_reeds": "Follow the broken reeds",
+    "o_ring": "Pick up the little ring",
+    "o_measure": "Measure the small prints with your hand",
+    "o_watch": "Watch from the reeds without being seen",
+    "o_step": "Step out into the open",
+    "o_stick": "Pick up what they dropped",
+    "e_gentle": "They ran from a stranger, but not from a hunter. You keep the stick. It belongs to someone, and now you know there is a someone.",
+    "e_startled": "They saw you creeping before they saw your hands. They will remember the creeping. You keep the stick, to give it back."
+  }
+}

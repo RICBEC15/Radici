@@ -855,6 +855,13 @@ bool Simulation::giftFire(uint16_t band) {
     return true;
 }
 
+bool Simulation::missionReward(uint16_t band, Fixed influence, Fixed resistance) {
+    if (band >= bands_.size()) return false;
+    bands_[band].influence = clamp01(bands_[band].influence + influence);
+    bands_[band].resistance = clamp01(bands_[band].resistance + resistance);
+    return true;
+}
+
 // ---------------------------------------------------------------------------
 // Era progress
 // ---------------------------------------------------------------------------
