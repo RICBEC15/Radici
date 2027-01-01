@@ -191,12 +191,12 @@ def instance(name, parent, numbers=None, pictures=None, colors=None):
 
 
 def world_numbers():
-    """What the game changes everywhere at once: wind, night, frost, and where the player and the camera are."""
+    """What the game changes everywhere at once: wind, night, frost, how high the water stands, and where the player and the camera are."""
     path = ROOT + "/Materials/MPC_World"
     made = unreal.load_asset(path) if library.does_asset_exist(path) else \
         tools.create_asset("MPC_World", ROOT + "/Materials", unreal.MaterialParameterCollection, unreal.MaterialParameterCollectionFactoryNew())
     far = unreal.LinearColor(0.0, 0.0, -1000000.0, 0.0)
-    for kind, struct, wanted in (("scalar_parameters", unreal.CollectionScalarParameter, (("Wind", 1.0), ("Night", 0.0), ("Frost", 0.0))),
+    for kind, struct, wanted in (("scalar_parameters", unreal.CollectionScalarParameter, (("Wind", 1.0), ("Night", 0.0), ("Frost", 0.0), ("Water", -1000000.0))),
                                  ("vector_parameters", unreal.CollectionVectorParameter, (("Player", far), ("Eye", far)))):
         # Those already there keep their identity: the materials know them by it.
         entries = list(made.get_editor_property(kind))
@@ -209,6 +209,17 @@ def world_numbers():
                 entries.append(entry)
         made.set_editor_property(kind, entries)
     library.save_loaded_asset(made, False)
+
+
+WATER = dict(color=(0.012, 0.013, 0.010), roughness=0.055, specular=0.5)  # still water, seen from above
+
+
+def ripples(g, place):
+    """Two rows of small waves that cross each other, in the directions of the world."""
+    time = g.node("Time")
+    one = g.picture("T_Water_N", g.code("return P.xy / 310.0 + T * float2(0.035, 0.012);", 2, P=place, T=time))
+    two = g.picture("T_Water_N", g.code("return P.yx / 170.0 + T * float2(-0.018, 0.041);", 2, P=place, T=time))
+    return g.code("return normalize(float3((A.xy + B.xy) * Amount * Wind, 1.0));", 3, A=(one, "RGB"), B=(two, "RGB"), Amount=g.number("Waves", 0.16), Wind=g.world("Wind"))
 
 
 def materials():
@@ -321,6 +332,15 @@ float mud = smoothstep(0.35, 0.65, Paint.r + (Soil.r - 0.5) * 0.9);
 float bare = smoothstep(0.35, 0.65, Paint.g + (Soil.r - 0.5) * 0.9 + (Patches.g - 0.62) * 0.7);
 return float2(max(bare, mud), mud);
 """, 2, Paint=(paint, ""), Soil=(soil, "RGB"), Patches=(patches, "RGB"))
+    # The ground is made of big triangles: where it goes under the water they would cut the shore along straight lines. So the last centimeters
+    # above the water are drawn as water already, and the grain of the soil says where that begins. X = water, Y = wet ground next to it.
+    shore = g.code("""
+float high = P.z - Water;
+float begin = 1.0 + 4.0 * saturate((Soil.r - 0.5) * 2.5 + 0.5);
+return float2(1.0 - smoothstep(begin - 1.0, begin + 0.6, high), 1.0 - smoothstep(begin, begin + 9.0, high));
+""", 2, P=place, Water=g.world("Water"), Soil=(soil, "RGB"))
+    waves = g.node("Transform", transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_WORLD, transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_TANGENT)
+    g.link(ripples(g, place), waves, "")
     color = g.code("""
 float3 grass = lerp(Litter, Wide, 0.45) * lerp(0.62, 1.42, Patches.r);
 grass *= lerp(float3(0.86, 1.10, 0.72), float3(1.22, 1.06, 0.80), saturate(Paint.b * 0.5 + Patches.b * 0.8 - 0.1));
@@ -328,19 +348,17 @@ float3 earth = float3(0.105, 0.076, 0.050) * Soil.r * 2.0 * lerp(0.8, 1.2, Patch
 float3 mud = float3(0.050, 0.040, 0.029) * Soil.r * 2.0;
 // Frost sits on the blades and not between them, thicker in the hollows: never a white sheet.
 float rime = Frost * smoothstep(0.03, 0.15, dot(Litter, 0.3333)) * lerp(0.45, 1.0, smoothstep(0.38, 0.62, Patches.g)) * (1.0 - Mix.y);
-return lerp(lerp(lerp(grass, earth, Mix.x), mud, Mix.y), float3(0.44, 0.48, 0.52), rime * lerp(0.46, 0.14, Mix.x)) * Tint;
-""", 3, Frost=g.world("Frost"), Litter=(litter, "RGB"), Wide=(litter_wide, "RGB"), Patches=(patches, "RGB"), Paint=(paint, ""), Soil=(soil, "RGB"), Mix=mix, Tint=g.color("Tint", 1, 1, 1, 1))
-    g.out(base_color=color, normal=g.code("return normalize(lerp(Grass, Earth, Mix.x));", 3, Grass=(litter_bumps, "RGB"), Earth=(soil_bumps, "RGB"), Mix=mix),
-          roughness=g.code("return lerp(0.92, lerp(0.62, 0.14, Soil.b), Mix.y);", 1, Soil=(soil, "RGB"), Mix=mix), specular=g.code("return lerp(0.12, 0.5, Mix.y);", 1, Mix=mix))
+float3 ground = lerp(lerp(lerp(grass, earth, Mix.x), mud, Mix.y), float3(0.44, 0.48, 0.52), rime * lerp(0.46, 0.14, Mix.x)) * Tint;
+return lerp(ground * (1.0 - 0.45 * Shore.y), Water, Shore.x);
+""", 3, Shore=shore, Water=g.color("WaterColor", *WATER["color"], 1), Frost=g.world("Frost"), Litter=(litter, "RGB"), Wide=(litter_wide, "RGB"), Patches=(patches, "RGB"), Paint=(paint, ""), Soil=(soil, "RGB"), Mix=mix, Tint=g.color("Tint", 1, 1, 1, 1))
+    g.out(base_color=color, normal=g.code("return normalize(lerp(lerp(Grass, Earth, Mix.x), Waves, Shore.x));", 3, Grass=(litter_bumps, "RGB"), Earth=(soil_bumps, "RGB"), Mix=mix, Waves=waves, Shore=shore),
+          roughness=g.code("return lerp(lerp(0.92, lerp(0.62, 0.14, Soil.b), Mix.y), Water, Shore.x);", 1, Soil=(soil, "RGB"), Mix=mix, Shore=shore, Water=g.number("WaterRoughness", WATER["roughness"])),
+          specular=g.code("return lerp(lerp(0.12, 0.5, Mix.y), Water, Shore.x);", 1, Mix=mix, Shore=shore, Water=g.number("WaterSpecular", WATER["specular"])))
     g.done()
 
     # Still and slow water: dark, and it carries the sky.
-    g = Graph("M_Water")
-    place, time = g.node("WorldPosition"), g.node("Time")
-    one = g.picture("T_Water_N", g.code("return P.xy / 310.0 + T * float2(0.035, 0.012);", 2, P=place, T=time))
-    two = g.picture("T_Water_N", g.code("return P.yx / 170.0 + T * float2(-0.018, 0.041);", 2, P=place, T=time))
-    g.out(base_color=g.color("Color", 0.010, 0.017, 0.016, 1), roughness=g.number("Roughness", 0.055), specular=g.number("Specular", 0.5),
-          normal=g.code("return normalize(float3((A.xy + B.xy) * Amount * Wind, 1.0));", 3, A=(one, "RGB"), B=(two, "RGB"), Amount=g.number("Waves", 0.16), Wind=g.world("Wind")))
+    g = Graph("M_Water", tangent_space_normal=False)
+    g.out(base_color=g.color("Color", *WATER["color"], 1), roughness=g.number("Roughness", WATER["roughness"]), specular=g.number("Specular", WATER["specular"]), normal=ripples(g, g.node("WorldPosition")))
     g.done()
 
     # A dome around the camera for the stars and the clouds; the blue behind them is the engine's own sky.

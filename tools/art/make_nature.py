@@ -629,14 +629,16 @@ def tree(rng, index):
 # Mud. Patches fade out at the edge through the alpha; the ground under them must be level.
 # ---------------------------------------------------------------------------------------------------
 def patch(height, color, half, cell, target, seed, edge=0.72):
-    """A piece of ground that is height(x, y) high. Alpha is 1 in the middle and 0 at the rim."""
+    """A piece of ground that is height(x, y) high. Alpha is 1 in the middle and 0 at the rim, where it goes down into the ground: a step there would draw its own shadow all around."""
     b = Build()
+    half = np.asarray(half)
+    reach = lambda p: length(p[..., :2] / half) + 0.16 * fbm(p * np.array([1, 1, 0]), half.min() * 0.6, 3, seed)
+    sunk = lambda p: height(p) * smooth(0.97, 0.62, reach(p))
     xs, ys = np.arange(-half[0], half[0] + cell, cell), np.arange(-half[1], half[1] + cell, cell)
     grid = np.stack(np.meshgrid(xs, ys, indexing="ij"), -1)
     flat = np.concatenate([grid, np.zeros(grid.shape[:2] + (1,))], -1)
-    rim = length(grid / np.asarray(half)) + 0.16 * fbm(flat, min(half) * 0.6, 3, seed)
-    z = height(flat)
-    points = np.concatenate([grid, z[..., None]], -1)
+    rim = reach(flat)
+    points = np.concatenate([grid, sunk(flat)[..., None]], -1)
     i, j = np.meshgrid(np.arange(len(xs) - 1), np.arange(len(ys) - 1), indexing="ij")
     a = (i * len(ys) + j).ravel()
     faces = np.concatenate([np.stack([a, a + len(ys), a + len(ys) + 1], -1), np.stack([a, a + len(ys) + 1, a + 1], -1)])
@@ -648,12 +650,12 @@ def patch(height, color, half, cell, target, seed, edge=0.72):
     points, faces = _decimate(points.reshape(-1, 3)[used], back[faces[keep]], target)
     e = cell * 0.75
     at = points * np.array([1, 1, 0])
-    slope = np.stack([height(at + [e, 0, 0]) - height(at - [e, 0, 0]), height(at + [0, e, 0]) - height(at - [0, e, 0])], -1) / (2 * e)
+    slope = np.stack([sunk(at + [e, 0, 0]) - sunk(at - [e, 0, 0]), sunk(at + [0, e, 0]) - sunk(at - [0, e, 0])], -1) / (2 * e)
     normals = unit(np.stack([-slope[:, 0], -slope[:, 1], np.ones(len(points))], -1))
     up = np.cross(points[faces[:, 1]] - points[faces[:, 0]], points[faces[:, 2]] - points[faces[:, 0]])[:, 2] < 0
     faces[up] = faces[up][:, ::-1]
-    reach = length(points[:, :2] / np.asarray(half)) + 0.16 * fbm(at, min(half) * 0.6, 3, seed)
-    b.add(points, faces, color(points, normals), normals, "Mud", smooth(1.0, edge, reach))
+    # The color goes by how deep a mark is pressed, and not by how far the rim goes down.
+    b.add(points, faces, color(np.column_stack([points[:, :2], height(at)]), normals), normals, "Mud", smooth(1.0, edge, reach(points)))
     return b
 
 

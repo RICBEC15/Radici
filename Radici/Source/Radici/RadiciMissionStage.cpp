@@ -250,6 +250,8 @@ void ARadiciMissionStage::LayGround()
 	}
 	Water->SetVisibility(Land.IsWet());
 	Water->SetRelativeLocation(FVector(0.0, 0.0, FRadiciLand::WaterLevel));
+	// The ground draws its own shore; where there is no water, it stays far below everything.
+	SetWorld(TEXT("Water"), Land.IsWet() ? static_cast<float>(FRadiciLand::WaterLevel) : -1.0e6f);
 	Water->SetRelativeScale3D(FVector((Land.GetHalfSize() + 4000.0) / 50.0, (Land.GetHalfSize() + 4000.0) / 50.0, 1.0));
 	USceneComponent* Far = MakeGroup(FVector(0.0, 0.0, 0.0), 0.0);
 	Put(Far, TEXT("Horizon"))->SetCastShadow(false);

@@ -233,7 +233,7 @@ FLinearColor FRadiciLand::PaintAt(double X, double Y) const
 
 ERadiciGround FRadiciLand::GroundAt(double X, double Y) const
 {
-	if (HeightAt(X, Y) < WaterLevel - 1.5)
+	if (HeightAt(X, Y) < WaterLevel + 1.5)  // the shore is drawn a little above the water
 	{
 		return ERadiciGround::Water;
 	}
