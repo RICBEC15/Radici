@@ -289,10 +289,10 @@ def sculpt(base, low, high, cell, target, detail=None, settle=2):
         size = np.maximum(length(gradient), 0.3)
         points = points - (gradient / size[:, None]) * np.clip(field(points) / size, -cell, cell)[:, None]
     normals = unit(slope(points, cell * 0.6))
-    # Faces must look outwards, whatever order the simplifier left them in.
+    # All faces look outwards, or none does and all get turned. Turning them one by one would open holes where the surface folds.
     a, b, c = (points[triangles[:, i]] for i in range(3))
-    inward = np.sum(np.cross(b - a, c - a) * normals[triangles].mean(1), -1) < 0
-    triangles[inward] = triangles[inward][:, ::-1]
+    if np.sum(np.cross(b - a, c - a) * normals[triangles].mean(1)) < 0:
+        triangles = triangles[:, ::-1].copy()
     size = float(np.max(high - low))
     open_air = 1.0
     for step in (0.015, 0.04, 0.09):
