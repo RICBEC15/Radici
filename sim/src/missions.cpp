@@ -285,6 +285,7 @@ void MissionRun::advance(const MissionInput& input, int32_t ms) {
     // A hitch or a debugger pause must not fast-forward the mission.
     ms = std::min(ms, 1000);
     const int32_t before = pendingMs_;
+    const int32_t setbacksBefore = setbacks_;
     const int32_t steps = (before + ms) / kMissionStepMs;
     pendingMs_ = before + ms - steps * kMissionStepMs;
     for (int32_t k = 1; k <= steps && !finished_; ++k) {
@@ -294,7 +295,7 @@ void MissionRun::advance(const MissionInput& input, int32_t ms) {
         player_ = {from.x + static_cast<int32_t>(static_cast<int64_t>(input.at.x - from.x) * at / ms),
                    from.y + static_cast<int32_t>(static_cast<int64_t>(input.at.y - from.y) * at / ms)};
         step();
-        if (teleported_) break;
+        if (setbacks_ != setbacksBefore) break;  // the rest of the move belongs to where the player was
     }
 }
 
