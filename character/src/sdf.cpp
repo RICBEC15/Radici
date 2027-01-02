@@ -119,4 +119,20 @@ Sample evaluate(const Prim* prims, const uint16_t* order, size_t count, Vec3 p) 
     return sample;
 }
 
+float distance_to_all(const Prim* prims, size_t count, Vec3 p) {
+    float d = 1e9f;
+    for (size_t i = 0; i < count; ++i) {
+        const Prim& prim = prims[i];
+        const float at_least = length(p - prim.bound_center) - prim.bound_radius;
+        if (prim.op == Op::Union) {
+            if (at_least < d + prim.blend) d = smooth_min(d, distance(prim, p), prim.blend);
+        } else if (prim.op == Op::Subtract) {
+            if (at_least < prim.blend - d) d = smooth_max(d, -distance(prim, p), prim.blend);
+        } else if (at_least < d) {
+            d = std::min(d, smooth_max(d - prim.thickness, distance(prim, p), prim.blend));
+        }
+    }
+    return d;
+}
+
 }  // namespace radici::character::sdf

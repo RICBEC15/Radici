@@ -16,9 +16,12 @@ namespace radici::character::mesher {
 struct Input {
     const sdf::Prim* prims = nullptr;
     size_t prim_count = 0;
-    Vec3 lo{};           // the box to mesh; the whole surface must be inside it
+    Vec3 lo{};           // the box to mesh; a surface that leaves it ends there with an open edge
     Vec3 hi{};
     float cell = 0.5f;   // grid spacing in cm
+    // Spacing in cm at a place along x (0), y (1) or z (2), for a grid that is finer where it matters.
+    // Empty = `cell` everywhere.
+    std::function<float(int axis, float at)> spacing;
     bool skip_far_blocks = true;  // off only in tests, to check that skipping loses nothing
     ParallelFor parallel_for;     // may be empty (runs serially)
     // Final surface id for each quad from the sample at its edge crossing. Empty = sample.surface.
