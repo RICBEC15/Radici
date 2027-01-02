@@ -102,6 +102,8 @@ ARadiciCharacterStage::ARadiciCharacterStage()
 	SkyLight->Cubemap = Even.Object;
 	SkyLight->SetLightColor(FLinearColor(0.84f, 0.92f, 1.0f));
 	SkyLight->SetIntensity(1.6f);
+	// What the sunlit earth throws back. Without it, where Lumen is off, all that looks down is black: lids, nose, chin.
+	SkyLight->SetLowerHemisphereColor(FLinearColor(0.24f, 0.19f, 0.14f));
 }
 
 UDirectionalLightComponent* ARadiciCharacterStage::MakeLight(FName ComponentName, const FRotator& Direction, float Lux, const FLinearColor& LightColor, bool bShadows)

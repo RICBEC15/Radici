@@ -20,6 +20,11 @@ choose *Generate Visual Studio project files*, open `Radici.sln` and build `Radi
 
 ## The character editor
 
+![The creation screen with the Immortal](../docs/images/creation-screen-immortal.png)
+
+More pictures: [Saelith](../docs/images/creation-screen-saelith.png), [both faces](../docs/images/creation-screen-faces.png),
+[both with all the sliders at their lowest, where they start, and at their highest](../docs/images/creation-screen-sliders.png).
+
 - **The Immortal / Saelith, the elf**: switch character. Each keeps its own sliders while you switch.
 - **Name**, then the sliders by group: overall, torso, arms and legs, head and neck, eyes, nose and
   mouth, colors, hair, the elf features and, after Ctrl+S, the intimate sliders. Every slider spans only the range allowed for that
