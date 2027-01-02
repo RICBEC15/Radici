@@ -52,16 +52,21 @@ public:
 	bool IsReady() const { return Height > 1.0; }
 
 	FRadiciAction Action;
+	double ArmsOut = 0.0;  // degrees: the arms hang at least so far from the body, beside wide clothes
 
 	void Update(float DeltaSeconds);
 	/** Skips the soft changes: for cuts and teleports. */
 	void Snap();
+	/** Goes on with the movement of another figure, whose place this one takes. */
+	void Continue(const FRadiciPuppet& Other);
 
 	/** Takes a point of the resting figure to where it is now. */
 	const FTransform& Move(ERadiciBone Bone) const { return Moves[static_cast<int32>(Bone)]; }
 	const FTransform& Move(int32 Bone) const { return Moves[Bone]; }
 	FVector Joint(ERadiciBone Bone) const { return Places[static_cast<int32>(Bone)]; }
 	FVector RestJoint(ERadiciBone Bone) const { return Rest[static_cast<int32>(Bone)]; }
+	/** Where the elbow and the wrist of a hanging arm are, from its shoulder. Degrees: forward, away from the body, elbow. */
+	void Hang(int32 Side, const FVector& Degrees, FVector& Elbow, FVector& Wrist) const;
 	double GetHeight() const { return Height; }
 
 	/** How many feet touched the ground in the last update. */

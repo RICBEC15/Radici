@@ -11,7 +11,7 @@ Everything the opening shows and plays is made here, from numbers only: no photo
 | `import_to_unreal.py` | Brings all of it into the project and builds the materials | Unreal 5.9 |
 | `shapes.py` | What the two Blender scripts share | |
 
-The player's body is not here: it comes from the character editor (`character/`), and the game cuts its clothes and hair at the start (`RadiciImmortal.cpp`). That body builder is for adults only, so the children are models of their own.
+The player's body is not here: it comes from the character editor (`character/`), and the game cuts the clothes around it (`RadiciCharacter.cpp` and the files next to it). Saelith, who shares the editor, is made the same way. That body builder is for adults only, so the children are models of their own.
 
 ## Changing something
 

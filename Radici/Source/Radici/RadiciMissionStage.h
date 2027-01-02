@@ -3,7 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 
-#include "RadiciImmortal.h"
+#include "RadiciCharacter.h"
 #include "RadiciLand.h"
 
 #include "radici/sim/missions.hpp"
@@ -125,6 +125,8 @@ private:
 	UPROPERTY()
 	TObjectPtr<UProceduralMeshComponent> PlayerBody;
 	UPROPERTY()
+	TObjectPtr<UProceduralMeshComponent> PlayerHead;  // what only turns with the head: it need not be worked out again
+	UPROPERTY()
 	TObjectPtr<UCameraComponent> Camera;
 	UPROPERTY()
 	TObjectPtr<UDirectionalLightComponent> Sun;
@@ -158,7 +160,7 @@ private:
 	TArray<FThing> Things;
 	TArray<FBeing> Beings;
 	FRadiciLand Land;
-	FRadiciImmortal Immortal;
+	FRadiciCharacter Immortal;
 
 	FRadiciAction Doing;        // what the player is busy with
 	FVector2D DoingAt = FVector2D::ZeroVector;

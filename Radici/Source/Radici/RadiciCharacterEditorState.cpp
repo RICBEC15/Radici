@@ -1,10 +1,13 @@
 #include "RadiciCharacterEditorState.h"
 
 #include "Radici.h"
+#include "RadiciCharacterEditorTour.h"
 
 #include "HAL/FileManager.h"
 #include "HAL/PlatformTime.h"
+#include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
+#include "Misc/Parse.h"
 #include "Misc/Paths.h"
 
 #include <string>
@@ -246,7 +249,9 @@ FString FRadiciCharacterEditorState::SavePath() const
 FString FRadiciCharacterEditorState::SavePathFor(const radici::character::Preset& Which) const
 {
 	const FString FileName = Utf8ToString(Which.character) + TEXT(".json");
-	return FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("Characters"), FileName));
+	// The unattended tour keeps its characters apart from the player's.
+	static const bool bTour = FRadiciCharacterEditorTour::IsWanted();
+	return FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectSavedDir(), bTour ? TEXT("Characters/Tour") : TEXT("Characters"), FileName));
 }
 
 bool FRadiciCharacterEditorState::Save(FText& OutMessage) const

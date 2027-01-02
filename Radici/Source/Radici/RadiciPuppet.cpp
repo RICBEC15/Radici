@@ -177,6 +177,17 @@ void FRadiciPuppet::Snap()
 	Ease(1000.0f);
 }
 
+void FRadiciPuppet::Continue(const FRadiciPuppet& Other)
+{
+	Action = Other.Action;
+	Now = Other.Now;
+	LookYaw = Other.LookYaw;
+	LookPitch = Other.LookPitch;
+	Phase = Other.Phase;
+	Seconds = Other.Seconds;
+	Solve(bAnimal ? Animal() : Person());
+}
+
 void FRadiciPuppet::Update(float DeltaSeconds)
 {
 	if (!IsReady())
@@ -239,7 +250,7 @@ FRadiciPuppet::FStance FRadiciPuppet::Gait(double Speed) const
 		Out.Ankle[Side].Y *= FMath::Lerp(0.85, 0.55, Run);  // the faster, the narrower
 		Out.Sole[Side] = FVector(Toes, 0.0, 5.0);
 		const double Swing = (Side ? 1.0 : -1.0) * FMath::Cos(Phase);
-		Out.Arm[Side] = FVector(FMath::Lerp(4.0, -11.0, Run) + Swing * FMath::Lerp(21.0, 33.0, Run), FMath::Lerp(8.0, 13.0, Run), FMath::Lerp(18.0, 88.0, Run) + 9.0 * Swing);
+		Out.Arm[Side] = FVector(FMath::Lerp(4.0, -11.0, Run) + Swing * FMath::Lerp(21.0, 33.0, Run), FMath::Max(FMath::Lerp(8.0, 13.0, Run), ArmsOut - 1.0), FMath::Lerp(18.0, 88.0, Run) + 9.0 * Swing);
 	}
 	const double MidStep = FMath::Cos(2.0 * (Phase - UE_DOUBLE_PI * Duty));
 	Out.Pelvis = FVector(0.0, 0.010 * Height * FMath::Sin(Phase - UE_DOUBLE_PI * Duty + UE_DOUBLE_HALF_PI) * -1.0 * (1.0 - Run),
@@ -270,7 +281,7 @@ FRadiciPuppet::FStance FRadiciPuppet::Person() const
 	{
 		Stand.Ankle[Side] = RestFoot[Side] + FVector(Side ? -0.018 * H : 0.018 * H, 0.0, 0.0);
 		Stand.Sole[Side] = FVector(0.0, 0.0, 9.0);
-		Stand.Arm[Side] = FVector(4.0 + 1.2 * Sway, 9.0 + 0.8 * Breath, 15.0);
+		Stand.Arm[Side] = FVector(4.0 + 1.2 * Sway, FMath::Max(9.0, ArmsOut) + 0.8 * Breath, 15.0);
 	}
 
 	const double Moving = Soft(6.0, 60.0, Now.Speed);
@@ -539,6 +550,18 @@ FRadiciPuppet::FStance FRadiciPuppet::Animal() const
 	return Out;
 }
 
+void FRadiciPuppet::Hang(int32 Side, const FVector& Degrees, FVector& Elbow, FVector& Wrist) const
+{
+	const double Out = Side ? 1.0 : -1.0;
+	const FVector Joints[] = {Rest[Id(Side ? ERadiciBone::UpperArmR : ERadiciBone::UpperArmL)], Rest[Id(Side ? ERadiciBone::ForearmR : ERadiciBone::ForearmL)], Rest[Id(Side ? ERadiciBone::HandR : ERadiciBone::HandL)]};
+	const FQuat Turn = FQuat(FVector::YAxisVector, -FMath::DegreesToRadians(Degrees.X)) * FQuat(FVector::XAxisVector, FMath::DegreesToRadians(Degrees.Y * Out));
+	const double Bend = FMath::DegreesToRadians(Degrees.Z);
+	const FVector UpperWay = Turn.RotateVector(-FVector::ZAxisVector);
+	const FVector ForeWay = (UpperWay * FMath::Cos(Bend) + Turn.RotateVector(FVector(1.0, -0.22 * Out, 0.0).GetSafeNormal()) * FMath::Sin(Bend)).GetSafeNormal();
+	Elbow = UpperWay * FVector::Distance(Joints[0], Joints[1]);
+	Wrist = Elbow + ForeWay * FVector::Distance(Joints[1], Joints[2]);
+}
+
 void FRadiciPuppet::Solve(const FStance& Stance)
 {
 	FQuat Turns[RadiciBoneCount];
@@ -602,12 +625,10 @@ void FRadiciPuppet::Solve(const FStance& Stance)
 		}
 		// Hanging and swinging first, as the chest carries it; then pulled towards the place to reach for.
 		const FQuat Chest = Turns[Id(ERadiciBone::Chest)];
-		const FQuat Hang = FQuat(FVector::YAxisVector, -FMath::DegreesToRadians(Stance.Arm[Side].X)) * FQuat(FVector::XAxisVector, FMath::DegreesToRadians(Stance.Arm[Side].Y * Out));
-		const double Elbow = FMath::DegreesToRadians(Stance.Arm[Side].Z);
-		const FVector UpperWay = Hang.RotateVector(-FVector::ZAxisVector);
-		const FVector ForeWay = (UpperWay * FMath::Cos(Elbow) + Hang.RotateVector(FVector(1.0, -0.22 * Out, 0.0).GetSafeNormal()) * FMath::Sin(Elbow)).GetSafeNormal();
-		const FVector HangingElbow = Shoulder + Chest.RotateVector(UpperWay) * RestUpper.Size();
-		const FVector HangingWrist = HangingElbow + Chest.RotateVector(ForeWay) * RestFore.Size();
+		FVector HangingElbow, HangingWrist;
+		Hang(Side, Stance.Arm[Side], HangingElbow, HangingWrist);
+		HangingElbow = Shoulder + Chest.RotateVector(HangingElbow);
+		HangingWrist = Shoulder + Chest.RotateVector(HangingWrist);
 		FVector Wrist = FMath::Lerp(HangingWrist, Stance.Hand[Side], Stance.Reach[Side]);
 		const FVector Outwards = (HangingElbow - (Shoulder + HangingWrist) * 0.5).GetSafeNormal(1e-4, FVector(-1.0, 0.0, 0.0));
 		const FVector ElbowSide = FMath::Lerp(Outwards, FVector(-0.45, 0.55 * Out, -0.70), Stance.Reach[Side]);

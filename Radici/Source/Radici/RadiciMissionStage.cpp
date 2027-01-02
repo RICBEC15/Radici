@@ -83,6 +83,9 @@ ARadiciMissionStage::ARadiciMissionStage()
 	PlayerBody = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("PlayerBody"));
 	PlayerBody->SetupAttachment(PlayerRoot);
 	PlayerBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	PlayerHead = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("PlayerHead"));
+	PlayerHead->SetupAttachment(PlayerBody);
+	PlayerHead->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Meadow = CreateDefaultSubobject<URadiciMeadow>(TEXT("Meadow"));
 	Meadow->SetupAttachment(SceneRoot);
 	Sounds = CreateDefaultSubobject<URadiciSounds>(TEXT("Sounds"));
@@ -214,7 +217,7 @@ void ARadiciMissionStage::BuildWorld(const MissionRun& Run)
 		Dome->SetMaterial(0, DomeLook);
 		Water->SetMaterial(0, RadiciArt::Material(TEXT("M_Water")));
 		World = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Era1/Materials/MPC_World.MPC_World"));
-		Immortal.Build(*PlayerBody);
+		Immortal.BuildSaved(*PlayerBody, *PlayerHead);
 	}
 
 	const double Start = FPlatformTime::Seconds();
@@ -1169,8 +1172,8 @@ void ARadiciMissionStage::SetPlayer(const FVector2D& Place, float Yaw, bool bCro
 	}
 	Puppet.Update(DeltaSeconds);
 	PlayerRoot->SetWorldLocationAndRotation(PlayerPlace, FRotator(0.0, PlayerYaw, 0.0));
-	PlayerBody->SetVisibility(true);
-	Immortal.Show(*PlayerBody);
+	PlayerBody->SetVisibility(true, true);
+	Immortal.Show(*PlayerBody, *PlayerHead);
 	if (Puppet.Footfalls() > 0)
 	{
 		Step(PlayerPlace, Speed, bCrouch, bCrouch ? 0.30f : Speed > 400.0f ? 0.85f : 0.55f);
@@ -1212,7 +1215,7 @@ void ARadiciMissionStage::FollowPlayer(float ViewYaw, float ViewPitch, float Del
 	FVector Location = FMath::Lerp(Pivot, Wanted, CameraAway / CameraDistance);
 	Location.Z = FMath::Max(Location.Z, FMath::Max(Land.HeightAt(Location.X, Location.Y), FRadiciLand::WaterLevel) + 30.0);
 	Camera->SetWorldLocationAndRotation(Location, View);
-	PlayerBody->SetVisibility(CameraAway > 75.0);
+	PlayerBody->SetVisibility(CameraAway > 75.0, true);
 	Surround();
 }
 
@@ -1346,10 +1349,10 @@ void ARadiciMissionStage::ShowShot(const FilmShot& Shot, float Along, float Delt
 	}
 	Immortal.Puppet.Update(DeltaSeconds);
 	PlayerRoot->SetWorldLocationAndRotation(PlayerPlace, FRotator::ZeroRotator);
-	PlayerBody->SetVisibility(bBody);
+	PlayerBody->SetVisibility(bBody, true);
 	if (bBody)
 	{
-		Immortal.Show(*PlayerBody);
+		Immortal.Show(*PlayerBody, *PlayerHead);
 	}
 	// It ends where the first mission begins: light in the east, and no sun yet.
 	SetHour(Shot.look == "sunrise" ? 5.3f + 0.35f * Along : 4.9f);

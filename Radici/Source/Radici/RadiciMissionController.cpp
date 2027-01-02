@@ -10,7 +10,6 @@
 #include "Engine/World.h"
 #include "GameFramework/PlayerInput.h"
 #include "HAL/FileManager.h"
-#include "HAL/IConsoleManager.h"
 #include "HAL/PlatformMisc.h"
 #include "InputCoreTypes.h"
 #include "Misc/CommandLine.h"
@@ -18,8 +17,6 @@
 #include "Misc/FileHelper.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
-#include "RHIGlobals.h"
-#include "ShaderCompiler.h"
 #include "UnrealClient.h"
 
 using namespace radici::sim;
@@ -73,7 +70,7 @@ void ARadiciMissionController::BeginPlay()
 		return;
 	}
 	View = MakeShared<FRadiciMissionView>();
-	FParse::Value(FCommandLine::Get(), TEXT("RadiciQuality="), QualityFixed);
+	Quality.Start();
 	bAutoplay = FParse::Param(FCommandLine::Get(), TEXT("RadiciAutoplay"));
 	FParse::Value(FCommandLine::Get(), TEXT("RadiciSpeed="), AutoplaySpeed);
 	FParse::Value(FCommandLine::Get(), TEXT("RadiciShots="), ShotFolder);
@@ -116,14 +113,7 @@ void ARadiciMissionController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 		}
 		Hud.Reset();
 	}
-	// Inside the Unreal editor these would outlive the game.
-	for (const TPair<FString, float>& Each : QualityBefore)
-	{
-		if (IConsoleVariable* Variable = IConsoleManager::Get().FindConsoleVariable(*Each.Key))
-		{
-			Variable->Set(Each.Value, ECVF_SetByCode);
-		}
-	}
+	Quality.Stop();
 	GAreScreenMessagesEnabled = true;
 	Super::EndPlay(EndPlayReason);
 }
@@ -361,7 +351,7 @@ void ARadiciMissionController::Tick(float DeltaSeconds)
 	{
 		return;
 	}
-	TickQuality(DeltaSeconds);
+	Quality.Tick(DeltaSeconds);
 	if (NoticeSeconds > 0.0f && (NoticeSeconds -= DeltaSeconds) <= 0.0f)
 	{
 		View->Notice = FText::GetEmpty();
@@ -414,97 +404,6 @@ void ARadiciMissionController::Tick(float DeltaSeconds)
 		break;
 	default:
 		break;
-	}
-}
-
-// The best picture this computer can draw at a good pace. It starts from the project's settings, or two steps down on a
-// graphics chip inside the processor, and goes down a step when a few seconds in a row are too slow. It never goes back
-// up, so nothing flickers between two looks.
-void ARadiciMissionController::TickQuality(float DeltaSeconds)
-{
-	struct FSetting
-	{
-		const TCHAR* Name;
-		int32 Value;
-	};
-	struct FStep
-	{
-		FSetting Settings[3];
-		float Lines;   // drawn at most; on a bigger screen the rest is filled in
-		float Finish;  // filled in at most; on an even bigger screen that picture is stretched
-	};
-	static const FStep Steps[] = {
-		{{{TEXT("r.AntiAliasingMethod"), 2}, {TEXT("r.Lumen.HardwareRayTracing"), 0}, {TEXT("r.RayTracing.Enable"), 0}}, 1080.0f, 2160.0f},
-		{{{TEXT("r.DynamicGlobalIlluminationMethod"), 0}, {TEXT("r.ReflectionMethod"), 2}, {nullptr, 0}}, 1080.0f, 1440.0f},
-		{{{TEXT("r.Shadow.Virtual.SMRT.RayCountDirectional"), 4}, {TEXT("r.Shadow.Virtual.SMRT.SamplesPerRayDirectional"), 2}, {TEXT("r.SSR.Quality"), 2}}, 800.0f, 1080.0f},
-		{{{TEXT("r.Shadow.Virtual.ResolutionLodBiasDirectional"), 1}, {TEXT("r.SSR.Quality"), 1}, {nullptr, 0}}, 650.0f, 1000.0f}};
-	constexpr int32 Last = UE_ARRAY_COUNT(Steps);
-	constexpr float Enough = 36.0f;  // frames a second
-
-	int32 Wanted = QualityFixed >= 0 ? FMath::Min(QualityFixed, Last) : FMath::Max(QualityStep, GRHIDeviceIsIntegrated ? 2 : 0);
-	QualityWait -= DeltaSeconds;
-#if WITH_EDITOR
-	if (GShaderCompilingManager && GShaderCompilingManager->IsCompiling())
-	{
-		QualityWait = 2.5f;  // the first start of all prepares the materials: slow, but only once
-		QualitySeconds = 0.0f;
-		QualityFrames = 0;
-	}
-#endif
-	if (QualityFixed < 0 && Wanted == QualityStep && QualityStep < Last && QualityWait <= 0.0f && DeltaSeconds < 0.12f)  // longer frames are loading, not drawing
-	{
-		QualitySeconds += DeltaSeconds;
-		++QualityFrames;
-		if (QualitySeconds > 2.5f)
-		{
-			if (QualityFrames < Enough * QualitySeconds)
-			{
-				++Wanted;
-				UE_LOG(LogRadici, Display, TEXT("Picture quality: %.0f frames a second are too few"), QualityFrames / QualitySeconds);
-			}
-			QualitySeconds = 0.0f;
-			QualityFrames = 0;
-		}
-	}
-	const auto Set = [this](const TCHAR* Name, float Value)
-	{
-		if (IConsoleVariable* Variable = IConsoleManager::Get().FindConsoleVariable(Name))
-		{
-			QualityBefore.FindOrAdd(Name, Variable->GetFloat());
-			Variable->Set(Value, ECVF_SetByCode);
-		}
-	};
-	while (QualityStep < Wanted)
-	{
-		for (const FSetting& Setting : Steps[QualityStep].Settings)
-		{
-			if (Setting.Name)
-			{
-				Set(Setting.Name, static_cast<float>(Setting.Value));
-			}
-		}
-		++QualityStep;
-		QualityWait = 2.5f;
-		UE_LOG(LogRadici, Display, TEXT("Picture quality: step %d down"), QualityStep);
-	}
-	FVector2D Window(0.0, 0.0);
-	if (QualityStep > 0 && GEngine && GEngine->GameViewport)
-	{
-		GEngine->GameViewport->GetViewportSize(Window);
-	}
-	if (Window.Y > 0.0)
-	{
-		const FStep& Step = Steps[QualityStep - 1];
-		const float Finish = FMath::Min(Step.Finish, static_cast<float>(Window.Y));
-		const float Percent = 100.0f * FMath::Min(Step.Lines / Finish, 1.0f);
-		const float Stretch = FMath::Max(100.0f * Finish / static_cast<float>(Window.Y), 40.0f);
-		if (!FMath::IsNearlyEqual(Percent, QualityPercent, 0.5f) || !FMath::IsNearlyEqual(Stretch, QualityStretch, 0.5f))
-		{
-			QualityPercent = Percent;
-			QualityStretch = Stretch;
-			Set(TEXT("r.ScreenPercentage"), Percent);
-			Set(TEXT("r.SecondaryScreenPercentage.GameViewport"), Stretch);
-		}
 	}
 }
 

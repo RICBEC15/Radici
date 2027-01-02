@@ -1,47 +1,47 @@
 #include "RadiciCharacterStage.h"
 
 #include "Radici.h"
-#include "RadiciBodyMesh.h"
+#include "RadiciArt.h"
+#include "RadiciCharacter.h"
 #include "RadiciCharacterEditorState.h"
+#include "RadiciPaint.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/DirectionalLightComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/SkyLightComponent.h"
 #include "Engine/GameViewportClient.h"
+#include "Engine/TextureCube.h"
 #include "Engine/World.h"
 #include "HAL/PlatformTime.h"
-#include "Materials/Material.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "ProceduralMeshComponent.h"
 #include "UObject/ConstructorHelpers.h"
 
 namespace
 {
-	constexpr float DraftCellSize = 1.0f;       // cm, while a slider moves
-	constexpr float FinalCellSize = 0.5f;       // cm, once it rests
-	constexpr double FinalDelaySeconds = 0.3;   // how long a slider must rest before the fine mesh
+	constexpr FRadiciDetail Draft = {1.2f, 0.60f, 6};  // while a slider moves
+	constexpr FRadiciDetail Fine = {0.6f, 0.22f, 1};   // once it rests
+	constexpr double RestSeconds = 0.3;         // how long a slider must rest before the fine one
 	constexpr float CameraFieldOfView = 32.0f;  // horizontal, in degrees
-	constexpr double StudioRadius = 1200.0;     // cm, floor and dome
+	constexpr double StudioRadius = 1200.0;     // cm, from the character to the wall
 	constexpr double FloorHeight = -0.1;        // just under the soles
-
-	// Unreal draws the side of a triangle from which its corners A, B, C run clockwise, that is the
-	// side (B - A) x (C - A) points away from. This adds the triangle so that it is seen from Facing.
-	void AddFacingTriangle(TArray<int32>& Triangles, const TArray<FVector>& Positions, int32 A, int32 B, int32 C, const FVector& Facing)
-	{
-		const FVector Cross = FVector::CrossProduct(Positions[B] - Positions[A], Positions[C] - Positions[A]);
-		Triangles.Add(A);
-		if (FVector::DotProduct(Cross, Facing) > 0.0)
-		{
-			Triangles.Add(C);
-			Triangles.Add(B);
-		}
-		else
-		{
-			Triangles.Add(B);
-			Triangles.Add(C);
-		}
-	}
+	constexpr float Exposure = 1.7f;            // for these lights, whatever is on the stage
 }
+
+/** A character being made on other threads, with all it takes. */
+struct FRadiciMaking
+{
+	TSharedPtr<FRadiciCharacterEditorState> State;  // for its table, which never changes
+	radici::character::Preset Preset;
+	uint32 Revision = 0;
+	bool bDraft = false;
+	std::atomic<bool> bGiveUp{false};
+
+	FRadiciCharacter Figure;
+	bool bMade = false;
+	double Milliseconds = 0.0;
+};
 
 ARadiciCharacterStage::ARadiciCharacterStage()
 {
@@ -52,11 +52,18 @@ ARadiciCharacterStage::ARadiciCharacterStage()
 	SceneRoot->SetMobility(EComponentMobility::Movable);
 	SetRootComponent(SceneRoot);
 
+	Ground = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("Ground"));
+	Ground->SetupAttachment(SceneRoot);
+	Ground->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	// The wall is only there to be seen: light comes in through it.
 	Backdrop = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("Backdrop"));
 	Backdrop->SetupAttachment(SceneRoot);
 	Backdrop->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	// The dome surrounds the lights' path, so it must not block them.
 	Backdrop->SetCastShadow(false);
+	Backdrop->bAffectDynamicIndirectLighting = false;
+	Backdrop->bAffectDistanceFieldLighting = false;
+	Backdrop->bVisibleInRayTracing = false;
+	Backdrop->SetLightingChannels(false, true, false);  // only the sky reaches it, so it looks as it is painted
 
 	Turntable = CreateDefaultSubobject<USceneComponent>(TEXT("Turntable"));
 	Turntable->SetupAttachment(SceneRoot);
@@ -64,29 +71,37 @@ ARadiciCharacterStage::ARadiciCharacterStage()
 	BodyMesh = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("BodyMesh"));
 	BodyMesh->SetupAttachment(Turntable);
 	BodyMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	HeadMesh = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("HeadMesh"));
+	HeadMesh->SetupAttachment(BodyMesh);
+	HeadMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Camera->SetupAttachment(SceneRoot);
 	Camera->SetFieldOfView(CameraFieldOfView);
 	Camera->PostProcessSettings.bOverride_MotionBlurAmount = true;
 	Camera->PostProcessSettings.MotionBlurAmount = 0.0f;
+	// Fixed, or pale skin would make the whole studio darker and dark skin brighter.
+	Camera->PostProcessSettings.bOverride_AutoExposureMinBrightness = true;
+	Camera->PostProcessSettings.bOverride_AutoExposureMaxBrightness = true;
+	Camera->PostProcessSettings.AutoExposureMinBrightness = Exposure;
+	Camera->PostProcessSettings.AutoExposureMaxBrightness = Exposure;
 
-	// A portrait setup: a warm key from the camera's left, a cool fill from its right, a rim from
-	// behind and a weak bounce from below. Only the key casts shadows. The camera looks along -X, so
-	// +Y is on the left of the screen.
-	KeyLight = MakeLight(TEXT("KeyLight"), FRotator(-35.0, -138.0, 0.0), 10.0f, FLinearColor(1.0f, 0.95f, 0.88f), true);
+	// A warm sun from the camera's left, a cool sky all around, a weak light from the other side so that no cheek is
+	// lost in the dark, and a rim from behind. The camera looks along -X, so +Y is on the left of the screen.
+	KeyLight = MakeLight(TEXT("KeyLight"), FRotator(-38.0, -141.0, 0.0), 6.5f, FLinearColor(1.0f, 0.94f, 0.86f), true);
 	KeyLight->SetForwardShadingPriority(1);  // the one light that counts where only one can
-	FillLight = MakeLight(TEXT("FillLight"), FRotator(-14.0, 135.0, 0.0), 3.5f, FLinearColor(0.86f, 0.91f, 1.0f), false);
-	RimLight = MakeLight(TEXT("RimLight"), FRotator(-39.0, -27.0, 0.0), 6.0f, FLinearColor(0.95f, 0.97f, 1.0f), false);
-	BounceLight = MakeLight(TEXT("BounceLight"), FRotator(73.0, 180.0, 0.0), 1.2f, FLinearColor(1.0f, 0.9f, 0.8f), false);
-
-	// The engine's plain material, tinted per surface through its Color parameter. The real skin, eye
-	// and hair materials come with the sculpted base bodies.
-	static ConstructorHelpers::FObjectFinder<UMaterialInterface> BasicShapeMaterial(TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
-	if (BasicShapeMaterial.Succeeded())
-	{
-		BaseMaterial = BasicShapeMaterial.Object;
-	}
+	KeyLight->SetLightSourceAngle(4.0f);
+	FillLight = MakeLight(TEXT("FillLight"), FRotator(-14.0, 135.0, 0.0), 0.4f, FLinearColor(0.86f, 0.91f, 1.0f), false);
+	RimLight = MakeLight(TEXT("RimLight"), FRotator(-36.0, 32.0, 0.0), 5.0f, FLinearColor(0.95f, 0.97f, 1.0f), true);
+	RimLight->SetSpecularScale(0.2f);  // or it turns hair white
+	SkyLight = CreateDefaultSubobject<USkyLightComponent>(TEXT("SkyLight"));
+	SkyLight->SetupAttachment(SceneRoot);
+	SkyLight->SetMobility(EComponentMobility::Movable);
+	static ConstructorHelpers::FObjectFinder<UTextureCube> Even(TEXT("/Engine/EngineResources/GrayLightTextureCube.GrayLightTextureCube"));
+	SkyLight->SourceType = ESkyLightSourceType::SLS_SpecifiedCubemap;
+	SkyLight->Cubemap = Even.Object;
+	SkyLight->SetLightColor(FLinearColor(0.84f, 0.92f, 1.0f));
+	SkyLight->SetIntensity(1.6f);
 }
 
 UDirectionalLightComponent* ARadiciCharacterStage::MakeLight(FName ComponentName, const FRotator& Direction, float Lux, const FLinearColor& LightColor, bool bShadows)
@@ -104,14 +119,28 @@ UDirectionalLightComponent* ARadiciCharacterStage::MakeLight(FName ComponentName
 void ARadiciCharacterStage::SetEditorState(TSharedPtr<FRadiciCharacterEditorState> InState)
 {
 	EditorState = InState;
-	BuiltRevision = 0;
-	bFinalPending = false;
+}
+
+bool ARadiciCharacterStage::IsAtRest() const
+{
+	return EditorState.IsValid() && Shown.IsValid() && !Making.IsValid() && Shown->Revision == EditorState->GetRevision() && !Shown->bDraft;
 }
 
 void ARadiciCharacterStage::BeginPlay()
 {
 	Super::BeginPlay();
 	BuildBackdrop();
+}
+
+void ARadiciCharacterStage::EndPlay(const EEndPlayReason::Type Reason)
+{
+	if (Making.IsValid())
+	{
+		Making->bGiveUp = true;
+		MakingTask.Wait();
+		Making.Reset();
+	}
+	Super::EndPlay(Reason);
 }
 
 void ARadiciCharacterStage::Tick(float DeltaSeconds)
@@ -122,107 +151,156 @@ void ARadiciCharacterStage::Tick(float DeltaSeconds)
 		return;
 	}
 
-	const uint32 StateRevision = EditorState->GetRevision();
-	if (StateRevision != BuiltRevision)
+	KeepUp();
+	if (Shown.IsValid())
 	{
-		BuiltRevision = StateRevision;
-		const bool bDraft = EditorState->WasLastChangeContinuous();
-		BuildBody(bDraft ? DraftCellSize : FinalCellSize);
-		bFinalPending = bDraft;
+		FRadiciPuppet& Puppet = Shown->Figure.Puppet;
+		Puppet.Update(DeltaSeconds);
+		Shown->Figure.Show(*BodyMesh, *HeadMesh);
+		HeadMoved = FMath::VInterpTo(HeadMoved, Puppet.Move(ERadiciBone::Head).TransformPosition(HeadCenter) - HeadCenter, DeltaSeconds, 1.5f);
 	}
-	else if (bFinalPending && FPlatformTime::Seconds() - EditorState->GetLastChangeTime() > FinalDelaySeconds)
-	{
-		BuildBody(FinalCellSize);
-		bFinalPending = false;
-	}
-
 	Turntable->SetRelativeRotation(FRotator(0.0, EditorState->GetModelYaw(), 0.0));
 	UpdateCamera(DeltaSeconds);
 }
 
 void ARadiciCharacterStage::BuildBackdrop()
 {
-	const TArray<FVector2D> NoUVs;
-	const TArray<FLinearColor> NoColors;
-	const TArray<FProcMeshTangent> NoTangents;
-	const FVector Center(0.0, 0.0, FloorHeight);
 	constexpr int32 Segments = 96;
-
-	// Section 0: the floor, a dark disc.
+	const FVector Center(0.0, 0.0, FloorHeight);
+	// Rings of points, each with one point more than it needs, drawn from the side their normals look to.
+	const auto Spread = [&Center](UProceduralMeshComponent& Target, int32 Rings, TFunctionRef<void(double Part, const FVector& Way, FVector& Point, FVector& Normal, FLinearColor& Color)> Place)
 	{
-		TArray<FVector> Positions;
-		TArray<FVector> Normals;
-		TArray<int32> Triangles;
-		Positions.Add(Center);
-		Normals.Add(FVector::UpVector);
-		for (int32 Segment = 0; Segment < Segments; ++Segment)
-		{
-			const double Angle = 2.0 * UE_DOUBLE_PI * static_cast<double>(Segment) / Segments;
-			Positions.Add(Center + FVector(StudioRadius * FMath::Cos(Angle), StudioRadius * FMath::Sin(Angle), 0.0));
-			Normals.Add(FVector::UpVector);
-		}
-		for (int32 Segment = 0; Segment < Segments; ++Segment)
-		{
-			AddFacingTriangle(Triangles, Positions, 0, 1 + Segment, 1 + (Segment + 1) % Segments, FVector::UpVector);
-		}
-		Backdrop->CreateMeshSection_LinearColor(0, Positions, Triangles, Normals, NoUVs, NoColors, NoTangents, false);
-		Backdrop->SetMaterial(0, GetSectionMaterial(BackdropMaterials, 0, FLinearColor(0.07f, 0.07f, 0.075f)));
-	}
-
-	// Section 1: the dome, a half sphere seen from inside, so the background is lit like a studio wall.
-	{
-		constexpr int32 Rings = 24;
-		TArray<FVector> Positions;
-		TArray<FVector> Normals;
+		TArray<FVector> Points, Normals;
+		TArray<FVector2D> UVs;
+		TArray<FLinearColor> Colors;
+		TArray<FProcMeshTangent> Tangents;
 		TArray<int32> Triangles;
 		for (int32 Ring = 0; Ring <= Rings; ++Ring)
 		{
-			const double Elevation = 0.5 * UE_DOUBLE_PI * static_cast<double>(Ring) / Rings;
 			for (int32 Segment = 0; Segment <= Segments; ++Segment)
 			{
-				const double Azimuth = 2.0 * UE_DOUBLE_PI * static_cast<double>(Segment) / Segments;
-				const FVector Outward(FMath::Cos(Elevation) * FMath::Cos(Azimuth), FMath::Cos(Elevation) * FMath::Sin(Azimuth), FMath::Sin(Elevation));
-				Positions.Add(Center + Outward * StudioRadius);
-				Normals.Add(-Outward);
+				const double Angle = UE_DOUBLE_TWO_PI * Segment / Segments;
+				FVector Point, Normal;
+				FLinearColor Color;
+				Place(Ring / static_cast<double>(Rings), FVector(FMath::Cos(Angle), FMath::Sin(Angle), 0.0), Point, Normal, Color);
+				Points.Add(Center + Point);
+				Normals.Add(Normal);
+				UVs.Add(FVector2D(Point.X, Point.Y) / 150.0);
+				Color.A = 0.0f;
+				Colors.Add(Color);
+				Tangents.Add(FProcMeshTangent(FVector::XAxisVector, false));
 			}
 		}
-		const int32 RowLength = Segments + 1;
-		for (int32 Ring = 0; Ring < Rings; ++Ring)
+		constexpr int32 Row = Segments + 1;
+		for (int32 Corner = 0; Corner < Rings * Row; ++Corner)
 		{
-			for (int32 Segment = 0; Segment < Segments; ++Segment)
+			if (Corner % Row < Segments)
 			{
-				const int32 Corner = Ring * RowLength + Segment;
-				const FVector Inward = (Center - Positions[Corner]).GetSafeNormal();
-				AddFacingTriangle(Triangles, Positions, Corner, Corner + 1, Corner + RowLength + 1, Inward);
-				AddFacingTriangle(Triangles, Positions, Corner, Corner + RowLength + 1, Corner + RowLength, Inward);
+				Triangles.Append({Corner, Corner + 1, Corner + Row, Corner + 1, Corner + Row + 1, Corner + Row});
 			}
 		}
-		Backdrop->CreateMeshSection_LinearColor(1, Positions, Triangles, Normals, NoUVs, NoColors, NoTangents, false);
-		Backdrop->SetMaterial(1, GetSectionMaterial(BackdropMaterials, 1, FLinearColor(0.20f, 0.205f, 0.215f)));
-	}
+		Target.CreateMeshSection_LinearColor(0, Points, Triangles, Normals, UVs, Colors, Tangents, false, false);
+	};
+	// The grain of earth, without its shine.
+	const auto Dull = [this](float Detail)
+	{
+		UMaterialInterface* Earth = RadiciArt::Material(TEXT("MI_Earth"));
+		UMaterialInstanceDynamic* Look = Earth ? UMaterialInstanceDynamic::Create(Earth, this) : nullptr;
+		if (Look)
+		{
+			Look->SetScalarParameterValue(TEXT("DetailAmount"), Detail);
+			Look->SetScalarParameterValue(TEXT("NormalAmount"), Detail);
+			Look->SetScalarParameterValue(TEXT("RoughnessAdd"), 1.0f);
+			Look->SetScalarParameterValue(TEXT("Specular"), 0.0f);
+		}
+		return Look;
+	};
+
+	// The ground: earth, lost in the dark away from the character.
+	Spread(*Ground, 28, [](double Part, const FVector& Way, FVector& Point, FVector& Normal, FLinearColor& Color)
+	{
+		Point = Way * StudioRadius * Part * Part;
+		Normal = FVector::UpVector;
+		Color = RadiciPaint::Coded(FMath::Lerp(FLinearColor(0.125f, 0.094f, 0.068f), FLinearColor(0.0125f, 0.0110f, 0.0098f), static_cast<float>(FMath::SmoothStep(80.0, 700.0, Point.Size()))));
+	});
+	Ground->SetMaterial(0, Dull(1.0f));
+
+	// The wall: a half sphere seen from inside. It rises from the ground as dark as that, with some light on it behind the character.
+	Spread(*Backdrop, 32, [](double Part, const FVector& Way, FVector& Point, FVector& Normal, FLinearColor& Color)
+	{
+		const double Up = 0.5 * UE_DOUBLE_PI * Part;
+		const FVector Out = Way * FMath::Cos(Up) + FVector(0.0, 0.0, FMath::Sin(Up));
+		Point = Out * StudioRadius;
+		Normal = FMath::Lerp(FVector::UpVector, -Out, FMath::SmoothStep(0.0, 0.24, Up)).GetSafeNormal();
+		const double Off = FMath::Acos(FMath::Clamp(FVector::DotProduct(Out, FVector(-0.985, 0.0, 0.174)), -1.0, 1.0));
+		const double Lit = FMath::Exp(-FMath::Square(Off / 0.42)) * FMath::SmoothStep(-0.05, 0.22, Up);
+		Color = RadiciPaint::Coded(FMath::Lerp(FLinearColor(0.115f, 0.104f, 0.094f), FLinearColor(0.46f, 0.41f, 0.36f), static_cast<float>(Lit)));
+	});
+	Backdrop->SetMaterial(0, Dull(0.0f));
 }
 
-void ARadiciCharacterStage::BuildBody(float CellSize)
+void ARadiciCharacterStage::KeepUp()
 {
-	radici::character::BuildOptions Options;
-	Options.cell = CellSize;
-	Options.parallel_for = RadiciMakeParallelFor();
-
-	const double StartSeconds = FPlatformTime::Seconds();
-	const radici::character::BodyMesh Built = radici::character::build_body(EditorState->Table(), EditorState->CurrentPreset(), Options);
-	const double BuildMilliseconds = (FPlatformTime::Seconds() - StartSeconds) * 1000.0;
-
-	const int32 TriangleCount = RadiciFillBodyMesh(*BodyMesh, Built, [this](int32 Surface, const FLinearColor& SurfaceColor) -> UMaterialInterface*
+	if (Making.IsValid() && MakingTask.IsCompleted())
 	{
-		return GetSectionMaterial(BodyMaterials, Surface, SurfaceColor);
+		if (Making->bMade)
+		{
+			Present(Making.ToSharedRef());
+		}
+		Making.Reset();
+	}
+	const uint32 Wanted = EditorState->GetRevision();
+	if (Making.IsValid())
+	{
+		// The fine one of something that has changed meanwhile is not worth waiting for.
+		Making->bGiveUp = Making->bGiveUp || (!Making->bDraft && Making->Revision != Wanted);
+		return;
+	}
+	const bool bResting = !EditorState->WasLastChangeContinuous() || FPlatformTime::Seconds() - EditorState->GetLastChangeTime() > RestSeconds;
+	const bool bCurrent = Shown.IsValid() && Shown->Revision == Wanted;
+	if (bCurrent && (!Shown->bDraft || !bResting))
+	{
+		return;
+	}
+	Making = MakeShared<FRadiciMaking>();
+	Making->State = EditorState;
+	Making->Preset = EditorState->CurrentPreset();
+	Making->Revision = Wanted;
+	Making->bDraft = !bCurrent && !bResting;
+	MakingTask = UE::Tasks::Launch(TEXT("Radici.Character"), [Work = Making]()
+	{
+		const double Start = FPlatformTime::Seconds();
+		Work->bMade = Work->Figure.Make(Work->State->Table(), Work->Preset, Work->bDraft ? Draft : Fine, &Work->bGiveUp);
+		Work->Milliseconds = 1000.0 * (FPlatformTime::Seconds() - Start);
 	});
+}
 
-	const radici::character::Layout& BodyLayout = Built.layout;
-	HeadCenter = FVector(BodyLayout.head_center.x, BodyLayout.head_center.y, BodyLayout.head_center.z);
-	FigureHeight = FMath::Max(BodyLayout.height, 100.0f);
-	HeadHeight = FMath::Max(BodyLayout.head_height, 15.0f);
+void ARadiciCharacterStage::Present(const TSharedRef<FRadiciMaking>& Made)
+{
+	const double Start = FPlatformTime::Seconds();
+	FRadiciCharacter& Figure = Made->Figure;
+	if (Shown.IsValid())
+	{
+		Figure.Puppet.Continue(Shown->Figure.Puppet);
+	}
+	else
+	{
+		Figure.Puppet.Snap();
+		Figure.Puppet.Update(0.0f);
+	}
+	Figure.Fill(*BodyMesh, *HeadMesh);
 
-	UE_LOG(LogRadici, Verbose, TEXT("Body with %.1f cm cells: %d triangles in %.0f ms"), CellSize, TriangleCount, BuildMilliseconds);
+	const radici::character::Layout& Layout = Figure.GetLayout();
+	HeadCenter = FVector(Layout.head_center.x, Layout.head_center.y, Layout.head_center.z);
+	FigureHeight = FMath::Max(Layout.height, 100.0f);
+	HeadHeight = FMath::Max(Layout.head_height, 15.0f);
+	if (!Shown.IsValid())
+	{
+		HeadMoved = Figure.Puppet.Move(ERadiciBone::Head).TransformPosition(HeadCenter) - HeadCenter;
+	}
+	Shown = Made;
+	++Builds;
+	UE_LOG(LogRadici, Verbose, TEXT("%s character: %d triangles in %.0f ms, and %.0f ms to show them"), Made->bDraft ? TEXT("Draft") : TEXT("Fine"), Figure.CountTriangles(), Made->Milliseconds, 1000.0 * (FPlatformTime::Seconds() - Start));
 }
 
 void ARadiciCharacterStage::UpdateCamera(float DeltaSeconds)
@@ -252,8 +330,8 @@ void ARadiciCharacterStage::UpdateCamera(float DeltaSeconds)
 	const double ZoomAmount = FMath::Clamp(static_cast<double>(SmoothedZoom), 0.0, 1.0);
 	const double ViewDistance = FullDistance * FMath::Pow(FaceDistance / FullDistance, ZoomAmount);
 
-	const FVector BodyAim(0.0, 0.0, static_cast<double>(FigureHeight) * 0.5);
-	const FVector FaceAim = Turntable->GetComponentTransform().TransformPosition(HeadCenter);
+	const FVector BodyAim = GetActorLocation() + FVector(0.0, 0.0, static_cast<double>(FigureHeight) * 0.5);
+	const FVector FaceAim = Turntable->GetComponentTransform().TransformPosition(HeadCenter + HeadMoved);
 	const FVector Aim = FMath::Lerp(BodyAim, FaceAim, FMath::SmoothStep(0.0, 1.0, ZoomAmount));
 
 	const FRotator ViewRotation(static_cast<double>(EditorState->GetCameraPitch()), 180.0, 0.0);
@@ -264,22 +342,4 @@ void ARadiciCharacterStage::UpdateCamera(float DeltaSeconds)
 	FVector ViewLocation = Aim - ViewQuat.GetForwardVector() * ViewDistance - ViewQuat.GetRightVector() * SideShift;
 	ViewLocation.Z = FMath::Max(ViewLocation.Z, 10.0);
 	Camera->SetWorldLocationAndRotation(ViewLocation, ViewRotation);
-}
-
-UMaterialInstanceDynamic* ARadiciCharacterStage::GetSectionMaterial(TArray<TObjectPtr<UMaterialInstanceDynamic>>& Pool, int32 Slot, const FLinearColor& BaseColor)
-{
-	static const FName ColorParameter(TEXT("Color"));
-	while (Pool.Num() <= Slot)
-	{
-		Pool.Add(nullptr);
-	}
-	UMaterialInstanceDynamic* Instance = Pool[Slot];
-	if (!Instance)
-	{
-		UMaterialInterface* Parent = BaseMaterial ? BaseMaterial.Get() : static_cast<UMaterialInterface*>(UMaterial::GetDefaultMaterial(MD_Surface));
-		Instance = UMaterialInstanceDynamic::Create(Parent, this);
-		Pool[Slot] = Instance;
-	}
-	Instance->SetVectorParameterValue(ColorParameter, BaseColor);
-	return Instance;
 }
