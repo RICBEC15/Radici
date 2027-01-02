@@ -272,7 +272,7 @@ void SRadiciCharacterEditor::Construct(const FArguments& InArgs)
 					[
 						SNew(SHorizontalBox)
 						+ SHorizontalBox::Slot()
-						.FillWidth(1.0f)
+						.FillWidth(1.3f)  // the longest word
 						.Padding(FMargin(0.0f, 0.0f, 4.0f, 0.0f))
 						[
 							MakeButton(FText::FromString(TEXT("Randomize")), [this]()
@@ -370,17 +370,6 @@ void SRadiciCharacterEditor::Construct(const FArguments& InArgs)
 						.AutoWrapText(true)
 						.Font(RadiciEditorLook::Font(9.0f, true))
 						.ColorAndOpacity(FSlateColor(RadiciEditorLook::AlertColor))
-					]
-
-					+ SVerticalBox::Slot()
-					.AutoHeight()
-					.Padding(FMargin(0.0f, 6.0f, 8.0f, 0.0f))
-					[
-						SNew(STextBlock)
-						.Text(FText::FromString(TEXT("Placeholder body: the sculpted base bodies, skin, eyes and hair will replace it. The sliders, presets and adult-only limits stay.")))
-						.AutoWrapText(true)
-						.Font(RadiciEditorLook::Font(8.0f))
-						.ColorAndOpacity(FSlateColor(RadiciEditorLook::DimColor))
 					]
 				]
 			]

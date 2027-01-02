@@ -1,10 +1,14 @@
 // Tests for the character core. Run with the path to data/character/params.json.
 
 #include "radici/character/body.hpp"
+#include "radici/character/hair.hpp"
 #include "radici/character/intimacy.hpp"
 #include "radici/character/json.hpp"
 #include "radici/character/params.hpp"
 
+#include "../src/head.hpp"
+
+#include <algorithm>
 #include <atomic>
 #include <cmath>
 #include <cstdio>
@@ -194,16 +198,21 @@ struct MeshSummary {
     int bad_numbers = 0;
     int bad_indices = 0;
     double checksum = 0.0;
+    float open_lo = 1e9f;     // the heights between which the open edges lie
+    float open_hi = -1e9f;
 };
 
 // Welds the body sections by exact position, then checks that every edge has as many partners
 // running the other way (closed, consistently oriented) and that the volume is positive (outwards).
 // Surface nets may pinch where two surfaces touch inside one cell (fingers, hair over the ears);
 // that is harmless for drawing, so it is counted but not an error.
-MeshSummary summarize(const BodyMesh& mesh) {
+// The volume of a closed mesh is the same from wherever it is measured; that of an open one only makes
+// sense from the height of its opening.
+MeshSummary summarize(const BodyMesh& mesh, float volume_from = 0.0f) {
     MeshSummary summary;
     std::map<std::tuple<float, float, float>, uint32_t> weld;
     std::map<std::pair<uint32_t, uint32_t>, int> edges;
+    std::vector<float> heights;  // of each welded point
     for (const MeshSection& section : mesh.sections) {
         const bool eye = section.surface == Surface::Sclera || section.surface == Surface::Iris || section.surface == Surface::Pupil;
         std::vector<uint32_t> ids(section.positions.size());
@@ -212,7 +221,10 @@ MeshSummary summarize(const BodyMesh& mesh) {
             const Vec3 n = section.normals[v];
             if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z) || !std::isfinite(n.x)) ++summary.bad_numbers;
             summary.checksum += double(p.x) * 1.3 + double(p.y) * 1.7 + double(p.z) * 1.9;
-            if (!eye) ids[v] = weld.emplace(std::make_tuple(p.x, p.y, p.z), uint32_t(weld.size())).first->second;
+            if (eye) continue;
+            const auto [place, added] = weld.emplace(std::make_tuple(p.x, p.y, p.z), uint32_t(weld.size()));
+            if (added) heights.push_back(p.z);
+            ids[v] = place->second;
         }
         for (size_t i = 0; i + 2 < section.indices.size(); i += 3) {
             const uint32_t a = section.indices[i];
@@ -224,9 +236,9 @@ MeshSummary summarize(const BodyMesh& mesh) {
             }
             ++summary.triangles;
             if (eye) continue;
-            const Vec3 pa = section.positions[a];
-            const Vec3 pb = section.positions[b];
-            const Vec3 pc = section.positions[c];
+            const Vec3 pa = section.positions[a] - Vec3{0.0f, 0.0f, volume_from};
+            const Vec3 pb = section.positions[b] - Vec3{0.0f, 0.0f, volume_from};
+            const Vec3 pc = section.positions[c] - Vec3{0.0f, 0.0f, volume_from};
             summary.volume += double(dot(pa, cross(pb, pc))) / 6.0;
             const uint32_t wa = ids[a], wb = ids[b], wc = ids[c];
             for (const auto& e : {std::make_pair(wa, wb), std::make_pair(wb, wc), std::make_pair(wc, wa)}) ++edges[e];
@@ -235,10 +247,24 @@ MeshSummary summarize(const BodyMesh& mesh) {
     for (const auto& [edge, count] : edges) {
         const auto back = edges.find({edge.second, edge.first});
         const int partners = back == edges.end() ? 0 : back->second;
-        if (partners != count) ++summary.open_edges;
-        else if (count > 1) ++summary.pinched_edges;
+        if (partners != count) {
+            ++summary.open_edges;
+            for (const uint32_t end : {edge.first, edge.second}) {
+                summary.open_lo = std::min(summary.open_lo, heights[end]);
+                summary.open_hi = std::max(summary.open_hi, heights[end]);
+            }
+        } else if (count > 1) {
+            ++summary.pinched_edges;
+        }
     }
     return summary;
+}
+
+// The sliders as they come, all at their lowest (0) or all at their highest (1).
+Preset at_end(const ParamTable& table, const CharacterDef& who, int end) {
+    Preset preset = default_preset(table, who);
+    for (size_t s = 0; end >= 0 && s < table.sliders.size(); ++s) preset.values[s] = end ? who.ranges[s].max : who.ranges[s].min;
+    return preset;
 }
 
 void test_mesh(const ParamTable& table) {
@@ -266,6 +292,170 @@ void test_mesh(const ParamTable& table) {
             has_hair = has_hair || section.surface == Surface::Hair;
         }
         EXPECT(has_eyes && has_cloth && has_hair, "%s: eyes %d cloth %d hair %d", who.id.c_str(), has_eyes, has_cloth, has_hair);
+    }
+}
+
+// The body for a host that dresses it: two grids, every point painted, and no open edge but the seam
+// at the bottom of the neck.
+void test_painted_body(const ParamTable& table) {
+    for (const CharacterDef& who : table.characters) {
+        for (int end = -1; end < 2; ++end) {
+            const Preset preset = at_end(table, who, end);
+            BuildOptions options;
+            options.cell = 1.0f;
+            options.parallel_for = pool();
+            const MeshSummary plain = summarize(build_body(table, preset, options));
+            options.head_cell = 0.4f;
+            const BodyMesh mesh = build_body(table, preset, options);
+            const float neck = mesh.layout.joints.neck.z;
+            const MeshSummary painted = summarize(mesh, neck);
+            EXPECT(painted.bad_numbers == 0 && painted.bad_indices == 0, "%s %d: %d bad numbers, %d bad indices", who.id.c_str(), end,
+                   painted.bad_numbers, painted.bad_indices);
+            EXPECT(painted.open_edges > 0 && painted.open_lo > neck - 4.0f && painted.open_hi < neck + 3.0f,
+                   "%s %d: %d open edges from %.1f to %.1f cm, the neck is at %.1f", who.id.c_str(), end, painted.open_edges, double(painted.open_lo),
+                   double(painted.open_hi), double(neck));
+            // Without the solid hair and beard it is a little smaller than the plain body, never much.
+            EXPECT(painted.volume > 0.95 * plain.volume && painted.volume < 1.02 * plain.volume, "%s %d: %.1f litres painted, %.1f plain",
+                   who.id.c_str(), end, painted.volume / 1000.0, plain.volume / 1000.0);
+            int bad_colors = 0;
+            for (const MeshSection& section : mesh.sections) {
+                EXPECT(section.surface != Surface::Hair, "%s %d: solid hair on a painted body", who.id.c_str(), end);
+                EXPECT(section.colors.size() == section.positions.size(), "%s %d: %zu colors for %zu points", who.id.c_str(), end,
+                       section.colors.size(), section.positions.size());
+                for (const LinearColor& c : section.colors) {
+                    for (const float part : {c.r, c.g, c.b}) bad_colors += std::isfinite(part) && part >= 0.0f && part <= 1.5f ? 0 : 1;
+                }
+            }
+            EXPECT(bad_colors == 0, "%s %d: %d bad colors", who.id.c_str(), end, bad_colors);
+        }
+    }
+}
+
+// Long ears are the thinnest thing on a head: the grid must not cut their tips.
+void test_ears(const ParamTable& table) {
+    for (const CharacterDef& who : table.characters) {
+        if (!who.elf) continue;
+        for (int end = -1; end < 2; ++end) {
+            const Preset preset = at_end(table, who, end);
+            float top[2] = {0.0f, 0.0f};
+            for (int pass = 0; pass < 2; ++pass) {
+                BuildOptions options;
+                options.cell = 1.0f;
+                options.head_cell = pass ? 0.10f : 0.22f;
+                options.parallel_for = pool();
+                const BodyMesh mesh = build_body(table, preset, options);
+                const Vec3 tip_way = normalized(Vec3{-0.35f, 0.25f, 0.90f});
+                float best = -1e9f;
+                for (const MeshSection& section : mesh.sections) {
+                    if (section.surface != Surface::Skin) continue;
+                    for (const Vec3& p : section.positions) {
+                        if (p.y > 0.30f * mesh.layout.head_height && p.z > mesh.layout.joints.neck.z) best = std::max(best, dot(p, tip_way));
+                    }
+                }
+                top[pass] = best;
+            }
+            EXPECT(std::fabs(top[0] - top[1]) < 0.12f, "%s %d: the tip of an ear is at %.2f cm, and at %.2f cm in a finer grid", who.id.c_str(), end,
+                   double(top[0]), double(top[1]));
+        }
+    }
+}
+
+float strand_length(const Hair& hair, const Strand& strand) {
+    float sum = 0.0f;
+    for (int k = 1; k < strand.count; ++k) sum += length(hair.points[size_t(strand.first + k)].at - hair.points[size_t(strand.first + k - 1)].at);
+    return sum;
+}
+
+int count_kind(const Hair& hair, StrandKind kind) {
+    int count = 0;
+    for (const Strand& strand : hair.strands) count += strand.kind == kind ? 1 : 0;
+    return count;
+}
+
+void test_hair(const ParamTable& table) {
+    for (const CharacterDef& who : table.characters) {
+        for (int end = -1; end < 2; ++end) {
+            const Preset preset = at_end(table, who, end);
+            HairOptions options;
+            const Hair serial = grow_hair(table, preset, options);
+            options.parallel_for = pool();
+            const Hair hair = grow_hair(table, preset, options);
+            bool same = serial.strands.size() == hair.strands.size() && serial.points.size() == hair.points.size();
+            for (size_t p = 0; same && p < hair.points.size(); ++p) same = length(serial.points[p].at - hair.points[p].at) == 0.0f;
+            EXPECT(same, "%s %d: threads changed the hair", who.id.c_str(), end);
+
+            // Strands are whole, outside of the body, and leave the eyes and the mouth free.
+            const HairGround ground(table, preset);
+            const Head& head = ground.head();
+            int broken = 0, inside = 0, over_face = 0;
+            for (const Strand& strand : hair.strands) {
+                if (strand.count < 2 || strand.first < 0 || size_t(strand.first + strand.count) > hair.points.size() || !(strand.width > 0.0f)) {
+                    ++broken;
+                    continue;
+                }
+                if (strand.kind != StrandKind::Scalp && strand.kind != StrandKind::Beard) continue;
+                for (int k = 0; k < strand.count; ++k) {
+                    const StrandPoint& point = hair.points[size_t(strand.first + k)];
+                    if (!std::isfinite(point.at.x + point.at.y + point.at.z + point.out.x + point.out.y + point.out.z)) ++broken;
+                    if (ground.distance(point.at) < -0.25f) ++inside;
+                    const Vec3 q = head.to_local(point.at);
+                    const bool eye = q.x > 5.0f && std::fabs(std::fabs(q.y) - head.eye_y) < 1.3f && std::fabs(q.z - 0.3f) < 0.8f;
+                    over_face += eye || head.mouth(q) > 0.5f ? 1 : 0;
+                }
+            }
+            EXPECT(broken == 0, "%s %d: %d broken strands", who.id.c_str(), end, broken);
+            EXPECT(inside == 0, "%s %d: %d points inside the body", who.id.c_str(), end, inside);
+            EXPECT(over_face == 0, "%s %d: %d points over the eyes or the mouth", who.id.c_str(), end, over_face);
+            EXPECT(count_kind(hair, StrandKind::Scalp) > 500 && count_kind(hair, StrandKind::Brow) > 100 && count_kind(hair, StrandKind::Lash) > 60,
+                   "%s %d: %d on the head, %d brows, %d lashes", who.id.c_str(), end, count_kind(hair, StrandKind::Scalp),
+                   count_kind(hair, StrandKind::Brow), count_kind(hair, StrandKind::Lash));
+            EXPECT((count_kind(hair, StrandKind::Beard) > 300) == (!who.elf && end != 0), "%s %d: %d strands of beard", who.id.c_str(), end,
+                   count_kind(hair, StrandKind::Beard));
+
+            // Coarse hair keeps its strands where they are, only fewer.
+            options.sparse = 3;
+            const Hair sparse = grow_hair(table, preset, options);
+            const double part = double(count_kind(sparse, StrandKind::Scalp)) / double(count_kind(hair, StrandKind::Scalp));
+            EXPECT(part > 0.2 && part < 0.5, "%s %d: every third strand gives %.2f of them", who.id.c_str(), end, part);
+            int moved = 0;
+            size_t next = 0;
+            for (const Strand& strand : sparse.strands) {
+                const Vec3 root = sparse.points[size_t(strand.first)].at;
+                while (next < hair.strands.size() && length(hair.points[size_t(hair.strands[next].first)].at - root) > 0.0f) ++next;
+                moved += next == hair.strands.size() ? 1 : 0;
+            }
+            EXPECT(moved == 0, "%s %d: %d strands moved", who.id.c_str(), end, moved);
+        }
+
+        // The slider makes the hair longer, and long hair stays out of the clothes.
+        float before = 0.0f;
+        for (const float slider : {0.0f, 0.25f, 0.5f, 0.75f, 1.0f}) {
+            Preset preset = default_preset(table, who);
+            preset.values[size_t(table.slider_index("hair_length"))] = slider;
+            HairOptions options;
+            options.parallel_for = pool();
+            const float shoulders = body_layout(table, preset).joints.shoulder.z + 4.0f;
+            options.clear_of_clothes = [shoulders](Vec3 p) {
+                const float from_middle = std::sqrt(p.x * p.x + p.y * p.y);
+                if (p.z > shoulders || from_middle > 24.0f || from_middle < 0.01f) return p;
+                return Vec3{p.x * 24.0f / from_middle, p.y * 24.0f / from_middle, p.z};
+            };
+            const Hair hair = grow_hair(table, preset, options);
+            float longest = 0.0f;
+            int in_clothes = 0;
+            for (const Strand& strand : hair.strands) {
+                if (strand.kind != StrandKind::Scalp) continue;
+                longest = std::max(longest, strand_length(hair, strand));
+                for (int k = 0; k < strand.count; ++k) {
+                    const Vec3 p = hair.points[size_t(strand.first + k)].at;
+                    in_clothes += p.z < shoulders && p.x * p.x + p.y * p.y < 23.9f * 23.9f ? 1 : 0;
+                }
+            }
+            EXPECT(longest > before * 1.2f && longest < 90.0f, "%s: %.1f cm at %.2f, %.1f before", who.id.c_str(), double(longest), double(slider),
+                   double(before));
+            EXPECT(in_clothes == 0, "%s: %d points of hair in the clothes at %.2f", who.id.c_str(), in_clothes, double(slider));
+            before = longest;
+        }
     }
 }
 
@@ -422,6 +612,9 @@ int main(int argc, char** argv) {
     test_adult_limits(loaded.table);
     test_joints(loaded.table);
     test_mesh(loaded.table);
+    test_painted_body(loaded.table);
+    test_ears(loaded.table);
+    test_hair(loaded.table);
     test_every_slider_matters(loaded.table);
     test_block_skipping(loaded.table);
     test_intimacy(loaded.table);

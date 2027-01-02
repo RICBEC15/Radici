@@ -20,6 +20,11 @@ choose *Generate Visual Studio project files*, open `Radici.sln` and build `Radi
 
 ## The character editor
 
+![The creation screen with the Immortal](../docs/images/creation-screen-immortal.png)
+
+More pictures: [Saelith](../docs/images/creation-screen-saelith.png), [both faces](../docs/images/creation-screen-faces.png),
+[both with all the sliders at their lowest, where they start, and at their highest](../docs/images/creation-screen-sliders.png).
+
 - **The Immortal / Saelith, the elf**: switch character. Each keeps its own sliders while you switch.
 - **Name**, then the sliders by group: overall, torso, arms and legs, head and neck, eyes, nose and
   mouth, colors, hair, the elf features and, after Ctrl+S, the intimate sliders. Every slider spans only the range allowed for that
@@ -41,11 +46,28 @@ choose *Generate Visual Studio project files*, open `Radici.sln` and build `Radi
 - On the stage: drag with the mouse to turn the body and tilt the view, use the wheel to zoom from the
   whole body to the face, or press **Whole body** and **Face**.
 
-While a slider moves, the body is rebuilt as a quick 1 cm draft; when it rests it is rebuilt at 0.5 cm.
+Both characters look as in the missions: painted skin, eyes, hair and brows, hands with fingers, and hide
+clothes cut to their measure. The Immortal has his beard, the tunic and the fur; Saelith a pale fringed
+dress, a deer cape with a collar of winter fur, leg wraps and shoes. They stand at ease and breathe, on bare
+earth in front of a dark wall. The code makes all of it from the sliders, so clothes and hair follow every one.
 
-The body is a **placeholder**: a smooth figure made of simple shapes, in the engine's plain material.
-The sculpted base bodies, the skin, eye and hair materials, and the morph targets (architecture doc
-12.1 to 12.3) replace it later; the sliders, presets and limits stay.
+While a slider moves, the character is made again as a quick coarse draft; when it rests, as a fine one.
+Both are made on other threads, so the screen never waits. The picture finds the quality this computer can
+draw at a good pace, as in the missions (below).
+
+Still to come: sculpted base bodies with morph targets, pores and wrinkles, faces that move (architecture
+doc 12.1 to 12.3). The sliders, presets and limits stay.
+
+Unattended check, standalone: `UnrealEditor.exe Radici.uproject -game -RadiciTour -RadiciShots=<folder>`. It
+uses the screen like a player, with mouse and keys: it takes pictures of both characters (whole, from behind,
+the face, from the side) with all the sliders where they start, at their lowest and at their highest, and two
+while a slider moves, tries every button, looks whether each label can be read to the end, and quits. The log
+says what worked, how many frames a second it drew, and how often the figure followed a dragged slider.
+`-RadiciTour=<parts>`, with commas in between, does only some of it: `speed`, `immortal`, `elf`, `buttons`;
+`each-immortal` and `each-elf` move one slider at a time. With `-RadiciAutoplay` it presses Play at the end and
+the missions go on by themselves. It saves its characters in `Saved/Characters/Tour`, apart from yours.
+Without a window (`-RenderOffscreen`) add `-ExecCmds="t.MaxFPS 20" -RadiciQuality=2`: there nothing else keeps
+the game from running ahead of the graphics chip and then standing still until it has caught up.
 
 ## The missions
 
@@ -60,9 +82,9 @@ Film *Waking*, then First Light, The Cold Night, Tracks in the Mud, Gifts at the
 | Continue, skip a film | Enter | A |
 | Pause, controls | P | Menu |
 
-- The player is the Immortal made in the character editor, dressed at the start of each mission in a hide tunic and
-  a fur. The people, the children, the hyenas, the plants, the tools and every sound are original, made by the scripts
-  in [`../tools/art`](../tools/art/README.md). Films also say what is heard, in brackets, for who plays without sound.
+- The player is the Immortal made in the character editor, as he looks there. The people, the children, the hyenas,
+  the plants, the tools and every sound are original, made by the scripts in
+  [`../tools/art`](../tools/art/README.md). Films also say what is heard, in brackets, for who plays without sound.
 - The time of day is the mission's own clock, 50 seconds for an hour: the sun, the moon, the frost, the birds and the
   crickets follow it.
 - If a computer is too slow for the full picture, the game goes down one step at a time until it runs well; on a
@@ -83,19 +105,22 @@ Film *Waking*, then First Light, The Cold Night, Tracks in the Mud, Gifts at the
 |---|---|
 | `Source/Radici/RadiciCharacterEditorGameMode.*` | The game starts in the character editor (set in `Config/DefaultEngine.ini`) |
 | `Source/Radici/RadiciCharacterEditorController.*` | Builds the stage, shows the panel, gives the mouse to the interface |
-| `Source/Radici/RadiciCharacterStage.*` | The studio: floor, dome, four lights, camera, and the body on a turntable as a procedural mesh |
+| `Source/Radici/RadiciCharacterStage.*` | The studio: earth, a dark wall, sun and sky, the camera, and the character on a turntable, made again on other threads when a slider moves |
 | `Source/Radici/RadiciCharacterEditorState.*` | The slider table, one preset per character, save and load, the view controls |
 | `Source/Radici/SRadiciCharacterEditor.*` | The panel and the mouse area, in Slate |
+| `Source/Radici/RadiciCharacterEditorTour.*` | The unattended check of the character editor |
 | `Source/Radici/RadiciMissionGameMode.*`, `RadiciMissionController.*` | The story: film, mission, result, next; input, saving, hints |
 | `Source/Radici/RadiciMissionStage.*` | The world of a mission, built at runtime from its script: things, people and what they do, light by the hour, sounds, camera |
 | `Source/Radici/RadiciLand.*`, `RadiciMeadow.*` | The shape of the ground, with its water and mud; the grass that grows around the camera |
 | `Source/Radici/RadiciPuppet.*` | Movement without recorded animations: walk, run, crouch, dig, sit, lie, get up, for people and animals |
 | `Source/Radici/RadiciFigure.*` | A person or an animal of the band's world: its model, moved by a puppet |
-| `Source/Radici/RadiciImmortal.*` | The player: the body from the character core, with hands, clothes, fur and hair made to measure |
+| `Source/Radici/RadiciCharacter.*`, `RadiciCharacterHands.cpp`, `RadiciCharacterClothes.cpp` | The Immortal and Saelith, in the editor and in the missions: body and hair from the character core, with hands, feet, clothes and fur made to measure, moved by a puppet |
+| `Source/Radici/RadiciPaint.h` | The colors of skin, hide and fur, and how they are written on a mesh |
+| `Source/Radici/RadiciQuality.*` | Picture quality, in the editor and in the missions: as high as the computer can draw at a good pace |
+| `Source/Radici/Radici.cpp` | The game module. On a display where Windows enlarges everything, a game in a window grows as much |
 | `Source/Radici/RadiciSounds.*`, `RadiciArt.*` | Sounds (loops, variants, distance); finding models, materials and sounds by name |
 | `Content/Era1` | Models, textures, materials and sounds, made by [`../tools/art`](../tools/art/README.md) |
 | `Source/Radici/SRadiciMissionHud.*`, `RadiciMissionView.h` | Goals, subtitles, prompts, choices, film bars and cards, in Slate |
-| `Source/Radici/RadiciBodyMesh.*` | Turns a body from the character core into a mesh, for the editor and the missions |
 | `Source/Radici/SimCore*.cpp` | Compile the simulation core in [`../sim`](../sim/README.md) into the module |
 | `Source/Radici/CharacterCore*.cpp` | Compile the engine-independent core in [`../character`](../character/README.md) into the module |
 

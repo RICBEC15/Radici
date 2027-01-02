@@ -2,6 +2,7 @@
 
 #include "Radici.h"
 #include "RadiciCharacterEditorState.h"
+#include "RadiciCharacterEditorTour.h"
 #include "RadiciCharacterStage.h"
 #include "RadiciMissionGameMode.h"
 #include "SRadiciCharacterEditor.h"
@@ -14,6 +15,7 @@ ARadiciCharacterEditorController::ARadiciCharacterEditorController()
 	bShowMouseCursor = true;
 	// The stage camera is the view; possessing the pawn must not take it over.
 	bAutoManageActiveCameraTarget = false;
+	PrimaryActorTick.bCanEverTick = true;
 }
 
 void ARadiciCharacterEditorController::BeginPlay()
@@ -24,6 +26,7 @@ void ARadiciCharacterEditorController::BeginPlay()
 		return;
 	}
 
+	Quality.Start();
 	EditorState = MakeShared<FRadiciCharacterEditorState>();
 	FString LoadError;
 	if (!EditorState->Load(LoadError))
@@ -39,7 +42,8 @@ void ARadiciCharacterEditorController::BeginPlay()
 
 	FActorSpawnParameters SpawnParameters;
 	SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-	Stage = World->SpawnActor<ARadiciCharacterStage>(ARadiciCharacterStage::StaticClass(), FTransform::Identity, SpawnParameters);
+	// Leaves change their green every 130 cm of the world: in the middle of such a square, all those she wears are alike.
+	Stage = World->SpawnActor<ARadiciCharacterStage>(ARadiciCharacterStage::StaticClass(), FTransform(FVector(65.0, 65.0, 0.0)), SpawnParameters);
 	if (Stage)
 	{
 		Stage->SetEditorState(EditorState);
@@ -76,10 +80,30 @@ void ARadiciCharacterEditorController::BeginPlay()
 	InputMode.SetWidgetToFocus(NewEditor);
 	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
 	SetInputMode(InputMode);
+
+	if (Stage && EditorState->IsLoaded() && FRadiciCharacterEditorTour::IsWanted())
+	{
+		Tour = MakeShared<FRadiciCharacterEditorTour>(EditorState.ToSharedRef(), *Stage, NewEditor);
+	}
+}
+
+void ARadiciCharacterEditorController::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if (Stage && !Stage->IsAtRest())
+	{
+		Quality.Excuse(0.5f);  // making a figure takes the whole processor: a coarser picture would not help
+	}
+	Quality.Tick(DeltaSeconds);
+	if (Tour.IsValid())
+	{
+		Tour->Tick(DeltaSeconds);
+	}
 }
 
 void ARadiciCharacterEditorController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	Tour.Reset();
 	if (EditorWidget.IsValid())
 	{
 		if (UWorld* World = GetWorld())
@@ -91,5 +115,6 @@ void ARadiciCharacterEditorController::EndPlay(const EEndPlayReason::Type EndPla
 		}
 		EditorWidget.Reset();
 	}
+	Quality.Stop();
 	Super::EndPlay(EndPlayReason);
 }

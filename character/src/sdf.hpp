@@ -1,6 +1,6 @@
 #pragma once
 
-// Signed distance shapes for the placeholder "clay" body.
+// Signed distance shapes for the body.
 //
 // The body is a list of simple solids (ellipsoids, rounded cones, rounded boxes) combined in order
 // with smooth unions and subtractions. Negative distance = inside. The list is evaluated in order,
@@ -71,6 +71,10 @@ struct Sample {
 
 // Evaluates the shapes prims[order[0..count)] in that order.
 Sample evaluate(const Prim* prims, const uint16_t* order, size_t count, Vec3 p);
+
+// The distance alone, for whoever asks about one place at a time: shapes too far away to change the
+// answer are passed over.
+float distance_to_all(const Prim* prims, size_t count, Vec3 p);
 
 // Smooth minimum and maximum (polynomial, radius k).
 inline float smooth_min(float a, float b, float k) {

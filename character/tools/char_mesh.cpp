@@ -1,4 +1,4 @@
-// Builds the placeholder body for a character and writes it as a small binary mesh file, for the
+// Builds the body for a character and writes it as a small binary mesh file, for the
 // preview renderer and for timing. Usage:
 //   radici_char_mesh --params data/character/params.json --character elf [--preset file.json]
 //                    [--random SEED] [--cell 0.5] [--threads N] [--out mesh.bin] [--repeat N]

@@ -30,13 +30,24 @@ inline int corner_slot(int i, int j, int k) { return (k * kCorners + j) * kCorne
 inline int cell_slot(int i, int j, int k) { return (k * kCells + j) * kCells + i; }
 
 struct Grid {
-    Vec3 lo{};
-    float cell = 1.0f;
+    std::vector<float> lines[3];  // where the grid's planes are along x, y and z
     int bx = 0;
     int by = 0;
     int bz = 0;
     int block_slot(int i, int j, int k) const { return (k * by + j) * bx + i; }
+    Vec3 corner(int gx, int gy, int gz) const { return {lines[0][size_t(gx)], lines[1][size_t(gy)], lines[2][size_t(gz)]}; }
 };
+
+// The planes along one axis: enough of them to pass `hi` and to fill whole blocks.
+std::vector<float> planes(const Input& input, int axis, float lo, float hi) {
+    std::vector<float> at;
+    for (int i = 0; i < 65536; ++i) {
+        const float here = input.spacing && i > 0 ? at.back() + std::max(0.05f, input.spacing(axis, at.back())) : lo + float(i) * std::max(0.05f, input.cell);
+        at.push_back(here);
+        if (i > 0 && i % kCells == 0 && here >= hi) break;
+    }
+    return at;
+}
 
 void run_parallel(const ParallelFor& parallel_for, int count, const std::function<void(int)>& body) {
     if (parallel_for) {
@@ -64,11 +75,11 @@ void build_block(const Input& input, const Grid& grid, int slot, Block& block) {
     const int bk = slot / (grid.bx * grid.by);
     const int bj = (slot / grid.bx) % grid.by;
     const int bi = slot % grid.bx;
-    const float cell = grid.cell;
-    const Vec3 origin = grid.lo + Vec3{float(bi * kCells), float(bj * kCells), float(bk * kCells)} * cell;
-    const float half_size = 0.5f * float(kCells) * cell;
-    const Vec3 center = origin + Vec3{half_size, half_size, half_size};
-    const float half_diag = half_size * 1.7320508f;
+    const Vec3 origin = grid.corner(bi * kCells, bj * kCells, bk * kCells);
+    const Vec3 size = grid.corner((bi + 1) * kCells, (bj + 1) * kCells, (bk + 1) * kCells) - origin;
+    const Vec3 center = origin + size * 0.5f;
+    const float half_diag = 0.5f * length(size);
+    const float cell = std::max(size.x, std::max(size.y, size.z)) / float(kCells);  // the widest spacing in here
 
     // Keep only the shapes close enough to change the field near the surface inside this block.
     // A shape also matters when it is within reach of a later smooth blend, so the reach grows with
@@ -109,7 +120,7 @@ void build_block(const Input& input, const Grid& grid, int slot, Block& block) {
     for (int k = 0; k < kCorners; ++k) {
         for (int j = 0; j < kCorners; ++j) {
             for (int i = 0; i < kCorners; ++i) {
-                const Vec3 p = origin + Vec3{float(i), float(j), float(k)} * cell;
+                const Vec3 p = grid.corner(bi * kCells + i, bj * kCells + j, bk * kCells + k);
                 const float v = sdf::evaluate(input.prims, block.order.data(), block.order.size(), p).d;
                 block.d[size_t(corner_slot(i, j, k))] = v;
                 if (v < 0.0f) any_inside = true;
@@ -127,7 +138,7 @@ void build_block(const Input& input, const Grid& grid, int slot, Block& block) {
     block.cell_vertex.assign(size_t(kCells) * kCells * kCells, -1);
     static const int kEdges[12][2] = {{0, 1}, {2, 3}, {4, 5}, {6, 7}, {0, 2}, {1, 3},
                                       {4, 6}, {5, 7}, {0, 4}, {1, 5}, {2, 6}, {3, 7}};
-    const float eps = std::max(0.02f, cell * 0.1f);
+    const float eps = std::max(0.02f, std::min(size.x, std::min(size.y, size.z)) / float(kCells) * 0.1f);
     for (int k = 0; k < kCells; ++k) {
         for (int j = 0; j < kCells; ++j) {
             for (int i = 0; i < kCells; ++i) {
@@ -151,8 +162,10 @@ void build_block(const Input& input, const Grid& grid, int slot, Block& block) {
                     ++crossings;
                 }
                 const Vec3 local = sum * (1.0f / float(crossings));
-                const Vec3 cell_origin = origin + Vec3{float(i), float(j), float(k)} * cell;
-                Vec3 p = cell_origin + local * cell;
+                const Vec3 cell_origin = grid.corner(bi * kCells + i, bj * kCells + j, bk * kCells + k);
+                const Vec3 cell_size = grid.corner(bi * kCells + i + 1, bj * kCells + j + 1, bk * kCells + k + 1) - cell_origin;
+                const float widest_step = std::max(cell_size.x, std::max(cell_size.y, cell_size.z));
+                Vec3 p = cell_origin + mul(local, cell_size);
 
                 // One Newton step onto the true surface, kept inside the cell's neighborhood.
                 Vec3 g{};
@@ -161,7 +174,7 @@ void build_block(const Input& input, const Grid& grid, int slot, Block& block) {
                 if (g2 > 1e-8f) {
                     Vec3 step = g * (v / g2);
                     const float step_len = length(step);
-                    if (step_len > cell) step = step * (cell / step_len);
+                    if (step_len > widest_step) step = step * (widest_step / step_len);
                     p = p - step;
                     field_gradient(input, block, p, eps, g);
                 }
@@ -319,17 +332,13 @@ void refine_boundaries(const Input& input, Output& out, std::vector<uint8_t>& ve
 
 Output run(const Input& input) {
     Output out;
-    const float cell = std::max(0.05f, input.cell);
     Grid grid;
-    grid.lo = input.lo;
-    grid.cell = cell;
-    const Vec3 size = input.hi - input.lo;
-    const int nx = std::max(1, int(std::ceil(size.x / cell)));
-    const int ny = std::max(1, int(std::ceil(size.y / cell)));
-    const int nz = std::max(1, int(std::ceil(size.z / cell)));
-    grid.bx = (nx + kCells - 1) / kCells;
-    grid.by = (ny + kCells - 1) / kCells;
-    grid.bz = (nz + kCells - 1) / kCells;
+    grid.lines[0] = planes(input, 0, input.lo.x, input.hi.x);
+    grid.lines[1] = planes(input, 1, input.lo.y, input.hi.y);
+    grid.lines[2] = planes(input, 2, input.lo.z, input.hi.z);
+    grid.bx = int(grid.lines[0].size()) / kCells;
+    grid.by = int(grid.lines[1].size()) / kCells;
+    grid.bz = int(grid.lines[2].size()) / kCells;
     const int count = grid.bx * grid.by * grid.bz;
     std::vector<Block> blocks(static_cast<size_t>(count));
     out.blocks_total = count;

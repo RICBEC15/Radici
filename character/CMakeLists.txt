@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 project(RadiciCharacter VERSION 0.1.0 LANGUAGES CXX)
 
-# Engine-independent character core: the slider table, presets with their adult-only limits, and
-# the placeholder body generator. Unreal compiles the same sources inside the Radici game module.
+# Engine-independent character core: the slider table, presets with their adult-only limits, and the
+# body and hair made from them. Unreal compiles the same sources inside the Radici game module.
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -18,6 +18,8 @@ add_library(radici_character STATIC
   src/sdf.cpp
   src/mesher.cpp
   src/body.cpp
+  src/head.cpp
+  src/hair.cpp
   src/intimacy.cpp
 )
 target_include_directories(radici_character PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)

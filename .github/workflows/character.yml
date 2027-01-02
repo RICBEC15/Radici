@@ -1,7 +1,7 @@
 name: character
 
-# Builds and tests the engine-independent character core (sliders, presets, adult-only limits and the
-# placeholder body) on every OS we ship on. The Unreal project compiles the same sources.
+# Builds and tests the engine-independent character core (sliders, presets, adult-only limits, the body
+# and the hair they make) on every OS we ship on. The Unreal project compiles the same sources.
 
 on:
   push:

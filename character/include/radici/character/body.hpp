@@ -1,11 +1,11 @@
 #pragma once
 
-// Builds the placeholder body mesh from a preset.
+// Builds the body mesh from a preset: a figure made of simple shapes that melt into each other, so
+// every slider changes something visible and any body the sliders allow comes out whole.
 //
-// This is a stand-in for the real base characters (architecture doc section 12): a smooth "clay"
-// figure made of simple shapes, so every slider already changes something visible and the editor,
-// the presets and the adult-only limits can be built and tested before the art exists. The real
-// sculpted bodies will replace build_body(); the sliders, presets and limits stay.
+// A host can take it plain, as one closed body, or painted: with a finer head, a color on every point
+// and no hair, ready for clothes and for the strands of hair.hpp. If sculpted base characters arrive
+// (architecture doc section 12), they replace build_body(); the sliders, presets and limits stay.
 
 #include "radici/character/math.hpp"
 #include "radici/character/params.hpp"
@@ -35,7 +35,8 @@ struct MeshSection {
     LinearColor color;
     std::vector<Vec3> positions;
     std::vector<Vec3> normals;
-    std::vector<uint32_t> indices;  // triangles; (v1 - v0) x (v2 - v0) points outwards
+    std::vector<LinearColor> colors;  // one per position when the body is painted, otherwise empty
+    std::vector<uint32_t> indices;    // triangles; (v1 - v0) x (v2 - v0) points outwards
 };
 
 // Where the body bends, for whoever makes it move. The limbs are the left ones (+y); mirror y for the right.
@@ -60,6 +61,11 @@ struct Layout {
 
 struct BuildOptions {
     float cell = 0.5f;  // grid spacing in cm: smaller = finer and slower
+    // For a host that dresses the body and grows its hair (hair.hpp): the head gets a grid of its own
+    // with this spacing on the face, every point of it is painted, and the solid hair is left out. The
+    // two grids meet in an open seam at the bottom of the neck, which the clothes have to cover.
+    // 0 = one plain closed body with everything on it.
+    float head_cell = 0.0f;
     ParallelFor parallel_for;
     bool skip_far_blocks = true;  // the tests turn this off to prove that skipping loses nothing
 };

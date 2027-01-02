@@ -2,19 +2,21 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Tasks/Task.h"
 #include "RadiciCharacterStage.generated.h"
 
 class FRadiciCharacterEditorState;
 class UCameraComponent;
 class UDirectionalLightComponent;
-class UMaterialInstanceDynamic;
-class UMaterialInterface;
 class UProceduralMeshComponent;
+class USkyLightComponent;
+struct FRadiciMaking;
 
 /**
- * The character editor's photo studio: a floor and a dome, four lights, the camera, and the body on a
- * turntable. It rebuilds the body when the editor state changes, with a quick draft while a slider
- * moves and the fine mesh once it rests.
+ * The character editor's photo studio: bare earth and a dark wall, the light of a clear day, the camera, and the
+ * character on a turntable, dressed and breathing as in the missions. When the editor state changes it makes the
+ * character again on other threads, so the screen never waits: a quick coarse one while a slider moves, and the
+ * fine one once it rests.
  */
 UCLASS()
 class RADICI_API ARadiciCharacterStage : public AActor
@@ -26,20 +28,29 @@ public:
 
 	void SetEditorState(TSharedPtr<FRadiciCharacterEditorState> InState);
 
+	/** For the unattended tour: how many figures were shown so far, and whether the last one is the finished one. */
+	int32 GetBuilds() const { return Builds; }
+	bool IsAtRest() const;
+
 	virtual void Tick(float DeltaSeconds) override;
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 
 private:
 	UDirectionalLightComponent* MakeLight(FName ComponentName, const FRotator& Direction, float Lux, const FLinearColor& LightColor, bool bShadows);
 	void BuildBackdrop();
-	void BuildBody(float CellSize);
+	/** Starts making what the sliders ask for, and shows what is ready. */
+	void KeepUp();
+	void Present(const TSharedRef<FRadiciMaking>& Made);
 	void UpdateCamera(float DeltaSeconds);
-	UMaterialInstanceDynamic* GetSectionMaterial(TArray<TObjectPtr<UMaterialInstanceDynamic>>& Pool, int32 Slot, const FLinearColor& BaseColor);
 
 	UPROPERTY()
 	TObjectPtr<USceneComponent> SceneRoot;
+
+	UPROPERTY()
+	TObjectPtr<UProceduralMeshComponent> Ground;
 
 	UPROPERTY()
 	TObjectPtr<UProceduralMeshComponent> Backdrop;
@@ -49,6 +60,9 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UProceduralMeshComponent> BodyMesh;
+
+	UPROPERTY()
+	TObjectPtr<UProceduralMeshComponent> HeadMesh;
 
 	UPROPERTY()
 	TObjectPtr<UCameraComponent> Camera;
@@ -63,24 +77,18 @@ private:
 	TObjectPtr<UDirectionalLightComponent> RimLight;
 
 	UPROPERTY()
-	TObjectPtr<UDirectionalLightComponent> BounceLight;
-
-	UPROPERTY()
-	TObjectPtr<UMaterialInterface> BaseMaterial;
-
-	UPROPERTY()
-	TArray<TObjectPtr<UMaterialInstanceDynamic>> BodyMaterials;
-
-	UPROPERTY()
-	TArray<TObjectPtr<UMaterialInstanceDynamic>> BackdropMaterials;
+	TObjectPtr<USkyLightComponent> SkyLight;
 
 	TSharedPtr<FRadiciCharacterEditorState> EditorState;
-	uint32 BuiltRevision = 0;
-	bool bFinalPending = false;
+	TSharedPtr<FRadiciMaking> Making;  // on its way, in MakingTask
+	TSharedPtr<FRadiciMaking> Shown;
+	UE::Tasks::FTask MakingTask;
+	int32 Builds = 0;
 	float SmoothedZoom = 0.0f;
 
-	// From the last built body, for framing.
+	// From the character on the turntable, for framing.
 	FVector HeadCenter = FVector(0.0, 0.0, 166.0);
+	FVector HeadMoved = FVector::ZeroVector;  // by the way it stands
 	float FigureHeight = 180.0f;
 	float HeadHeight = 23.0f;
 };

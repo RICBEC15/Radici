@@ -3,6 +3,8 @@
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
 
+#include "RadiciQuality.h"
+
 #include "radici/sim/mission_bot.hpp"
 #include "radici/sim/missions.hpp"
 #include "radici/sim/simulation.hpp"
@@ -62,9 +64,6 @@ private:
 	bool AnyDown(std::initializer_list<FKey> Keys) const;
 	FString HintTo(const radici::sim::MissionObjectiveDef& Objective) const;
 
-	// -RadiciQuality=<0 to 4> keeps one step of picture quality; without it the game finds its own.
-	void TickQuality(float DeltaSeconds);
-
 	// An unattended run for checks: -RadiciAutoplay [-RadiciSpeed=20] [-RadiciShots=<folder>] [-RadiciEvery=<seconds>]
 	void TickAutoplay(float DeltaSeconds);
 	void TakeShot(const FString& Name);
@@ -98,9 +97,7 @@ private:
 	float NoticeSeconds = 0.0f;
 	float PhaseSeconds = 0.0f;
 
-	int32 QualityFixed = -1, QualityStep = 0, QualityFrames = 0;
-	float QualityWait = 4.0f, QualitySeconds = 0.0f, QualityPercent = 0.0f, QualityStretch = 0.0f;
-	TMap<FString, float> QualityBefore;  // the settings it found
+	FRadiciQuality Quality;
 
 	bool bAutoplay = false;
 	float AutoplaySpeed = 20.0f;
