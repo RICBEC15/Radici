@@ -272,7 +272,7 @@ void SRadiciCharacterEditor::Construct(const FArguments& InArgs)
 					[
 						SNew(SHorizontalBox)
 						+ SHorizontalBox::Slot()
-						.FillWidth(1.0f)
+						.FillWidth(1.3f)  // the longest word
 						.Padding(FMargin(0.0f, 0.0f, 4.0f, 0.0f))
 						[
 							MakeButton(FText::FromString(TEXT("Randomize")), [this]()

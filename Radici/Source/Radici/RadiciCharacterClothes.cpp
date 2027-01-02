@@ -277,7 +277,7 @@ void FRadiciCharacter::ClearArms(TFunctionRef<double(const FVector& Point)> Reac
 void FRadiciCharacter::Fringe(const TArray<FVector>& Edge, int32 Strips, double Short, double Long, double Wide, const FLinearColor& Dark, const FLinearColor& Light, bool bOnCover)
 {
 	FRandomStream Random(11);
-	const int32 Count = Edge.Num();
+	const int32 Count = Edge.Num(), First = Sheets[Fur].GrowLocks(Strips);
 	for (int32 Strip = 0; Strip < Strips; ++Strip)
 	{
 		const double At = (Strip + Random.FRandRange(0.1, 0.9)) / Strips * Count;
@@ -285,7 +285,7 @@ void FRadiciCharacter::Fringe(const TArray<FVector>& Edge, int32 Strips, double 
 		const FVector Root = FMath::Lerp(Edge[Turn], Edge[(Turn + 1) % Count], FMath::Frac(At)) + FVector(0.0, 0.0, FMath::Min(1.2, 0.3 * Short));
 		const FVector Away = FVector(Root.X, Root.Y, 0.0).GetSafeNormal();
 		const FVector Fall = (-FVector::UpVector + Away * 0.06 + FVector::CrossProduct(Away, FVector::UpVector) * Random.FRandRange(-0.12, 0.12)).GetSafeNormal();
-		Lock(Sheets[Fur], Root + Away * 0.15, Fall, Away, Random.FRandRange(Short, Long), Wide, Dark, Light, bOnCover ? MantleHold(Root) : TunicHold(Root));
+		Lock(Sheets[Fur], First + Strip * LockPoints, Root + Away * 0.15, Fall, Away, Random.FRandRange(Short, Long), Wide, Dark, Light, bOnCover ? MantleHold(Root) : TunicHold(Root));
 	}
 }
 
@@ -358,21 +358,37 @@ FVector FRadiciCharacter::CoverAt(double Row, double Turn) const
 
 void FRadiciCharacter::Tuft(int32 Count, double From, double To, double Short, double Long, const FLinearColor& Dark, const FLinearColor& Light)
 {
+	// What is left to chance comes first, in order, so that no tuft changes its place.
+	struct FChance
+	{
+		double Pick, Along, At, Lift, Lean, Tone, Shade, Reach, Half;
+	};
 	FRandomStream Random(31);
-	const double Wide = WideLock();
+	TArray<FChance> Chances;
+	Chances.Reserve(Count);
 	for (int32 Index = 0; Index < Count; ++Index)
 	{
+		FChance& Of = Chances.AddDefaulted_GetRef();
+		Of.Pick = Random.FRand();
+		Of.Along = Random.FRand();
+		Of.At = Random.FRandRange(0.0, static_cast<float>(Turns));
+		Of.Lift = Random.FRandRange(0.25, 0.55);
+		Of.Lean = Random.FRandRange(-0.28, 0.28);
+		Of.Tone = Random.FRandRange(-0.25, 0.25);
+		Of.Shade = Random.FRandRange(0.8, 1.15);
+		Of.Reach = Random.FRandRange(Short, Long);
+		Of.Half = Random.FRandRange(0.57, 0.95);
+	}
+	const int32 OneIn = FMath::Max(Detail.Fur, 1), Tufts = FMath::DivideAndRoundUp(Count, OneIn);
+	const double Wide = FMath::Sqrt(static_cast<double>(OneIn));
+	FSheet& Sheet = Sheets[Fur];
+	const int32 First = Sheet.GrowLocks(Tufts);
+	ParallelFor(TEXT("Radici.Tuft"), Tufts, 128, [&](int32 Index)
+	{
+		const auto& [Pick, Along, At, Lift, Lean, Tone, Shade, Reach, Half] = Chances[Index * OneIn];
 		// More of them along both edges: below it ends in hair and not in a cut, and around the neck they stand up.
-		const double Pick = Random.FRand(), Along = Random.FRand();
 		const bool bEdge = Pick < 0.17, bUp = Pick > 0.93 && From == 0.0;
 		const double U = bUp ? 0.030 * Along : FMath::Lerp(From, To, bEdge ? 0.95 + 0.05 * Along : FMath::Pow(Along, 0.72));
-		const double At = Random.FRandRange(0.0, static_cast<float>(Turns));
-		const double Lift = Random.FRandRange(0.25, 0.55), Lean = Random.FRandRange(-0.28, 0.28), Tone = Random.FRandRange(-0.25, 0.25);
-		const double Shade = Random.FRandRange(0.8, 1.15), Reach = Random.FRandRange(Short, Long), Half = Random.FRandRange(0.57, 0.95);
-		if (Index % FMath::Max(Detail.Sparse, 1))
-		{
-			continue;
-		}
 		const int32 Turn = FMath::FloorToInt32(At) % Turns, Next = (Turn + 1) % Turns;
 		const int32 Row = FMath::Min(FMath::FloorToInt32(U * (CoverRows - 1.0)), CoverRows - 2);
 		const FVector &A = Cover[Row * Turns + Turn], &B = Cover[Row * Turns + Next], &C = Cover[(Row + 1) * Turns + Turn], &D = Cover[(Row + 1) * Turns + Next];
@@ -381,8 +397,8 @@ void FRadiciCharacter::Tuft(int32 Count, double From, double To, double Short, d
 		const FVector Away = FVector::CrossProduct(Fall, Across).GetSafeNormal();
 		const double Patch = 0.5 + 0.9 * Cloudy(Root, 11.0) + Tone;
 		const FVector Way = bUp ? Away * (0.6 + Lift) - Fall + Across * Lean : Fall + Away * Lift + Across * Lean;
-		Lock(Sheets[Fur], Root, Way.GetSafeNormal(), Away, Reach * (bUp ? 0.5 : U < 0.10 ? 0.75 : 1.0), Half * Wide, Shaded(Mixed(Dark, Light, 0.25 * Patch), 0.75 * Shade), Shaded(Mixed(Dark, Light, Patch), Shade), MantleHold(Root));
-	}
+		Lock(Sheet, First + Index * LockPoints, Root, Way.GetSafeNormal(), Away, Reach * (bUp ? 0.5 : U < 0.10 ? 0.75 : 1.0), Half * Wide, Shaded(Mixed(Dark, Light, 0.25 * Patch), 0.75 * Shade), Shaded(Mixed(Dark, Light, Patch), Shade), MantleHold(Root));
+	});
 }
 
 FVector FRadiciCharacter::OverClothes(const FVector& Point) const

@@ -60,13 +60,14 @@ doc 12.1 to 12.3). The sliders, presets and limits stay.
 
 Unattended check, standalone: `UnrealEditor.exe Radici.uproject -game -RadiciTour -RadiciShots=<folder>`. It
 uses the screen like a player, with mouse and keys: it takes pictures of both characters (whole, from behind,
-the face, from the side) with all the sliders where they start, at their lowest and at their highest, tries
-every button, and quits. The log says what worked and how fast the figure followed a dragged slider.
-`-RadiciTour=<parts>`, with commas in between, does only some of it: `immortal`, `elf`, `buttons`; `each-immortal`
-and `each-elf` move one slider at a time. With `-RadiciAutoplay` it presses Play at the end and the missions
-go on by themselves. It saves its characters in `Saved/Characters/Tour`, apart from yours. Without a window
-(`-RenderOffscreen`) add `-ExecCmds="t.MaxFPS 20" -RadiciQuality=2`: there nothing else keeps the game from
-running ahead of the graphics chip and then standing still until it has caught up.
+the face, from the side) with all the sliders where they start, at their lowest and at their highest, and two
+while a slider moves, tries every button, looks whether each label can be read to the end, and quits. The log
+says what worked, how many frames a second it drew, and how often the figure followed a dragged slider.
+`-RadiciTour=<parts>`, with commas in between, does only some of it: `speed`, `immortal`, `elf`, `buttons`;
+`each-immortal` and `each-elf` move one slider at a time. With `-RadiciAutoplay` it presses Play at the end and
+the missions go on by themselves. It saves its characters in `Saved/Characters/Tour`, apart from yours.
+Without a window (`-RenderOffscreen`) add `-ExecCmds="t.MaxFPS 20" -RadiciQuality=2`: there nothing else keeps
+the game from running ahead of the graphics chip and then standing still until it has caught up.
 
 ## The missions
 
@@ -116,6 +117,7 @@ Film *Waking*, then First Light, The Cold Night, Tracks in the Mud, Gifts at the
 | `Source/Radici/RadiciCharacter.*`, `RadiciCharacterHands.cpp`, `RadiciCharacterClothes.cpp` | The Immortal and Saelith, in the editor and in the missions: body and hair from the character core, with hands, feet, clothes and fur made to measure, moved by a puppet |
 | `Source/Radici/RadiciPaint.h` | The colors of skin, hide and fur, and how they are written on a mesh |
 | `Source/Radici/RadiciQuality.*` | Picture quality, in the editor and in the missions: as high as the computer can draw at a good pace |
+| `Source/Radici/Radici.cpp` | The game module. On a display where Windows enlarges everything, a game in a window grows as much |
 | `Source/Radici/RadiciSounds.*`, `RadiciArt.*` | Sounds (loops, variants, distance); finding models, materials and sounds by name |
 | `Content/Era1` | Models, textures, materials and sounds, made by [`../tools/art`](../tools/art/README.md) |
 | `Source/Radici/SRadiciMissionHud.*`, `RadiciMissionView.h` | Goals, subtitles, prompts, choices, film bars and cards, in Slate |

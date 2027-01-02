@@ -90,6 +90,10 @@ void ARadiciCharacterEditorController::BeginPlay()
 void ARadiciCharacterEditorController::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (Stage && !Stage->IsAtRest())
+	{
+		Quality.Excuse(0.5f);  // making a figure takes the whole processor: a coarser picture would not help
+	}
 	Quality.Tick(DeltaSeconds);
 	if (Tour.IsValid())
 	{

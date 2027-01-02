@@ -36,6 +36,13 @@ void FRadiciQuality::Set(const TCHAR* Name, float Value)
 	}
 }
 
+void FRadiciQuality::Excuse(float Longer)
+{
+	Wait = FMath::Max(Wait, Longer);
+	Seconds = 0.0f;
+	Frames = 0;
+}
+
 void FRadiciQuality::Tick(float DeltaSeconds)
 {
 	struct FSetting
@@ -62,9 +69,7 @@ void FRadiciQuality::Tick(float DeltaSeconds)
 #if WITH_EDITOR
 	if (GShaderCompilingManager && GShaderCompilingManager->IsCompiling())
 	{
-		Wait = 2.5f;  // the first start of all prepares the materials: slow, but only once
-		Seconds = 0.0f;
-		Frames = 0;
+		Excuse(2.5f);  // the first start of all prepares the materials: slow, but only once
 	}
 #endif
 	if (Fixed < 0 && Wanted == Down && Down < Last && Wait <= 0.0f && DeltaSeconds < 0.12f)  // longer frames are loading, not drawing

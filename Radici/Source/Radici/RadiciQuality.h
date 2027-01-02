@@ -14,6 +14,8 @@ public:
 	/** Reads the command line. */
 	void Start();
 	void Tick(float DeltaSeconds);
+	/** Something else keeps the computer busy: for so many seconds from now, how slow it is says nothing about the picture. */
+	void Excuse(float Longer);
 	/** Puts back the settings it found: inside the Unreal editor they would outlive the game. */
 	void Stop();
 

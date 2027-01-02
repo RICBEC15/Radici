@@ -92,6 +92,17 @@ int32 FRadiciCharacter::FSheet::Grow(int32 Count)
 	return First;
 }
 
+int32 FRadiciCharacter::FSheet::GrowLocks(int32 Count)
+{
+	const int32 First = Grow(Count * LockPoints);
+	Triangles.Reserve(Triangles.Num() + Count * 9);
+	for (int32 A = First; A < Points.Num(); A += LockPoints)
+	{
+		Triangles.Append({A, A + 1, A + 2, A + 1, A + 3, A + 2, A + 2, A + 3, A + 4});
+	}
+	return First;
+}
+
 void FRadiciCharacter::FSheet::Set(int32 Index, const FVector& Point, const FVector& Normal, const FVector& InAlong, const FVector2D& UV, const FLinearColor& Color, const FHold& Hold)
 {
 	Points[Index] = FVector3f(Point);
@@ -791,26 +802,33 @@ FVector FRadiciCharacter::Palm(int32 Side) const
 void FRadiciCharacter::Weave(FSheet& Sheet, const FWeave& How) const
 {
 	const int32 Columns = How.Columns + (How.bRound ? 1 : 0);  // the seam is there twice, for the texture
+	// A cord or a finger is done before other threads have started.
+	const EParallelForFlags Threads = How.Rows * How.Columns < 1000 ? EParallelForFlags::ForceSingleThread : EParallelForFlags::None;
 	TArray<FVector> Grid;
 	Grid.SetNumUninitialized(How.Rows * How.Columns);
-	for (int32 Row = 0; Row < How.Rows; ++Row)
+	ParallelFor(How.Rows, [&](int32 Row)
 	{
 		for (int32 Column = 0; Column < How.Columns; ++Column)
 		{
 			Grid[Row * How.Columns + Column] = How.Point(Row, Column);
 		}
-	}
+	}, Threads);
 	const auto At = [&](int32 Row, int32 Column) -> const FVector&
 	{
 		const int32 Safe = How.bRound ? (Column + How.Columns) % How.Columns : FMath::Clamp(Column, 0, How.Columns - 1);
 		return Grid[FMath::Clamp(Row, 0, How.Rows - 1) * How.Columns + Safe];
 	};
+	TArray<double> Down;  // from the first row to each point, along the surface
+	Down.Init(0.0, How.Rows * Columns);
+	for (int32 Index = Columns; Index < Down.Num(); ++Index)
+	{
+		const int32 Row = Index / Columns, Column = Index % Columns;
+		Down[Index] = Down[Index - Columns] + FVector::Distance(At(Row, Column), At(Row - 1, Column));
+	}
 	for (int32 Face = 0; Face < (How.bInside ? 2 : 1); ++Face)
 	{
-		const int32 First = Sheet.Points.Num();
-		TArray<double> Down;
-		Down.Init(0.0, Columns);
-		for (int32 Row = 0; Row < How.Rows; ++Row)
+		const int32 First = Sheet.Grow(How.Rows * Columns);
+		ParallelFor(How.Rows, [&](int32 Row)
 		{
 			double Across = 0.0;
 			for (int32 Column = 0; Column < Columns; ++Column)
@@ -818,15 +836,12 @@ void FRadiciCharacter::Weave(FSheet& Sheet, const FWeave& How) const
 				const FVector& Point = At(Row, Column);
 				const FVector Side = At(Row, Column + 1) - At(Row, Column - 1), Fall = At(Row + 1, Column) - At(Row - 1, Column);
 				const FVector Out = FVector::CrossProduct(Fall, Side).GetSafeNormal(1e-8, FVector::UpVector) * (Face ? -1.0 : 1.0);
-				if (Row > 0)
-				{
-					Down[Column] += FVector::Distance(Point, At(Row - 1, Column));
-				}
+				const int32 Index = Row * Columns + Column;
 				const FLinearColor Color = How.Paint(Point, Row, Column % How.Columns);
-				Sheet.Add(Face ? Point + Out * 0.25 : Point, Out, Side.GetSafeNormal(1e-8, FVector::YAxisVector), FVector2D(Across, Down[Column]) / How.Tile, Face ? Shaded(Color, 0.45) : Color, How.Hold(Point));
+				Sheet.Set(First + Index, Face ? Point + Out * 0.25 : Point, Out, Side.GetSafeNormal(1e-8, FVector::YAxisVector), FVector2D(Across, Down[Index]) / How.Tile, Face ? Shaded(Color, 0.45) : Color, How.Hold(Point));
 				Across += FVector::Distance(Point, At(Row, Column + 1));
 			}
-		}
+		}, Threads);
 		for (int32 Row = 0; Row + 1 < How.Rows; ++Row)
 		{
 			for (int32 Column = 0; Column + 1 < Columns; ++Column)
@@ -893,10 +908,9 @@ void FRadiciCharacter::Bead(FSheet& Sheet, const FVector& Middle, const FVector&
 }
 
 // One pointed lock of hair or fur: a narrow strip that leaves the surface and bends down with its weight.
-void FRadiciCharacter::Lock(FSheet& Sheet, const FVector& Root, const FVector& Way, const FVector& Out, double Long, double Wide, const FLinearColor& Dark, const FLinearColor& Light, const FHold& Hold) const
+void FRadiciCharacter::Lock(FSheet& Sheet, int32 First, const FVector& Root, const FVector& Way, const FVector& Out, double Long, double Wide, const FLinearColor& Dark, const FLinearColor& Light, const FHold& Hold) const
 {
 	const FVector Side = FVector::CrossProduct(Out, Way).GetSafeNormal(1e-8, FVector::YAxisVector);
-	const int32 First = Sheet.Points.Num();
 	const double Hairs = Wide / 0.60;  // the material draws two lines for each of these
 	for (int32 Step = 0; Step < 3; ++Step)
 	{
@@ -905,15 +919,15 @@ void FRadiciCharacter::Lock(FSheet& Sheet, const FVector& Root, const FVector& W
 		const FVector Normal = (Out + Way * 0.35 * T).GetSafeNormal();
 		const FLinearColor Color = Mixed(Dark, Light, T);
 		const double Half = Wide * 0.5 * (1.0 - 0.35 * T);
+		const int32 Here = First + Step * 2;
 		if (Step < 2)
 		{
-			Sheet.Add(Middle - Side * Half, (Normal - Side * 0.4).GetSafeNormal(), Way, FVector2D(0.0, T), Color, Hold);
-			Sheet.Add(Middle + Side * Half, (Normal + Side * 0.4).GetSafeNormal(), Way, FVector2D(Hairs, T), Color, Hold);
+			Sheet.Set(Here, Middle - Side * Half, (Normal - Side * 0.4).GetSafeNormal(), Way, FVector2D(0.0, T), Color, Hold);
+			Sheet.Set(Here + 1, Middle + Side * Half, (Normal + Side * 0.4).GetSafeNormal(), Way, FVector2D(Hairs, T), Color, Hold);
 		}
 		else
 		{
-			Sheet.Add(Middle, Normal, Way, FVector2D(0.5 * Hairs, T), Color, Hold);
+			Sheet.Set(Here, Middle, Normal, Way, FVector2D(0.5 * Hairs, T), Color, Hold);
 		}
 	}
-	Sheet.Triangles.Append({First, First + 1, First + 2, First + 1, First + 3, First + 2, First + 2, First + 3, First + 4});
 }

@@ -67,7 +67,16 @@ FRadiciCharacterEditorTour::FRadiciCharacterEditorTour(TSharedRef<FRadiciCharact
 	FParse::Value(FCommandLine::Get(), TEXT("RadiciTour="), List, false);
 	TArray<FString> Parts;
 	List.ParseIntoArray(Parts, TEXT(","));
+	// A mouse of its own: the real one stays where it is, and the check works in a window that nobody looks at too.
+	FSlateApplication::Get().UsePlatformCursorForCursorUser(false);
 	Rest();
+	if (Parts.IsEmpty() || Parts.Contains(TEXT("speed")))
+	{
+		Watch(TEXT("whole body"), 4.0);
+		Press(TEXT("Face"));
+		Watch(TEXT("face"), 4.0);
+		Press(TEXT("Whole body"));
+	}
 	for (int32 Who = 0; Who < State->NumCharacters(); ++Who)
 	{
 		const radici::character::CharacterDef& Character = State->Table().characters[static_cast<size_t>(Who)];
@@ -82,6 +91,7 @@ FRadiciCharacterEditorTour::FRadiciCharacterEditorTour(TSharedRef<FRadiciCharact
 		if (bAll)
 		{
 			Portraits(Id + TEXT("-start"));
+			Moving(Id + TEXT("-moving"));
 			AllSliders(0.0f);
 			Portraits(Id + TEXT("-lowest"));
 			AllSliders(1.0f);
@@ -98,6 +108,14 @@ FRadiciCharacterEditorTour::FRadiciCharacterEditorTour(TSharedRef<FRadiciCharact
 		Buttons();
 	}
 	Finish();
+}
+
+FRadiciCharacterEditorTour::~FRadiciCharacterEditorTour()
+{
+	if (FSlateApplication::IsInitialized())
+	{
+		FSlateApplication::Get().UsePlatformCursorForCursorUser(true);
+	}
 }
 
 void FRadiciCharacterEditorTour::Tick(float DeltaSeconds)
@@ -129,6 +147,16 @@ void FRadiciCharacterEditorTour::Portraits(const FString& Name)
 	TurnTo(-82.0f);
 	Shot(Name + TEXT("-side"));
 	TurnTo(-18.0f);
+	Press(TEXT("Whole body"));
+}
+
+// What the player sees while the mouse is on a slider: the quick draft, not the finished figure.
+void FRadiciCharacterEditorTour::Moving(const FString& Name)
+{
+	Drag(TEXT("Muscle mass"), 0.3, 0.95, 1.5, Name + TEXT("-body"));
+	Press(TEXT("Face"));
+	Steps.Add([this]() { return Waited > 1.0; });  // the camera gets there
+	Drag(TEXT("Muscle mass"), 0.95, 0.3, 1.5, Name + TEXT("-face"));
 	Press(TEXT("Whole body"));
 }
 
@@ -164,6 +192,7 @@ void FRadiciCharacterEditorTour::Buttons()
 	Press(FString(UTF8_TO_TCHAR(State->Table().characters[0].label.c_str())));
 	Press(TEXT("Reset"));
 	Expect(TEXT("Reset"), [Values, Start]() { return Values() == Start; });
+	Expect(TEXT("reading every button"), [this]() { return LabelsFit(); });
 	Type(TEXT("Name"), Name);
 	Expect(TEXT("Name"), [this, Name]() { return State->GetName() == Name; });
 	Drag(TEXT("Height"), 0.25, 0.9, 2.0);
@@ -215,6 +244,7 @@ void FRadiciCharacterEditorTour::Buttons()
 	Press(TEXT("Start story"));
 	Expect(TEXT("Start story"), [this]() { return State->IsStoryStarted(); });
 	Shot(TEXT("story"));
+	Expect(TEXT("reading every button on the card"), [this]() { return LabelsFit(); });
 	Press(TEXT("Back to the editor"));
 	Expect(TEXT("Back to the editor"), [this]() { return !State->IsStoryStarted(); });
 }
@@ -312,13 +342,31 @@ void FRadiciCharacterEditorTour::Type(const FString& Label, const FString& Text)
 	});
 }
 
-void FRadiciCharacterEditorTour::Drag(const FString& Slider, double From, double To, double Seconds)
+void FRadiciCharacterEditorTour::Watch(const FString& What, double Seconds)
+{
+	Rest();
+	Steps.Add([this]() { return Waited > 8.0; });  // the picture needs a while to find the quality this computer can draw
+	const TSharedRef<double> Longest = MakeShared<double>(0.0);
+	Steps.Add([this, What, Seconds, Longest]()
+	{
+		*Longest = FMath::Max(*Longest, Frame);
+		if (Waited < Seconds)
+		{
+			return false;
+		}
+		UE_LOG(LogRadici, Display, TEXT("Tour: %s, untouched for %.1f s: %.0f frames a second, the longest %.0f ms"), *What, Waited, Frames / Waited, *Longest * 1000.0);
+		return true;
+	});
+}
+
+void FRadiciCharacterEditorTour::Drag(const FString& Slider, double From, double To, double Seconds, const FString& Picture)
 {
 	struct FRun
 	{
 		TSharedPtr<SWidget> Widget;
 		int32 Frames = 0, Followed = 0;
 		double Longest = 0.0;
+		bool bTaken = false;
 	};
 	const TSharedRef<FRun> Run = MakeShared<FRun>();
 	Do([this, Run, Slider, From]()
@@ -333,7 +381,7 @@ void FRadiciCharacterEditorTour::Drag(const FString& Slider, double From, double
 		Mouse(Cursor, true);
 		Run->Followed = Stage.IsValid() ? Stage->GetBuilds() : 0;
 	});
-	Steps.Add([this, Run, Slider, From, To, Seconds]()
+	Steps.Add([this, Run, Slider, From, To, Seconds, Picture]()
 	{
 		if (!Run->Widget.IsValid())
 		{
@@ -342,13 +390,25 @@ void FRadiciCharacterEditorTour::Drag(const FString& Slider, double From, double
 		++Run->Frames;
 		Run->Longest = FMath::Max(Run->Longest, Frame);
 		Mouse(PlaceOf(*Run->Widget, FMath::Lerp(From, To, FMath::Min(Waited / Seconds, 1.0))), true);
-		if (Waited < Seconds)
+		const int32 Followed = Stage.IsValid() ? Stage->GetBuilds() - Run->Followed : 0;
+		if (!Picture.IsEmpty() && !Run->bTaken && Waited > 0.6 * Seconds && Followed > 1)
+		{
+			Run->bTaken = true;
+			TakePicture(Picture);
+		}
+		if (Waited < Seconds || FScreenshotRequest::IsScreenshotRequested())
 		{
 			return false;
 		}
 		Mouse(Cursor, false);
-		UE_LOG(LogRadici, Display, TEXT("Tour: dragging %s for %.1f s: %.0f frames a second, the longest %.0f ms; the figure followed %d times"), *Slider, Waited, Run->Frames / Waited, Run->Longest * 1000.0,
-			Stage.IsValid() ? Stage->GetBuilds() - Run->Followed : 0);
+		if (Picture.IsEmpty())
+		{
+			UE_LOG(LogRadici, Display, TEXT("Tour: dragging %s for %.1f s: %.0f frames a second, the longest %.0f ms; the figure followed %d times"), *Slider, Waited, Run->Frames / Waited, Run->Longest * 1000.0, Followed);
+		}
+		else if (!Run->bTaken)
+		{
+			Note(false, TEXT("following the slider for the picture ") + Picture);
+		}
 		Run->Widget.Reset();
 		return true;
 	});
@@ -398,8 +458,16 @@ void FRadiciCharacterEditorTour::Shot(const FString& Name)
 		return;
 	}
 	Rest();
-	Do([this, Name]() { FScreenshotRequest::RequestScreenshot(FPaths::Combine(ShotFolder, FString::Printf(TEXT("%03d-%s.png"), ++Shots, *Name)), true, false); });
+	Do([this, Name]() { TakePicture(Name); });
 	Steps.Add([this]() { return Waited > 0.1 && !FScreenshotRequest::IsScreenshotRequested(); });
+}
+
+void FRadiciCharacterEditorTour::TakePicture(const FString& Name)
+{
+	if (!ShotFolder.IsEmpty())
+	{
+		FScreenshotRequest::RequestScreenshot(FPaths::Combine(ShotFolder, FString::Printf(TEXT("%03d-%s.png"), ++Shots, *Name)), true, false);
+	}
 }
 
 // ---------------------------------------------------------------------------
@@ -459,4 +527,31 @@ TSharedPtr<SWidget> FRadiciCharacterEditorTour::Find(const FName& Kind, const FS
 		return !Found.IsValid();
 	});
 	return Found;
+}
+
+// A label gets no more room than its button has, and what is too long for it is cut.
+bool FRadiciCharacterEditorTour::LabelsFit() const
+{
+	bool bAll = true;
+	Walk(Screen, [&](const TSharedRef<SWidget>& Widget)
+	{
+		if (Widget->GetType() == ButtonKind)
+		{
+			Walk(Widget, [&](const TSharedRef<SWidget>& Inside)
+			{
+				if (Inside->GetType() == TextKind)
+				{
+					const double Needed = Inside->GetDesiredSize().X, Given = Inside->GetTickSpaceGeometry().GetLocalSize().X;
+					if (Needed > Given + 0.5)
+					{
+						UE_LOG(LogRadici, Error, TEXT("Tour: \"%s\" is cut: it needs %.0f and has %.0f"), *StaticCastSharedRef<STextBlock>(Inside)->GetText().ToString(), Needed, Given);
+						bAll = false;
+					}
+				}
+				return true;
+			});
+		}
+		return true;
+	});
+	return bAll;
 }

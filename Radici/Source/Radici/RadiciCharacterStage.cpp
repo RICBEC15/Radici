@@ -20,8 +20,10 @@
 
 namespace
 {
-	constexpr FRadiciDetail Draft = {1.2f, 0.60f, 6};  // while a slider moves
-	constexpr FRadiciDetail Fine = {0.6f, 0.22f, 1};   // once it rests
+	// While a slider moves: all the fur, or the bare hide shows between the tufts. The hair starts on a spiral, and one lock
+	// in five or more of it would stand in rows, with skin between them.
+	constexpr FRadiciDetail Draft = {1.2f, 0.60f, 4, 1};
+	constexpr FRadiciDetail Fine = {0.6f, 0.22f, 1, 1};  // once it rests
 	constexpr double RestSeconds = 0.3;         // how long a slider must rest before the fine one
 	constexpr float CameraFieldOfView = 32.0f;  // horizontal, in degrees
 	constexpr double StudioRadius = 1200.0;     // cm, from the character to the wall

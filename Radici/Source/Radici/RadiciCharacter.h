@@ -17,7 +17,8 @@ struct FRadiciDetail
 {
 	float Body = 0.9f;   // cm between the points of the body
 	float Face = 0.32f;  // the same on the face
-	int32 Sparse = 2;    // one lock of hair or tuft of fur in so many, each of them wider
+	int32 Sparse = 2;    // one lock of hair in so many, each of them wider
+	int32 Fur = 2;       // the same for the tufts of fur
 };
 
 /**
@@ -78,6 +79,8 @@ private:
 		int32 Add(const FVector& Point, const FVector& Normal, const FVector& InAlong, const FVector2D& UV, const FLinearColor& Color, const FHold& Hold);
 		/** Room for more points, to be written with Set from any thread. Returns the first. */
 		int32 Grow(int32 Count);
+		/** The same for so many locks of hair or fur, to be written with Lock. Returns the first point of the first. */
+		int32 GrowLocks(int32 Count);
 		void Set(int32 Index, const FVector& Point, const FVector& Normal, const FVector& InAlong, const FVector2D& UV, const FLinearColor& Color, const FHold& Hold);
 		/** The triangles that Wanted picks, with only the points they use. */
 		FSheet Part(TFunctionRef<bool(const int32* Corners)> Wanted) const;
@@ -128,8 +131,9 @@ private:
 	/** A cord along a line of points. */
 	void Cord(FSheet& Sheet, const TArray<FVector>& Line, double Thick, bool bRound, TFunctionRef<FLinearColor(int32 Step)> Paint, TFunction<FHold(const FVector&)> Hold) const;
 	void Bead(FSheet& Sheet, const FVector& Middle, const FVector& Way, double Long, double Thick, const FLinearColor& Color, const FHold& Hold) const;
-	void Lock(FSheet& Sheet, const FVector& Root, const FVector& Way, const FVector& Out, double Long, double Wide, const FLinearColor& Dark, const FLinearColor& Light, const FHold& Hold) const;
-	double WideLock() const { return FMath::Sqrt(static_cast<double>(FMath::Max(Detail.Sparse, 1))); }
+	static constexpr int32 LockPoints = 5;
+	/** One of the locks that GrowLocks made room for. First: its first point. */
+	void Lock(FSheet& Sheet, int32 First, const FVector& Root, const FVector& Way, const FVector& Out, double Long, double Wide, const FLinearColor& Dark, const FLinearColor& Light, const FHold& Hold) const;
 
 	// RadiciCharacterHands.cpp: what the core leaves rough.
 	void ShapeHands();
